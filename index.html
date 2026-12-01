@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-Nd6bQhwcrf+CpcBY/Fpgkj6dvIqgn17XPSs0IJ+tJwM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-CCW1r3NYBb7KRjRsgAtphVoxZoAbSSpNf5huwGMfMW8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -1007,7 +1007,7 @@ textarea#nka_frage{width:100%;resize:vertical}
    Backend: Supabase-Schema "butler" (Haushalte aus public wiederverwendet).
    ====================================================================== */
 
-var APP_VERSION="1.20.0";
+var APP_VERSION="1.21.0";
 
 /* ---------- Anbindung ---------- */
 var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
@@ -1086,6 +1086,10 @@ var T={ru:{
   "für Android-Handys":"для телефонов Android",
   "Download-Link":"Ссылка для загрузки",
   "Herunterladen":"Скачать",
+  "Als PDF herunterladen":"Скачать как PDF",
+  "Herunterladen fehlgeschlagen":"Не удалось скачать",
+  "Seite {0} konnte nicht geladen werden.":"Не удалось загрузить страницу {0}.",
+  "Seite {0} lässt sich nicht umwandeln.":"Страницу {0} не удаётся преобразовать.",
   "Link teilen":"Поделиться ссылкой",
   "Link kopieren":"Скопировать ссылку",
   "All-Home für Android – herunterladen und installieren:":"All-Home для Android — скачать и установить:",
@@ -5705,6 +5709,7 @@ async function dokumentOeffnen(id){
     '</div>'+
     '<div class="factions">'+
       '<button class="btn" data-a="d-view" data-id="'+d.id+'">'+ic("doc")+' '+t("Öffnen")+'</button>'+
+      (d.storage_path?'<button class="btn ghost" data-a="d-laden" data-id="'+d.id+'">'+ic("download")+' '+t("Herunterladen")+'</button>':"")+
       '<button class="btn ghost" data-a="d-seiten" data-id="'+d.id+'">'+ic("plus")+' '+t("Seiten hinzufügen")+'</button>'+
       (c?"":'<button class="btn ghost" data-a="d-link" data-id="'+d.id+'">'+ic("link")+' '+t("Zuordnen")+'</button>')+
       (d.extracted&&!d.nk_id?'<button class="btn ghost" data-a="d-reanalyze" data-id="'+d.id+'">'+ic("sparkles")+' '+t("Neu auslesen")+'</button>':"")+
@@ -5723,6 +5728,61 @@ async function dokumentAnzeigen(id){
     window.open(r.data.signedUrl,"_blank","noopener");
   }catch(e){toast(t("Konnte Dokument nicht öffnen")+": "+errMsg(e),true);}
 }
+/* Lokale Kopie: eine Datei so, wie sie abgelegt ist; mehrere Bildseiten als ein PDF.
+   Im Browser über den Download des Browsers, in der App über „Speichern unter“. */
+function ladeName(d,mime){
+  var n=String(d.filename||docTitel(d)||"dokument").replace(/[\\/:*?"<>|\u0000-\u001f]+/g,"_").replace(/^[.\s]+/,"").trim().slice(0,120)||"dokument";
+  var ext=mime==="application/pdf"?"pdf":mime==="image/png"?"png":mime==="image/webp"?"webp":/^image\/jpe?g$/.test(mime)?"jpg":"";
+  if(!ext)return n;
+  var hat=(n.match(/\.([a-z0-9]{2,5})$/i)||[])[1];
+  if(hat&&(hat.toLowerCase()===ext||(ext==="jpg"&&/^jpe?g$/i.test(hat))))return n;
+  return (/^(pdf|jpe?g|png|webp|heic|heif)$/i.test(hat||"")?n.replace(/\.[a-z0-9]+$/i,""):n)+"."+ext;
+}
+function ladeMime(d,blob){
+  var m=String((blob&&blob.type)||"").split(";")[0].toLowerCase();
+  if(m==="application/pdf"||/^image\//.test(m))return m;
+  if(istPdfDok(d))return "application/pdf";
+  return String(d.mime_type||m||"application/octet-stream").toLowerCase();
+}
+async function dokumentHerunterladen(id){
+  var d=DOCS.filter(function(x){return x.id===id;})[0];if(!d||!d.storage_path)return;
+  var pfade=[d.storage_path].concat(d.weitere_seiten||[]).filter(Boolean);
+  try{
+    if(pfade.length>1){lade(await seitenAlsPdf(pfade),ladeName(d,"application/pdf"));return;}
+    var dl=await sb.storage.from(BUCKET).download(d.storage_path);
+    if(dl.error||!dl.data)throw new Error(t("Datei konnte nicht geladen werden."));
+    var mime=ladeMime(d,dl.data);
+    lade(dl.data.type===mime?dl.data:new Blob([dl.data],{type:mime}),ladeName(d,mime));
+  }catch(e){toast(t("Herunterladen fehlgeschlagen")+": "+errMsg(e),true);}
+}
+/* Bildseiten in Ablagereihenfolge zu einem PDF; A4 und Ausweisformat behalten ihr Maß,
+   alles andere wird auf höchstens A4-Höhe verkleinert */
+async function seitenAlsPdf(pfade){
+  var lib=await ladePdfLib(),doc=await lib.PDFDocument.create();
+  for(var i=0;i<pfade.length;i++){
+    var dl=await sb.storage.from(BUCKET).download(pfade[i]);
+    if(dl.error||!dl.data)throw new Error(tf("Seite {0} konnte nicht geladen werden.",i+1));
+    var bytes=new Uint8Array(await dl.data.arrayBuffer()),bild;
+    try{
+      if(bytes[0]===0x89&&bytes[1]===0x50&&bytes[2]===0x4E)bild=await doc.embedPng(bytes);
+      else if(bytes[0]===0xFF&&bytes[1]===0xD8)bild=await doc.embedJpg(bytes);
+      else bild=await doc.embedJpg(await alsJpegBytes(dl.data));
+    }catch(e){throw new Error(tf("Seite {0} lässt sich nicht umwandeln.",i+1));}
+    var m=sbSeitenMass(bild.width,bild.height),g=Math.max(m[0],m[1]);
+    if(g>841.89)m=[m[0]*841.89/g,m[1]*841.89/g];
+    doc.addPage(m).drawImage(bild,{x:0,y:0,width:m[0],height:m[1]});
+  }
+  return new Blob([await doc.save()],{type:"application/pdf"});
+}
+async function alsJpegBytes(blob){
+  var bmp=await createImageBitmap(blob),c=document.createElement("canvas");
+  c.width=bmp.width;c.height=bmp.height;
+  var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0);
+  if(bmp.close)bmp.close();
+  var j=await new Promise(function(ok){c.toBlob(ok,"image/jpeg",0.92);});
+  if(!j)throw new Error("jpeg");
+  return new Uint8Array(await j.arrayBuffer());
+}
 /* Betrachter für Dokumente aus mehreren Bildern – blättern, einzeln im Tab öffnen */
 var BB=null;
 async function bildBetrachter(d,pfade){
@@ -5736,7 +5796,8 @@ async function bildBetrachter(d,pfade){
       '<div class="bbnav"><button class="ibtn" data-a="bb" data-r="-1" id="bbZ" disabled aria-label="'+esc(t("Vorherige Seite"))+'">'+ic("left")+'</button>'+
         '<span id="bbN">'+tf("Seite {0} von {1}",1,BB.urls.length)+'</span>'+
         '<button class="ibtn" data-a="bb" data-r="1" id="bbV" aria-label="'+esc(t("Nächste Seite"))+'">'+ic("right")+'</button></div>'+
-      '<div class="factions"><button class="btn ghost" data-a="bb-tab">'+ic(istApp()?"extern":"share")+' '+(istApp()?t("Seite öffnen mit …"):t("Seite in neuem Tab öffnen"))+'</button>'+
+      '<div class="factions"><button class="btn" data-a="d-laden" data-id="'+d.id+'">'+ic("download")+' '+t("Als PDF herunterladen")+'</button>'+
+      '<button class="btn ghost" data-a="bb-tab">'+ic(istApp()?"extern":"share")+' '+(istApp()?t("Seite öffnen mit …"):t("Seite in neuem Tab öffnen"))+'</button>'+
       '<button class="btn ghost" data-a="modal-close">'+t("Schließen")+'</button></div>');
   }catch(e){toast(t("Konnte Dokument nicht öffnen")+": "+errMsg(e),true);}
 }
@@ -6412,6 +6473,7 @@ function medDetail(d){
     medStrukturKarte(d)+
     '<div class="factions" style="margin-top:14px">'+
       '<button class="btn ghost" data-a="d-view" data-id="'+d.id+'">'+ic("doc")+' '+t("Öffnen")+'</button>'+
+      (d.storage_path?'<button class="btn ghost" data-a="d-laden" data-id="'+d.id+'">'+ic("download")+' '+t("Herunterladen")+'</button>':"")+
       '<button class="btn ghost" data-a="d-seiten" data-id="'+d.id+'">'+ic("plus")+' '+t("Seiten hinzufügen")+'</button>'+
       '<button class="btn ghost" data-a="med-edit" data-id="'+d.id+'">'+ic("pencil")+' '+t("Bearbeiten")+'</button>'+
       '<button class="btn ghost danger" data-a="d-del" data-id="'+d.id+'">'+ic("trash")+' '+t("Löschen")+'</button>'+
@@ -13052,7 +13114,8 @@ function ansichtZeichnen(){
   document.body.classList.add("ansicht-open");
   var kopf='<div class="aa-kopf"><button class="ibtn" data-a="ansicht-zu" aria-label="'+esc(t("Schließen"))+'">'+ic("x")+'</button>'+
     '<div class="aa-titel">'+esc(docTitel(v.d))+'</div>'+
-    (v.blob?'<button class="ibtn" data-a="ansicht-oeffnen" aria-label="'+esc(t("Öffnen mit"))+'" title="'+esc(t("Öffnen mit"))+'">'+ic("extern")+'</button>'+
+    (v.blob?'<button class="ibtn" data-a="ansicht-laden" aria-label="'+esc(t("Herunterladen"))+'" title="'+esc(t("Herunterladen"))+'">'+ic("download")+'</button>'+
+      '<button class="ibtn" data-a="ansicht-oeffnen" aria-label="'+esc(t("Öffnen mit"))+'" title="'+esc(t("Öffnen mit"))+'">'+ic("extern")+'</button>'+
       '<button class="ibtn" data-a="ansicht-teilen" aria-label="'+esc(t("Teilen"))+'" title="'+esc(t("Teilen"))+'">'+ic("share")+'</button>':"")+
     '</div>';
   var inhalt;
@@ -13341,6 +13404,7 @@ document.addEventListener("click",function(ev){
   if(a==="geteilt-ja"){laeuft(b,geteiltHochladen());return;}
   if(a==="geteilt-nein"){laeuft(b,geteiltVerwerfen());return;}
   if(a==="ansicht-zu"){ansichtZu();return;}
+  if(a==="ansicht-laden"){if(APP_ANSICHT&&APP_ANSICHT.blob)laeuft(b,appSpeichern(APP_ANSICHT.blob,APP_ANSICHT.name));return;}
   if(a==="ansicht-oeffnen"||a==="ansicht-teilen"){if(APP_ANSICHT&&APP_ANSICHT.blob)laeuft(b,appWeitergeben(APP_ANSICHT.blob,APP_ANSICHT.name,a==="ansicht-oeffnen"?"oeffnen":"teilen"));return;}
 
   /* --- Haushalt --- */
@@ -13413,6 +13477,7 @@ document.addEventListener("click",function(ev){
   /* --- Dokumente --- */
   if(a==="d-open"){laeuft(b,dokumentOeffnen(id));return;}
   if(a==="d-view"){laeuft(b,dokumentAnzeigen(id));return;}
+  if(a==="d-laden"){laeuft(b,dokumentHerunterladen(id));return;}
   if(a==="at-doc"){laeuft(b,atDokAnzeigen(id));return;}
   if(a==="d-del"){laeuft(b,dokumentLoeschen(id));return;}
   if(a==="d-del-wahl"){laeuft(b,dokumenteAuswahlLoeschen());return;}
