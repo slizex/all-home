@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-cxs2AVxyMqPK/m2QCgP3rh/VFnyqa6S9FdRTqddslc0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-Nd6bQhwcrf+CpcBY/Fpgkj6dvIqgn17XPSs0IJ+tJwM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -1007,7 +1007,7 @@ textarea#nka_frage{width:100%;resize:vertical}
    Backend: Supabase-Schema "butler" (Haushalte aus public wiederverwendet).
    ====================================================================== */
 
-var APP_VERSION="1.19.0";
+var APP_VERSION="1.20.0";
 
 /* ---------- Anbindung ---------- */
 var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
@@ -2392,6 +2392,11 @@ var T={ru:{
   "Als Person anlegen":"Добавить как человека",
   "Person zuordnen":"Привязать человека",
   "Als Seite anhängen":"Добавить как страницу",
+  "Seiten zusammenführen":"Объединить страницы",
+  "{0} Seiten desselben Schreibens – zusammenführen?":"{0} страниц(ы) одного письма – объединить?",
+  "{0} Seiten zusammengeführt":"Страницы объединены: {0}",
+  "{0} Dateien zu einem Dokument":"{0} файла(ов) объединены в один документ",
+  "Seiten werden zusammengeführt …":"Страницы объединяются …",
   "Rückseite dazu (abgelegt {0})?":"Оборотная сторона (добавлена {0})?",
   "Rückseite von {0}?":"Оборотная сторона: {0}?",
   "Rückseite angehängt":"Оборотная сторона добавлена",
@@ -5067,6 +5072,8 @@ async function dateienVerarbeiten(files,ziel){
     catch(e){IMPORT.ergebnisse.push({name:files[i].name||t("Datei"),icon:"⚠️",text:errMsg(e)});}
   }
   await ladeDaten();
+  /* Was laut KI zusammengehört (Vorder-/Rückseite, Seiten eines Schreibens), wird gleich ein Dokument */
+  if(files.length>1){zeigeArbeit(t("Seiten werden zusammengeführt …"));await seitenZusammenfuehren(IMPORT.ergebnisse.map(function(r){return r.docId;}).filter(Boolean));}
   /* Nebenkostenabrechnungen gleich dem passenden Zeitraum zuordnen (oder ihn anlegen) */
   await nkNachUpload(IMPORT.ergebnisse.map(function(r){return r.docId;}).filter(Boolean),zeigeArbeit);
   /* Am Vertrag hochgeladen: leere Vertragsfelder gleich aus dem Dokument füllen */
@@ -5364,7 +5371,7 @@ function zuordnungsVorschlaege(docs){
     var art=artFuerDok(d);
     var g=gruppen.filter(function(x){return x.art===art&&x.docs.some(function(y){return gleicherVorgang(y.extracted||{},d.extracted);});})[0];
     var rp=!g&&rueckseitePartner(d);
-    if(rp){var paar=rp.vorne===d?rp.hinten:rp.vorne;g=gruppen.filter(function(x){return x.docs.indexOf(paar)>=0;})[0];}
+    if(rp){var teile=[rp.vorne].concat(rp.seiten).filter(function(x){return x!==d;});g=gruppen.filter(function(x){return x.docs.some(function(y){return teile.indexOf(y)>=0;});})[0];}
     if(g)g.docs.push(d);else gruppen.push({art:art,docs:[d]});
   });
   gruppen.forEach(function(g){
@@ -5386,9 +5393,9 @@ function vorschlagKarte(g){
       '<div class="sa"><button class="btn sm" data-a="zv-link" data-id="'+ids+'" data-cid="'+g.c.id+'">'+ic("link")+' '+t("Zuordnen")+'</button>'+anders+'</div>'+
     '</div></div>';
   var name=a.kein_anbieter?personNameAusExt(g.ext):String(g.ext.anbieter||"");
-  var rp=g.docs.length===2?rueckseitePartner(g.docs[0]):null;
-  var paar=rp&&g.docs.indexOf(rp.vorne)>=0&&g.docs.indexOf(rp.hinten)>=0
-    ?'<button class="btn ghost sm" data-a="rv-rueckseite" data-id="'+rp.vorne.id+'" data-k="'+rp.hinten.id+'">'+t("Als Seite anhängen")+'</button>':"";
+  var rp=g.docs.length>=2?rueckseitePartner(g.docs[0]):null,rpAlle=rp?[rp.vorne].concat(rp.seiten):[];
+  var paar=rp&&rpAlle.length===g.docs.length&&rpAlle.every(function(x){return g.docs.indexOf(x)>=0;})
+    ?'<button class="btn ghost sm" data-a="rv-rueckseite" data-id="'+rp.vorne.id+'" data-k="'+rp.seiten.map(function(x){return x.id;}).join(",")+'">'+t(rp.schreiben?"Seiten zusammenführen":"Als Seite anhängen")+'</button>':"";
   return '<div class="sug info"><span class="si">'+a.icon+'</span><div class="sb2">'+
       '<div class="st">'+(a.kein_anbieter?tf("Neuer Eintrag: {0}",esc(a.label)):tf("Neuer Vertrag: {0}",esc(a.label)))+(name?' · '+esc(name):"")+'</div>'+
       '<div class="sx">'+esc(unten)+'</div>'+
@@ -6600,15 +6607,66 @@ function personZuName(name){
 }
 function personNameAusExt(ext){var d=(ext&&ext.details)||{};return String(d.inhaber||"").trim().slice(0,80);}
 var AUSWEIS_ARTEN={personalausweis:1,reisepass:1,fuehrerschein:1};
-/* Vorder- und Rückseite eines Ausweises: gleiche Art, beides Bilder, kurz nacheinander abgelegt,
-   genau eins mit Namen (vorne) und eins ohne (hinten), die Rückseite ist ein einzelnes Bild */
+/* Angabe der KI (butler-extract v27): welcher Teil eines Dokuments eine Datei ist */
+function kennungNorm(k){var x=String(k==null?"":k).toUpperCase().replace(/[^A-Z0-9]/g,"");return x.length>=4?x:"";}
+function seiteVonDok(d){
+  var q=d&&d.extracted&&d.extracted.seite;if(!q||typeof q!=="object")return null;
+  var teil=String(q.teil||"").toLowerCase();if(!/^(vorderseite|rueckseite|seite|ganz)$/.test(teil))return null;
+  var nr=Math.floor(Number(q.nr)),von=Math.floor(Number(q.von));
+  return {teil:teil,nr:nr>0?nr:null,von:von>0?von:null,kennung:kennungNorm(q.kennung)};
+}
+function zeitAbstand(a,b){return Math.abs(new Date(a.created_at).getTime()-new Date(b.created_at).getTime());}
+/* Nur einzelne Fotos werden angehängt (die Seitenansicht zeigt Bilder); Nebenkosten und Arztdokumente bleiben, wie sie sind */
+function seitenTauglich(x){return !!x&&!istMed(x)&&/^image\//.test(x.mime_type||"")&&!(x.weitere_seiten||[]).length&&!x.nk_id&&!x.ki_pending;}
+function vertraegeVertraeglich(liste){var c=liste.map(function(x){return x.contract_id;}).filter(Boolean);return c.every(function(v){return v===c[0];});}
+/* Was laut KI zusammengehört → {vorne, seiten:[…], hinten (= erste weitere Seite), ki:true} */
+function kiSeitenPartner(d){
+  if(!seitenTauglich(d))return null;
+  var q=seiteVonDok(d);if(!q||q.teil==="ganz")return null;
+  if(q.teil==="vorderseite"||q.teil==="rueckseite"){
+    /* Karte/Ausweis: Gegenstück mit gleicher Kennung (bis 7 Tage) oder gleicher Art kurz davor/danach (30 Min.) */
+    var gegen=q.teil==="vorderseite"?"rueckseite":"vorderseite",art=artFuerDok(d);
+    var kand=DOCS.filter(function(x){
+      if(x.id===d.id||!seitenTauglich(x))return false;
+      var qx=seiteVonDok(x);if(!qx||qx.teil!==gegen)return false;
+      if(q.kennung&&qx.kennung&&q.kennung!==qx.kennung)return false;
+      var gleich=!!(q.kennung&&q.kennung===qx.kennung);
+      if(gleich?zeitAbstand(x,d)>7*864e5:(artFuerDok(x)!==art||zeitAbstand(x,d)>30*60000))return false;
+      return vertraegeVertraeglich([d,x]);
+    });
+    kand.sort(function(a,b){return zeitAbstand(a,d)-zeitAbstand(b,d);});
+    if(!kand[0])return null;
+    var v=q.teil==="vorderseite"?d:kand[0],h=q.teil==="vorderseite"?kand[0]:d;
+    return {vorne:v,seiten:[h],hinten:h,ki:true};
+  }
+  /* Einzelseiten eines Schreibens: gleiche Kennung, höchstens 2 Stunden auseinander, nach Seitenzahl geordnet */
+  if(!q.kennung)return null;
+  var gruppe=DOCS.filter(function(x){
+    if(!seitenTauglich(x))return false;
+    var qx=seiteVonDok(x);return !!qx&&qx.teil==="seite"&&qx.kennung===q.kennung&&zeitAbstand(x,d)<=2*3600000;
+  });
+  if(gruppe.length<2||!vertraegeVertraeglich(gruppe))return null;
+  var nrs=gruppe.map(function(x){return seiteVonDok(x).nr;}).filter(Boolean);
+  if(nrs.some(function(n,i){return nrs.indexOf(n)!==i;}))return null;   /* dieselbe Seite doppelt: nicht raten */
+  gruppe.sort(function(a,b){return ((seiteVonDok(a).nr||999)-(seiteVonDok(b).nr||999))||(new Date(a.created_at)-new Date(b.created_at));});
+  return {vorne:gruppe[0],seiten:gruppe.slice(1),hinten:gruppe[1],ki:true,schreiben:true};
+}
 function rueckseitePartner(d){
+  var k=kiSeitenPartner(d);if(k)return k;
+  return nameSeitenPartner(d);
+}
+/* Ältere Dokumente ohne KI-Angabe: Vorder- und Rückseite eines Ausweises – gleiche Art, beides Bilder, kurz nacheinander
+   abgelegt, genau eins mit Namen (vorne) und eins ohne (hinten), die Rückseite ist ein einzelnes Bild */
+function nameSeitenPartner(d){
   if(!d||istMed(d)||!/^image\//.test(d.mime_type||""))return null;
   var art=artFuerDok(d);if(!AUSWEIS_ARTEN[art])return null;
   var t0=new Date(d.created_at).getTime();if(isNaN(t0))return null;
+  var qd=seiteVonDok(d);if(qd&&qd.teil!=="vorderseite"&&qd.teil!=="rueckseite")return null;
   var mitName=!!personNameAusExt(d.extracted);
   var kand=DOCS.filter(function(x){
     if(x.id===d.id||istMed(x)||!/^image\//.test(x.mime_type||"")||artFuerDok(x)!==art)return false;
+    if(qd&&seiteVonDok(x))return false;   /* beide mit KI-Angabe, aber die KI sieht kein Paar */
+    var qx=seiteVonDok(x);if(qx&&qx.teil!=="vorderseite"&&qx.teil!=="rueckseite")return false;
     if(!(Math.abs(new Date(x.created_at).getTime()-t0)<=30*60000))return false;
     if(!!personNameAusExt(x.extracted)===mitName)return false;
     var vorne=mitName?d:x,hinten=mitName?x:d;
@@ -6617,35 +6675,72 @@ function rueckseitePartner(d){
   });
   kand.sort(function(a,b){return Math.abs(new Date(a.created_at).getTime()-t0)-Math.abs(new Date(b.created_at).getTime()-t0);});
   if(!kand[0])return null;
-  return mitName?{vorne:d,hinten:kand[0]}:{vorne:kand[0],hinten:d};
+  return mitName?{vorne:d,seiten:[kand[0]],hinten:kand[0],ki:false}:{vorne:kand[0],seiten:[d],hinten:d,ki:false};
 }
 function rueckseiteHtml(d,aktion){
   var rp=rueckseitePartner(d);if(!rp)return "";
-  var name=personNameAusExt(rp.vorne.extracted);
-  var st=rp.vorne.id===d.id
+  var name=personNameAusExt(rp.vorne.extracted),ids=rp.seiten.map(function(x){return x.id;}).join(",");
+  var st=rp.schreiben?tf("{0} Seiten desselben Schreibens – zusammenführen?",rp.seiten.length+1)
+    :rp.vorne.id===d.id
     ?tf("Rückseite dazu (abgelegt {0})?",datumZeit(rp.hinten.created_at))
     :tf("Rückseite von {0}?",artInfo(artFuerDok(rp.vorne)).label+(name?" · "+name:""));
   return '<div class="sug info" style="margin-top:12px"><span class="si">'+ic("doc")+'</span><div class="sb2">'+
     '<div class="st">'+esc(st)+'</div>'+
-    '<div class="sa"><button class="btn sm" data-a="'+aktion+'" data-id="'+rp.vorne.id+'" data-k="'+rp.hinten.id+'">'+t("Als Seite anhängen")+'</button></div></div></div>';
+    '<div class="sa"><button class="btn sm" data-a="'+aktion+'" data-id="'+rp.vorne.id+'" data-k="'+ids+'">'+t(rp.schreiben?"Seiten zusammenführen":"Als Seite anhängen")+'</button></div></div></div>';
 }
-/* Hängt das Bild der Rückseite als weitere Seite an die Vorderseite; der Eintrag der Rückseite entfällt, die Datei bleibt */
-async function rueckseiteAnhaengen(vorneId,hintenId,ausModal){
-  var v=DOCS.filter(function(x){return x.id===vorneId;})[0],h=DOCS.filter(function(x){return x.id===hintenId;})[0];
-  if(!v||!h||!h.storage_path)return;
-  var seiten=(v.weitere_seiten||[]).concat([h.storage_path]).concat(h.weitere_seiten||[]);
-  var upd={weitere_seiten:seiten,seiten:1+seiten.length,extracted:extZusammen([v,h])};
-  if(!v.contract_id&&h.contract_id)upd.contract_id=h.contract_id;
-  if(!v.person_id&&h.person_id)upd.person_id=h.person_id;
+/* Hängt die Bilder der weiteren Seiten (Rückseite bzw. Folgeseiten, IDs mit Komma) als Seiten an das erste Dokument;
+   deren Einträge entfallen, die Dateien bleiben. still: ohne Neuladen und Meldung (Mehrfach-Upload). */
+async function rueckseiteAnhaengen(vorneId,hintenIds,ausModal,still){
+  var v=DOCS.filter(function(x){return x.id===vorneId;})[0];
+  var hs=String(hintenIds||"").split(",").map(function(id){return DOCS.filter(function(x){return x.id===id&&id!==vorneId;})[0];}).filter(Boolean);
+  if(!v||!hs.length||hs.some(function(h){return !h.storage_path;}))return false;
+  var seiten=(v.weitere_seiten||[]).slice();
+  hs.forEach(function(h){seiten=seiten.concat([h.storage_path]).concat(h.weitere_seiten||[]);});
+  var ext=extZusammen([v].concat(hs)),qv=seiteVonDok(v);
+  ext.seite={teil:"ganz",nr:null,von:1+seiten.length,kennung:(qv&&qv.kennung)||null};
+  var upd={weitere_seiten:seiten,seiten:1+seiten.length,extracted:ext};
+  if(!v.contract_id)hs.some(function(h){if(h.contract_id){upd.contract_id=h.contract_id;return true;}return false;});
+  if(!v.person_id)hs.some(function(h){if(h.person_id){upd.person_id=h.person_id;return true;}return false;});
+  /* Volltext (Suche) der Seiten in Seitenfolge mitnehmen */
+  try{
+    var vt=await sb.from("documents").select("id,volltext").in("id",[v.id].concat(hs.map(function(h){return h.id;})));
+    if(!vt.error&&vt.data){
+      var nachId={};vt.data.forEach(function(x){if(x.volltext&&String(x.volltext).trim())nachId[x.id]=String(x.volltext).trim();});
+      var teile=[v].concat(hs).map(function(x){return nachId[x.id];}).filter(Boolean);
+      if(teile.length>1)upd.volltext=teile.join("\n\n");
+    }
+  }catch(e){}
   var r=await sb.from("documents").update(upd).eq("id",v.id).select("id");
-  if(r.error||!r.data||!r.data.length){toast(t("Anhängen fehlgeschlagen")+(r.error?": "+errMsg(r.error):""),true);return;}
-  var r2=await sb.from("documents").delete().eq("id",h.id).select("id");
-  if(r2.error||!r2.data||!r2.data.length)toast(t("Die Seite ist angehängt, der doppelte Eintrag ließ sich aber nicht entfernen.")+(r2.error?" "+errMsg(r2.error):""),true);
-  if(REVIEW&&(REVIEW.id===h.id||REVIEW.id===v.id))REVIEW=Object.assign({},v,upd);
-  if(IMPORT&&IMPORT.ergebnisse)IMPORT.ergebnisse=IMPORT.ergebnisse.filter(function(x){return x.docId!==h.id;});
+  if(r.error||!r.data||!r.data.length){toast(t("Anhängen fehlgeschlagen")+(r.error?": "+errMsg(r.error):""),true);return false;}
+  var hIds=hs.map(function(h){return h.id;});
+  var r2=await sb.from("documents").delete().in("id",hIds).select("id");
+  if(r2.error||!r2.data||r2.data.length!==hIds.length)toast(t("Die Seite ist angehängt, der doppelte Eintrag ließ sich aber nicht entfernen.")+(r2.error?" "+errMsg(r2.error):""),true);
+  delete upd.volltext;
+  if(REVIEW&&(REVIEW.id===v.id||hIds.indexOf(REVIEW.id)>=0))REVIEW=Object.assign({},v,upd);
+  if(IMPORT&&IMPORT.ergebnisse)IMPORT.ergebnisse=IMPORT.ergebnisse.filter(function(x){return hIds.indexOf(x.docId)<0;});
+  if(still)return true;
   await ladeDaten();
-  toast(t("Rückseite angehängt")+" ✅");
+  toast((hs.length>1||(qv&&qv.teil==="seite")?tf("{0} Seiten zusammengeführt",1+hs.length):t("Rückseite angehängt"))+" ✅");
   if(ausModal){closeModal(true);dokumentOeffnen(v.id);}else render();
+  return true;
+}
+/* Mehrfach-Upload: nur was die KI selbst als zusammengehörig erkennt und was komplett in diesem Upload liegt */
+async function seitenZusammenfuehren(ids){
+  var n=0,erledigt={};
+  for(var i=0;i<ids.length;i++){
+    if(erledigt[ids[i]])continue;
+    var d=DOCS.filter(function(x){return x.id===ids[i];})[0];
+    var rp=d&&kiSeitenPartner(d);if(!rp)continue;
+    var alle=[rp.vorne].concat(rp.seiten);
+    if(alle.some(function(x){return ids.indexOf(x.id)<0||erledigt[x.id];}))continue;
+    alle.forEach(function(x){erledigt[x.id]=1;});
+    if(await rueckseiteAnhaengen(rp.vorne.id,rp.seiten.map(function(x){return x.id;}).join(","),false,true)){
+      n+=rp.seiten.length;
+      (IMPORT.ergebnisse||[]).forEach(function(e){if(e.docId===rp.vorne.id)e.text=tf("{0} Dateien zu einem Dokument",alle.length);});
+      await ladeDaten();
+    }
+  }
+  return n;
 }
 /* Prüfseite: Inhaber → Person. Bekannte Person wird gleich zugeordnet, eine neue mit einem Tipp angelegt. */
 var PERS_AUTO={};
