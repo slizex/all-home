@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-GcZ2LDm1bQeJA7t5uBLB7ZF2YO0vhOLsUvDLpvKO6CA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-cxs2AVxyMqPK/m2QCgP3rh/VFnyqa6S9FdRTqddslc0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -1007,7 +1007,7 @@ textarea#nka_frage{width:100%;resize:vertical}
    Backend: Supabase-Schema "butler" (Haushalte aus public wiederverwendet).
    ====================================================================== */
 
-var APP_VERSION="1.18.0";
+var APP_VERSION="1.19.0";
 
 /* ---------- Anbindung ---------- */
 var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
@@ -2386,6 +2386,19 @@ var T={ru:{
   "Vertrag nicht gefunden.":"Договор не найден.",
   "Neues Recht":"Новый закон",
   "unbekanntes Konto":"неизвестный аккаунт",
+  "Person":"Человек",
+  "{0} Person":"{0} человек",
+  "{0} Personen":"{0} человек",
+  "Als Person anlegen":"Добавить как человека",
+  "Person zuordnen":"Привязать человека",
+  "Als Seite anhängen":"Добавить как страницу",
+  "Rückseite dazu (abgelegt {0})?":"Оборотная сторона (добавлена {0})?",
+  "Rückseite von {0}?":"Оборотная сторона: {0}?",
+  "Rückseite angehängt":"Оборотная сторона добавлена",
+  "Die Seite ist angehängt, der doppelte Eintrag ließ sich aber nicht entfernen.":"Страница добавлена, но лишнюю запись удалить не удалось.",
+  "Die Dokumente ließen sich der Person nicht zuordnen.":"Не удалось привязать документы к человеку.",
+  "{0} Vertrag verliert die Zuordnung.":"{0} договор потеряет привязку.",
+  "{0} Verträge verlieren die Zuordnung.":"Договоры потеряют привязку: {0}.",
   "Zusammengeführte Verträge":"Объединённые договоры",
   "Zusammengeführte Abrechnungen":"Объединённые расчёты",
   "Die alten Einträge im bisherigen Haushalt ließen sich nicht löschen – bitte dort von Hand entfernen.":"Старые записи в прежнем хозяйстве удалить не удалось – удалите их там вручную.",
@@ -3200,7 +3213,7 @@ var ART_PROFIL={
   internet:{typ:{ml:24,kf:1,vl:1}}, mobilfunk:{typ:{ml:24,kf:1,vl:1}},
   rundfunk:{p:"abgabe",al:"Beitragsservice",kl:"Beitrag (€)",iv:"vierteljaehrlich"}, grundsteuer:{p:"abgabe",al:"Gemeinde / Stadt",kl:"Steuer (€)",iv:"vierteljaehrlich"},
   personalausweis:{p:"dokument",pf:["inhaber","gueltig_bis"]}, reisepass:{p:"dokument",pf:["inhaber","gueltig_bis"]},
-  fuehrerschein:{p:"dokument",pf:["inhaber","gueltig_bis"]}
+  fuehrerschein:{p:"dokument",pf:["inhaber"]}
 };
 /* Versicherungen: Versicherer, Beitrag, Versicherungsnummer, meist 1 Jahr mit 1 Monat Frist */
 Object.keys(ARTEN).forEach(function(k){
@@ -4266,6 +4279,10 @@ function viewMehr(){
         '<span class="db"><span class="dn">'+t("Häuser & Mitglieder")+'</span>'+
         '<span class="dm">'+tn(HOUSEHOLDS.length,"{0} Haus","{0} Häuser")+(HH?' · '+tn(mitgliederZahl(HH.id),"{0} Mitglied","{0} Mitglieder")+' '+t("hier"):"")+'</span></span>'+
         '<span class="go">'+ic("right",18)+'</span></a>'+
+      '<button class="drow3" data-a="pers-verw"><span class="di">'+ic("user")+'</span>'+
+        '<span class="db"><span class="dn">'+t("Personen")+'</span>'+
+        '<span class="dm">'+(PERSONS.length?tn(PERSONS.length,"{0} Person","{0} Personen"):t("Noch keine Personen."))+'</span></span>'+
+        '<span class="go">'+ic("right",18)+'</span></button>'+
     '</section>'+
     '<div class="mgrp">'+t("KI")+'</div>'+
     '<section class="card"><button class="drow3" data-a="ki-blatt"><span class="di">'+ic("sparkles")+'</span>'+
@@ -4378,7 +4395,7 @@ function viewArt(k){
            anbieterKachel(c.anbieter,a.icon)+
            '<span class="sb3"><span class="sn">'+esc(c.anbieter||a.label)+'</span>'+
            (fahrzeugVon(c)?'<span class="ss">'+fahrzeugZeile(c)+'</span>':"")+
-           '<span class="ss"><span class="dot '+f.level+'"></span> '+esc(f.label)+(nd?' · '+tf("{0} Dok.",nd):"")+'</span></span>'+
+           '<span class="ss"><span class="dot '+f.level+'"></span> '+esc(f.label)+(c.person_id&&personName(c.person_id)&&personName(c.person_id)!==c.anbieter?' · '+esc(personName(c.person_id)):"")+(nd?' · '+tf("{0} Dok.",nd):"")+'</span></span>'+
            '<span class="srt">'+(monatskosten(c)>0?'<span class="scost">'+eur0(monatskosten(c))+'</span>':"")+
            '<span class="go">'+ic("right",18)+'</span></span></a>';
        }).join("")+'</div>'
@@ -4504,7 +4521,9 @@ function viewVertrag(id){
       '<div class="st">'+tn(plan.zeilen.length,"{0} Angabe aus den Dokumenten","{0} Angaben aus den Dokumenten")+'</div>'+
       '<div class="sx">'+esc(plan.zeilen.map(function(z){return z.label+": "+z.neu;}).join(" · "))+'</div>'+
       '<div class="sa"><button class="btn sm" data-a="v-ergaenzen" data-id="'+c.id+'">'+t("Ergänzen")+'</button></div></div></div>':"")+
+    vertragPersonHtml(c)+
     '<section class="card"><div class="kvl">'+
+      (c.person_id&&personById(c.person_id)&&personSchluessel(personName(c.person_id))!==personSchluessel(det.inhaber)?kv(t("Person"),esc(personName(c.person_id))):"")+
       (c.kosten!=null?kv(t(artProfil(a.key).kl).replace(/\s*\(€\)$/,""),eur(c.kosten)+" / "+ivLabel(c.kosten_intervall)+(mk&&c.kosten_intervall!=="monatlich"?" ("+eur(mk)+" / "+t("Monat")+")":"")):"")+
       (c.kundennummer?kv(t("Kundennummer"),esc(c.kundennummer)):"")+
       (c.vertragsnummer?kv(t(artProfil(a.key).vn),esc(c.vertragsnummer)):"")+
@@ -4571,6 +4590,7 @@ function artAuswahl(akt){
 function formularEntwurf(){
   var e={details:{}};
   ["anbieter","produkt","kundennummer","vertragsnummer","notizen"].forEach(function(k){var el=$("#f_"+k);if(el)e[k]=el.value;});
+  var fp=$("#f_person");if(fp)e.person_id=fp.value;
   [["kosten","f_kosten"],["vertragsstart","f_start"],["mindestlaufzeit_monate","f_ml"],["kuendigungsfrist_monate","f_kf"],
    ["verlaengerung_monate","f_vl"],["kosten_intervall","f_iv"]].forEach(function(p){var el=$("#"+p[1]);if(el)e[p[0]]=el.value;});
   document.querySelectorAll('[id^="f_d_"]').forEach(function(el){if(el.value!=="")e.details[el.id.slice(4)]=el.value;});
@@ -4621,6 +4641,8 @@ function vertragFormular(){
   return '<h2 class="mhead">'+(FORM.art?a.icon+' ':"")+esc(titel)+'</h2>'+
     '<form id="vForm" novalidate>'+
     fld(t("Vertragsart"),artAuswahl(FORM.art||""),true)+
+    (PERSONS.length?fld(t("Person"),sel("f_person",[["",t("keine")]].concat(PERSONS.map(function(x){return [x.id,x.name];})),
+      (en&&en.person_id!=null)?en.person_id:((c&&c.person_id)||p._person||((personZuName(det.inhaber)||{}).id)||""))):"")+
     (a.kein_anbieter?"":fld(t(pr.al),inp("f_anbieter",v("anbieter"),"text",' list="anbListe"'),true)+
       '<datalist id="anbListe">'+anbieterListe()+'</datalist>')+
     /* Dinge und Ausweise: die Zusatzfelder SIND der Inhalt – gleich oben */
@@ -4729,6 +4751,7 @@ async function speichereVertrag(){
     notizen:val("f_notizen")||null,
     details:Object.keys(det).length?det:null
   };
+  if($("#f_person"))spalten.person_id=val("f_person")||null;
   /* Grundfelder nur, wenn das Profil sie zeigt – sonst bleiben vorhandene Werte unberührt */
   var g=function(f){return pr.felder.indexOf(f)>=0;};
   if(g("produkt"))spalten.produkt=val("f_produkt")||null;
@@ -4770,8 +4793,13 @@ async function speichereVertrag(){
     if(FORM.prefill&&(FORM.prefill._docIds||FORM.prefill._docId)){
       var dids=FORM.prefill._docIds||[FORM.prefill._docId];
       var dFehl=0;
-      for(var di=0;di<dids.length;di++){try{var dr=await sb.from("documents").update({contract_id:FORM.id}).eq("id",dids[di]);if(dr&&dr.error)dFehl++;}catch(e){dFehl++;}}
+      for(var di=0;di<dids.length;di++){try{var dr=await sb.from("documents").update(spalten.person_id?{contract_id:FORM.id,person_id:spalten.person_id}:{contract_id:FORM.id}).eq("id",dids[di]);if(dr&&dr.error)dFehl++;}catch(e){dFehl++;}}
       if(dFehl)toast(t("Der Vertrag ist gespeichert, das Dokument ließ sich aber nicht verknüpfen."),true);
+    }
+    /* Dokumente des Vertrags ohne Person bekommen die Person des Vertrags */
+    if(spalten.person_id){
+      var ohneP=DOCS.filter(function(d){return d.contract_id===FORM.id&&!d.person_id&&!istMed(d);}).map(function(d){return d.id;});
+      if(ohneP.length){var up=await sb.from("documents").update({person_id:spalten.person_id}).in("id",ohneP);if(up&&up.error)toast(t("Die Dokumente ließen sich der Person nicht zuordnen.")+" "+errMsg(up.error),true);}
     }
     /* Die Art muss angehakt sein, sonst wäre der Vertrag unsichtbar */
     if(!artAktiv(a.key)){
@@ -5335,6 +5363,8 @@ function zuordnungsVorschlaege(docs){
     if(!d||hatVertrag(d)||d.nk_id||nkSicher(d)||istMed(d)||d.ki_pending||!d.extracted)return;   /* Nebenkosten gehören in die Abrechnung, nicht in einen Vertrag */
     var art=artFuerDok(d);
     var g=gruppen.filter(function(x){return x.art===art&&x.docs.some(function(y){return gleicherVorgang(y.extracted||{},d.extracted);});})[0];
+    var rp=!g&&rueckseitePartner(d);
+    if(rp){var paar=rp.vorne===d?rp.hinten:rp.vorne;g=gruppen.filter(function(x){return x.docs.indexOf(paar)>=0;})[0];}
     if(g)g.docs.push(d);else gruppen.push({art:art,docs:[d]});
   });
   gruppen.forEach(function(g){
@@ -5355,11 +5385,14 @@ function vorschlagKarte(g){
       '<div class="sx">'+esc(unten)+' · '+(g.grund==="nummer"?t("Kunden- oder Vertragsnummer stimmen überein."):t("Anbieter und Vertragsart passen."))+'</div>'+
       '<div class="sa"><button class="btn sm" data-a="zv-link" data-id="'+ids+'" data-cid="'+g.c.id+'">'+ic("link")+' '+t("Zuordnen")+'</button>'+anders+'</div>'+
     '</div></div>';
-  var name=a.kein_anbieter?"":String(g.ext.anbieter||"");
+  var name=a.kein_anbieter?personNameAusExt(g.ext):String(g.ext.anbieter||"");
+  var rp=g.docs.length===2?rueckseitePartner(g.docs[0]):null;
+  var paar=rp&&g.docs.indexOf(rp.vorne)>=0&&g.docs.indexOf(rp.hinten)>=0
+    ?'<button class="btn ghost sm" data-a="rv-rueckseite" data-id="'+rp.vorne.id+'" data-k="'+rp.hinten.id+'">'+t("Als Seite anhängen")+'</button>':"";
   return '<div class="sug info"><span class="si">'+a.icon+'</span><div class="sb2">'+
       '<div class="st">'+(a.kein_anbieter?tf("Neuer Eintrag: {0}",esc(a.label)):tf("Neuer Vertrag: {0}",esc(a.label)))+(name?' · '+esc(name):"")+'</div>'+
       '<div class="sx">'+esc(unten)+'</div>'+
-      '<div class="sa"><button class="btn sm" data-a="zv-neu" data-id="'+ids+'" data-k="'+esc(g.art)+'">'+ic("plus")+' '+t("Anlegen")+'</button>'+anders+'</div>'+
+      '<div class="sa"><button class="btn sm" data-a="zv-neu" data-id="'+ids+'" data-k="'+esc(g.art)+'">'+ic("plus")+' '+t("Anlegen")+'</button>'+paar+anders+'</div>'+
     '</div></div>';
 }
 function vorschlagListe(docs,stil){
@@ -5400,7 +5433,8 @@ function reviewKarte(){
     (hinweise?'<div class="sug info" style="margin-top:12px"><span class="si">'+ic("info")+'</span><div class="sb2"><div class="sx">'+esc(hinweise)+'</div></div></div>':"")+
     (nkVerdacht(d)?'<div class="sug info" style="margin-top:12px"><span class="si">🧾</span><div class="sb2"><div class="st">'+t("Sieht nach einer Nebenkostenabrechnung aus")+'</div>'+
       '<div class="sx">'+t("Dann liest All-Home jede Position aus, vergleicht mit den Vorjahren und prüft Fristen und Heizkosten.")+'</div>'+
-      '<div class="sa"><button class="btn sm" data-a="nk-aus-dok" data-id="'+d.id+'">'+t("Als Nebenkostenabrechnung auswerten")+'</button></div></div></div>':"");
+      '<div class="sa"><button class="btn sm" data-a="nk-aus-dok" data-id="'+d.id+'">'+t("Als Nebenkostenabrechnung auswerten")+'</button></div></div></div>':"")+
+    reviewPersonHtml(d)+rueckseiteHtml(d,"rv-rueckseite");
   /* Schon einem Vertrag zugeordnet (Scan am Vertrag oder eben gewählt) → abgleichen */
   if(c){
     if(!REVIEW_TROTZDEM&&!anbieterPasst(c,ext))
@@ -5650,10 +5684,12 @@ async function dokumentOeffnen(id){
     (aiVal(d,"zusammenfassung")?'<p>'+esc(aiVal(d,"zusammenfassung"))+'</p>':"")+
     (Array.isArray(wichtig)&&wichtig.length?'<ul class="hint" style="padding-left:20px">'+wichtig.map(function(w){return '<li>'+esc(w)+'</li>';}).join("")+'</ul>':"")+
     (hinweise?'<div class="sug info"><span class="si">'+ic("info")+'</span><div class="sb2"><div class="sx">'+esc(hinweise)+'</div></div></div>':"")+
+    rueckseiteHtml(d,"d-rueckseite")+
     '<div class="kvl">'+
       kv(t("Art"),ty.icon+" "+ty.label)+
       (d.doc_date?kv(t("Dokumentdatum"),fmtDate(d.doc_date)):kv(t("Abgelegt am"),fmtDate(tsTag(d.created_at))))+
       kv(t("Vertrag"),c?esc(c.anbieter||artInfo(c.art).label):'<span class="mut">'+t("nicht zugeordnet")+'</span>')+
+      (d.person_id&&personById(d.person_id)?kv(t("Person"),esc(personName(d.person_id))):"")+
       (ext.betrag!=null?kv(t("Betrag"),eur(ext.betrag)):"")+
       (ext.kundennummer?kv(t("Kundennummer"),esc(ext.kundennummer)):"")+
       (ext.vertragsnummer?kv(t("Vertragsnummer"),esc(ext.vertragsnummer)):"")+
@@ -6532,11 +6568,11 @@ async function medZuVertrag(id){
 /* ---- Personen (nur im Gesundheits-Bereich) ---- */
 function personenVerwalten(){
   openModal('<h2 class="mhead">'+ic("user")+' '+t("Personen")+'</h2>'+
-    '<p class="hint" style="margin:0 4px 14px">'+t("Personen dienen nur dazu, Arztdokumente einem Familienmitglied zuzuordnen – für die Steuerübersicht.")+'</p>'+
+
     (PERSONS.length?'<div class="mlist" style="margin-bottom:18px">'+PERSONS.map(function(p){
-      var n=DOCS.filter(function(d){return d.person_id===p.id;}).length;
+      var n=DOCS.filter(function(d){return d.person_id===p.id;}).length,nv=CONTRACTS.filter(function(c){return c.person_id===p.id;}).length;
       return '<div class="mrow2"><span class="mi">'+ic("user",18)+'</span>'+
-        '<span class="mt2"><b>'+esc(p.name)+'</b><small>'+tf("{0} Dok.",n)+'</small></span>'+
+        '<span class="mt2"><b>'+esc(p.name)+'</b><small>'+(nv?tn(nv,"{0} Vertrag","{0} Verträge")+' · ':"")+tf("{0} Dok.",n)+'</small></span>'+
         '<button class="ibtn" data-a="pers-del" data-id="'+p.id+'" aria-label="'+esc(t("Löschen"))+'">'+ic("trash",16)+'</button></div>';
     }).join("")+'</div>':'<p class="hint" style="margin:0 4px 18px">'+t("Noch keine Personen.")+'</p>')+
     '<form id="persForm" novalidate>'+
@@ -6554,6 +6590,112 @@ function personSchluessel(name){
 function personMitNamen(name){
   var k=personSchluessel(name);if(!k)return null;
   return PERSONS.filter(function(p){return personSchluessel(p.name)===k;})[0]||null;
+}
+/* Name aus Ausweis oder Vertrag → bekannte Person: gleicher Name, sonst alle Wörter der Person im Namen (Zweitname, Geburtsname) */
+function personZuName(name){
+  var p=personMitNamen(name);if(p)return p;
+  var w=personSchluessel(name).split(" ").filter(Boolean);if(w.length<2)return null;
+  var treffer=PERSONS.filter(function(x){var pw=personSchluessel(x.name).split(" ").filter(Boolean);return pw.length>=2&&pw.every(function(v){return w.indexOf(v)>=0;});});
+  return treffer.length===1?treffer[0]:null;
+}
+function personNameAusExt(ext){var d=(ext&&ext.details)||{};return String(d.inhaber||"").trim().slice(0,80);}
+var AUSWEIS_ARTEN={personalausweis:1,reisepass:1,fuehrerschein:1};
+/* Vorder- und Rückseite eines Ausweises: gleiche Art, beides Bilder, kurz nacheinander abgelegt,
+   genau eins mit Namen (vorne) und eins ohne (hinten), die Rückseite ist ein einzelnes Bild */
+function rueckseitePartner(d){
+  if(!d||istMed(d)||!/^image\//.test(d.mime_type||""))return null;
+  var art=artFuerDok(d);if(!AUSWEIS_ARTEN[art])return null;
+  var t0=new Date(d.created_at).getTime();if(isNaN(t0))return null;
+  var mitName=!!personNameAusExt(d.extracted);
+  var kand=DOCS.filter(function(x){
+    if(x.id===d.id||istMed(x)||!/^image\//.test(x.mime_type||"")||artFuerDok(x)!==art)return false;
+    if(!(Math.abs(new Date(x.created_at).getTime()-t0)<=30*60000))return false;
+    if(!!personNameAusExt(x.extracted)===mitName)return false;
+    var vorne=mitName?d:x,hinten=mitName?x:d;
+    if((hinten.weitere_seiten||[]).length||(vorne.weitere_seiten||[]).length)return false;
+    return !(hinten.contract_id&&vorne.contract_id&&hinten.contract_id!==vorne.contract_id);
+  });
+  kand.sort(function(a,b){return Math.abs(new Date(a.created_at).getTime()-t0)-Math.abs(new Date(b.created_at).getTime()-t0);});
+  if(!kand[0])return null;
+  return mitName?{vorne:d,hinten:kand[0]}:{vorne:kand[0],hinten:d};
+}
+function rueckseiteHtml(d,aktion){
+  var rp=rueckseitePartner(d);if(!rp)return "";
+  var name=personNameAusExt(rp.vorne.extracted);
+  var st=rp.vorne.id===d.id
+    ?tf("Rückseite dazu (abgelegt {0})?",datumZeit(rp.hinten.created_at))
+    :tf("Rückseite von {0}?",artInfo(artFuerDok(rp.vorne)).label+(name?" · "+name:""));
+  return '<div class="sug info" style="margin-top:12px"><span class="si">'+ic("doc")+'</span><div class="sb2">'+
+    '<div class="st">'+esc(st)+'</div>'+
+    '<div class="sa"><button class="btn sm" data-a="'+aktion+'" data-id="'+rp.vorne.id+'" data-k="'+rp.hinten.id+'">'+t("Als Seite anhängen")+'</button></div></div></div>';
+}
+/* Hängt das Bild der Rückseite als weitere Seite an die Vorderseite; der Eintrag der Rückseite entfällt, die Datei bleibt */
+async function rueckseiteAnhaengen(vorneId,hintenId,ausModal){
+  var v=DOCS.filter(function(x){return x.id===vorneId;})[0],h=DOCS.filter(function(x){return x.id===hintenId;})[0];
+  if(!v||!h||!h.storage_path)return;
+  var seiten=(v.weitere_seiten||[]).concat([h.storage_path]).concat(h.weitere_seiten||[]);
+  var upd={weitere_seiten:seiten,seiten:1+seiten.length,extracted:extZusammen([v,h])};
+  if(!v.contract_id&&h.contract_id)upd.contract_id=h.contract_id;
+  if(!v.person_id&&h.person_id)upd.person_id=h.person_id;
+  var r=await sb.from("documents").update(upd).eq("id",v.id).select("id");
+  if(r.error||!r.data||!r.data.length){toast(t("Anhängen fehlgeschlagen")+(r.error?": "+errMsg(r.error):""),true);return;}
+  var r2=await sb.from("documents").delete().eq("id",h.id).select("id");
+  if(r2.error||!r2.data||!r2.data.length)toast(t("Die Seite ist angehängt, der doppelte Eintrag ließ sich aber nicht entfernen.")+(r2.error?" "+errMsg(r2.error):""),true);
+  if(REVIEW&&(REVIEW.id===h.id||REVIEW.id===v.id))REVIEW=Object.assign({},v,upd);
+  if(IMPORT&&IMPORT.ergebnisse)IMPORT.ergebnisse=IMPORT.ergebnisse.filter(function(x){return x.docId!==h.id;});
+  await ladeDaten();
+  toast(t("Rückseite angehängt")+" ✅");
+  if(ausModal){closeModal(true);dokumentOeffnen(v.id);}else render();
+}
+/* Prüfseite: Inhaber → Person. Bekannte Person wird gleich zugeordnet, eine neue mit einem Tipp angelegt. */
+var PERS_AUTO={};
+function reviewPersonHtml(d){
+  var name=personNameAusExt(d.extracted);if(!name)return "";
+  var p=d.person_id?personById(d.person_id):personZuName(name);
+  if(p&&!d.person_id&&!PERS_AUTO[d.id]){
+    PERS_AUTO[d.id]=1;d.person_id=p.id;
+    sb.from("documents").update({person_id:p.id}).eq("id",d.id).then(function(r){if(r&&r.error){d.person_id=null;PERS_AUTO[d.id]=0;}});
+  }
+  if(p)return '<div class="sug good" style="margin-top:12px"><span class="si">'+ic("user")+'</span><div class="sb2"><div class="st">'+esc(p.name)+' ✅</div></div></div>';
+  return '<div class="sug info" style="margin-top:12px"><span class="si">'+ic("user")+'</span><div class="sb2"><div class="st">'+esc(name)+'</div>'+
+    '<div class="sa"><button class="btn sm" data-a="rv-person" data-id="'+d.id+'">'+t("Als Person anlegen")+'</button></div></div></div>';
+}
+async function reviewPersonSetzen(id){
+  var d=DOCS.filter(function(x){return x.id===id;})[0];if(!d)return;
+  var p=await personAnlegen(personNameAusExt(d.extracted),id);
+  if(!p)return;
+  render();
+  var c=d.contract_id?vertragById(d.contract_id):null;
+  if(c&&!c.person_id){var u=await sb.from("contracts").update({person_id:p.id}).eq("id",c.id);if(!u.error){await ladeDaten();render();}}
+}
+function personFuerDoks(docs,ext){
+  var mit=(docs||[]).filter(function(d){return d&&d.person_id&&personById(d.person_id);})[0];
+  if(mit)return mit.person_id;
+  var p=personZuName(personNameAusExt(ext));return p?p.id:"";
+}
+/* Vertrag mit Inhaber, aber ohne Person: zuordnen bzw. anlegen */
+function vertragPersonHtml(c){
+  if(c.person_id&&personById(c.person_id))return "";
+  var name=String(((c.details||{}).inhaber)||"").trim();if(!name)return "";
+  var p=personZuName(name);
+  return '<div class="sug info"><span class="si">'+ic("user")+'</span><div class="sb2"><div class="st">'+esc(p?p.name:name)+'</div>'+
+    '<div class="sa"><button class="btn sm" data-a="v-person" data-id="'+c.id+'">'+(p?t("Person zuordnen"):t("Als Person anlegen"))+'</button></div></div></div>';
+}
+async function vertragPersonSetzen(cid){
+  var c=vertragById(cid);if(!c)return;
+  var name=String(((c.details||{}).inhaber)||"").trim().slice(0,80);if(!name)return;
+  var p=personZuName(name);
+  if(!p){
+    var r=await sb.from("persons").insert({household_id:HH.id,name:name}).select("*").single();
+    if(r.error){toast(t("Anlegen fehlgeschlagen")+": "+errMsg(r.error),true);return;}
+    p=r.data;
+  }
+  var u=await sb.from("contracts").update({person_id:p.id}).eq("id",cid).select("id");
+  if(u.error||!u.data||!u.data.length){toast(t("Speichern fehlgeschlagen")+(u.error?": "+errMsg(u.error):""),true);await ladeDaten();return;}
+  var ids=DOCS.filter(function(d){return d.contract_id===cid&&!d.person_id&&!istMed(d);}).map(function(d){return d.id;});
+  if(ids.length){var ud=await sb.from("documents").update({person_id:p.id}).in("id",ids);if(ud.error)toast(t("Die Dokumente ließen sich der Person nicht zuordnen.")+" "+errMsg(ud.error),true);}
+  await ladeDaten();render();
+  toast(tf("„{0}“ zugeordnet ✅",p.name));
 }
 var PERS_BUSY=false;
 async function personAnlegen(name,docId){
@@ -6577,8 +6719,8 @@ async function personAnlegen(name,docId){
 }
 async function personLoeschen(id){
   var p=personById(id);if(!p)return;
-  var n=DOCS.filter(function(d){return d.person_id===id;}).length;
-  if(!confirm(tf("Person „{0}“ löschen?",p.name)+(n?" "+tn(n,"{0} Dokument verliert die Zuordnung.","{0} Dokumente verlieren die Zuordnung."):"")))return;
+  var n=DOCS.filter(function(d){return d.person_id===id;}).length,nv=CONTRACTS.filter(function(c){return c.person_id===id;}).length;
+  if(!confirm(tf("Person „{0}“ löschen?",p.name)+(nv?" "+tn(nv,"{0} Vertrag verliert die Zuordnung.","{0} Verträge verlieren die Zuordnung."):"")+(n?" "+tn(n,"{0} Dokument verliert die Zuordnung.","{0} Dokumente verlieren die Zuordnung."):"")))return;
   try{
     var r=await sb.from("persons").delete().eq("id",id);
     if(r.error)throw r.error;
@@ -13160,6 +13302,10 @@ document.addEventListener("click",function(ev){
 
   /* --- Bestätigung nach dem Einlesen --- */
   if(a==="rv-link"){laeuft(b,reviewZuordnen(id));return;}
+  if(a==="rv-person"){laeuft(b,reviewPersonSetzen(id));return;}
+  if(a==="rv-rueckseite"){laeuft(b,rueckseiteAnhaengen(id,b.dataset.k,false));return;}
+  if(a==="d-rueckseite"){laeuft(b,rueckseiteAnhaengen(id,b.dataset.k,true));return;}
+  if(a==="v-person"){laeuft(b,vertragPersonSetzen(id));return;}
   if(a==="rv-neu"){laeuft(b,reviewNeuerVertrag(b.dataset.k));return;}
   if(a==="rv-archiv"){REVIEW=null;go("#/vertraege");return;}
   if(a==="rv-anders"){if(REVIEW)dokumentZuordnen(REVIEW.id);return;}
@@ -13343,7 +13489,8 @@ function reviewNeuerVertrag(art,gruppe){
     kuendigungsfristMonate:ext.kuendigungsfristMonate,
     verlaengerungMonate:ext.verlaengerungMonate,
     kosten:ext.kosten,kostenIntervall:ext.kostenIntervall||"monatlich",
-    _docId:ids[0],_docIds:ids
+    _docId:ids[0],_docIds:ids,
+    _person:personFuerDoks(gruppe?gruppe.docs:[REVIEW],ext)
   });
   REVIEW=null;
 }
