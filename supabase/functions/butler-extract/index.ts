@@ -16,9 +16,15 @@
 //      Miete: kosten = Kaltmiete und nebenkosten = alle Vorauszahlungen, Arztrechnungen ueber Abrechnungsstellen
 //      (mediserv, PVS ...): Praxis statt Abrechnungsstelle, bekannte Praxen des Haushalts (aerzte) fuer gleiche
 //      Schreibweise. Basis-Stufe Haiku 5.5 (gemeinsam.ts), Volltext mit effort "low".
+// v27 (01.12.2026): "seite" - Vorder-/Rueckseite bei Karten und Ausweisen, Seitenzahl und Kennung bei Einzelseiten,
+//      damit die App zusammengehoerige Dateien zu einem Dokument zusammenfuehrt.
+//      Fester Auftrag (PROMPT, NK_PROMPT) als system-Block mit 5-Minuten-Zwischenspeicher (prompt caching):
+//      Auswertungen kurz nacheinander zahlen fuer den Auftrag nur noch 5-10 %; Dokument vor der Anweisung.
+//      Kosten rechnen gelesene/geschriebene Zwischenspeicher-Tokens mit (gemeinsam.ts), stop_reason im Protokoll.
+//      Nebenkosten-Einschaetzung mit festem JSON-Schema (output_config.format) statt Reparatur.
 // Gemeinsamer Kern (Anmeldung, Limits, Kosten-Protokoll, Claude-Aufruf): gemeinsam.ts
 
-import { ANTHROPIC_API_KEY, antwortText, claude, claudeFehler, cors, json, level, protokoll, pruefeAufruf, repairJson, stufe } from "./gemeinsam.ts";
+import { ANTHROPIC_API_KEY, antwortText, claude, claudeFehler, cors, json, level, protokoll, pruefeAufruf, repairJson, stufe, systemFest } from "./gemeinsam.ts";
 
 const ALLOWED_MIME = new Set(["application/pdf", "image/jpeg", "image/png", "image/webp", "image/gif"]);
 const MAX_BASE64_LEN = 20_000_000;
@@ -60,6 +66,18 @@ const NK_BEWERTUNG = [
   "Gib AUSSCHLIESSLICH JSON zurueck: {\"kurz\": 2-3 Saetze Gesamteinschaetzung, \"punkte\": [{\"art\": \"gut\"|\"auffaellig\"|\"handeln\", \"titel\": kurz, \"text\": 1-2 Saetze}] (3-7 Eintraege), \"empfehlung\": 1-2 Saetze was als Naechstes zu tun ist}.",
 ].join("\n");
 
+// Feste Antwortform der Einschaetzung (alle Felder Pflicht, keine Vereinigungstypen - innerhalb der Schema-Grenzen)
+const NK_BEWERTUNG_SCHEMA = {
+  type: "object",
+  properties: {
+    kurz: { type: "string" },
+    punkte: { type: "array", items: { type: "object", properties: { art: { type: "string", enum: ["gut", "auffaellig", "handeln"] }, titel: { type: "string" }, text: { type: "string" } }, required: ["art", "titel", "text"], additionalProperties: false } },
+    empfehlung: { type: "string" },
+  },
+  required: ["kurz", "punkte", "empfehlung"],
+  additionalProperties: false,
+};
+
 // Volltext fuer die Suche: nur abschreiben, nichts deuten
 const TEXT_PROMPT = [
   "Schreibe den vollstaendigen sichtbaren Text dieser Dokumentseiten ab - er dient der Volltextsuche. Nur abschreiben: nichts deuten, nichts uebersetzen, nichts ergaenzen, nichts weglassen.",
@@ -85,7 +103,7 @@ function langHinweis(lang: string): string {
     `Die Texte in "medizin" bleiben in der Sprache des Dokuments (sie dienen der Suche).`,
     ``,
     `ALLES ANDERE bleibt unveraendert:`,
-    `- "docType", "kategorie", "art", "fachrichtung", "medTyp" sind feste Codes und MUESSEN exakt die oben`,
+    `- "docType", "kategorie", "art", "fachrichtung", "medTyp", "seite.teil" sind feste Codes und MUESSEN exakt die oben`,
     `  genannten deutschen Kleinbuchstaben-Werte behalten (z. B. "rechnung", "strom", "zahnarzt").`,
     `- Eigennamen ("anbieter", "produkt", "arzt", "vertragspartner") NICHT uebersetzen.`,
     `- Nummern, Datumsangaben, Betraege, "details"-Schluessel und deren Werte bleiben wie sie sind.`,
@@ -130,6 +148,10 @@ const PROMPT = [
   `- \"zusammenfassung\": 2-3 Saetze.`,
   `- \"wichtig\": Array kurzer Stichpunkte (Preiserhoehung, Sonderkuendigungsrecht, Frist, Erstattung, Folgetermin, HU faellig ...). Leeres Array wenn nichts.`,
   `- \"hinweise\": kurzer Hinweis (1-2 Saetze) zu Annahmen/Unsicherheiten; leer \"\" wenn eindeutig.`,
+  `- \"seite\": welcher TEIL eines Dokuments vorliegt - die App fuehrt damit getrennt fotografierte Seiten zu EINEM Dokument zusammen: {\"teil\": \"vorderseite\"|\"rueckseite\"|\"seite\"|\"ganz\", \"nr\": Zahl|null, \"von\": Zahl|null, \"kennung\": string|null}.`,
+  `  \"vorderseite\"/\"rueckseite\" NUR bei Karten und Ausweisen (Personalausweis, Reisepass-Datenseite, Fuehrerschein, Aufenthaltstitel, Versichertenkarte, Bankkarte, Zulassungsbescheinigung Teil I): die Seite mit Foto bzw. Namen ist die Vorderseite; die andere (z. B. Fahrerlaubnisklassen, Anschrift, maschinenlesbare Zone, Unterschrift) die Rueckseite.`,
+  `  \"seite\" = EINZELNE Seite eines mehrseitigen Schreibens (z. B. \"Seite 2 von 3\" gedruckt, oder Folgeseite ohne Briefkopf, die mitten im Text beginnt); \"nr\"/\"von\" wie gedruckt bzw. erkennbar, sonst null. \"ganz\" = das Dokument ist vollstaendig (einseitiges Schreiben oder alle Seiten liegen vor).`,
+  `  \"kennung\": eine auf DIESER Seite gedruckte Nummer, die das Dokument eindeutig macht und auch auf den anderen Seiten steht (Rechnungs-, Vertrags-, Kunden-, Versicherungsschein-, Aktenzeichen, bei Ausweisen die Dokumentnummer - auch aus der maschinenlesbaren Zone), Zeichen fuer Zeichen; sonst null.`,
   ``,
   `Regeln: Geldbetraege BRUTTO in EURO, ct/100, Punkt als Dezimaltrennzeichen, keine Tausenderpunkte/Einheiten im Wert. \"1.234,56 EUR\"=1234.56. Medizin: kategorie=gesundheit, istMedizin=true. Unbekannt: null, nicht raten. Preisaenderung: neuer Preis in kosten, alter Preis als wichtig-Stichpunkt, Sonderkuendigungsrecht immer erwaehnen, Datum des neuen Preises in gueltigAb. E-Mail: Absender-Firma=anbieter, Angeschriebener=vertragspartner.`,
   `Miete: kosten = Grund-/Kaltmiete OHNE Vorauszahlungen; die Vorauszahlungen fuer Betriebs- und Heizkosten zusammen in details.nebenkosten.`,
@@ -219,7 +241,7 @@ Deno.serve(async (req: Request) => {
     if (dt.stop_reason === "refusal") return json({ error: "Die KI hat dieses Dokument nicht ausgewertet." }, 422);
     const text = antwortText(dt).trim();
     const modellT = String(dt.model || rt.lv.model);
-    const kostenT = await protokoll(chk.wer, "allhome-text", "basic", modellT, dt.usage, !!text);
+    const kostenT = await protokoll(chk.wer, "allhome-text", "basic", modellT, dt.usage, !!text, dt.stop_reason);
     return json({ text, modell: modellT, stufe: "basic", kosten_usd: kostenT });
   }
   // Modi "nk" und "nk-bewertung": Nebenkosten auslesen bzw. ueber alle Jahre einordnen
@@ -230,7 +252,11 @@ Deno.serve(async (req: Request) => {
     const sprache = lang === "ru"
       ? "\nSchreibe alle Freitexte (kurz, titel, text, empfehlung, hinweise) auf RUSSISCH; deutsche Fachbegriffe in Klammern dahinter. Codes und Zahlen bleiben."
       : "";
-    const bodyN = { messages: [{ role: "user", content: [docBlock, ...bloecke, { type: "text", text: (bew ? NK_BEWERTUNG : NK_PROMPT) + sprache }] }] };
+    // Auftrag fest im system-Block (Auslesen: zwischengespeichert), Dokument zuerst, danach nur der kurze Arbeitsauftrag
+    const bodyN: Record<string, unknown> = bew
+      ? { system: NK_BEWERTUNG, output_config: { format: { type: "json_schema", schema: NK_BEWERTUNG_SCHEMA } },
+          messages: [{ role: "user", content: [docBlock, ...bloecke, { type: "text", text: "Ordne diese Abrechnungen ein." + sprache }] }] }
+      : { system: systemFest(NK_PROMPT), messages: [{ role: "user", content: [docBlock, ...bloecke, { type: "text", text: "Lies diese Abrechnung aus und antworte nur mit dem JSON-Objekt." + sprache }] }] };
     let rn;
     try { rn = await claude(lvN, bodyN); } catch (e) { return json({ error: "KI nicht erreichbar: " + String(e), code: "netz" }, 502); }
     if (!rn.resp.ok) return await claudeFehler(rn.resp, bew ? "Einschaetzung" : "Auswertung", chk.wer);
@@ -238,11 +264,12 @@ Deno.serve(async (req: Request) => {
     if (dn.stop_reason === "refusal") return json({ error: "Die KI hat dieses Dokument nicht ausgewertet." }, 422);
     const ergebnis = repairJson(antwortText(dn));
     const modellN = String(dn.model || rn.lv.model);
-    const kostenN = await protokoll(chk.wer, bew ? "allhome-nk-bewertung" : "allhome-nk", st, modellN, dn.usage, !!ergebnis);
+    const kostenN = await protokoll(chk.wer, bew ? "allhome-nk-bewertung" : "allhome-nk", st, modellN, dn.usage, !!ergebnis, dn.stop_reason);
     if (!ergebnis) return json({ error: "Antwort konnte nicht gelesen werden." }, 500);
-    return json({ [bew ? "einschaetzung" : "abrechnung"]: ergebnis, modell: modellN, stufe: st, lang, kosten_usd: kostenN });
+    return json({ [bew ? "einschaetzung" : "abrechnung"]: ergebnis, modell: modellN, stufe: st, lang, kosten_usd: kostenN, abgeschnitten: dn.stop_reason === "max_tokens" });
   }
-  const body = { messages: [{ role: "user", content: [docBlock, ...bloecke, { type: "text", text: PROMPT + aerzteHinweis(p.aerzte) + langHinweis(lang) }] }] };
+  // PROMPT ist fuer alle gleich -> system mit Zwischenspeicher; Praxen und Sprache je Haushalt erst nach dem Dokument
+  const body = { system: systemFest(PROMPT), messages: [{ role: "user", content: [docBlock, ...bloecke, { type: "text", text: "Werte das Dokument oben wie beschrieben aus und antworte nur mit dem JSON-Objekt." + aerzteHinweis(p.aerzte) + langHinweis(lang) }] }] };
   let r;
   try { r = await claude(lv, body); } catch (e) { return json({ error: "KI nicht erreichbar: " + String(e), code: "netz" }, 502); }
   if (!r.resp.ok) return await claudeFehler(r.resp, "Auswertung", chk.wer);
@@ -250,7 +277,14 @@ Deno.serve(async (req: Request) => {
   if (data.stop_reason === "refusal") return json({ error: "Die KI hat dieses Dokument nicht ausgewertet." }, 422);
   const parsed = repairJson(antwortText(data));
   const modell = String(data.model || r.lv.model);
-  const kosten = await protokoll(chk.wer, "allhome-extract", st, modell, data.usage, !!parsed);
+  const kosten = await protokoll(chk.wer, "allhome-extract", st, modell, data.usage, !!parsed, data.stop_reason);
   if (!parsed) return json({ error: "Antwort konnte nicht gelesen werden." }, 500);
-  return json({ dokument: parsed, modell, stufe: st, lang, usage: { input: data.usage?.input_tokens ?? null, output: data.usage?.output_tokens ?? null }, kosten_usd: kosten });
+  // Abgeschnittene Antwort: repairJson rettet den Anfang - der Nutzer soll wissen, dass hinten etwas fehlen kann
+  if (data.stop_reason === "max_tokens") {
+    const satz = lang === "ru" ? "Ответ ИИ был обрезан – проверьте, всё ли заполнено." : "Die KI-Antwort war zu lang und wurde gekürzt – bitte prüfen, ob alles ausgefüllt ist.";
+    parsed.hinweise = [String(parsed.hinweise || "").trim(), satz].filter(Boolean).join(" ");
+  }
+  const u = data.usage || {};
+  return json({ dokument: parsed, modell, stufe: st, lang, abgeschnitten: data.stop_reason === "max_tokens",
+    usage: { input: (Number(u.input_tokens) || 0) + (Number(u.cache_creation_input_tokens) || 0) + (Number(u.cache_read_input_tokens) || 0), output: u.output_tokens ?? null, zwischenspeicher: Number(u.cache_read_input_tokens) || 0 }, kosten_usd: kosten });
 });

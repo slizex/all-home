@@ -17,6 +17,12 @@ const HAIKU_ALT = "claude-haiku-4-5";
 // Haiku 5.5 ab 100.000 Eingabe-Tokens je Anfrage: 0,50 / 2,50 (siehe protokoll)
 const PREISE: Record<string, [number, number]> = { "claude-haiku-5-5": [0.1, 0.5], "claude-haiku-4-5": [1, 5], "claude-sonnet-5-5": [2, 10], "claude-opus-5-5": [4, 20] };
 const USD_JE_SUCHE = 0.01;
+// Zwischenspeicher (prompt caching): Lesen kostet diesen Anteil des Eingabepreises, Schreiben (5 Min.) 1,25x
+const CACHE_LESEN: Record<string, number> = { "claude-opus-5-5": 0.05, "claude-sonnet-5-5": 0.05, "claude-haiku-5-5": 0.1, "claude-haiku-4-5": 0.1 };
+/* Fester Auftrag als system-Block, der 5 Minuten zwischengespeichert wird (gleiche Auftraege kurz nacheinander: 1/20 bis 1/10 des Preises) */
+export function systemFest(text: string): { type: string; text: string; cache_control: { type: string } }[] {
+  return [{ type: "text", text, cache_control: { type: "ephemeral" } }];
+}
 // Grenzen stellt der Superadmin in der Zentrale ein (public.ki_einstellungen, gilt auch für AllTrack).
 // Nur wenn die Datenbank nicht antwortet, gelten diese Rückfallwerte.
 const RUECKFALL = { limit: 60, tag: 5, monat: 50 };
@@ -125,19 +131,25 @@ export async function pruefeAufruf(req: Request, hhWunsch: unknown, modus = ""):
 
 /* ---------- Kosten protokollieren (lesen dürfen nur Admins des Hauses) ---------- */
 export async function protokoll(wer: Aufrufer, mode: string, st: Stufe, modell: string,
-  usage: Record<string, unknown> | undefined, ok: boolean): Promise<number> {
-  const inp = Number(usage?.input_tokens) || 0, out = Number(usage?.output_tokens) || 0;
+  usage: Record<string, unknown> | undefined, ok: boolean, stopReason?: string): Promise<number> {
+  // input_tokens ist nur der nicht zwischengespeicherte Rest; geschrieben kostet 1,25x, gelesen 0,05x (Opus/Sonnet 5.5) bzw. 0,1x
+  const frisch = Number(usage?.input_tokens) || 0, out = Number(usage?.output_tokens) || 0;
+  const schreib = Number(usage?.cache_creation_input_tokens) || 0, lese = Number(usage?.cache_read_input_tokens) || 0;
+  const inp = frisch + schreib + lese;
   const suchen = Number((usage?.server_tool_use as Record<string, unknown> | undefined)?.web_search_requests) || 0;
   const preisKey = Object.keys(PREISE).find((k) => modell.indexOf(k) === 0) || "";
   let p = PREISE[preisKey] || [0, 0];
   if (preisKey === "claude-haiku-5-5" && inp > 100000) p = [0.5, 2.5];
-  const usd = Math.round(((inp * p[0] + out * p[1]) / 1e6 + suchen * USD_JE_SUCHE) * 1e6) / 1e6;
+  const leseFaktor = CACHE_LESEN[preisKey] ?? 0.1;
+  const eingabe = (frisch + schreib * 1.25 + lese * leseFaktor) * p[0];
+  const usd = Math.round(((eingabe + out * p[1]) / 1e6 + suchen * USD_JE_SUCHE) * 1e6) / 1e6;
   const sh = secretHeaders();
   if (sh && SB_URL) {
     try {
       const r = await fetch(`${SB_URL}/rest/v1/ai_calls`, {
         method: "POST", headers: { ...sh, "content-type": "application/json", prefer: "return=minimal" },
-        body: JSON.stringify({ household_id: wer.hh, user_id: wer.id, user_email: wer.email, env: "live", mode, level: st, model: modell, input_tokens: inp, output_tokens: out, cost_usd: usd, ok }),
+        body: JSON.stringify({ household_id: wer.hh, user_id: wer.id, user_email: wer.email, env: "live", mode, level: st, model: modell, input_tokens: inp, output_tokens: out, cost_usd: usd, ok,
+          cache_read_tokens: lese, cache_write_tokens: schreib, stop_reason: stopReason || null }),
       });
       if (!r.ok) console.error("ai_calls:", r.status, await r.text());
     } catch (e) { console.error("ai_calls:", String(e)); }
@@ -156,7 +168,10 @@ export async function claude(lv: Level, body: Record<string, unknown>): Promise<
   const serverErsatz = (m: string) => m === MODELLE.max || m === MODELLE.advanced;
   const senden = (l: Level, ersatz: boolean) => {
     const b: Record<string, unknown> = { ...body, model: l.model, max_tokens: l.maxTokens };
-    if (l.effort && l.model !== HAIKU_ALT) b.output_config = { effort: l.effort };   // Haiku 4.5 kennt kein effort
+    // effort zum output_config der Anfrage dazu (z. B. format = festes JSON-Schema); Haiku 4.5 kennt kein effort
+    const oc = { ...((body.output_config as Record<string, unknown>) || {}) };
+    if (l.effort && l.model !== HAIKU_ALT) oc.effort = l.effort;
+    if (Object.keys(oc).length) b.output_config = oc; else delete b.output_config;
     const headers: Record<string, string> = { "content-type": "application/json", "x-api-key": ANTHROPIC_API_KEY as string, "anthropic-version": "2023-06-01" };
     if (ersatz && serverErsatz(l.model)) { headers["anthropic-beta"] = "server-side-fallback-2026-07-01"; b.fallbacks = "default"; }
     return fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers, body: JSON.stringify(b) });
