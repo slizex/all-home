@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-Stxr1bM5Zhuf+wHIqcTgx9ZLhbctXfiRTIO0FBT+kkA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-4EBleEjv8Cw3/rYfQU0qqqWKUaY/4rEFSQy5/LzuzLY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -1007,7 +1007,7 @@ textarea#nka_frage{width:100%;resize:vertical}
    Backend: Supabase-Schema "butler" (Haushalte aus public wiederverwendet).
    ====================================================================== */
 
-var APP_VERSION="1.21.1";
+var APP_VERSION="1.21.2";
 
 /* ---------- Anbindung ---------- */
 var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
@@ -4882,8 +4882,9 @@ function icsExport(id){
 function lade(blob,name){
   if(istApp()){appSpeichern(blob,name);return;}
   var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
-  document.body.appendChild(a);a.click();
-  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+  document.body.appendChild(a);a.click();a.remove();
+  /* Safari liest die Adresse erst, wenn der Download anläuft – zu frühes Freigeben bricht ihn ab */
+  var u=a.href;setTimeout(function(){URL.revokeObjectURL(u);},40000);
 }
 
 /* ================= Dokumente =================
@@ -5809,13 +5810,21 @@ function bbBlaettern(r){
   var nn=$("#bbN");if(nn)nn.textContent=tf("Seite {0} von {1}",i+1,n);
   var z=$("#bbZ"),v=$("#bbV");if(z)z.disabled=!i;if(v)v.disabled=i>=n-1;
 }
+/* Dateien, auf die noch ein anderer Eintrag zeigt (z. B. ein doppelter Eintrag nach dem Zusammenführen von Seiten,
+   dessen Löschen scheiterte), bleiben liegen – sonst fehlte dem anderen Dokument eine Seite */
+function pfadeNurHier(pfade,ids){
+  var genutzt={};
+  DOCS.forEach(function(x){if(ids.indexOf(x.id)>=0)return;if(x.storage_path)genutzt[x.storage_path]=1;(x.weitere_seiten||[]).forEach(function(p){genutzt[p]=1;});});
+  return pfade.filter(function(p,i){return p&&!genutzt[p]&&pfade.indexOf(p)===i;});
+}
 async function dokumentLoeschen(id){
   var d=DOCS.filter(function(x){return x.id===id;})[0];if(!d)return;
   if(!confirm(tf("Dokument „{0}“ endgültig löschen?",d.filename||"?")))return;
   try{
     /* erst die Datei, nur bei Erfolg der Eintrag – sonst bliebe die Datei unbemerkt liegen */
-    if(d.storage_path){
-      var rm=await sb.storage.from(BUCKET).remove([d.storage_path].concat(d.weitere_seiten||[]));
+    var eigene=pfadeNurHier([d.storage_path].concat(d.weitere_seiten||[]),[d.id]);
+    if(eigene.length){
+      var rm=await sb.storage.from(BUCKET).remove(eigene);
       if(rm&&rm.error)throw rm.error;
     }
     /* gelöschte Zeilen zurückgeben lassen: ohne Berechtigung meldet die Schnittstelle
@@ -5970,7 +5979,7 @@ async function dokumenteAuswahlLoeschen(){
   try{
     /* erst die Dateien, nur bei Erfolg die Einträge */
     var pfade=[];liste.forEach(function(d){pfade.push(d.storage_path);(d.weitere_seiten||[]).forEach(function(p){pfade.push(p);});});
-    pfade=pfade.filter(Boolean);
+    pfade=pfadeNurHier(pfade,liste.map(function(d){return d.id;}));
     for(var i=0;i<pfade.length;i+=100){
       var rm=await sb.storage.from(BUCKET).remove(pfade.slice(i,i+100));
       if(rm&&rm.error)throw rm.error;
@@ -6699,6 +6708,27 @@ function kiSeitenPartner(d){
       return vertraegeVertraeglich([d,x]);
     });
     kand.sort(function(a,b){return zeitAbstand(a,d)-zeitAbstand(b,d);});
+    var perKennung=kand.filter(function(x){var qx=seiteVonDok(x);return !!(q.kennung&&qx.kennung===q.kennung);});
+    if(perKennung.length)kand=perKennung;
+    else{
+      /* Nur über Art und Zeit: zwei Ausweise auf einmal hochgeladen wären nicht zu unterscheiden –
+         dann nichts vorschlagen. Eindeutig heißt: genau ein Gegenstück, und das hat keine zweite passende Seite */
+      /* Seiten, die über ihre Kennung schon ein eigenes Gegenstück haben, sind vergeben */
+      var vergeben=function(y,ausser){var qy=seiteVonDok(y);if(!qy||!qy.kennung)return false;
+        var gg=qy.teil==="vorderseite"?"rueckseite":"vorderseite";
+        return DOCS.some(function(z){var qz=seiteVonDok(z);return z.id!==y.id&&z.id!==ausser&&seitenTauglich(z)&&!!qz&&qz.teil===gg&&qz.kennung===qy.kennung;});};
+      kand=kand.filter(function(x){return !vergeben(x,d.id);});
+      if(kand.length!==1)return null;
+      var x0=kand[0],qx0=seiteVonDok(x0);
+      var rivalen=DOCS.filter(function(y){
+        if(y.id===d.id||y.id===x0.id||!seitenTauglich(y))return false;
+        var qy=seiteVonDok(y);if(!qy||qy.teil!==q.teil)return false;
+        if(qy.kennung&&qx0.kennung&&qy.kennung!==qx0.kennung)return false;
+        if(vergeben(y,x0.id))return false;
+        return artFuerDok(y)===art&&zeitAbstand(y,x0)<=30*60000;
+      });
+      if(rivalen.length)return null;
+    }
     if(!kand[0])return null;
     var v=q.teil==="vorderseite"?d:kand[0],h=q.teil==="vorderseite"?kand[0]:d;
     return {vorne:v,seiten:[h],hinten:h,ki:true};
