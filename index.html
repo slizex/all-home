@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-CCW1r3NYBb7KRjRsgAtphVoxZoAbSSpNf5huwGMfMW8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-Stxr1bM5Zhuf+wHIqcTgx9ZLhbctXfiRTIO0FBT+kkA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -1007,7 +1007,7 @@ textarea#nka_frage{width:100%;resize:vertical}
    Backend: Supabase-Schema "butler" (Haushalte aus public wiederverwendet).
    ====================================================================== */
 
-var APP_VERSION="1.21.0";
+var APP_VERSION="1.21.1";
 
 /* ---------- Anbindung ---------- */
 var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
@@ -4911,13 +4911,15 @@ function aiExt(d,key){
   return (v==null||v===""||(Array.isArray(v)&&!v.length))?ext[key]:v;
 }
 
-/* Dokumentzeile mit Auge: die Zeile öffnet wie bisher die Details, das Auge zeigt die Datei sofort (ein Tipp weniger).
+/* Dokumentzeile mit Auge und Download: die Zeile öffnet wie bisher die Details, das Auge zeigt die Datei sofort,
+   der Pfeil nach unten lädt sie direkt herunter (mehrere Bildseiten als ein PDF).
    Ohne gespeicherte Datei bleibt es die normale Zeile mit Pfeil. attr: Zusatz-Attribute der Zeile (Suche, Filter) */
 function blickZeile(d,aktion,inhalt,attr){
   if(!d.storage_path)return '<button class="drow3" data-a="'+aktion+'" data-id="'+d.id+'"'+(attr||"")+'>'+inhalt+'<span class="go">'+ic("right",16)+'</span></button>';
   return '<div class="drow3 blick"'+(attr||"")+'>'+
     '<button class="dzeile" data-a="'+aktion+'" data-id="'+d.id+'">'+inhalt+'</button>'+
-    '<button class="ibtn dblick" data-a="d-view" data-id="'+d.id+'" aria-label="'+esc(t("Dokument ansehen"))+'" title="'+esc(t("Dokument ansehen"))+'">'+ic("auge",20)+'</button></div>';
+    '<button class="ibtn dblick" data-a="d-view" data-id="'+d.id+'" aria-label="'+esc(t("Dokument ansehen"))+'" title="'+esc(t("Dokument ansehen"))+'">'+ic("auge",20)+'</button>'+
+    '<button class="ibtn dblick" data-a="d-laden" data-id="'+d.id+'" aria-label="'+esc(t("Herunterladen"))+'" title="'+esc(t("Herunterladen"))+'">'+ic("download",20)+'</button></div>';
 }
 /* Symbol, Titel, Art und Datum – für Suche und „Zuletzt abgelegt“ */
 function dokKurzInhalt(d,datum){
