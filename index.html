@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-32/en74SQ7W9NWiZnmBmcrn39oKSIuQ4R61mEUmfdrg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-Do3vkT7Euo7Ggp8/Y4qH1zTAUIUBA173qV4NrrCF9sU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -612,7 +612,7 @@ main>.sug+.card,main>.sug+.sug,main>.card+.sug,main>.card+.card{margin-top:12px}
 .langrow.zttabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
 .zttabs .lb{min-width:0;padding:10px 4px;font-size:.86rem;text-align:center}
 .zttabs .lb .pill{margin-left:2px}
-@media(min-width:560px){.langrow.zttabs{grid-template-columns:repeat(5,minmax(0,1fr))}.langrow.ztzr{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:560px){.langrow.zttabs{grid-template-columns:repeat(6,minmax(0,1fr))}.langrow.zttabs.ztef{grid-template-columns:repeat(5,minmax(0,1fr))}.langrow.ztzr{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .langrow.ztzr{grid-template-columns:repeat(4,minmax(0,1fr))}
 .ztbar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin-top:6px}
 .ztbar>i{display:block;height:100%;border-radius:inherit;background:var(--ink)}
@@ -640,6 +640,16 @@ main>.sug+.card,main>.sug+.sug,main>.card+.sug,main>.card+.card{margin-top:12px}
 .ztknoepfe{flex-direction:column;align-items:stretch}
 .ztz{min-width:0}
 .ztbudget .factions{margin-bottom:0}
+/* ---- KI lernt (1.23.0) ---- */
+.zlr{padding:14px 0;border-top:1px solid var(--line)}.zlr:first-child{border-top:0;padding-top:0}.zlr:last-child{padding-bottom:0}
+.zlt{font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.zlb{color:var(--muted);font-size:.85rem;line-height:1.45;margin-top:4px}
+.zlm{color:var(--muted);font-weight:700;font-size:.76rem;margin-top:6px}
+.zlk{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.zlk .btn{width:auto}
+.zlk.haupt{margin-top:0}.zlk.haupt .btn{flex:1 1 auto}
+.zlp{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.zlp .pos{color:var(--pos)}.zlp .neg{color:var(--neg)}
+@media(max-width:359px){.zttabs .lb{font-size:.8rem;padding:8px 2px}.zttabs .lb .pill{display:block;width:max-content;margin:2px auto 0}}
 
 /* ================= 1.12.0: Umbruch – Wörter nach Silben trennen, nie mitten im Wort ================= */
 /* Vertragskopf: Text neben dem Logo nimmt die ganze freie Breite (sonst brach „Ostrom“ als „Ostro|m“ um) */
@@ -1010,7 +1020,7 @@ textarea#nka_frage{width:100%;resize:vertical}
    Backend: Supabase-Schema "butler" (Haushalte aus public wiederverwendet).
    ====================================================================== */
 
-var APP_VERSION="1.22.1";
+var APP_VERSION="1.23.0";
 
 /* ---------- Anbindung ---------- */
 var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
@@ -4821,6 +4831,7 @@ async function speichereVertrag(){
     if(!artAktiv(a.key)){
       try{await speichereSetup(aktiveArten().concat([a.key]),true);}catch(e){}
     }
+    if(FORM.prefill&&FORM.prefill._ext)kiKorrekturVertrag(FORM.prefill,spalten);
     var zielId=FORM.id;
     FORM=null;closeModal(true);
     await ladeDaten();
@@ -5425,6 +5436,7 @@ async function vorschlagZuordnen(ids,cid){
   var g=dokGruppe(ids);if(!g||!vertragById(cid))return;
   try{
     for(var i=0;i<g.docs.length;i++){var r=await sb.from("documents").update({contract_id:cid}).eq("id",g.docs[i].id);if(r.error)throw r.error;}
+    kiKorrekturArt(g.docs.map(function(d){return d.id;}),cid);
     await ladeDaten();
     var ergV=await vertragErgaenzen(cid,g.docs.map(function(d){return d.id;}));if(ergV.length)await ladeDaten();
     REVIEW=DOCS.filter(function(d){return d.id===g.docs[0].id;})[0]||null;REVIEW_WAHL=null;REVIEW_TROTZDEM=false;
@@ -6031,6 +6043,7 @@ async function dokumentVerknuepfen(ids,cid){
   var liste=String(ids||"").split(",").filter(Boolean);
   try{
     for(var i=0;i<liste.length;i++){var r=await sb.from("documents").update({contract_id:cid||null}).eq("id",liste[i]);if(r.error)throw r.error;}
+    if(cid)kiKorrekturArt(liste,cid);
     closeModal(true);await ladeDaten();
     var ergL=cid?await vertragErgaenzen(cid,liste):[];if(ergL.length)await ladeDaten();
     if(REVIEW&&liste.indexOf(REVIEW.id)>=0){REVIEW=DOCS.filter(function(x){return x.id===REVIEW.id;})[0]||REVIEW;REVIEW_WAHL=null;REVIEW_TROTZDEM=false;}
@@ -6632,6 +6645,7 @@ async function medSpeichern(id){
   var ext=Object.assign({},d.extracted||{});
   if(zahlFehlt(["m_betrag"])){toast(t("Bitte eine Zahl eingeben, z. B. 9,90."),true);return;}
   ext.behandlung=val("m_beh")||null;
+  var kiL=kiListeMed(d);
   try{
     var r=await sb.from("documents").update({
       titel:val("m_titel")||null,fachrichtung:val("m_fach")||"sonstiges",
@@ -6640,6 +6654,7 @@ async function medSpeichern(id){
       person_id:val("m_person")||null,extracted:ext,bereich:"medizin"
     }).eq("id",id);
     if(r.error)throw r.error;
+    kiKorrektur(id,kiL);
     REVIEW=null;closeModal(true);await ladeDaten();go("#/gesundheit?doc="+id);
     toast(t("Gespeichert")+" ✅");
   }catch(e){toast(t("Speichern fehlgeschlagen")+": "+errMsg(e),true);}
@@ -6648,6 +6663,8 @@ async function medZuVertrag(id){
   try{
     var r=await sb.from("documents").update({bereich:"vertrag"}).eq("id",id);
     if(r.error)throw r.error;
+    var kiD=DOCS.filter(function(x){return x.id===id;})[0];
+    if(kiD&&kiD.extracted&&kiD.extracted.istMedizin===true&&!kiD.ohne_ki)kiKorrektur(id,[{feld:"istMedizin",ki:"true",neu:"false"}]);
     REVIEW=null;closeModal(true);await ladeDaten();go("#/vertraege");
     toast(t("Zurück in die Dokumente verschoben ✅"));
   }catch(e){toast(t("Verschieben fehlgeschlagen")+": "+errMsg(e),true);}
@@ -7988,7 +8005,7 @@ async function logoLoeschen(id){
    lesen dürfen es nur Admins des Hauses (RLS über my_admin_household_ids). */
 var USD_EUR=0.86;   /* grobe Umrechnung – Anthropic rechnet in US-Dollar ab */
 var KI_ZWECK={"allhome-extract":"Dokument auslesen","allhome-research":"Markt-Recherche","allhome-med":"Arztdokument erklären",
-  "allhome-translate":"Übersetzung","allhome-text":"Volltext für die Suche","allhome-nk":"Nebenkosten auslesen","allhome-nk-bewertung":"Nebenkosten einschätzen","allhome-nk-analyse":"Nebenkosten-Analyse","allhome-nk-frage":"Nebenkosten-Rückfrage",zaehler:"AllTrack · Zählerfoto",tarif:"AllTrack · Tarif",abrechnung:"AllTrack · Jahresabrechnung",dokument:"AllTrack · Dokument"};
+  "allhome-translate":"Übersetzung","allhome-text":"Volltext für die Suche","allhome-nk":"Nebenkosten auslesen","allhome-nk-bewertung":"Nebenkosten einschätzen","allhome-nk-analyse":"Nebenkosten-Analyse","allhome-nk-frage":"Nebenkosten-Rückfrage","allhome-lernen":"KI-Lernlauf","allhome-pruefen":"KI-Prüflauf",zaehler:"AllTrack · Zählerfoto",tarif:"AllTrack · Tarif",abrechnung:"AllTrack · Jahresabrechnung",dokument:"AllTrack · Dokument"};
 var KI_MODELLNAME={"claude-haiku-5-5":"Haiku 5.5","claude-haiku-4-5":"Haiku 4.5","claude-sonnet-5-5":"Sonnet 5.5","claude-opus-5-5":"Opus 5.5"};
 var KI_KOSTEN=null;   /* {hh, zeilen, fehler, am, laedt} */
 function kiEur(usd){
@@ -11994,9 +12011,9 @@ function umzugNeuZeichnen(){var y=window.scrollY;render();if(UMZUG.q)umzugFilter
 var ZT=null;                                       /* {daten, fehler, am, laedt} */
 var ZT_ANSICHT={tab:"uebersicht",ef:"alle",zr:"monat"};
 var ZT_GESEHEN="ah_zentrale_gesehen";             /* letzter Blick auf die Ereignisse (je Gerät) */
-var ZT_TABS=[["uebersicht","Übersicht"],["ki","KI"],["konten","Konten"],["haushalte","Haushalte"],["ereignisse","Ereignisse"]];
+var ZT_TABS=[["uebersicht","Übersicht"],["ki","KI"],["lernen","Lernen"],["konten","Konten"],["haushalte","Haushalte"],["ereignisse","Ereignisse"]];
 var ZT_TYP={registrierung:["user","konten"],freigabe:["check","konten"],ablehnung:["x","konten"],sperre:["shield","konten"],entsperrt:["check","konten"],
-  rolle:["users","konten"],konto_geloescht:["trash","konten"],budget:["euro","ki"],ki_abgewiesen:["alert","ki"],umzug:["swap","umzug"],fehler:["alert","fehler"]};
+  rolle:["users","konten"],konto_geloescht:["trash","konten"],budget:["euro","ki"],ki_abgewiesen:["alert","ki"],umzug:["swap","umzug"],fehler:["alert","fehler"],ki_regel:["sparkles","ki"],ki_lernlauf:["sparkles","ki"]};
 var ZT_FILTER=[["alle","Alle"],["konten","Konten"],["ki","KI"],["fehler","Fehler"],["umzug","Umzüge"]];
 var ZT_ZEITRAUM=[["heute","Heute"],["7","7 Tage"],["monat","Monat"],["vormonat","Vormonat"]];
 var ZT_PLUS=5;                                     /* „Nur heute +5 $“ */
@@ -12070,7 +12087,7 @@ function viewZentrale(){
     var z=x[0]==="konten"?offen:(x[0]==="ereignisse"?neu:0);
     return '<button class="lb'+(ZT_ANSICHT.tab===x[0]?" on":"")+'" role="tab" aria-selected="'+(ZT_ANSICHT.tab===x[0])+'" data-a="zt-tab" data-k="'+x[0]+'">'+x[1]+(z?' <span class="pill">'+z+'</span>':"")+'</button>';
   }).join("")+'</div>';
-  var inhalt={uebersicht:ztUebersicht,ki:ztKi,konten:ztKontenAnsicht,haushalte:ztHaushalteAnsicht,ereignisse:ztEreignisAnsicht}[ZT_ANSICHT.tab]();
+  var inhalt={uebersicht:ztUebersicht,ki:ztKi,lernen:ztLernen,konten:ztKontenAnsicht,haushalte:ztHaushalteAnsicht,ereignisse:ztEreignisAnsicht}[ZT_ANSICHT.tab]();
   if(ZT_ANSICHT.tab==="ereignisse")setTimeout(ztGesehenSetzen,0);
   return kopf+(ZT.fehler?fehlerKarte(ZT.fehler):"")+tabs+inhalt;
 }
@@ -12166,6 +12183,105 @@ async function ztGrenzenSpeichern(){
   catch(e){toast("Speichern fehlgeschlagen: "+errMsg(e),true);}
 }
 
+/* ---------- KI lernt (1.23.0) ----------
+   Korrekturen beim Speichern (ki_korrektur_melden) → Lernlauf: Opus verdichtet sie zu kurzen Regeln (Vorschläge) →
+   Freigabe hier → butler-extract (v28) hängt die aktiven Regeln an den festen Auftrag. Prüflauf: Dokumente mit
+   Korrekturen zweimal auslesen (aktive Regeln / zusätzlich die Vorschläge) und Treffer zählen. Werte sieht hier niemand. */
+var ZL=null;                                       /* {daten, fehler, am, laedt} */
+var ZL_FELD={art:"Vertragsart",anbieter:"Anbieter",produkt:"Produkt",kundennummer:"Kundennummer",vertragsnummer:"Vertragsnummer",
+  vertragsstart:"Beginn",mindestlaufzeitMonate:"Mindestlaufzeit",kuendigungsfristMonate:"Kündigungsfrist",verlaengerungMonate:"Verlängerung",
+  kosten:"Kosten",kostenIntervall:"Zahlweise",arzt:"Arzt/Praxis",fachrichtung:"Fachrichtung",medTyp:"Art des Arztdokuments",betrag:"Betrag",
+  datum:"Datum",istMedizin:"Arztdokument ja/nein"};
+function zlFeld(f){
+  f=String(f||"");if(ZL_FELD[f])return ZL_FELD[f];
+  var m=/^details\.(.+)$/.exec(f);if(!m)return f;
+  var k=KI_DETAIL_KARTE[m[1]]||m[1];return (FELDER[k]&&FELDER[k].l)||k;
+}
+function zlZahl(n,eins,mehr){return n+" "+(n===1?eins:mehr);}
+function zlUsd(n){n=Number(n)||0;return n>0&&n<0.01?"unter 0,01 $":usd(n);}
+async function ladeLernen(){
+  if(!IST_SUPERADMIN)return;
+  ZL=ZL||{daten:null,fehler:null};ZL.laedt=true;
+  try{var r=await sbPub.rpc("ki_lernen_daten");if(r.error)throw r.error;ZL.daten=r.data||null;ZL.fehler=null;}
+  catch(e){ZL.fehler=errMsg(e);}
+  ZL.am=Date.now();ZL.laedt=false;
+  if(route().name==="zentrale"&&ZT_ANSICHT.tab==="lernen")render();
+}
+function ztLernen(){
+  if(!ZL||(!ZL.laedt&&Date.now()-(ZL.am||0)>10000))ladeLernen();
+  if(!ZL||!ZL.daten)return ZL&&ZL.fehler?fehlerKarte(ZL.fehler):'<section class="card"><div class="abrbusy"><span class="spin"></span></div></section>';
+  var D=ZL.daten,R=D.regeln||[],L=D.laeufe||[],F=D.felder||[];
+  var vor=R.filter(function(r){return r.status==="vorschlag";}),akt=R.filter(function(r){return r.status==="aktiv";}),aus=R.filter(function(r){return r.status==="aus";});
+  var pr=vor.length&&L[0]&&L[0].pruefung?L[0].pruefung:null,maxF=F.length?F[0].n:1;
+  return '<div class="kpis ztkpis">'+
+      ztKpi("Korrekturen",String(D.korrekturen||0),D.dokumente?"in "+zlZahl(D.dokumente,"Dokument","Dokumenten"):"")+
+      ztKpi("Neu seit letztem Lauf",String(D.neu||0),D.letzter_lauf?datumZeit(D.letzter_lauf):"noch kein Lauf")+
+      ztKpi("Aktive Regeln",String(akt.length),aus.length?aus.length+" ausgeschaltet":"")+
+    '</div>'+
+    '<section class="card"><div class="zlk haupt">'+
+      '<button class="btn" data-a="zl-lauf"'+(D.korrekturen?"":" disabled")+'>'+ic("sparkles")+' Lernlauf starten</button>'+
+      (vor.length?'<button class="btn ghost" data-a="zl-pruefen">'+ic("check")+' Prüflauf</button>':"")+
+    '</div>'+(pr?zlPruefZeile(pr):"")+'</section>'+
+    (vor.length?'<div class="sect">Vorschläge</div><section class="card">'+vor.map(zlRegel).join("")+'</section>':"")+
+    (akt.length?'<div class="sect">Aktive Regeln</div><section class="card">'+akt.map(zlRegel).join("")+'</section>':"")+
+    (aus.length?'<div class="sect">Ausgeschaltet</div><section class="card">'+aus.map(zlRegel).join("")+'</section>':"")+
+    (F.length?'<div class="sect">Am häufigsten korrigiert</div><section class="card"><div class="ztliste">'+F.map(function(x){
+      return '<div class="ztz"><div class="ztzk"><span class="ztzn">'+esc(zlFeld(x.feld))+'</span><span class="ztzw">'+x.n+'</span></div>'+
+        '<div class="ztbar fein"><i style="width:'+Math.max(2,Math.round(x.n/maxF*100))+'%"></i></div></div>';
+    }).join("")+'</div></section>':"")+
+    (L.length?'<div class="sect">Letzte Läufe</div><section class="card"><div class="dlist">'+L.map(zlLaufZeile).join("")+'</div></section>':"");
+}
+function zlRegel(r){
+  var id=esc(r.id),k=function(st,txt,haupt,icon){return '<button class="btn sm'+(haupt?"":" ghost")+'" data-a="zl-setzen" data-id="'+id+'" data-k="'+st+'">'+(icon?ic(icon)+" ":"")+txt+'</button>';};
+  var kn=r.status==="vorschlag"?k("aktiv","Übernehmen",true,"check")+'<button class="btn ghost sm" data-a="zl-bearbeiten" data-id="'+id+'">Bearbeiten</button>'+k("verworfen","Verwerfen")
+    :(r.status==="aktiv"?k("aus","Ausschalten"):k("aktiv","Einschalten")+k("verworfen","Löschen"));
+  var meta=[r.belege?zlZahl(r.belege,"Beleg","Belege"):null,(r.felder||[]).map(zlFeld).join(", ")||null].filter(Boolean).join(" · ");
+  return '<div class="zlr"><div class="zlt">'+esc(r.regel)+'</div>'+(r.begruendung?'<div class="zlb">'+esc(r.begruendung)+'</div>':"")+
+    (meta?'<div class="zlm">'+esc(meta)+'</div>':"")+'<div class="zlk">'+kn+'</div></div>';
+}
+function zlPruefZeile(p){
+  var v=Number(p.vorher)||0,n=Number(p.nachher)||0,f=Number(p.felder)||0;
+  return '<div class="zlp"><div class="ztbk"><span>Prüflauf</span><b><span class="'+(n>v?"pos":(n<v?"neg":""))+'">'+v+' → '+n+'</span> <span class="mut">von '+f+' Feldern richtig</span></b></div>'+
+    '<div class="ztbm">'+zlZahl(Number(p.dokumente)||0,"Dokument","Dokumente")+(p.fehler?" · "+p.fehler+" ohne Ergebnis":"")+' · '+zlUsd(p.usd)+' · '+datumZeit(p.am)+'</div></div>';
+}
+function zlLaufZeile(l){
+  return '<div class="drow3"><span class="di">'+ic("sparkles",18)+'</span><span class="db">'+
+    '<span class="dn">'+esc(zlZahl(l.korrekturen||0,"Korrektur","Korrekturen")+" → "+zlZahl(l.vorschlaege||0,"Vorschlag","Vorschläge"))+'</span>'+
+    (l.hinweis?'<span class="zlb">'+esc(l.hinweis)+'</span>':"")+
+    '<span class="dm"><span>'+datumZeit(l.am)+'</span><span>'+zlUsd(l.usd)+'</span>'+
+      (l.pruefung?'<span>Prüflauf '+(Number(l.pruefung.vorher)||0)+' → '+(Number(l.pruefung.nachher)||0)+' von '+(Number(l.pruefung.felder)||0)+'</span>':"")+'</span></span></div>';
+}
+async function zlLauf(){
+  try{
+    var b=await edgeRuf(EDGE_EXTRACT,{modus:"lernen"});
+    await ladeLernen();
+    toast(b.vorschlaege?zlZahl(b.vorschlaege,"Vorschlag","Vorschläge")+" · "+zlUsd(b.kosten_usd)+" ✅":"Kein neues Muster gefunden · "+zlUsd(b.kosten_usd));
+  }catch(e){toast("Lernlauf fehlgeschlagen: "+errMsg(e),true);}
+}
+async function zlPruefen(){
+  try{
+    var b=await edgeRuf(EDGE_EXTRACT,{modus:"pruefen"});
+    await ladeLernen();
+    var p=b.pruefung||{};
+    toast("Prüflauf: "+(p.vorher||0)+" → "+(p.nachher||0)+" von "+(p.felder||0)+" Feldern richtig ✅");
+  }catch(e){toast("Prüflauf fehlgeschlagen: "+errMsg(e),true);}
+}
+async function zlSetzen(id,status,text){
+  if(status==="verworfen"&&!confirm("Regel endgültig verwerfen?"))return;
+  try{
+    var r=await sbPub.rpc("ki_regel_setzen",{p_id:id,p_status:status,p_regel:text||null});if(r.error)throw r.error;
+    closeModal(true);await ladeLernen();
+    toast(status==="aktiv"?"Regel aktiv ✅":(status==="aus"?"Regel ausgeschaltet":"Regel verworfen"));
+  }catch(e){toast("Speichern fehlgeschlagen: "+errMsg(e),true);}
+}
+function zlBearbeiten(id){
+  var r=((ZL&&ZL.daten&&ZL.daten.regeln)||[]).filter(function(x){return x.id===id;})[0];if(!r)return;
+  openModal('<h2 class="mhead">'+ic("sparkles")+' Regel bearbeiten</h2><form id="zlEdit" data-id="'+esc(r.id)+'" novalidate>'+
+    fld("Regel",'<textarea class="inp" id="zl_text" rows="5" maxlength="400">'+esc(r.regel)+'</textarea>')+
+    '<div class="factions"><button class="btn" type="submit">'+ic("check")+' Übernehmen</button>'+
+    '<button class="btn ghost" type="button" data-a="modal-close">Abbrechen</button></div></form>');
+}
+
 /* ---------- Konten ---------- */
 var ZT_STATUS={offen:["warnp","wartet"],gesperrt:["","gesperrt"],freigegeben:["pos","aktiv"]};
 function ztKontenAnsicht(){
@@ -12251,7 +12367,7 @@ function ztEreignisZeile(e){
 }
 function ztEreignisAnsicht(){
   var f=ZT_ANSICHT.ef,E=ztEreignisse().filter(function(e){return f==="alle"||(ZT_TYP[e.typ]||[])[1]===f;}),g=ztGesehen();
-  return '<div class="langrow zttabs">'+ZT_FILTER.map(function(x){return '<button class="lb'+(f===x[0]?" on":"")+'" data-a="zt-ef" data-k="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div>'+
+  return '<div class="langrow zttabs ztef">'+ZT_FILTER.map(function(x){return '<button class="lb'+(f===x[0]?" on":"")+'" data-a="zt-ef" data-k="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div>'+
     (E.length?'<section class="card"><div class="dlist">'+E.slice(0,300).map(function(e){
       var z=ztEreignisZeile(e);return (e.stufe==="warn"||e.stufe==="fehler")&&Date.parse(e.t)>g?z.replace('<span class="dn">','<span class="dn"><span class="pill">neu</span> '):z;
     }).join("")+'</div>'+(E.length>300?'<p class="hint" style="margin:10px 0 0">Die neuesten 300 von '+E.length+'.</p>':"")+'</section>'
@@ -13425,6 +13541,10 @@ document.addEventListener("click",function(ev){
   if(a==="nka-gdel"){laeuft(b,nkaLoeschen("nk_gedaechtnis",id,t("Diesen Eintrag aus dem Gedächtnis löschen?")));return;}
   if(a==="nka-uebersetzen"){laeuft(b,nkaUebersetzen(id));return;}
   if(a==="zt-tab"){ZT_ANSICHT.tab=b.dataset.k||"uebersicht";if(route().params.tab)location.replace("#/zentrale");else render();return;}
+  if(a==="zl-lauf"){laeuft(b,zlLauf());return;}
+  if(a==="zl-pruefen"){laeuft(b,zlPruefen());return;}
+  if(a==="zl-setzen"){laeuft(b,zlSetzen(id,b.dataset.k));return;}
+  if(a==="zl-bearbeiten"){zlBearbeiten(id);return;}
   if(a==="zt-zr"){ZT_ANSICHT.zr=b.dataset.k||"monat";var ztY=window.scrollY;render();window.scrollTo(0,ztY);return;}
   if(a==="zt-ef"){ZT_ANSICHT.ef=b.dataset.k||"alle";render();return;}
   if(a==="zt-plus"){laeuft(b,ztPlus());return;}
@@ -13619,6 +13739,7 @@ document.addEventListener("submit",function(ev){
   if(f.dataset.form==="beitreten"){ev.preventDefault();laeuft(f,beitreten());return;}
   if(f.dataset.form==="haus-loeschen"){ev.preventDefault();laeuft(f,hausLoeschen(f.dataset.id));return;}
   if(f.id==="nkForm"){ev.preventDefault();laeuft(f,nkSpeichern());return;}
+  if(f.id==="zlEdit"){ev.preventDefault();var zlTx=(val("zl_text")||"").trim();if(zlTx.length<5){toast("Bitte die Regel eintragen.",true);return;}laeuft(f,zlSetzen(f.dataset.id,"aktiv",zlTx));return;}
   if(f.id==="ztGrenzen"){ev.preventDefault();laeuft(f,ztGrenzenSpeichern());return;}
   if(f.id==="nkaFrage"){ev.preventDefault();laeuft(f,nkaFragen());return;}
   if(f.id==="nkaMerken"){ev.preventDefault();laeuft(f,nkaMerken());return;}
@@ -13661,6 +13782,60 @@ document.addEventListener("change",function(ev){
   if(/^f_/.test(el.id||""))formVorschau();
 });
 
+/* ---- KI lernt (1.23.0): wo jemand beim Speichern einen KI-Wert ändert, merkt sich All-Home Feld, KI-Wert und neuen Wert
+   (je Dokument und Feld einmal, zurück auf den KI-Wert = Eintrag weg). Nur Felder, in denen die KI etwas gelesen hat –
+   was sie nicht fand und jemand ergänzt, ist kein Lesefehler. Läuft im Hintergrund, stört das Speichern nie. ---- */
+function kiWertText(v){
+  if(v==null||v==="")return null;if(typeof v==="boolean")return v?"true":"false";
+  if(typeof v==="number")return isFinite(v)?String(Math.round(v*100)/100):null;
+  var s=String(v).trim();return s?s.slice(0,300):null;
+}
+function kiNorm(v){
+  var s=kiWertText(v);if(s==null)return "";s=s.toLowerCase();
+  if(/^-?\d+([.,]\d+)?$/.test(s))return String(Math.round(Number(s.replace(",","."))*100)/100);
+  if(/^\d{4}-\d{2}-\d{2}/.test(s))return s.slice(0,10);
+  return s.replace(/[\s\-]+/g,"").replace(/[.,;:]+$/,"");
+}
+function kiPaar(feld,ki,neu){
+  var a=kiWertText(ki);if(a==null)return null;
+  return kiNorm(ki)===kiNorm(neu)?{feld:feld,ki:a,neu:a}:{feld:feld,ki:a,neu:kiWertText(neu)};
+}
+function kiKorrektur(docId,liste,art){
+  var l=(liste||[]).filter(Boolean).map(function(x){return {feld:x.feld,ki:x.ki,neu:x.neu,art:art||null};});
+  if(!docId||!me||!l.length)return;
+  try{sbPub.rpc("ki_korrektur_melden",{p_doc:docId,p_liste:l}).then(function(r){if(r&&r.error)console.warn("ki_korrektur_melden:",r.error.message);},function(){});}catch(e){}
+}
+/* Neuer Vertrag aus Dokument: Vorschlag der KI (pf._ext) gegen das Gespeicherte */
+function kiKorrekturVertrag(pf,sp){
+  var ext=pf&&pf._ext,docId=pf&&((pf._docIds&&pf._docIds[0])||pf._docId);
+  if(!ext||!docId||ext.istMedizin)return;
+  var a=artInfo(sp.art||"sonstiges"),l=[];
+  var paare=[["art","art",ext.art],["anbieter","anbieter",a.kein_anbieter?null:ext.anbieter],["produkt","produkt",ext.produkt],
+    ["kundennummer","kundennummer",ext.kundennummer],["vertragsnummer","vertragsnummer",ext.vertragsnummer],["vertragsstart","vertragsstart",ext.vertragsstart],
+    ["mindestlaufzeitMonate","mindestlaufzeit_monate",ext.mindestlaufzeitMonate],["kuendigungsfristMonate","kuendigungsfrist_monate",ext.kuendigungsfristMonate],
+    ["verlaengerungMonate","verlaengerung_monate",ext.verlaengerungMonate],["kosten","kosten",ext.kosten],["kostenIntervall","kosten_intervall",ext.kostenIntervall]];
+  paare.forEach(function(p){if(sp[p[1]]===undefined)return;l.push(kiPaar(p[0],p[2],sp[p[1]]));});
+  var roh=ext.details||{},det=sp.details||{},erlaubt={};
+  artFelder(sp.art).forEach(function(f){erlaubt[f.k]=1;});
+  Object.keys(roh).forEach(function(k){var z=KI_DETAIL_KARTE[k]||k;if(erlaubt[z])l.push(kiPaar("details."+k,roh[k],det[z]));});
+  kiKorrektur(docId,l,sp.art);
+}
+/* Dokument an einen Vertrag gehängt: hatte die KI eine andere Vertragsart gelesen? */
+function kiKorrekturArt(ids,cid){
+  var c=cid&&vertragById(cid);if(!c||!c.art)return;
+  (ids||[]).forEach(function(id){
+    var d=DOCS.filter(function(x){return x.id===id;})[0],ext=d&&d.extracted;
+    if(!ext||!ext.art||istMed(d))return;
+    kiKorrektur(id,[kiPaar("art",ext.art,c.art)],c.art);
+  });
+}
+/* Gesundheitsdokument bearbeitet: Werte vor dem Speichern gegen die ursprüngliche KI-Lesung */
+function kiListeMed(d){
+  var ext=(d&&!d.ohne_ki&&d.extracted)||null;if(!ext)return [];
+  return [kiPaar("arzt",ext.arzt,val("m_arzt")||null),kiPaar("fachrichtung",ext.fachrichtung,val("m_fach")||null),
+    kiPaar("medTyp",ext.medTyp,val("m_typ")||null),kiPaar("betrag",ext.betrag,valNum("m_betrag")),kiPaar("datum",ext.datum,val("m_datum")||null)];
+}
+
 /* ---- Bestätigungs-Aktionen ---- */
 async function reviewZuordnen(cid){
   if(!REVIEW)return;
@@ -13668,6 +13843,7 @@ async function reviewZuordnen(cid){
   try{
     var r=await sb.from("documents").update({contract_id:cid}).eq("id",docId);
     if(r.error)throw r.error;
+    kiKorrekturArt([docId],cid);
     await ladeDaten();
     var ergR=await vertragErgaenzen(cid,[docId]);if(ergR.length)await ladeDaten();
     /* Danach der Abgleich: was soll vom Dokument in den Vertrag? */
@@ -13691,7 +13867,7 @@ function reviewNeuerVertrag(art,gruppe){
     kuendigungsfristMonate:ext.kuendigungsfristMonate,
     verlaengerungMonate:ext.verlaengerungMonate,
     kosten:ext.kosten,kostenIntervall:ext.kostenIntervall||"monatlich",
-    _docId:ids[0],_docIds:ids,
+    _docId:ids[0],_docIds:ids,_ext:ext,
     _person:personFuerDoks(gruppe?gruppe.docs:[REVIEW],ext)
   });
   REVIEW=null;

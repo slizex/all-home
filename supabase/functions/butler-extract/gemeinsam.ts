@@ -129,6 +129,37 @@ export async function pruefeAufruf(req: Request, hhWunsch: unknown, modus = ""):
   return { wer };
 }
 
+/* ---------- Datenbank-Funktionen mit dem Dienstschlüssel (z. B. KI-Regeln) ---------- */
+export async function dienst(name: string, body: unknown = {}): Promise<unknown> {
+  const sh = secretHeaders();
+  if (!sh || !SB_URL) return null;
+  try {
+    const r = await rpc(name, sh, body);
+    if (!r.ok) { console.error(name + ":", r.status, (await r.text()).slice(0, 300)); return null; }
+    return await r.json();
+  } catch (e) { console.error(name + ":", String(e)); return null; }
+}
+/* Datei aus dem Speicher (Dienstschlüssel) – für den Prüflauf */
+export async function datei(bucket: string, pfad: string): Promise<Uint8Array | null> {
+  const sh = secretHeaders();
+  if (!sh || !SB_URL || !pfad) return null;
+  try {
+    const r = await fetch(`${SB_URL}/storage/v1/object/${bucket}/${pfad.split("/").map(encodeURIComponent).join("/")}`,
+      { headers: sh });
+    if (!r.ok) { console.error("datei:", r.status); return null; }
+    return new Uint8Array(await r.arrayBuffer());
+  } catch (e) { console.error("datei:", String(e)); return null; }
+}
+/* Ist der Aufrufer Superadmin? (mit seinem eigenen Zugang gefragt) */
+export async function istSuperadmin(req: Request): Promise<boolean> {
+  const key = publicKey();
+  if (!key || !SB_URL) return false;
+  try {
+    const r = await rpc("ist_superadmin", { apikey: key, authorization: req.headers.get("authorization") || "" }, {});
+    return r.ok && (await r.json()) === true;
+  } catch (_) { return false; }
+}
+
 /* ---------- Kosten protokollieren (lesen dürfen nur Admins des Hauses) ---------- */
 export async function protokoll(wer: Aufrufer, mode: string, st: Stufe, modell: string,
   usage: Record<string, unknown> | undefined, ok: boolean, stopReason?: string): Promise<number> {
