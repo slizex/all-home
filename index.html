@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-YhPCNPJRrnTS+UUpygjblfcjcLNLKoMfViwDJr8H/a0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-32/en74SQ7W9NWiZnmBmcrn39oKSIuQ4R61mEUmfdrg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -1010,7 +1010,7 @@ textarea#nka_frage{width:100%;resize:vertical}
    Backend: Supabase-Schema "butler" (Haushalte aus public wiederverwendet).
    ====================================================================== */
 
-var APP_VERSION="1.22.0";
+var APP_VERSION="1.22.1";
 
 /* ---------- Anbindung ---------- */
 var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
@@ -7848,7 +7848,8 @@ document.addEventListener("error",function(ev){
 /* ---- Verwaltung (nur App-Admins) ---- */
 function anbieterOhneLogo(){
   var namen={},liste=[];
-  CONTRACTS.forEach(function(c){if(c.anbieter)namen[c.anbieter.trim()]=1;});
+  /* Ausweise tragen den Namen der Person im Anbieterfeld – dafür gibt es kein Logo */
+  CONTRACTS.forEach(function(c){if(c.anbieter&&!AUSWEIS_ARTEN[c.art])namen[c.anbieter.trim()]=1;});
   Object.keys(ENERGIE||{}).forEach(function(k){var e=ENERGIE[k];if(e&&e.anbieter)namen[String(e.anbieter).trim()]=1;});
   Object.keys(namen).sort().forEach(function(n){if(!logoEintragVon(n)&&!logoVon(n))liste.push(n);});
   return liste;
