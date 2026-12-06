@@ -1,6 +1,6 @@
 # 🏠 All-Home
 
-Alle Verträge, Dokumente und Termine deines Haushalts an einem Ort — eine schlanke PWA
+Alle Verträge, Dokumente und Fristen deines Haushalts an einem Ort — eine schlanke PWA
 (Handy + Desktop), ohne Build-Schritt: eine einzige `index.html`.
 
 ## Was All-Home macht
@@ -29,8 +29,8 @@ Kamera-App oder Fotos aus der Galerie. Langer Druck aufs App-Symbol (Android, PC
 
 **Dokumente gehören zum Vertrag.** PDF oder Foto hochladen, die KI liest Anbieter,
 Laufzeit, Kündigungsfrist, Kosten und Nummern aus und schlägt die Zuordnung vor.
-Gespeichert wird erst, wenn du bestätigst. Alle Dokumente zusammen findest du unter
-**Mehr › Dokumente**: mit Suche, dem Filter „Ohne Vertrag“ und einer Auswahl zum gezielten Löschen.
+Gespeichert wird erst, wenn du bestätigst. Alle Dokumente zusammen, auch die aus Gesundheit, findest du unter
+**Mehr › Dokumente**: neueste zuerst, mit Suche, dem Filter „Ohne Vertrag“ und einer Auswahl zum gezielten Löschen.
 
 **Sieben Helfer, die mitdenken**
 - Kündigungsfristen mit Ampel, Warnung und Kalender-Export
@@ -39,7 +39,7 @@ Gespeichert wird erst, wenn du bestätigst. Alle Dokumente zusammen findest du u
 - Wiederkehrende Pflichttermine: HU/TÜV, Ausweis, Pass, Führerschein, Wartung
 - Haushaltskosten je Art plus Markt-Recherche beim größten Posten
 - Doppelt-versichert-Warnung
-- Dokumenten-Lücken: fehlende Police, Rechnung, Unterlagen
+- Dokumenten-Lücken je Vertragsart: Police und Beitragsrechnung, Mietvertrag, Jahresabrechnung, letzte Rechnung
 
 Jeder Helfer ist einzeln abschaltbar.
 

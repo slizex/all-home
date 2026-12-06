@@ -1,7 +1,7 @@
 {
   "name": "All-Home",
   "short_name": "All-Home",
-  "description": "Alle Verträge, Dokumente und Termine deines Haushalts an einem Ort.",
+  "description": "Verträge, Dokumente und Fristen deines Haushalts – an einem Ort.",
   "lang": "de",
   "start_url": ".",
   "scope": ".",

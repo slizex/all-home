@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-Do3vkT7Euo7Ggp8/Y4qH1zTAUIUBA173qV4NrrCF9sU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-VgsUfwOksQdCg7Q3SNV2dxlyJvsRaY6Oju1cZ0OicOE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -77,7 +77,7 @@ a{color:inherit;text-decoration:none}
 .main{padding:18px 16px calc(var(--nav-h) + 52px + env(safe-area-inset-bottom));width:100%;max-width:1180px;margin:0 auto;min-width:0}
 .side{display:none}
 .bnav{position:fixed;left:0;right:0;bottom:0;z-index:40;height:calc(var(--nav-h) + env(safe-area-inset-bottom));padding:6px 8px env(safe-area-inset-bottom);background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);align-items:stretch}
-.nb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;padding:0 0 10px;color:var(--muted);font-size:.72rem;font-weight:700;border-radius:14px;transition:color .15s}
+.nb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;padding:0 0 10px;color:var(--muted);font-size:.75rem;font-weight:700;border-radius:14px;transition:color .15s}
 .nb[aria-current="page"]{color:var(--text)}
 .nb[aria-current="page"] .nbi{background:var(--surface-2)}
 .nbi{display:grid;place-items:center;width:44px;height:30px;border-radius:12px;transition:background .15s}/* Der runde Neu-Knopf schwebt ueber der Leiste und macht sie nicht hoeher. */
@@ -157,10 +157,11 @@ a{color:inherit;text-decoration:none}
 .btn.lg{min-height:54px;font-size:1.05rem;padding:0 26px}
 .btn.full{width:100%}
 .btn.line{background:transparent;color:var(--text);border:1.5px solid var(--line-2);box-shadow:none}
-.btn.sm{min-height:36px;padding:0 14px;font-size:.88rem}
+.btn.sm{position:relative;min-height:36px;padding:0 14px;font-size:.88rem}
+.btn.sm::before{content:"";position:absolute;inset:-6px 0}
 .btn:disabled{opacity:.55;cursor:default;filter:none}
 .lnk{font-weight:900;color:var(--text);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2)}
-.ibtn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--muted)}
+.ibtn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--muted)}
 .ibtn:hover{background:var(--surface-2);color:var(--text)}/* Bottom-Sheet / Popover */
 
 
@@ -218,7 +219,7 @@ a{color:inherit;text-decoration:none}
 .amp.green{background:var(--pos)}.amp.red{background:var(--neg)}
 .hint.red{color:var(--neg)}.hint.green{color:var(--pos)}
 .factions{display:grid;gap:12px;margin-top:22px}/* ================= Verlauf ================= */
-.sel{min-height:38px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--surface);padding:0 12px;font-weight:800}
+.sel{min-height:44px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--surface);padding:0 12px;font-weight:800}
 .chart{display:block;width:100%;height:auto;margin-top:6px;overflow:visible}
 .lg{display:inline-block;width:14px;height:10px;border-radius:3px}
 .lg.dot{height:0;border-top:2.5px dotted var(--text);border-radius:0}
@@ -288,7 +289,7 @@ button.mrow2:hover,a.mrow2:hover{background:var(--surface-2)}
 /* Gruppenkopf in der Arten-Liste und in der Einrichtung */
 
 
-.grp{display:flex;align-items:center;gap:9px;margin:var(--sect) 4px 10px;font-weight:900;font-size:1.02rem}
+.grp{display:flex;align-items:center;gap:9px;margin:var(--sect) 4px 10px;font-weight:900;font-size:1.02rem;scroll-margin-top:calc(var(--oben) + 12px)}
 .grp .gi{width:30px;height:30px;border-radius:10px;background:var(--surface-2);display:grid;place-items:center;font-size:.95rem;flex:none}
 .grp .gn{color:var(--muted);font-weight:800;font-size:.84rem;margin-left:auto;flex:0 1 auto;min-width:0;text-align:right}/* Platz einer Vertragsart: gefüllt oder sichtbar leer */
 
@@ -368,7 +369,7 @@ button.mrow2:hover,a.mrow2:hover{background:var(--surface-2)}
 
 
 .langrow{display:flex;gap:8px}
-.langrow .lb{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--surface);font-weight:800}
+.langrow .lb{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:12px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--surface);font-weight:800}
 .langrow .lb.on{border-color:var(--ink);background:var(--surface-2)}/* ================= All-Home: Breite im Griff ================= */
 /* Eine Zeile darf die Seite nie verbreitern. Sonst rechnet das Handy mit einer
    breiteren Fläche, und die untere Leiste rutscht aus dem Bild (10.10.2026).
@@ -570,14 +571,19 @@ html.dark .logo{box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}/* Vertragskopf:
 /* Zweizeilig statt abgeschnitten, wo sonst Wichtiges fehlt (Kennzeichen, Kündigungsdatum, lange Vertragsarten) */
 .trow .tn,.slot .sn,.slot .ss,.artpick .pn,.hhw,.hhwa,.fzn,.krow .kl,.drow3 .dn,.drow3.wahl .wtxt .dn{
   white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word}
-/* Trefferflächen mindestens 40 px hoch – Lage und Aussehen bleiben */
-.back{padding:9px 0;margin:-7px 0}
-main>a.lnk,.arow .lnk{display:inline-block;padding:9px 0;margin:-9px 0}
-.card>a.lnk{display:inline-block;padding:9px 0;margin:1px 0 -9px}
+/* Trefferflächen mindestens 44 px hoch (1.24.0) – Lage und Aussehen bleiben */
+.back{padding:11px 0;margin:-9px 0}
+main>a.lnk,.arow .lnk{display:inline-block;padding:11px 0;margin:-11px 0}
+.card>a.lnk{display:inline-block;padding:11px 0;margin:-1px 0 -11px}
 .drow3>.lnk{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 4px 0 8px;margin:-10px 0}
-.sug .dis{padding:12px;margin:-12px -12px -8px 0}
+.sug .dis{padding:14px;margin:-14px -14px -10px 0}
 .drow3.wahl .wbox{position:relative}
 .drow3.wahl .wbox::after{content:"";position:absolute;inset:-9px}
+.top .hh.can{padding-top:8px;padding-bottom:8px;margin-top:-6px;margin-bottom:-6px}
+/* ---- 1.24.0: leere Plätze gebündelt, Darstellung als Liste ---- */
+.slot.leerb .go svg{transition:transform .15s}
+.slot.leerb[aria-expanded="true"] .go svg{transform:rotate(180deg)}
+.card.optcard{padding:6px}
 /* Listen mit Hinweis-Farbe: untereinander (.hint ist sonst eine Flex-Zeile – die Punkte liefen ineinander) */
 ul.hint,ol.hint{display:block}
 ul.hint li+li,ol.hint li+li{margin-top:4px}
@@ -609,11 +615,10 @@ main>.sug+.card,main>.sug+.sug,main>.card+.sug,main>.card+.card{margin-top:12px}
 .pickliste{display:grid;gap:8px}
 .cause+.cause{margin-top:8px}
 /* ---- Zentrale (1.10.0) ---- */
-.langrow.zttabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
-.zttabs .lb{min-width:0;padding:10px 4px;font-size:.86rem;text-align:center}
+.langrow.zttabs{display:flex;overflow-x:auto;scrollbar-width:none;gap:8px;margin-bottom:14px}
+.langrow.zttabs::-webkit-scrollbar{display:none}
+.zttabs .lb{flex:1 0 auto;padding:10px 14px;font-size:.86rem;text-align:center;white-space:nowrap}
 .zttabs .lb .pill{margin-left:2px}
-@media(min-width:560px){.langrow.zttabs{grid-template-columns:repeat(6,minmax(0,1fr))}.langrow.zttabs.ztef{grid-template-columns:repeat(5,minmax(0,1fr))}.langrow.ztzr{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.langrow.ztzr{grid-template-columns:repeat(4,minmax(0,1fr))}
 .ztbar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin-top:6px}
 .ztbar>i{display:block;height:100%;border-radius:inherit;background:var(--ink)}
 .ztbar.warn>i{background:var(--warn)}.ztbar.bad>i{background:var(--neg)}
@@ -649,7 +654,6 @@ main>.sug+.card,main>.sug+.sug,main>.card+.sug,main>.card+.card{margin-top:12px}
 .zlk.haupt{margin-top:0}.zlk.haupt .btn{flex:1 1 auto}
 .zlp{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .zlp .pos{color:var(--pos)}.zlp .neg{color:var(--neg)}
-@media(max-width:359px){.zttabs .lb{font-size:.8rem;padding:8px 2px}.zttabs .lb .pill{display:block;width:max-content;margin:2px auto 0}}
 
 /* ================= 1.12.0: Umbruch – Wörter nach Silben trennen, nie mitten im Wort ================= */
 /* Vertragskopf: Text neben dem Logo nimmt die ganze freie Breite (sonst brach „Ostrom“ als „Ostro|m“ um) */
@@ -909,16 +913,16 @@ html.dark{--nk1:#ffb23e;--nk2:#4cc3f5;--nk3:#a58bff;--nk4:#45d28f;--nk5:#ff7d70;
 /* ---- Heatmap (1.9.8) ---- */
 .nkmopt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .nkmseg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
-.nkmseg button{min-height:34px;padding:0 11px;font-weight:800;font-size:.8rem;color:var(--muted)}
+.nkmseg button{min-height:44px;padding:0 11px;font-weight:800;font-size:.8rem;color:var(--muted)}
 .nkmseg button+button{border-left:1.5px solid var(--line)}
 .nkmseg button.on{background:var(--ink);color:var(--ink-fg)}
 .nkm th[scope=row]{font-weight:800;color:var(--text);font-size:.84rem}
-.nkm .nkm-auf{display:flex;align-items:center;gap:6px;width:100%;min-height:34px;text-align:left;font-weight:800}
+.nkm .nkm-auf{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;text-align:left;font-weight:800}
 .nkm .nkm-pf{flex:none;width:12px;color:var(--muted)}
 .nkm .nkm-p th[scope=row]{padding-left:24px;font-weight:700;font-size:.8rem}
 .nkm .nkm-p .nkm-pn{vertical-align:middle}
 .nkm td.nkm-z{padding:0}
-.nkm .nkm-z button{display:block;width:100%;min-height:34px;padding:7px 6px;text-align:right;font:inherit;font-weight:700;color:inherit}
+.nkm .nkm-z button{display:block;width:100%;min-height:44px;padding:7px 6px;text-align:right;font:inherit;font-weight:700;color:inherit}
 .nkm .nkm-k .nkm-z button{font-weight:900}
 .nkm .nkm-k th,.nkm .nkm-k td{border-top:1px solid var(--line-2)}
 .nkmspark{width:56px;height:18px;display:block;margin-left:auto}
@@ -1015,12 +1019,12 @@ textarea#nka_frage{width:100%;resize:vertical}
 (function(){
 /* ======================================================================
    All-Home — Haushalts-Zentrale
-   Verträge, Dokumente und Termine eines Haushalts an einem Ort.
+   Verträge, Dokumente und Fristen eines Haushalts an einem Ort.
    Eine Datei, kein Build-Schritt. Design und Rahmen aus AllTrack.
    Backend: Supabase-Schema "butler" (Haushalte aus public wiederverwendet).
    ====================================================================== */
 
-var APP_VERSION="1.23.0";
+var APP_VERSION="1.24.0";
 
 /* ---------- Anbindung ---------- */
 var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
@@ -1057,7 +1061,20 @@ var DOCTYPE={
   sonstiges:{label:"Dokument",icon:"📄"}
 };
 /* Welche Unterlagen gehören zu einem vollständigen Vertrag? (Dokumenten-Lücken) */
-var SOLL_DOKS={vertrag:"Vertrag",police:"Police",rechnung:"Letzte Rechnung"};
+/* Erwartete Unterlagen je Vertragsart (1.24.0): Schlüssel = Dokumentart, Wert = Bezeichnung.
+   Konten, Abos, Mitgliedschaften und Abgaben brauchen keine Pflicht-Unterlage. */
+var SOLL_KEINE={girokonto:1,kreditkarte:1,depot:1,streaming_video:1,streaming_musik:1,presse:1,cloud:1,verein:1,autoclub:1,oepnv:1,
+  kfz_steuer:1,rundfunk:1,grundsteuer:1,muell:1,schornsteinfeger:1,heizoel:1};
+function sollDoks(c){
+  var k=(c&&c.art)||"sonstiges";
+  if(k==="fahrzeug")return {fahrzeugschein:"Fahrzeugschein"};
+  if(SOLL_KEINE[k]||!hatFristen(k))return {};
+  if(artInfo(k).g==="vers")return {police:"Police",rechnung:"Beitragsrechnung"};
+  if(k==="miete"||k==="garage")return {vertrag:"Mietvertrag"};
+  if(k==="strom"||k==="gas"||k==="fernwaerme")return {vertrag:"Vertrag",rechnung:"Jahresabrechnung"};
+  if(k==="internet"||k==="mobilfunk")return {vertrag:"Vertrag",rechnung:"Letzte Rechnung"};
+  return {vertrag:"Vertrag"};
+}
 
 /* ---------- Zustand ---------- */
 var me=null;                 /* angemeldeter Benutzer */
@@ -2795,7 +2812,13 @@ var T={ru:{
 "Preiserhöhung ab {0} · Sonderkündigung bis {1}":"Повышение цены с {0} · досрочное расторжение до {1}",
 "Letzte Jahresabrechnung":"Последний годовой расчёт","Dokumente aus AllTrack":"Документы из AllTrack",
 "Vertrag oder Tarif":"Договор или тариф","Jahresabrechnung":"Годовой расчёт","Beleg":"Квитанция",
-"AllTrack · Dokument":"AllTrack · документ"
+"AllTrack · Dokument":"AllTrack · документ",
+
+/* ---- Schnelle Korrekturen (1.24.0) ---- */
+"Datei auswählen":"Выбрать файл","Jetzt lesen":"Прочитать сейчас","Neu lesen":"Прочитать заново",
+"Fristen":"Сроки","Keine Fristen":"Нет сроков","alle {0} Fristen ansehen":"посмотреть все сроки ({0})",
+"Laufzeit ergänzen":"Указать срок договора","Beitragsrechnung":"Счёт на взнос",
+"Hinzufügen zu „{0}“":"Добавить в «{0}»"
 }};
 
 function t(s){
@@ -2841,6 +2864,9 @@ var ICONS={
   info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  halb:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/>',
+  schere:'<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.4 8.9 20 18"/><path d="M8.4 15.1 20 6"/>',
+  rueck:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
   logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
   refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/>',
   cloudOff:'<path d="m2 2 20 20"/><path d="M17.5 17.5H7a5 5 0 0 1-1.4-9.8"/><path d="M10 5.2A6 6 0 0 1 18 9h.5a4.5 4.5 0 0 1 2.2 8.4"/>',
@@ -3350,13 +3376,32 @@ function anbieterKachel(name,ersatz,cls,groesse){
 
 /* ================= Hell / Dunkel ================= */
 function isDark(){return document.documentElement.classList.contains("dark");}
-function applyTheme(dark){
+function applyTheme(dark,ohneMerken){
   document.documentElement.classList.toggle("dark",!!dark);
   var m=document.querySelector('meta[name="theme-color"]');
   if(m)m.setAttribute("content",dark?"#15130f":"#f7f4ef");
-  try{localStorage.setItem("ahTheme",dark?"dark":"light");}catch(e){}
+  if(!ohneMerken){try{localStorage.setItem("ahTheme",dark?"dark":"light");}catch(e){}}
   systemLeisten();
 }
+/* Darstellung (1.24.0): „Automatisch“ folgt dem Gerät und ist Standard; Hell oder Dunkel bleiben fest, wie gewählt */
+function themeWahl(){var w=null;try{w=localStorage.getItem("ahTheme");}catch(e){}return w==="dark"||w==="light"?w:"auto";}
+function systemDunkel(){try{return !!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);}catch(e){return false;}}
+function themeSetzen(w){
+  if(w==="auto"){try{localStorage.removeItem("ahTheme");}catch(e){}applyTheme(systemDunkel(),true);}
+  else applyTheme(w==="dark");
+}
+(function(){
+  try{
+    var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute("content",isDark()?"#15130f":"#f7f4ef");
+    var mq=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)");if(!mq)return;
+    var wechsel=function(){
+      if(themeWahl()!=="auto")return;
+      applyTheme(mq.matches,true);
+      var k=document.querySelector('[data-a="theme"]');if(k)k.innerHTML=ic(isDark()?"sun":"moon");
+    };
+    if(mq.addEventListener)mq.addEventListener("change",wechsel);else if(mq.addListener)mq.addListener(wechsel);
+  }catch(e){}
+})();
 
 /* ================= Routing ================= */
 var ROUTES=["start","vertraege","neu","gesundheit","mehr","art","vertrag","einrichten","termine","kosten","vorschlaege","haushalte","haushalt","logos","ablage","dokumente","kikosten","scan","nebenkosten","freigabe","registrierungen","umzug","zentrale","nkanalyse","archiv"];
@@ -3383,7 +3428,7 @@ window.addEventListener("hashchange",function(ev){
   WEG_HOEHE[alt]=window.scrollY||0;
   if(WEG_STAPEL.length&&WEG_STAPEL[WEG_STAPEL.length-1]===neu){WEG_STAPEL.pop();y=WEG_HOEHE[neu]||0;}
   else{WEG_STAPEL.push(alt);if(WEG_STAPEL.length>40)WEG_STAPEL.shift();}
-  render();window.scrollTo(0,y);
+  render();window.scrollTo(0,y);if(!y)gruppeSprung();
 });
 
 /* ================= Rahmen ================= */
@@ -3508,6 +3553,15 @@ function render(){
   }
   r.innerHTML=shell(inhalt,cur);
   if(rt.name==="nebenkosten"&&typeof nkmNachZeichnen==="function"){try{nkmNachZeichnen();}catch(e){try{console.error(e);}catch(_){}}}
+  reiterImBlick();
+}
+/* Wischbare Reiterleisten (1.24.0): der gewählte Reiter steht nach dem Zeichnen im Blick */
+function reiterImBlick(){
+  document.querySelectorAll("#root .langrow.zttabs,#root .langrow.medtabs").forEach(function(leiste){
+    var on=leiste.querySelector(".lb.on");if(!on||leiste.scrollWidth<=leiste.clientWidth+1)return;
+    var a=on.getBoundingClientRect(),b=leiste.getBoundingClientRect();
+    if(a.left<b.left||a.right>b.right)leiste.scrollLeft+=a.left-b.left-(b.width-a.width)/2;
+  });
 }
 /* Fehler, der stehen bleibt – anders als eine Kurzmeldung, die man verpasst */
 function fehlerKarte(txt){
@@ -3866,7 +3920,7 @@ function authHtml(){
   if(AUTH_MODE==="code")return codeHtml();
   return '<div class="auth"><form class="authc" id="authForm" novalidate><img class="logo" src="icon.svg?v=2" alt="">'+
     '<h1>'+(reset?"Neues Passwort":"All-Home")+'</h1>'+
-    '<p>'+(reset?"Vergib jetzt ein neues Passwort.":"Alle Verträge deines Haushalts an einem Ort.")+'</p>'+
+    '<p>'+(reset?"Vergib jetzt ein neues Passwort.":"Verträge, Dokumente und Fristen deines Haushalts – an einem Ort.")+'</p>'+
     (reset
       ?'<label class="fld"><span>Neues Passwort</span><input class="inp" id="a_new" type="password" autocomplete="new-password" minlength="10"></label>'+
        '<div class="amsg" id="amsg"></div><button class="btn lg full" type="submit" data-mode="setpass">Passwort speichern</button>'+
@@ -4094,12 +4148,12 @@ function viewStart(){
     '<div class="kpis k3">'+
       '<a class="kpi" href="#/kosten"><div class="kl">'+t("Pro Monat")+'</div><div class="kv">'+eur0(mk)+'</div><div class="ks">'+tn(aktive.length,"{0} laufender Vertrag","{0} laufende Verträge")+'</div></a>'+
       '<a class="kpi" href="#/kosten"><div class="kl">'+t("Pro Jahr")+'</div><div class="kv">'+eur0(mk*12)+'</div><div class="ks">'+t("hochgerechnet")+'</div></a>'+
-      '<a class="kpi" href="#/termine"><div class="kl">'+t("Termine")+'</div><div class="kv">'+fristen.length+'</div><div class="ks">'+t("in 60 Tagen")+'</div></a>'+
+      '<a class="kpi" href="#/termine"><div class="kl">'+t("Fristen")+'</div><div class="kv">'+fristen.length+'</div><div class="ks">'+t("in 60 Tagen")+'</div></a>'+
     '</div>'+
     (fristen.length
       ?'<div class="sect">'+t("Als Nächstes")+'</div><section class="card">'+
         fristen.slice(0,4).map(terminZeile).join("")+
-        (fristen.length>4?'<a class="lnk" href="#/termine">'+tf("alle {0} Termine ansehen",fristen.length)+'</a>':"")+
+        (fristen.length>4?'<a class="lnk" href="#/termine">'+tf("alle {0} Fristen ansehen",fristen.length)+'</a>':"")+
        '</section>'
       :'<div class="sect">'+t("Als Nächstes")+'</div><section class="card"><div class="empty">'+
         '<div class="ei">'+ic("check",28)+'</div><h3>'+t("Nichts Dringendes")+'</h3>'+
@@ -4116,7 +4170,7 @@ function gruppenUebersicht(kurz){
     if(!arten.length)return "";
     var kosten=arten.reduce(function(s,k){return s+artMonatskosten(k);},0);
     var offen=arten.filter(function(k){return !vertraegeDerArt(k).length&&!spiegelArt(k);}).length;
-    return '<a class="slot" href="#/vertraege">'+
+    return '<a class="slot" href="#/vertraege?g='+g.k+'">'+
       '<span class="ai">'+g.icon+'</span>'+
       '<span class="sb3"><span class="sn">'+t(g.label)+'</span>'+
       '<span class="ss">'+tn(arten.length,"{0} Art","{0} Arten")+(offen?' · '+tf("{0} noch leer",offen):"")+'</span></span>'+
@@ -4142,9 +4196,9 @@ function viewVertraege(){
     var arten=artenDerGruppe(g.k).filter(artAktiv);
     if(!arten.length)return "";
     var kosten=arten.reduce(function(s,k){return s+artMonatskosten(k);},0);
-    return '<div class="grp"><span class="gi">'+g.icon+'</span>'+t(g.label)+
+    return '<div class="grp" id="grp-'+g.k+'"><span class="gi">'+g.icon+'</span>'+t(g.label)+
              (kosten>0?'<span class="gn">'+eur0(kosten)+' / '+t("Monat")+'</span>':"")+'</div>'+
-           '<div class="slots">'+arten.map(artSlot).join("")+'</div>';
+           '<div class="slots">'+arten.filter(function(k){return !artLeer(k);}).map(artSlot).join("")+leerBuendel(g.k,arten.filter(artLeer))+'</div>';
   }).filter(Boolean).join("");
   var weitere=CONTRACTS.filter(function(c){var k=c.art||"sonstiges";return !imArchiv(c)&&(k==="sonstiges"||!ARTEN[k]||!artAktiv(k));});
   if(weitere.length)body+='<div class="grp"><span class="gi">📄</span>'+t("Weitere")+'</div>'+
@@ -4165,6 +4219,25 @@ function viewVertraege(){
     '<div class="factions" style="margin-top:20px">'+
       '<a class="btn ghost" href="#/einrichten">'+ic("tool")+' '+t("Arten anpassen")+'</a>'+
     '</div>';
+}
+/* Leere Plätze (1.24.0): ab zwei je Gruppe eine Zeile am Gruppenende, aufklappbar; der Zustand gilt bis zum Neuladen */
+var LEER_AUF={};
+function artLeer(k){return !spiegelArt(k)&&!vertraegeDerArt(k).length;}
+function leerBuendel(g,leer){
+  if(!leer.length)return "";
+  if(leer.length===1)return artSlot(leer[0]);
+  var auf=!!LEER_AUF[g];
+  return '<button class="slot leer leerb" data-a="leer-auf" data-k="'+esc(g)+'" aria-expanded="'+auf+'">'+
+      '<span class="ai">'+ic("plus",18)+'</span>'+
+      '<span class="sb3"><span class="sn">'+esc(leer.map(function(k){return artInfo(k).label;}).join(", "))+'</span>'+
+      '<span class="ss">'+tf("{0} noch leer",leer.length)+'</span></span>'+
+      '<span class="srt"><span class="go">'+ic("down",18)+'</span></span></button>'+
+    (auf?leer.map(artSlot).join(""):"");
+}
+/* Start › Gruppe: die Vertragsliste springt zur angetippten Gruppe (#/vertraege?g=…) */
+function gruppeSprung(){
+  var rt=route();if(rt.name!=="vertraege"||!rt.params.g)return;
+  var z=document.getElementById("grp-"+rt.params.g);if(z)z.scrollIntoView({block:"start"});
 }
 /* Ein Platz: gefüllt, gespiegelt oder sichtbar leer */
 function artSlot(k){
@@ -4205,7 +4278,6 @@ function artSlot(k){
     '<span class="sb3">'+kopf+'<span class="sn">'+esc(liste.length===1?(liste[0].anbieter||a.label):a.label)+'</span>'+
     fz+(untertitel?'<span class="ss">'+(fr?'<span class="dot '+fr.level+'"></span> ':"")+untertitel+'</span>':"")+'</span>'+
     '<span class="srt">'+(kosten>0?'<span class="scost">'+eur0(kosten)+'</span>':"")+
-    (liste.length>1?'<span class="cnt">'+liste.length+'</span>':"")+
     '<span class="go">'+ic("right",18)+'</span></span></a>';
 }
 
@@ -4250,11 +4322,11 @@ function terminZeile(x){
 }
 function viewTermine(){
   var liste=naheTermine(3650);
-  return zurueck("#/start",t("Start"))+seitenTitel(t("Termine"))+
+  return zurueck("#/start",t("Start"))+seitenTitel(t("Fristen"))+
     (liste.length
       ?'<section class="card">'+liste.map(terminZeile).join("")+'</section>'
       :'<section class="card"><div class="empty"><div class="ei">'+ic("calendar",28)+'</div>'+
-       '<h3>'+t("Keine Termine")+'</h3><p>'+t("Sobald Verträge mit Fristen hinterlegt sind, erscheinen sie hier.")+'</p></div></section>');
+       '<h3>'+t("Keine Fristen")+'</h3><p>'+t("Sobald Verträge mit Fristen hinterlegt sind, erscheinen sie hier.")+'</p></div></section>');
 }
 
 /* ================= Kosten ================= */
@@ -4335,11 +4407,11 @@ function viewMehr(){
       }).join("")+'</div>'+
     '</section>'+
     '<div class="mgrp">'+t("Darstellung")+'</div>'+
-    '<section class="card">'+
-      '<div class="langrow">'+
-        '<button class="lb'+(!isDark()?" on":"")+'" data-a="theme-set" data-d="0">'+ic("sun")+' '+t("Hell")+'</button>'+
-        '<button class="lb'+(isDark()?" on":"")+'" data-a="theme-set" data-d="1">'+ic("moon")+' '+t("Dunkel")+'</button>'+
-      '</div>'+
+    '<section class="card optcard">'+[["auto","halb","Automatisch"],["light","sun","Hell"],["dark","moon","Dunkel"]].map(function(o){
+        var an=themeWahl()===o[0];
+        return '<button class="opt'+(an?" on":"")+'" data-a="theme-set" data-d="'+o[0]+'" aria-pressed="'+an+'">'+ic(o[1])+' '+t(o[2])+
+          (an?'<span class="ck">'+ic("check",18)+'</span>':"")+'</button>';
+      }).join("")+
     '</section>'+
     '<div class="mgrp">'+t("Konto")+'</div>'+
     '<section class="card">'+
@@ -4429,7 +4501,7 @@ function viewArt(k){
        '<h3>'+t("Noch nichts hinterlegt")+'</h3><p>'+t("Lade ein Dokument hoch oder trage den Vertrag von Hand ein.")+'</p></div></section>')+
     (function(){var n=vertraegeDerArt(a.key,true).filter(imArchiv).length;return n?'<a class="lnk" href="#/archiv?k='+a.key+'" style="display:inline-block;margin-top:12px">📦 '+tn(n,"{0} beendeter Vertrag im Archiv","{0} beendete Verträge im Archiv")+'</a>':"";})()+
     '<div class="factions" style="margin-top:18px">'+
-      '<a class="btn" href="#/neu?art='+a.key+'">'+ic("plus")+' '+t("Dokument hochladen")+'</a>'+
+      '<a class="btn" href="#/neu?art='+a.key+'">'+ic("plus")+' '+t("Hinzufügen")+'</a>'+
       '<button class="btn ghost" data-a="v-neu" data-k="'+a.key+'">'+ic("pencil")+' '+t("Von Hand eintragen")+'</button>'+
     '</div>';
 }
@@ -4488,7 +4560,7 @@ function abloeseKarte(c){
   return '<div class="sug warn" style="margin-bottom:12px"><span class="si">'+ic("alert")+'</span><div class="sb2">'+
     '<div class="st">'+tf("Nachfolger: {0} ab {1}",esc(n.anbieter||artInfo(n.art).label),fmtDate(n.vertragsstart))+'</div>'+
     '<div class="sx">'+t("Dieser Vertrag ist noch nicht gekündigt.")+'</div>'+
-    '<div class="sa"><button class="btn sm" data-a="v-abloesen" data-id="'+c.id+'" data-k="'+n.id+'">✂️ '+tf("Zum {0} als gekündigt markieren",fmtDate(zum))+'</button></div></div></div>';
+    '<div class="sa"><button class="btn sm" data-a="v-abloesen" data-id="'+c.id+'" data-k="'+n.id+'">'+ic("schere",16)+' '+tf("Zum {0} als gekündigt markieren",fmtDate(zum))+'</button></div></div></div>';
 }
 function vertragAbloesen(id,nid){
   var n=vertragById(nid);if(!n||!n.vertragsstart)return;
@@ -4536,6 +4608,7 @@ function viewVertrag(id){
       '<div style="display:flex;align-items:center;gap:10px"><span class="dot '+f.level+'"></span>'+
         '<b style="font-size:1.05rem">'+esc(f.label)+'</b></div>'+
       (f.sub?'<p class="hint" style="margin:6px 0 0">'+esc(f.sub)+'</p>':"")+
+      (f.kind==="unbekannt"?'<button class="btn sm" data-a="v-laufzeit" data-id="'+c.id+'" style="margin-top:12px">'+ic("pencil",16)+' '+t("Laufzeit ergänzen")+'</button>':"")+
       (neuesRecht&&f.kind!=="flex"?'<div class="sug info" style="margin-top:12px"><span class="si">'+ic("info")+'</span><div class="sb2">'+
         '<div class="st">'+t("Neues Recht")+'</div><div class="sx">'+t("Nach der Mindestlaufzeit jederzeit mit höchstens 1 Monat Frist kündbar – das ist hier schon eingerechnet.")+'</div>'+
       '</div></div>':"")+
@@ -4570,14 +4643,14 @@ function viewVertrag(id){
     '<div class="sect">'+t("Dokumente")+'</div>'+
     '<section class="card">'+dokListe(c)+
       '<div class="factions" style="margin-top:12px"><button class="btn" data-a="scan" data-vertrag="'+c.id+'">'+ic("camera")+' '+t("Scannen")+'</button>'+
-        '<a class="btn ghost" href="#/neu?vertrag='+c.id+'">'+ic("folder")+' '+t("Datei hochladen")+'</a></div>'+
+        '<button class="btn ghost" data-a="datei-waehlen" data-vertrag="'+c.id+'">'+ic("folder")+' '+t("Datei auswählen")+'</button></div>'+
     '</section>'+
     /* Aktionen */
     '<div class="factions" style="margin-top:20px">'+
       '<button class="btn" data-a="v-edit" data-id="'+c.id+'">'+ic("pencil")+' '+t("Bearbeiten")+'</button>'+
       (c.status==="aktiv"
-        ?'<button class="btn ghost" data-a="v-kuendigen" data-id="'+c.id+'">✂️ '+t("Als gekündigt markieren")+'</button>'
-        :'<button class="btn ghost" data-a="v-aktiv" data-id="'+c.id+'">↩️ '+t("Wieder als aktiv markieren")+'</button>')+
+        ?'<button class="btn ghost" data-a="v-kuendigen" data-id="'+c.id+'">'+ic("schere")+' '+t("Als gekündigt markieren")+'</button>'
+        :'<button class="btn ghost" data-a="v-aktiv" data-id="'+c.id+'">'+ic("rueck")+' '+t("Wieder als aktiv markieren")+'</button>')+
       (HOUSEHOLDS.length>1&&HH&&ichAdmin(HH.id)?'<button class="btn ghost" data-a="uz-vertrag" data-id="'+c.id+'">'+ic("house")+' '+t("In anderen Haushalt")+'</button>':"")+
       '<button class="btn ghost danger" data-a="v-del" data-id="'+c.id+'">'+ic("trash")+' '+t("Löschen")+'</button>'+
     '</div>';
@@ -4708,6 +4781,16 @@ function oeffneForm(art,id,prefill){
   FORM={art:art||"",id:id||null,prefill:prefill||null,entwurf:null};
   openModal(vertragFormular());
   setTimeout(formVorschau,0);
+}
+/* „Laufzeit ergänzen“ (1.24.0): das Formular gleich beim ersten leeren Fristfeld zeigen – Beginn, Mindestlaufzeit, Kündigungsfrist */
+function laufzeitZeigen(){
+  setTimeout(function(){
+    var felder=["f_start","f_ml","f_kf"].map(function(k){return document.getElementById(k);}).filter(Boolean);
+    var ziel=felder.filter(function(e){return !String(e.value||"").trim();})[0]||felder[0];
+    if(!ziel)return;
+    try{(ziel.closest(".fld")||ziel).scrollIntoView({block:"center"});}catch(e){}
+    try{ziel.focus({preventScroll:true});}catch(e){}
+  },0);
 }
 /* Live-Vorschau: rechnet Frist und Kosten schon beim Tippen */
 function formVorschau(){
@@ -4846,7 +4929,7 @@ function kuendigenBlatt(id){
   /* Vorgabe: das Laufzeitende – bei „jederzeit kündbar“ heute plus Kündigungsfrist statt heute */
   var vorgabe=(f&&f.end)||todayISO();
   if(f&&f.kind==="flex"){var kfv=numOrNull(c.kuendigungsfrist_monate);if(kfv==null)kfv=1;if(neuesRechtGilt(c))kfv=Math.min(kfv,1);if(kfv>=0&&kfv<=120)vorgabe=addMonthsISO(todayISO(),kfv);}
-  openModal('<h2 class="mhead">✂️ '+t("Als gekündigt markieren")+'</h2>'+
+  openModal('<h2 class="mhead">'+ic("schere")+' '+t("Als gekündigt markieren")+'</h2>'+
     '<p class="hint" style="margin:0 0 12px">'+esc(c.anbieter||artInfo(c.art).label)+'</p>'+
     fld(t("Gekündigt zum"),'<input class="inp" id="k_zum" type="date" value="'+esc(vorgabe)+'">')+
     '<div class="factions" style="margin-top:16px;flex-direction:column">'+
@@ -4969,12 +5052,10 @@ function dokListe(c){
   }).join("");
   /* Dokumenten-Lücken: welche Unterlage fehlt? */
   var vorhanden={};doks.forEach(function(d){vorhanden[d.doc_type]=1;});
-  var soll=(c.art==="fahrzeug")?{fahrzeugschein:"Fahrzeugschein"}:(hatFristen(c.art)?SOLL_DOKS:{});
+  var soll=sollDoks(c);
   var luecken=Object.keys(soll).filter(function(k){
     if(vorhanden[k])return false;
-    var vers=artInfo(c.art||"sonstiges").g==="vers";
-    if(k==="police")return vers;      /* Police nur bei Versicherungen … */
-    if(k==="vertrag")return !vers;    /* … und dort ersetzt sie den Vertrag */
+    if(k==="police"&&vorhanden.vertrag)return false;   /* Versicherung: ein Vertragsdokument genügt statt der Police */
     return true;
   }).map(function(k){
     return '<a class="drow3 fehlt" href="#/neu?vertrag='+c.id+'">'+
@@ -5012,11 +5093,11 @@ function viewNeu(){
       '<div class="tiles">'+
         '<button class="tile" data-a="scan" data-vertrag="'+esc(p.vertrag||"")+'" data-art="'+esc(p.art||"")+'"><span class="hd">'+ic("camera",22)+'<span class="nm">'+t("Scannen")+'</span></span>'+
           '<span class="mt" style="display:block;margin-top:6px">'+t("Mehrere Seiten · PDF oder JPG")+'</span></button>'+
-        '<button class="tile" data-a="pick-file"><span class="hd">'+ic("folder",22)+'<span class="nm">'+t("Dateien auswählen")+'</span></span>'+
+        '<button class="tile" data-a="pick-file"><span class="hd">'+ic("folder",22)+'<span class="nm">'+t("Datei auswählen")+'</span></span>'+
           '<span class="mt" style="display:block;margin-top:6px">'+t("PDF oder Fotos · mehrere möglich")+'</span></button>'+
       '</div>'+
       '<input type="file" id="fPick" accept="application/pdf,image/*" multiple hidden>'+
-      '<div id="aiWork" class="abrbusy" hidden><span class="spin"></span><span id="aiMsg"></span></div>'+
+      '<div id="aiWork" class="abrbusy"'+(IMPORT.laeuft&&ARBEIT_TXT?"":" hidden")+'><span class="spin"></span><span id="aiMsg">'+esc(IMPORT.laeuft?ARBEIT_TXT:"")+'</span></div>'+
       '<p class="hint" style="margin-top:14px">🔒 '+t("Verschlüsselt und privat – nur dein Haushalt sieht die Dokumente.")+'</p>'+
     '</section>'+
     '<div class="sect">'+t("Oder von Hand")+'</div>'+
@@ -5025,12 +5106,15 @@ function viewNeu(){
       '<button class="btn ghost full" data-a="v-neu" data-k="'+esc(p.art||"")+'">'+ic("pencil")+' '+t("Vertrag eintragen")+'</button>'+
     '</section>';
 }
+/* Der Text bleibt gemerkt: wer die Datei außerhalb der Neu-Seite wählt, sieht die Anzeige, sobald die Seite steht (1.24.0) */
+var ARBEIT_TXT="";
 function zeigeArbeit(txt){
+  ARBEIT_TXT=txt||"";
   var w=$("#aiWork"),m=$("#aiMsg");
   if(w)w.hidden=false;
   if(m)m.textContent=txt;
 }
-function versteckeArbeit(){var w=$("#aiWork");if(w)w.hidden=true;}
+function versteckeArbeit(){ARBEIT_TXT="";var w=$("#aiWork");if(w)w.hidden=true;}
 
 /* Bild verkleinern (1-GB-Grenze im Speicher) */
 function bildKlein(file){
@@ -5082,6 +5166,17 @@ async function hochladenMitWiederholung(pfad,bytes,mime){
   return {error:letzter};
 }
 
+/* „Datei auswählen“ außerhalb der Neu-Seite (1.24.0): die Auswahl öffnet sich gleich hier, gelesen wird auf der Neu-Seite */
+var DATEI_ZIEL=null;
+function dateiWaehlen(ziel){
+  var inp=document.getElementById("fWahl");
+  if(!inp){
+    inp=document.createElement("input");inp.type="file";inp.id="fWahl";inp.accept="application/pdf,image/*";inp.multiple=true;inp.hidden=true;
+    document.body.appendChild(inp);
+  }
+  DATEI_ZIEL=ziel||{};
+  inp.click();
+}
 async function dateienVerarbeiten(files,ziel){
   files=Array.prototype.slice.call(files||[]).filter(Boolean);
   if(!files.length)return;
@@ -5708,11 +5803,11 @@ async function dokumentOeffnen(id){
   openModal('<h2 class="mhead">'+ty.icon+' '+esc(docTitel(d))+'</h2>'+
     (kiFehlt(d)&&!d.ohne_ki?'<div class="sug bad"><span class="si">'+ic("alert")+'</span><div class="sb2">'+
       '<div class="st">'+t("Noch nicht ausgelesen")+'</div><div class="sx">'+t("Die KI war beim Hochladen nicht verfügbar.")+'</div>'+
-      '<div class="sa"><button class="btn" data-a="d-reanalyze" data-id="'+d.id+'">'+ic("sparkles")+' '+t("Jetzt auslesen")+'</button></div>'+
+      '<div class="sa"><button class="btn" data-a="d-reanalyze" data-id="'+d.id+'">'+ic("sparkles")+' '+t("Jetzt lesen")+'</button></div>'+
     '</div></div>':"")+
     (d.ohne_ki&&!d.ki_pending?'<div class="sug info"><span class="si">'+ic("info")+'</span><div class="sb2">'+
       '<div class="st">'+t("Ohne KI abgelegt")+'</div><div class="sx">'+t("Auslesen lässt sich jederzeit nachholen.")+'</div>'+
-      '<div class="sa"><button class="btn" data-a="d-reanalyze" data-id="'+d.id+'">'+ic("sparkles")+' '+t("Jetzt auslesen")+'</button></div>'+
+      '<div class="sa"><button class="btn" data-a="d-reanalyze" data-id="'+d.id+'">'+ic("sparkles")+' '+t("Jetzt lesen")+'</button></div>'+
     '</div></div>':"")+
     (aiVal(d,"zusammenfassung")?'<p>'+esc(aiVal(d,"zusammenfassung"))+'</p>':"")+
     (Array.isArray(wichtig)&&wichtig.length?'<ul class="hint" style="padding-left:20px">'+wichtig.map(function(w){return '<li>'+esc(w)+'</li>';}).join("")+'</ul>':"")+
@@ -5734,7 +5829,7 @@ async function dokumentOeffnen(id){
       (d.storage_path?'<button class="btn ghost" data-a="d-laden" data-id="'+d.id+'">'+ic("download")+' '+t("Herunterladen")+'</button>':"")+
       '<button class="btn ghost" data-a="d-seiten" data-id="'+d.id+'">'+ic("plus")+' '+t("Seiten hinzufügen")+'</button>'+
       (c?"":'<button class="btn ghost" data-a="d-link" data-id="'+d.id+'">'+ic("link")+' '+t("Zuordnen")+'</button>')+
-      (d.extracted&&!d.nk_id?'<button class="btn ghost" data-a="d-reanalyze" data-id="'+d.id+'">'+ic("sparkles")+' '+t("Neu auslesen")+'</button>':"")+
+      (d.extracted&&!d.nk_id?'<button class="btn ghost" data-a="d-reanalyze" data-id="'+d.id+'">'+ic("sparkles")+' '+t("Neu lesen")+'</button>':"")+
       '<button class="btn ghost danger" data-a="d-del" data-id="'+d.id+'">'+ic("trash")+' '+t("Löschen")+'</button>'+
       '<button class="btn ghost" data-a="modal-close">'+t("Schließen")+'</button>'+
     '</div>');
@@ -5856,7 +5951,7 @@ async function dokumentLoeschen(id){
   }catch(e){toast(t("Löschen fehlgeschlagen")+": "+errMsg(e),true);}
 }
 /* ---- Dokumente: alle an einem Ort, erreichbar über Mehr ----
-   Gesundheits-Dokumente bleiben in ihrem Bereich. Filter, Auswahl-Modus und
+   „Alle“ zeigt auch Arztdokumente, „Ohne Vertrag“ lässt sie aus. Filter, Auswahl-Modus und
    Herkunft stehen in der Adresse (#/dokumente?f=ohne&wahl=1&von=start). */
 /* Zugeordnet ist nur, was an einem Vertrag DIESES Hauses hängt – ein Verweis auf
    einen Vertrag, den es hier nicht gibt, ließe das Dokument sonst nirgends erscheinen. */
@@ -5865,9 +5960,10 @@ function hatVertrag(d){return !!(d.contract_id&&vertragById(d.contract_id));}
 function kiFehlt(d){return !!d&&(!!d.ki_pending||(!d.extracted&&!d.ohne_ki&&!d.nk_id&&d.bereich!=="medizin"));}
 function dokumenteOhneVertrag(){return DOCS.filter(function(d){return !istMed(d)&&!hatVertrag(d);});}
 function dokumenteOhneKi(){return DOCS.filter(function(d){return !istMed(d)&&kiFehlt(d);});}
+/* „Alle“ heißt alle – auch Arztdokumente (1.24.0), jedes nach seinem eigenen Datum */
+function dokSortDatum(d){return String((istMed(d)?medDatum(d):docDatum(d))||"");}
 function alleDokumente(){
-  return DOCS.filter(function(d){return !istMed(d);})
-    .sort(function(x,y){return String(docDatum(y)||"").localeCompare(String(docDatum(x)||""));});
+  return DOCS.slice().sort(function(x,y){return dokSortDatum(y).localeCompare(dokSortDatum(x));});
 }
 /* Gezielte Auswahl – nie „alle“ auf einen Schlag: In der Ablage liegen oft
    auch Dokumente, die bleiben sollen (Bescheide, Mitteilungen). */
@@ -5882,11 +5978,13 @@ function nachholKarte(){
   var n=dokumenteOhneKi().length;if(!n)return "";
   return '<div class="sug warn" style="margin-bottom:12px"><span class="si">'+ic("refresh")+'</span><div class="sb2">'+
     '<div class="st">'+tn(n,"{0} Dokument noch nicht ausgelesen","{0} Dokumente noch nicht ausgelesen")+'</div>'+
-    '<div class="sa"><button class="btn sm" data-a="d-alle-nachholen">'+ic("sparkles")+' '+t("Jetzt auslesen")+'</button></div></div></div>';
+    '<div class="sa"><button class="btn sm" data-a="d-alle-nachholen">'+ic("sparkles")+' '+t("Jetzt lesen")+'</button></div></div></div>';
 }
 function dokFilterAktiv(){var rt=route();return (rt.name==="ablage"||rt.params.f==="ohne")?"ohne":"alle";}
 function dokListeAktuell(){return dokFilterAktiv()==="ohne"?dokumenteOhneVertrag():alleDokumente();}
 function dokSuchtext(d){
+  if(istMed(d))return [docTitel(d),d.filename,d.arzt,medTypInfo(d.med_typ).label,t("Gesundheit"),personName(d.person_id),fmtDate(medDatum(d))]
+    .filter(Boolean).join(" ").toLowerCase();
   var c=hatVertrag(d)?vertragById(d.contract_id):null,ext=d.extracted||{};
   return [docTitel(d),d.filename,dtInfo(d.doc_type).label,fmtDate(docDatum(d)),
     c?c.anbieter:"",c?artInfo(c.art||"sonstiges").label:"",ext.anbieter].filter(Boolean).join(" ").toLowerCase();
@@ -5918,9 +6016,10 @@ async function volltextSuche(q){
 }
 function ablageAuswahl(){return dokListeAktuell().filter(function(d){return ABLAGE_WAHL[d.id];});}
 function dokZeile(d,wahl,mitVertrag){
-  var ty=dtInfo(d.doc_type),c=hatVertrag(d)?vertragById(d.contract_id):null,an=!!ABLAGE_WAHL[d.id];
+  var med=istMed(d),ty=med?medTypInfo(d.med_typ):dtInfo(d.doc_type),c=hatVertrag(d)?vertragById(d.contract_id):null,an=!!ABLAGE_WAHL[d.id];
   var such=' data-such="'+esc(dokSuchtext(d))+'"'+(dokPasst(d)?"":" hidden");
-  var meta='<span class="dm"><span>'+ty.label+'</span><span>'+fmtDate(docDatum(d))+'</span>'+
+  var meta=med?'<span class="dm"><span>'+esc(ty.label)+'</span><span>'+fmtDate(medDatum(d))+'</span><span>'+esc(personName(d.person_id)||t("Gesundheit"))+'</span></span>'
+    :'<span class="dm"><span>'+ty.label+'</span><span>'+fmtDate(docDatum(d))+'</span>'+
     (!mitVertrag?(kiFehlt(d)?'<span class="pill warnp">'+t("Noch nicht ausgelesen")+'</span>':""):c?'<span>'+esc(c.anbieter||artInfo(c.art||"sonstiges").label)+'</span>'
       :'<span class="pill'+(kiFehlt(d)?" warnp":"")+'">'+(kiFehlt(d)?t("Noch nicht ausgelesen"):t("nicht zugeordnet"))+'</span>')+'</span>';
   such+=' data-dok="'+d.id+'"';
@@ -5944,7 +6043,7 @@ function viewDokumente(){
   var kopf=(p.von==="start"?zurueck("#/start",t("Start")):zurueck("#/mehr",t("Mehr")))+seitenTitel(t("Dokumente"));
   if(!nAlle)return kopf+'<section class="card"><div class="empty"><div class="ei">'+ic("folder",28)+'</div>'+
     '<h3>'+t("Noch keine Dokumente")+'</h3></div>'+
-    '<div class="factions"><a class="btn" href="#/neu">'+ic("plus")+' '+t("Hochladen")+'</a></div></section>';
+    '<div class="factions"><a class="btn" href="#/neu">'+ic("plus")+' '+t("Hinzufügen")+'</a></div></section>';
   return kopf+
     '<div class="langrow dokf">'+
       '<a class="lb'+(f==="alle"?" on":"")+'" href="'+dokAdresse(p,{f:"",wahl:""})+'">'+t("Alle")+' <span class="pill">'+nAlle+'</span></a>'+
@@ -6087,7 +6186,7 @@ var NACHHOLEN=false;
 async function analyseNachholen(id){
   var d=DOCS.filter(function(x){return x.id===id;})[0];if(!d||NACHHOLEN)return;
   NACHHOLEN=true;
-  var knopf=document.querySelector('[data-a="d-reanalyze"]');if(knopf){knopf.disabled=true;knopf.textContent=t("All-Home liest …");}
+  var knopf=document.querySelector('[data-a="d-reanalyze"]'),knopfVorher=knopf?knopf.innerHTML:"";if(knopf){knopf.disabled=true;knopf.textContent=t("All-Home liest …");}
   try{
     var quelle=await dokQuelle(d);
     var erg=await kiAuslesen(d,quelle,istMed(d));
@@ -6100,7 +6199,7 @@ async function analyseNachholen(id){
     if(REVIEW)go("#/neu");else render();
     toast(ergaenztText(ergN,t("Analyse nachgeholt")));
   }catch(e){toast(t("Nachholen fehlgeschlagen")+": "+errMsg(e),true);}
-  finally{NACHHOLEN=false;if(knopf&&knopf.isConnected){knopf.disabled=false;knopf.textContent=t("Jetzt auslesen");}}
+  finally{NACHHOLEN=false;if(knopf&&knopf.isConnected){knopf.disabled=false;knopf.innerHTML=knopfVorher;}}
 }
 /* ---- Nachübersetzen beim Öffnen ---- */
 var transBusy={};
@@ -6354,7 +6453,7 @@ function viewGesundheit(){
       '<h3>'+t("Noch keine Arztdokumente")+'</h3>'+
       '<p>'+t("Lade eine Arztrechnung oder einen Befund hoch. All-Home erkennt Fachrichtung, Arzt und Betrag selbst – und erklärt dir auf Wunsch, was abgerechnet wurde.")+'</p>'+
       '<div class="factions" style="margin-top:12px"><button class="btn" data-a="scan" data-med="1">'+ic("camera")+' '+t("Arztdokument scannen")+'</button>'+
-      '<a class="btn ghost" href="#/neu">'+ic("folder")+' '+t("Datei hochladen")+'</a></div></div></section>';
+      '<button class="btn ghost" data-a="datei-waehlen">'+ic("folder")+' '+t("Datei auswählen")+'</button></div></div></section>';
   }
   medVolltextLaden();
   var jahr=todayISO().slice(0,4);
@@ -6381,7 +6480,7 @@ function viewGesundheit(){
     (offen.length?'<div class="sug info" style="margin-bottom:14px"><span class="si">'+ic("search")+'</span><div class="sb2">'+
       '<div class="st">'+tn(offen.length,"{0} Dokument noch nicht voll durchsuchbar","{0} Dokumente noch nicht voll durchsuchbar")+'</div>'+
       '<div class="sx">'+t("Diagnosen, Ereignisse und Volltext nachholen (KI).")+'</div>'+
-      '<div class="sa"><button class="btn sm" data-a="med-nachholen">'+t("Nachholen")+'</button></div></div></div>':"")+
+      '<div class="sa"><button class="btn sm" data-a="med-nachholen">'+t("Jetzt lesen")+'</button></div></div></div>':"")+
     '<div class="filt dsrow"><input class="inp" id="msuche" type="search" value="'+esc(medFilter.q)+'" placeholder="'+esc(t("Arzt, Diagnose, Medikament, Leistung …"))+'" aria-label="'+esc(t("Gesundheit durchsuchen"))+'" autocomplete="off">'+
       '<button class="btn ghost medfk'+(medFilter.offen||nFilt?" on":"")+'" data-a="med-filter" aria-expanded="'+(!!medFilter.offen)+'" aria-label="'+esc(t("Filter"))+'">'+ic("trichter")+(nFilt?'<span class="medfz">'+nFilt+'</span>':"")+'</button></div>'+
     '<div class="langrow dokf medtabs">'+ansichten.map(function(a){
@@ -6408,7 +6507,7 @@ function viewGesundheit(){
     '<div id="medInhalt">'+medInhalt()+'</div>'+
     '<div class="factions" style="margin-top:18px">'+
       '<button class="btn" data-a="scan" data-med="1" data-person="'+esc(medFilter.person||"")+'">'+ic("camera")+' '+t("Arztdokument scannen")+'</button>'+
-      '<a class="btn ghost" href="#/neu">'+ic("folder")+' '+t("Datei hochladen")+'</a>'+
+      '<button class="btn ghost" data-a="datei-waehlen">'+ic("folder")+' '+t("Datei auswählen")+'</button>'+
       (kostenGes>0?'<button class="btn ghost" data-a="med-csv">'+ic("doc")+' '+t("Steuerübersicht (CSV)")+'</button>':"")+
       '<button class="btn ghost" data-a="pers-verw">'+ic("user")+' '+t("Personen verwalten")+'</button>'+
     '</div>';
@@ -6430,7 +6529,7 @@ function medStrukturKarte(d){
   var mi=medInfo(d);
   if(!mi.da)return '<div class="sug info" style="margin-top:14px"><span class="si">'+ic("search")+'</span><div class="sb2">'+
     '<div class="st">'+t("Diagnosen und Ereignisse noch nicht ausgelesen")+'</div>'+
-    '<div class="sa"><button class="btn sm" data-a="med-nachholen" data-id="'+d.id+'">'+t("Nachholen")+'</button></div></div></div>';
+    '<div class="sa"><button class="btn sm" data-a="med-nachholen" data-id="'+d.id+'">'+t("Jetzt lesen")+'</button></div></div></div>';
   var teile=[];
   if(mi.diagnosen.length)teile.push('<div class="mgrp">📋 '+t("Diagnosen")+'</div>'+mi.diagnosen.map(function(x){
     return '<div class="cause"><b>'+esc(x.text)+'</b>'+(x.icd?' <span class="pill">'+esc(x.icd)+'</span>':"")+'</div>';}).join(""));
@@ -6636,7 +6735,7 @@ function medFormular(id){
     fld(t("Behandlung / Anlass"),'<textarea class="inp" id="m_beh" rows="2">'+esc((d.extracted&&d.extracted.behandlung)||"")+'</textarea>')+
     '<div class="factions">'+
       '<button class="btn lg" type="submit">'+ic("check")+' '+t("Speichern")+'</button>'+
-      '<button class="btn ghost" type="button" data-a="med-tovertrag" data-id="'+id+'">↩️ '+t("Kein Arztdokument")+'</button>'+
+      '<button class="btn ghost" type="button" data-a="med-tovertrag" data-id="'+id+'">'+ic("rueck")+' '+t("Kein Arztdokument")+'</button>'+
       '<button class="btn ghost" type="button" data-a="modal-close">'+t("Abbrechen")+'</button>'+
     '</div></form>');
 }
@@ -7047,7 +7146,7 @@ function vorschlaege(){
       v.push({key:"frist:"+c.id+":"+f.lastDay,art:f.days<=14?"bad":"warn",icon:"clock",
         titel:tn(f.days,"{0} ist nur noch {1} Tag kündbar","{0} ist nur noch {1} Tage kündbar",c.anbieter||a.label,f.days),
         text:tf("Letzter Kündigungstag: {0}",fmtDate(f.lastDay)),
-        knopf:t("Ansehen"),href:"#/vertrag?id="+c.id});
+        knopf:t("Öffnen"),href:"#/vertrag?id="+c.id});
     });
     /* Neuer Vertrag steht fest, der alte läuft ungekündigt weiter */
     CONTRACTS.forEach(function(c){
@@ -7057,7 +7156,7 @@ function vorschlaege(){
       v.push({key:"abloesen:"+c.id+":"+n.id,art:"warn",icon:"alert",
         titel:tf("{0} läuft noch",c.anbieter||a.label),
         text:tf("{0} beginnt am {1} – alten Vertrag kündigen?",n.anbieter||a.label,fmtDate(n.vertragsstart)),
-        knopf:t("Ansehen"),href:"#/vertrag?id="+c.id});
+        knopf:t("Öffnen"),href:"#/vertrag?id="+c.id});
     });
     /* Fristdaten fehlen → kann nicht überwacht werden */
     CONTRACTS.forEach(function(c){
@@ -7069,7 +7168,7 @@ function vorschlaege(){
         /* genau sagen, was fehlt */
         text:(!c.vertragsstart&&numOrNull(c.mindestlaufzeit_monate)==null)?t("Vertragsbeginn und Mindestlaufzeit fehlen – ohne sie kann All-Home nicht warnen."):
              (!c.vertragsstart?t("Der Vertragsbeginn fehlt – ohne ihn kann All-Home nicht warnen."):t("Die Mindestlaufzeit fehlt (0 = jederzeit kündbar) – ohne sie kann All-Home nicht warnen.")),
-        knopf:t("Ergänzen"),aktion:"v-edit",id:c.id});
+        knopf:t("Laufzeit ergänzen"),aktion:"v-laufzeit",id:c.id});
     });
   }
 
@@ -7106,7 +7205,7 @@ function vorschlaege(){
         titel:t("Preiserhöhung erkannt"),
         text:(c?(c.anbieter||"")+" · ":"")+(preisAb(d)?tf("Schreiben vom {0}, neuer Preis ab {1}. Sonderkündigung meist nur bis dahin.",fmtDate(dt),fmtDate(preisAb(d)))
           :tf("Schreiben vom {0}. Bei einer Erhöhung hast du meist ein Sonderkündigungsrecht – oft nur bis zum Wirksamwerden.",fmtDate(dt))),
-        knopf:c?t("Zum Vertrag"):t("Dokument"),
+        knopf:c?t("Zum Vertrag"):t("Öffnen"),
         href:c?("#/vertrag?id="+c.id):null,aktion:c?null:"d-open",id:c?null:d.id});
     });
   }
@@ -7121,7 +7220,7 @@ function vorschlaege(){
       v.push({key:"termin:"+c.id+":"+c.details[a.termin.k],art:d<=14?"bad":"warn",icon:"calendar",
         titel:a.icon+" "+t(a.termin.l)+": "+tageTxt(d),
         text:(c.anbieter||a.label)+" · "+fmtDate(c.details[a.termin.k]),
-        knopf:t("Ansehen"),href:"#/vertrag?id="+c.id});
+        knopf:t("Öffnen"),href:"#/vertrag?id="+c.id});
     });
   }
 
@@ -7158,14 +7257,14 @@ function vorschlaege(){
       v.push({key:"doppelt:"+k+":"+aktiv.length,art:"bad",icon:"alert",
         titel:tf("Zwei Verträge für {0}",a.label),
         text:aktiv.map(function(c){return c.anbieter||"?";}).join(" · ")+" – "+t("meist zahlt man einen davon umsonst."),
-        knopf:t("Ansehen"),href:"#/art?k="+k});
+        knopf:t("Öffnen"),href:"#/art?k="+k});
     });
   }
 
   /* 7 – Dokumenten-Lücken */
   if(smartAn("dokumente")){
     var ohne=CONTRACTS.filter(function(c){
-      if(c.status!=="aktiv"||!hatFristen(c.art))return false;
+      if(c.status!=="aktiv"||!Object.keys(sollDoks(c)).length)return false;
       return !DOCS.some(function(d){return d.contract_id===c.id;});
     });
     if(ohne.length){
@@ -7181,7 +7280,7 @@ function vorschlaege(){
         titel:tn(frei.length,"{0} Dokument ohne Vertrag","{0} Dokumente ohne Vertrag"),
         text:(function(){var zv=zuordnungsVorschlaege(frei).length;
           return zv?tn(zv,"Ein Vorschlag zum Zuordnen liegt bereit.","{0} Vorschläge zum Zuordnen liegen bereit."):t("Zuordnen hilft dem Archiv und den Fristen.");})(),
-        knopf:t("Ansehen"),href:"#/dokumente?f=ohne&von=start"});
+        knopf:t("Öffnen"),href:"#/dokumente?f=ohne&von=start"});
     }
     /* Noch nicht ausgelesen (Guthaben/Budget war weg, Netzfehler) */
     var offen=dokumenteOhneKi();
@@ -7189,7 +7288,7 @@ function vorschlaege(){
       v.push({key:"kipend:"+offen.length,art:"warn",icon:"refresh",
         titel:tn(offen.length,"{0} Dokument wartet auf die KI","{0} Dokumente warten auf die KI"),
         text:t("Jetzt auslesen und dem passenden Vertrag zuordnen?"),
-        knopf:t("Jetzt auslesen"),aktion:"d-alle-nachholen"});
+        knopf:t("Jetzt lesen"),aktion:"d-alle-nachholen"});
     }
   }
 
@@ -10345,7 +10444,7 @@ function nkHinzuKnoepfe(nkId){
   var c=nkMieteVertrag(null);
   return '<div class="factions" style="margin-top:14px">'+
     '<button class="btn" data-a="scan" data-nk="'+(nkId||"neu")+'"'+(c?' data-vertrag="'+c.id+'"':"")+'>'+ic("camera")+' '+(nkId?t("Seite scannen"):t("Abrechnung scannen"))+'</button>'+
-    '<button class="btn ghost" data-a="nk-datei"'+(nkId?' data-id="'+nkId+'"':"")+'>'+ic("folder")+' '+t("Datei hochladen")+'</button>'+
+    '<button class="btn ghost" data-a="nk-datei"'+(nkId?' data-id="'+nkId+'"':"")+'>'+ic("folder")+' '+t("Datei auswählen")+'</button>'+
     (nkId?"":'<button class="btn ghost" data-a="nk-neu">'+ic("pencil")+' '+t("Von Hand eintragen")+'</button>')+
   '</div>';
 }
@@ -10485,7 +10584,7 @@ function nkDetail(n){
             (gruppen[k].length>1?'<span class="nkpw">'+eur(nkBetrag(p))+'</span>':"")+'</div>';
         }).join("")+'</div>';
     }).join("")+'<div class="nkgk nkges"><span>'+t("Gesamt")+'</span><b>'+eur(summe)+'</b></div>'
-      :(doks.length?'<div class="factions" style="margin:0"><button class="btn" data-a="nk-lesen" data-id="'+n.id+'">'+ic("sparkles")+' '+t("Jetzt auslesen")+'</button></div>'
+      :(doks.length?'<div class="factions" style="margin:0"><button class="btn" data-a="nk-lesen" data-id="'+n.id+'">'+ic("sparkles")+' '+t("Jetzt lesen")+'</button></div>'
         :'<p class="hint">'+t("Noch keine Positionen – über „Bearbeiten“ eintragen oder die Abrechnung auslesen lassen.")+'</p>'))+
     '</section>'+
     /* Heizung */
@@ -11126,17 +11225,17 @@ function nkVorschlaege(){
     var sum=bad.reduce(function(s,x){return s+(x.betrag||0);},0);
     var badIds=bad.map(function(x){return String(x.id).split(":").slice(1).join(":");}).sort();
     v.push({key:"nk:"+neu.id+":"+badIds.join("+"),weg:nkVorschlagWeg(neu.id,badIds),art:"bad",icon:"alert",titel:tf("Nebenkosten {0}: {1}",nkLabel(neu),tn(bad.length,"{0} Auffälligkeit","{0} Auffälligkeiten")),
-      text:bad.map(function(x){return x.titel;}).join(" · ")+(sum>0?" · "+tf("bis zu {0}",eur(sum)):""),knopf:t("Ansehen"),href:"#/nebenkosten?id="+neu.id});
+      text:bad.map(function(x){return x.titel;}).join(" · ")+(sum>0?" · "+tf("bis zu {0}",eur(sum)):""),knopf:t("Öffnen"),href:"#/nebenkosten?id="+neu.id});
   }
   if(erg!=null&&erg>0&&!neu.erledigt)v.push({key:"nkzahl:"+neu.id,art:"warn",icon:"euro",titel:tf("Nachzahlung {0} offen",eur(erg)),
-    text:tf("Nebenkosten {0}",nkLabel(neu))+(bad.length?" · "+t("vorher die Auffälligkeiten klären"):""),knopf:t("Ansehen"),href:"#/nebenkosten?id="+neu.id});
+    text:tf("Nebenkosten {0}",nkLabel(neu))+(bad.length?" · "+t("vorher die Auffälligkeiten klären"):""),knopf:t("Öffnen"),href:"#/nebenkosten?id="+neu.id});
   var e=nkFristEinwand(neu);
   if(e&&e>=heute&&daysUntil(e)<=30&&bad.length)v.push({key:"nkeinwand:"+neu.id,art:"warn",icon:"clock",titel:tf("Einwände nur noch bis {0}",fmtDate(e)),
-    text:t("Danach gilt die Abrechnung als anerkannt."),knopf:t("Ansehen"),href:"#/nebenkosten?id="+neu.id});
+    text:t("Danach gilt die Abrechnung als anerkannt."),knopf:t("Öffnen"),href:"#/nebenkosten?id="+neu.id});
   var spaet=addMonthsISO(addMonthsISO(neu.bis,12),12);
   if(spaet<heute&&!NK.some(function(n){return n.von>neu.bis;}))v.push({key:"nkfehlt:"+neu.bis,art:"info",icon:"clock",
     titel:t("Nebenkostenabrechnung überfällig"),text:tf("Für den Zeitraum nach {0} hätte der Vermieter bis {1} abrechnen müssen. Eine Nachzahlung kann er dann meist nicht mehr verlangen.",fmtDate(neu.bis),fmtDate(spaet)),
-    knopf:t("Ansehen"),href:"#/nebenkosten"});
+    knopf:t("Öffnen"),href:"#/nebenkosten"});
   var c=nkMieteVertrag(neu),vz=numOrNull(neu.vorauszahlung_neu);
   if(c&&vz!=null&&numOrNull((c.details||{}).nebenkosten)!==vz)v.push({key:"nkvz:"+neu.id+":"+vz,art:"info",icon:"link",
     titel:tf("Neue Vorauszahlung {0}",eur(vz)),text:t("In den Mietvertrag übernehmen, damit die Haushaltskosten stimmen."),knopf:t("Übernehmen"),aktion:"nk-vz",id:neu.id});
@@ -11592,7 +11691,7 @@ function regVorschlaege(){
   var offen=regOffen().filter(function(z){return z.email_bestaetigt;});if(!offen.length)return [];
   return [{key:"reg:"+offen.map(function(z){return z.user_id;}).join(","),art:"warn",icon:"user",
     titel:tn(offen.length,"{0} Registrierung wartet auf Freigabe","{0} Registrierungen warten auf Freigabe"),
-    text:offen.map(function(z){return regName(z)||z.email;}).join(" · "),knopf:t("Ansehen"),href:"#/zentrale?tab=konten"}];
+    text:offen.map(function(z){return regName(z)||z.email;}).join(" · "),knopf:t("Öffnen"),href:"#/zentrale?tab=konten"}];
 }
 
 /* ================= Umzug: Verträge, Dokumente, Arztdokumente, Nebenkosten in einen anderen Haushalt =================
@@ -13158,8 +13257,8 @@ async function geteiltAbholen(){
       '<div class="card" style="margin:0 0 14px">'+liste.map(function(x){
         return '<div class="kvr"><span class="kk">'+esc(x.name||t("Datei"))+'</span><span class="kw">'+esc(groesseTxt(x.groesse))+'</span></div>';
       }).join("")+'</div>'+
-      '<p class="mut" style="margin:0 0 14px">'+esc(tf("Hochladen nach „{0}“",HH.name||t("Haushalt")))+'</p>'+
-      '<div class="factions"><button class="btn lg full" data-a="geteilt-ja">'+t("Hochladen")+'</button>'+
+      '<p class="mut" style="margin:0 0 14px">'+esc(tf("Hinzufügen zu „{0}“",HH.name||t("Haushalt")))+'</p>'+
+      '<div class="factions"><button class="btn lg full" data-a="geteilt-ja">'+t("Hinzufügen")+'</button>'+
       '<button class="btn ghost full" data-a="geteilt-nein">'+t("Verwerfen")+'</button></div>');
   }catch(e){toast(appFehler(e),true);}
 }
@@ -13516,7 +13615,7 @@ document.addEventListener("click",function(ev){
 
   /* --- Rahmen --- */
   if(a==="theme"){applyTheme(!isDark());render();return;}
-  if(a==="theme-set"){applyTheme(b.dataset.d==="1");render();return;}
+  if(a==="theme-set"){themeSetzen(b.dataset.d);render();return;}
   if(a==="lang"){laeuft(b,setzeSprache(b.dataset.l));return;}
   if(a==="modal-close"){closeModal();return;}
   if(a==="logout"){laeuft(b,doLogout());return;}
@@ -13606,6 +13705,7 @@ document.addEventListener("click",function(ev){
   /* --- Verträge --- */
   if(a==="v-neu"){laeuft(b,oeffneForm(b.dataset.k,null,null));return;}
   if(a==="v-edit"){var c=vertragById(id);if(c)oeffneForm(c.art||"sonstiges",id,null);return;}
+  if(a==="v-laufzeit"){var cl=vertragById(id);if(cl){oeffneForm(cl.art||"sonstiges",id,null);laufzeitZeigen();}return;}
   if(a==="v-del"){laeuft(b,loescheVertrag(id));return;}
   if(a==="v-kuendigen"){laeuft(b,kuendigenBlatt(id));return;}
   if(a==="v-abloesen"){laeuft(b,vertragAbloesen(id,b.dataset.k));return;}
@@ -13616,6 +13716,8 @@ document.addEventListener("click",function(ev){
   /* --- Scannen und Hochladen --- */
   if(a==="scan"){closeModal(true);scanStart({vertrag:b.dataset.vertrag||null,art:b.dataset.art||null,med:b.dataset.med||null,person:b.dataset.person||null,doc:b.dataset.doc||null,nk:b.dataset.nk||null});return;}
   if(a==="pick-file"){var fp=$("#fPick");if(fp)fp.click();return;}
+  if(a==="datei-waehlen"){dateiWaehlen({vertrag:b.dataset.vertrag||null,art:null});return;}
+  if(a==="leer-auf"){var lk=b.dataset.k;LEER_AUF[lk]=!LEER_AUF[lk];render();var lb=document.querySelector('[data-a="leer-auf"][data-k="'+lk+'"]');if(lb)lb.focus({preventScroll:true});return;}
   if(a==="imp-mehr"){IMPORT.ergebnisse=[];REVIEW=null;render();return;}
   if(a==="imp-fertig"){IMPORT.ergebnisse=[];REVIEW=null;go("#/vertraege");return;}
   if(a==="zv-link"){laeuft(b,vorschlagZuordnen(id,b.dataset.cid));return;}
@@ -13767,6 +13869,11 @@ document.addEventListener("change",function(ev){
   if(ev.target&&ev.target.id==="nka_recherche"&&NKA){NKA.recherche=ev.target.checked;var nkaB=NKA.berichte&&(NKA.berichte.filter(function(x){return x.id===route().params.id;})[0]||NKA.berichte[0]);var nkaP=document.querySelector(".nkapreis");if(nkaP&&nkaB){var nkaL=NKA.fragen.filter(function(f){return f.bericht_id===nkaB.id;}).pop();nkaP.textContent=nkaSpanne(nkaFrageSchaetzung(nkaB.qualitaet==="schnell"?"schnell":"gruendlich",nkaZeichen(),nkaL&&Date.now()-Date.parse(nkaL.created_at)<4.5*60000,NKA.recherche));}return;}
   if(el.id==="nkDatei"){var nkFs=Array.prototype.slice.call(el.files||[]),nkZ=NK_DATEI_ZIEL;NK_DATEI_ZIEL=null;el.value="";if(nkFs.length)nkDateienHochladen(nkFs,nkZ);return;}
   if(el.id==="pdfAn"){var pf=el.files&&el.files[0];el.value="";if(pf)pdfAnhaengen(el.dataset.id,pf);return;}
+  if(el.id==="fWahl"){
+    var fw=Array.prototype.slice.call(el.files||[]),zw=DATEI_ZIEL||{};DATEI_ZIEL=null;el.value="";
+    if(fw.length){go("#/neu"+(zw.vertrag?"?vertrag="+encodeURIComponent(zw.vertrag):""));dateienVerarbeiten(fw,zw);}
+    return;
+  }
   if(el.id==="fPick"){
     var p=route().params;
     dateienVerarbeiten(el.files,{vertrag:p.vertrag||null,art:p.art||null});
