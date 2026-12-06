@@ -32,16 +32,24 @@ Laufzeit, Kündigungsfrist, Kosten und Nummern aus und schlägt die Zuordnung vo
 Gespeichert wird erst, wenn du bestätigst. Alle Dokumente zusammen, auch die aus Gesundheit, findest du unter
 **Mehr › Dokumente**: neueste zuerst, mit Suche, dem Filter „Ohne Vertrag“ und einer Auswahl zum gezielten Löschen.
 
-**Sieben Helfer, die mitdenken**
+**Start: Zu erledigen.** Oben stehen die Kosten pro Monat (mit dem Jahr) und die Fristen der nächsten 60 Tage.
+Darunter höchstens fünf Einträge, das Dringendste zuerst, jedes Ereignis nur einmal:
 - Kündigungsfristen mit Ampel, Warnung und Kalender-Export
-- Vollständigkeits-Check: welche Verträge fehlen dem Haushalt noch
-- Preiserhöhung erkannt → Uhr fürs Sonderkündigungsrecht läuft
+- Preiserhöhung erkannt (auch aus AllTrack) → Frist fürs Sonderkündigungsrecht
+- Kündigung ohne Bestätigung: 14 Tage nach „Als gekündigt markieren“ fehlt noch die Kündigungsbestätigung
 - Wiederkehrende Pflichttermine: HU/TÜV, Ausweis, Pass, Führerschein, Wartung
-- Haushaltskosten je Art plus Markt-Recherche beim größten Posten
 - Doppelt-versichert-Warnung
-- Dokumenten-Lücken je Vertragsart: Police und Beitragsrechnung, Mietvertrag, Jahresabrechnung, letzte Rechnung
+- Offene Dokumente (ohne Vertrag oder noch nicht ausgelesen) und Nebenkosten
 
-Jeder Helfer ist einzeln abschaltbar.
+Der Kreis vor einem Eintrag bietet „Erledigt“ (gilt für den ganzen Haushalt, der Verlauf zeigt, wer es war) und
+„Später“ (nur für dich: morgen oder in einer Woche; Fristen kommen spätestens 7 Tage vorher zurück). Die Seite
+„Zu erledigen“ zeigt alle Einträge, das Verschobene und das Erledigte der letzten 30 Tage.
+
+**Haushalt vervollständigen** sammelt in einer Karte mit Fortschritt, was noch fehlt: leere Arten, fehlende
+Unterlagen je Vertragsart (Police und Beitragsrechnung, Mietvertrag, Jahresabrechnung, letzte Rechnung) und
+fehlende Laufzeiten. „Brauche ich nicht“ gilt für den ganzen Haushalt, bei 100 % verschwindet die Karte.
+Unter Haushaltskosten steht ein Spar-Tipp zum größten Posten mit Markt-Recherche. Jede Hinweis-Art ist einzeln
+abschaltbar.
 
 **Gesundheit** als eigener Bereich: Arztrechnungen und Befunde, Erklärung der
 Abrechnungsziffern (GOÄ/GOZ) in Alltagssprache samt verwendeter Materialien, und eine
@@ -63,7 +71,8 @@ des Mieterbunds, eine Tabelle Kategorie × Jahr und die Kostentreiber. Geprüft 
 - **Steuer:** § 35a EStG mit CSV-Ausgabe
 
 Eine KI-Einschätzung über alle Jahre gibt es auf Knopfdruck.
-Die Vorauszahlung zählt zu den Haushaltskosten. Fristen und offene Nachzahlungen erscheinen auf der Startseite.
+Die Vorauszahlung zählt zu den Haushaltskosten. Offene Nachzahlung, Auffälligkeiten und die Frist für Einwände
+stehen als ein Eintrag unter „Zu erledigen“.
 
 **Mehrere Häuser, mehrere Menschen.** Ein Konto kann mehrere Häuser mit Adresse führen
 (Wohnung, Ferienhaus, Elternhaus) und oben per Tipp auf den Namen wechseln. Mitglieder

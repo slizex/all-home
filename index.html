@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-BHDCkzD6h7mvgRSf8GLcUDIlrJECPAgCvMT/yqH2w8c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-VXHFE41V++3LTtZUWbN3mJti5LrCeuSiYSpAIgbSXwM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -1019,6 +1019,46 @@ textarea#nka_frage{width:100%;resize:vertical}
 .nkhmehr .ico{transition:transform .2s}
 .nkhmehr.auf .ico{transform:rotate(180deg)}
 .nkhein{font-weight:var(--fw-text);font-size:var(--fs2)}
+/* ================= All-Home 1.26.0: Zu erledigen ================= */
+.aufliste{padding:4px 14px 4px}
+.aufg{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line);min-height:56px}
+.aufliste>.aufg:last-child{border-bottom:none}
+.aufk{flex:none;width:44px;height:44px;margin-left:-10px;display:grid;place-items:center;border-radius:50%;color:var(--muted-2)}
+.aufk .aufkr{display:block;width:22px;height:22px;border-radius:50%;border:2px solid currentColor;transition:background .15s}
+.aufk.red{color:var(--neg)}.aufk.amber{color:var(--warn)}
+.aufk:hover .aufkr,.aufk:focus-visible .aufkr{background:color-mix(in srgb,currentColor 16%,transparent)}
+.aufb{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:11px 2px;text-align:left;color:inherit;text-decoration:none}
+.aufx{flex:1;min-width:0;display:grid;gap:1px}
+.auft{font-weight:var(--fw-label);font-size:var(--fs3);overflow-wrap:anywhere}
+.aufs{color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-meta);overflow-wrap:anywhere}
+.aufw{flex:none;font-weight:var(--fw-title);font-size:var(--fs2);white-space:nowrap;color:var(--muted)}
+.aufw.red{color:var(--neg)}.aufw.amber{color:var(--warn)}
+.aufi{flex:none;width:34px;display:grid;place-items:center;color:var(--muted-2)}
+.aufi.ok{color:var(--pos)}
+.aufg>.btn.sm{flex:none;margin-left:6px}
+.aufleer{display:flex;align-items:center;gap:10px;padding:14px 2px;color:var(--muted);font-weight:var(--fw-label);font-size:var(--fs3)}
+.aufleer .ico{color:var(--pos)}
+.auflnk{display:inline-block;margin:8px 2px 10px}
+.aufmh{font-size:var(--fs5);font-weight:var(--fw-title);line-height:1.3;overflow-wrap:anywhere}
+.aufmt{margin:6px 0 0}
+.auflbl{margin:18px 2px 8px;color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-label)}
+.aufsp{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
+.adminz{display:flex;align-items:center;gap:10px;margin:12px 0 0;min-height:44px;padding:0 12px;border-radius:14px;background:var(--surface-2);color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-label)}
+.adminz>span{flex:1;min-width:0}
+.adminz:hover{color:var(--text)}
+.vcard{padding:14px 14px 6px}
+.vbar{height:6px;border-radius:9px;background:var(--surface-3);overflow:hidden;margin:2px 0 4px}
+.vbar i{display:block;height:100%;background:var(--pos);border-radius:inherit}
+.vrow{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line)}
+.vbar+.vrow{border-top:none}
+.vbody{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:10px 0;text-align:left;color:inherit;text-decoration:none}
+.vi{flex:none;width:34px;height:34px;border-radius:10px;background:var(--surface-2);display:grid;place-items:center;font-size:var(--fs4)}
+.vno{flex:none;max-width:42%;min-height:44px;padding:0 6px;border-radius:10px;color:var(--muted);font-size:var(--fs1);font-weight:var(--fw-label);text-align:right}
+.vno:hover{color:var(--text);background:var(--surface-2)}
+.vmehr{display:inline-block;margin:6px 0 10px}
+.auft,.aufs,.aufmh{-webkit-hyphens:auto;hyphens:auto}
+@media (max-width:359px){.vno{max-width:30%}.vbody .vi{display:none}}
+.spartipp{margin-top:16px}
 </style>
 </head>
 <body>
@@ -1037,7 +1077,7 @@ textarea#nka_frage{width:100%;resize:vertical}
    Backend: Supabase-Schema "butler" (Haushalte aus public wiederverwendet).
    ====================================================================== */
 
-var APP_VERSION="1.25.0";
+var APP_VERSION="1.26.0";
 
 /* ---------- Anbindung ---------- */
 var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
@@ -1122,7 +1162,6 @@ var T={ru:{
   "Zuletzt abgelegt":"Недавно добавленные",
   "Alle Dokumente":"Все документы",
 /* ---- 1.15.0 KI ---- */
-  "Schreiben vom {0}, neuer Preis ab {1}. Sonderkündigung meist nur bis dahin.":"Письмо от {0}, новая цена с {1}. Досрочно расторгнуть обычно можно только до этой даты.",
   "Neuer Preis ab {0} – kündigen meist nur bis dahin.":"Новая цена с {0} — расторгнуть обычно можно только до этой даты.",
 /* ---- 1.13.0 Android-App ---- */
   "Android-App":"Приложение для Android",
@@ -1306,11 +1345,8 @@ var T={ru:{
 /* ---- 1.10.0 Zentrale ---- */
   "KI-Monatsbudget ausgeschöpft":"Месячный бюджет ИИ исчерпан",
   "KI-Monatsbudget zu {0} % verbraucht":"Месячный бюджет ИИ израсходован на {0} %",
-  "{0} von {1} in diesem Monat":"{0} из {1} в этом месяце",
-  "Ändern":"Изменить",
   "KI-Tagesbudget ausgeschöpft":"Дневной бюджет ИИ исчерпан",
   "KI-Tagesbudget zu {0} % verbraucht":"Дневной бюджет ИИ израсходован на {0} %",
-  "{0} von {1} heute · neuer Tag ab {2} Uhr":"{0} из {1} сегодня · новый день с {2}",
   "Nur heute +{0} $":"Только сегодня +{0} $",
   "KI-Budget nur für heute um {0} $ erhöhen?":"Увеличить бюджет ИИ только на сегодня на {0} $?",
   "Heute jetzt {0}":"Сегодня теперь {0}",
@@ -1497,8 +1533,6 @@ var T={ru:{
   "Alle {0} automatisch erfassen":"Внести все ({0}) автоматически",
   "{0} Nebenkostenabrechnung noch nicht erfasst":"{0} расчёт коммунальных платежей ещё не внесён",
   "{0} Nebenkostenabrechnungen noch nicht erfasst":"Расчётов коммунальных платежей ещё не внесено: {0}",
-  "All-Home liest sie aus und ordnet sie dem Zeitraum zu.":"All-Home считает их и отнесёт к нужному периоду.",
-  "Erfassen":"Внести",
 
 
 /* ---- 1.9.4 Nebenkosten-Upload ---- */
@@ -1623,8 +1657,6 @@ var T={ru:{
 
 
 /* ---- Gesamtprüfung (1.8.2) c ---- */
-  "Der Vertragsbeginn fehlt – ohne ihn kann All-Home nicht warnen.":"Не указано начало договора – без него All-Home не сможет предупредить.",
-  "Die Mindestlaufzeit fehlt (0 = jederzeit kündbar) – ohne sie kann All-Home nicht warnen.":"Не указан минимальный срок (0 = можно расторгнуть в любое время) – без него All-Home не сможет предупредить.",
 
 
 /* ---- Gesamtprüfung (1.8.2) b ---- */
@@ -1660,19 +1692,11 @@ var T={ru:{
   "Röntgen / Bild":"Рентген / снимок",
   "Arztbrief":"Выписка врача (Arztbrief)",
   "Kündigungsfristen":"Сроки расторжения",
-  "Warnt, bevor eine Frist abläuft.":"Предупреждает до истечения срока.",
-  "Vollständigkeits-Check":"Проверка полноты",
-  "Zeigt, welche Verträge dem Haushalt noch fehlen.":"Показывает, каких договоров ещё не хватает.",
   "Preiserhöhungen":"Повышения цен",
-  "Startet die Uhr für das Sonderkündigungsrecht.":"Запускает отсчёт для права досрочного расторжения (Sonderkündigungsrecht).",
   "Pflichttermine":"Обязательные сроки",
   "HU/TÜV, Ausweise, Wartung.":"Техосмотр (HU/TÜV), документы, обслуживание.",
-  "Kosten & Wechsel":"Расходы и смена тарифа",
-  "Größte Posten und ob ein Wechsel lohnt.":"Крупнейшие статьи и стоит ли менять поставщика.",
   "Doppelt versichert":"Двойная страховка",
   "Zwei Verträge derselben Art.":"Два договора одного вида.",
-  "Dokumenten-Lücken":"Недостающие документы",
-  "Fehlende Police, Rechnung, Mandat.":"Нет полиса, счёта или мандата.",
   "IBAN":"IBAN-номер",
   "{0} Dokument löschen":"Удалить документы: {0}",
   "{0} Dokumente löschen":"Удалить документы: {0}",
@@ -1915,16 +1939,11 @@ var T={ru:{
   "Ende der Einwendungsfrist":"Конец срока для возражений",
   "Nächste Nebenkostenabrechnung":"Следующий расчёт коммунальных платежей",
   "Muss spätestens kommen":"Должен прийти не позднее",
-  "Nebenkosten {0}: {1}":"Коммунальные платежи {0}: {1}",
   "bis zu {0}":"до {0}",
   "Nachzahlung {0} offen":"Доплата {0} не оплачена",
-  "vorher die Auffälligkeiten klären":"сначала выясните замечания",
-  "Einwände nur noch bis {0}":"Возражения только до {0}",
   "Danach gilt die Abrechnung als anerkannt.":"После этого расчёт считается принятым.",
   "Nebenkostenabrechnung überfällig":"Расчёт коммунальных платежей просрочен",
-  "Für den Zeitraum nach {0} hätte der Vermieter bis {1} abrechnen müssen. Eine Nachzahlung kann er dann meist nicht mehr verlangen.":"За период после {0} арендодатель должен был выставить расчёт до {1}. Доплату он тогда обычно уже не может требовать.",
   "Neue Vorauszahlung {0}":"Новый аванс {0}",
-  "In den Mietvertrag übernehmen, damit die Haushaltskosten stimmen.":"Перенесите в договор аренды, чтобы расходы хозяйства были верными.",
   "Jährliche Abrechnung ablegen – All-Home vergleicht die Jahre und prüft sie.":"Сохраняйте ежегодный расчёт — All-Home сравнит годы и проверит их.",
   "{0} Abrechnung":"Расчётов: {0}",
   "{0} Abrechnungen":"Расчётов: {0}",
@@ -2326,11 +2345,9 @@ var T={ru:{
   "Der Name stimmt nicht überein.":"Название не совпадает.",
   "Wird gelöscht …":"Удаляется …",
   "„{0}“ gelöscht":"«{0}» удалён",
-  "{0} Art":"Видов: {0}",
   "{0} Tag":"{0} дн.",
   "{0} Monat":"{0} мес.",
   "{0} Art übernehmen":"Применить ({0})",
-  "{0} laufender Vertrag":"Действующих договоров: {0}",
   "{0} Vertrag":"Договоров: {0}",
   "{0} Haus":"Домов: {0}",
   "{0} Häuser":"Домов: {0}",
@@ -2338,9 +2355,6 @@ var T={ru:{
   "{0} Mitglieder":"Участников: {0}",
   "{0} Dokument":"Документов: {0}",
   "{0} Dokument verliert die Zuordnung.":"Документов потеряют привязку: {0}.",
-  "{0} ist nur noch {1} Tag kündbar":"{0} можно расторгнуть ещё только {1} дн.",
-  "{0} angehakte Art ist noch leer":"Отмеченных, но пустых видов: {0}",
-  "{0} Vertrag ohne Unterlagen":"Договоров без документов: {0}",
   "{0} Dokument ohne Vertrag":"Документов без договора: {0}",
   "{0} Dokument wartet auf die KI":"Документов ждут анализа ИИ: {0}",
 
@@ -2381,16 +2395,9 @@ var T={ru:{
   "{0} Arten sind vorgeschlagen, weil fast jeder Haushalt sie hat. Korrigiere einfach, was bei dir anders ist.":"Предложено видов: {0} — они есть почти в каждом хозяйстве. Просто поправьте то, что у вас иначе.",
   "{0} Arten übernehmen":"Применить ({0})",
   "Pro Monat":"В месяц",
-  "{0} laufende Verträge":"Действующих договоров: {0}",
   "Pro Jahr":"В год",
-  "hochgerechnet":"в пересчёте",
   "in 60 Tagen":"за 60 дней",
-  "Als Nächstes":"Далее по плану",
   "alle {0} Termine ansehen":"посмотреть все сроки ({0})",
-  "Nichts Dringendes":"Ничего срочного",
-  "In den nächsten 60 Tagen läuft keine Frist aus.":"В следующие 60 дней сроки не истекают.",
-  "Dein Haushalt":"Ваше хозяйство",
-  "{0} Arten":"Видов: {0}",
   "{0} noch leer":"{0} пока пусты",
   "Noch nichts eingerichtet":"Ещё ничего не настроено",
   "Hake einmal ab, welche Verträge dein Haushalt hat.":"Отметьте один раз, какие договоры у вас есть.",
@@ -2556,7 +2563,6 @@ var T={ru:{
   "Nachfolger: {0} ab {1}":"Новый договор: {0} с {1}",
   "Dieser Vertrag ist noch nicht gekündigt.":"Этот договор ещё не расторгнут.",
   "Zum {0} als gekündigt markieren":"Отметить расторгнутым с {0}",
-  "{0} läuft noch":"{0} ещё действует",
   "{0} beginnt am {1} – alten Vertrag kündigen?":"{0} начинается {1} — расторгнуть старый договор?",
   "Die MaLo-ID hat 11 Ziffern, die letzte ist eine Prüfziffer – bitte prüfen.":"MaLo-ID состоит из 11 цифр, последняя — контрольная. Проверьте, пожалуйста.",
   "{0} Dokument noch nicht ausgelesen":"Не считано документов: {0}",
@@ -2659,26 +2665,16 @@ var T={ru:{
   "Summe (EUR)":"Итого (EUR)",
   "Steuerübersicht erstellt 📄":"Сводка для налоговой создана 📄",
   "Einstellung konnte nicht gespeichert werden.":"Не удалось сохранить настройку.",
-  "{0} ist nur noch {1} Tage kündbar":"{0} можно расторгнуть ещё только {1} дн.",
   "Letzter Kündigungstag: {0}":"Последний день для расторжения: {0}",
-  "{0}: Fristen unbekannt":"{0}: сроки неизвестны",
-  "Vertragsbeginn und Mindestlaufzeit fehlen – ohne sie kann All-Home nicht warnen.":"Не указаны начало договора и минимальный срок — без них All-Home не может предупредить.",
   "Ergänzen":"Дополнить",
-  "{0} angehakte Arten sind noch leer":"Отмеченных, но пустых видов: {0}",
   "Fast jeder Haushalt hat das":"Это есть почти в каждом хозяйстве",
-  "bei dir nicht angehakt.":"у вас не отмечено.",
   "Prüfen":"Проверить",
-  "Preiserhöhung erkannt":"Обнаружено повышение цены",
-  "Schreiben vom {0}. Bei einer Erhöhung hast du meist ein Sonderkündigungsrecht – oft nur bis zum Wirksamwerden.":"Письмо от {0}. При повышении у вас обычно есть право на досрочное расторжение (Sonderkündigungsrecht) — часто только до вступления в силу.",
   "Zum Vertrag":"К договору",
   "{0} kostet {1} im Monat":"{0} стоит {1} в месяц",
   "Das ist dein größter Posten. Lohnt ein Vergleich?":"Это ваша крупнейшая статья расходов. Стоит сравнить?",
   "Markt prüfen":"Проверить рынок",
   "Zwei Verträge für {0}":"Два договора по виду «{0}»",
-  "meist zahlt man einen davon umsonst.":"обычно один из них оплачивается напрасно.",
-  "{0} Verträge ohne Unterlagen":"Договоров без документов: {0}",
   "{0} Dokumente ohne Vertrag":"Документов без договора: {0}",
-  "Zuordnen hilft dem Archiv und den Fristen.":"Привязка помогает архиву и контролю сроков.",
   "{0} Dokumente warten auf die KI":"Документов ждут анализа ИИ: {0}",
   "Nachholen":"Выполнить",
   "Ausblenden":"Скрыть",
@@ -2686,12 +2682,7 @@ var T={ru:{
   "Weniger anzeigen":"Свернуть",
   "{0} ausgeblendet – einblenden":"Скрыто: {0} — показать",
   "Nur auf diesem Gerät ausgeblendet.":"Скрыто только на этом устройстве.",
-  "All-Home schlägt vor":"All-Home предлагает",
-  "alle {0} Vorschläge":"все предложения ({0})",
   "Vorschläge":"Предложения",
-  "Alles im Lot":"Всё в порядке",
-  "Im Moment gibt es nichts zu tun.":"Сейчас делать нечего.",
-  "Welche Vorschläge willst du sehen?":"Какие предложения показывать?",
   "Bitte zuerst einen Anbieter eintragen.":"Сначала укажите поставщика.",
   "All-Home recherchiert öffentliche Angaben zu „{0}“ … das kann eine Minute dauern.":"All-Home ищет общедоступные сведения о «{0}» … это может занять минуту.",
   "Keine Antwort erhalten.":"Ответ не получен.",
@@ -2824,9 +2815,50 @@ var T={ru:{
 
 /* ---- Schnelle Korrekturen (1.24.0) ---- */
 "Datei auswählen":"Выбрать файл","Jetzt lesen":"Прочитать сейчас","Neu lesen":"Прочитать заново",
-"Fristen":"Сроки","Keine Fristen":"Нет сроков","alle {0} Fristen ansehen":"посмотреть все сроки ({0})",
+"Fristen":"Сроки","Keine Fristen":"Нет сроков",
 "Laufzeit ergänzen":"Указать срок договора","Beitragsrechnung":"Счёт на взнос",
-"Hinzufügen zu „{0}“":"Добавить в «{0}»"
+"Hinzufügen zu „{0}“":"Добавить в «{0}»",
+  /* 1.26.0 Zu erledigen */
+  "Zu erledigen":"Нужно сделать",
+  "Nichts zu tun":"Ничего делать не нужно",
+  "Alle anzeigen":"Показать все",
+  "Alle {0} anzeigen":"Показать все ({0})",
+  "{0} im Jahr":"{0} в год",
+  "Erledigt oder später: {0}":"Выполнено или позже: {0}",
+  "Für alle im Haushalt":"Для всего хозяйства",
+  "Später – nur für dich":"Позже — только для вас",
+  "Morgen":"Завтра",
+  "In einer Woche":"Через неделю",
+  "Bis {0}":"До {0}",
+  "Kommt am {0} wieder":"Снова появится {0}",
+  "Später":"Позже",
+  "Zuletzt erledigt":"Недавно выполнено",
+  "Wieder zeigen":"Показать снова",
+  "Wieder öffnen":"Открыть снова",
+  "Jemand":"Кто-то",
+  "Eintrag":"Запись",
+  "Welche Hinweise willst du sehen?":"Какие подсказки показывать?",
+  "Kündigungsbestätigung fehlt":"Нет подтверждения расторжения",
+  "gekündigt am {0}":"расторгнут {0}",
+  "neuer Preis ab {0}":"новая цена с {0}",
+  "Schreiben vom {0}":"письмо от {0}",
+  "Sonderkündigung bis {0}":"досрочное расторжение до {0}",
+  "Vertragsbeginn und Mindestlaufzeit fehlen":"Не указаны начало договора и минимальный срок",
+  "Vertragsbeginn fehlt":"Не указано начало договора",
+  "Mindestlaufzeit fehlt":"Не указан минимальный срок",
+  "Laufzeit prüfen":"Проверить срок договора",
+  "Fehlt: {0}":"Не хватает: {0}",
+  "Brauche ich nicht":"Не нужно",
+  "Haushalt vervollständigen":"Дополнить хозяйство",
+  "Einwände bis {0}":"Возражения до {0}",
+  "Hätte bis {0} kommen müssen":"Должна была прийти до {0}",
+  "Offene Dokumente":"Необработанные документы",
+  "Ohne Vertrag oder noch nicht ausgelesen.":"Без договора или ещё не прочитаны.",
+  "Fristen und fehlende Kündigungsbestätigungen.":"Сроки и отсутствующие подтверждения расторжения.",
+  "Sonderkündigungsrecht, auch aus AllTrack.":"Право досрочного расторжения, в том числе из AllTrack.",
+  "Leere Arten, fehlende Unterlagen und Laufzeiten.":"Пустые виды, недостающие документы и сроки.",
+  "Spar-Tipps":"Советы по экономии",
+  "Größter Posten unter Haushaltskosten.":"Самая крупная статья в расходах хозяйства."
 }};
 
 function t(s){
@@ -3411,7 +3443,7 @@ function themeSetzen(w){
 })();
 
 /* ================= Routing ================= */
-var ROUTES=["start","vertraege","neu","gesundheit","mehr","art","vertrag","einrichten","termine","kosten","vorschlaege","haushalte","haushalt","logos","ablage","dokumente","kikosten","scan","nebenkosten","freigabe","registrierungen","umzug","zentrale","nkanalyse","archiv"];
+var ROUTES=["start","vertraege","neu","gesundheit","mehr","art","vertrag","einrichten","termine","fristen","kosten","vorschlaege","erledigen","haushalte","haushalt","logos","ablage","dokumente","kikosten","scan","nebenkosten","freigabe","registrierungen","umzug","zentrale","nkanalyse","archiv"];
 /* Adressteil lesen: „+“ bleibt, kaputte %-Folgen bleiben roh statt die Seite zu sprengen */
 function urlTeil(s){try{return decodeURIComponent(s);}catch(e){return s;}}
 function route(){
@@ -3533,9 +3565,9 @@ function render(){
   else if(rt.name==="art")       {inhalt=viewArt(rt.params.k);cur="vertraege";}
   else if(rt.name==="vertrag")   {inhalt=viewVertrag(rt.params.id);cur="vertraege";}
   else if(rt.name==="archiv")    {inhalt=viewArchiv();cur="vertraege";}
-  else if(rt.name==="termine")   {inhalt=viewTermine();cur="start";}
+  else if(rt.name==="termine"||rt.name==="fristen"){inhalt=viewTermine();cur="start";}
   else if(rt.name==="kosten")    {inhalt=viewKosten();cur="start";}
-  else if(rt.name==="vorschlaege"){inhalt=viewVorschlaege();cur="start";}
+  else if(rt.name==="vorschlaege"||rt.name==="erledigen"){inhalt=viewErledigen();cur="start";}
   else if(rt.name==="haushalte") {inhalt=viewHaushalte();cur="mehr";}
   else if(rt.name==="haushalt")  {inhalt=viewHaushalt(rt.params.id);cur="mehr";}
   else if(rt.name==="logos")     {inhalt=viewLogos();cur="mehr";}
@@ -3648,13 +3680,14 @@ async function alleSeiten(abfrage){
   return {data:alle,error:null};
 }
 async function ladeDaten(){
-  if(!HH){CONTRACTS=[];DOCS=[];PERSONS=[];NK=[];return;}
+  if(!HH){CONTRACTS=[];DOCS=[];PERSONS=[];NK=[];ERLEDIGT=[];return;}
   var h=HH.id;
   var antw=await Promise.all([
     alleSeiten(function(){return sb.from("contracts").select("*").eq("household_id",h).order("created_at",{ascending:false});}),
     alleSeiten(function(){return sb.from("documents").select(DOK_SPALTEN).eq("household_id",h).order("created_at",{ascending:false});}),
     alleSeiten(function(){return sb.from("persons").select("*").eq("household_id",h).order("created_at",{ascending:true});}),
-    alleSeiten(function(){return sb.from("nk_abrechnungen").select("*").eq("household_id",h).order("von",{ascending:true});})
+    alleSeiten(function(){return sb.from("nk_abrechnungen").select("*").eq("household_id",h).order("von",{ascending:true});}),
+    sb.from("erledigt").select("*").eq("household_id",h).order("erledigt_am",{ascending:false}).limit(1000)
   ]);
   if(antw[0].error)throw antw[0].error;
   CONTRACTS=antw[0].data||[];
@@ -3662,6 +3695,7 @@ async function ladeDaten(){
   DOCS=antw[1].data||[];
   PERSONS=(antw[2]&&!antw[2].error&&antw[2].data)?antw[2].data:[];
   NK=(antw[3]&&!antw[3].error&&antw[3].data)?antw[3].data:[];
+  ERLEDIGT=(antw[4]&&!antw[4].error&&antw[4].data)?antw[4].data:[];   /* fehlt die Tabelle noch: einfach leer */
   /* Die Bestätigungskarte hält eine Kopie des Dokuments – mit auffrischen, sonst zeigt sie den alten Stand */
   if(REVIEW){var frisch=DOCS.filter(function(x){return x.id===REVIEW.id;})[0];if(frisch)REVIEW=frisch;}
   loaded=true;
@@ -4139,50 +4173,27 @@ function viewEinrichten(erstmalig){
     '</div>';
 }
 
-/* ================= Start ================= */
+/* ================= Start (1.26.0): Zu erledigen =================
+   Zwei Kacheln (Pro Monat mit dem Jahr, Fristen), höchstens 5 Einträge „Zu erledigen“, die Verwaltungszeile
+   für den Superadmin, „Haushalt vervollständigen“ und die drei zuletzt abgelegten Dokumente. */
 function viewStart(){
-  var aktive=CONTRACTS.filter(zaehltJetzt);
   /* Monatskosten: dieselbe Rechnung wie auf der Kostenseite */
   var mk=kostenPosten().reduce(function(s,p){return s+p.m;},0);
-  var fristen=naheTermine(60);
-  var schon={};fristen.slice(0,4).forEach(function(x){schon[x.href]=1;});
+  var fristen=naheTermine(60),offen=aufgabenOffen();
   return topBar()+appUpdateKarte()+
-    '<div class="kpis k3">'+
-      '<a class="kpi" href="#/kosten"><div class="kl">'+t("Pro Monat")+'</div><div class="kv">'+eur0(mk)+'</div><div class="ks">'+tn(aktive.length,"{0} laufender Vertrag","{0} laufende Verträge")+'</div></a>'+
-      '<a class="kpi" href="#/kosten"><div class="kl">'+t("Pro Jahr")+'</div><div class="kv">'+eur0(mk*12)+'</div><div class="ks">'+t("hochgerechnet")+'</div></a>'+
-      '<a class="kpi" href="#/termine"><div class="kl">'+t("Fristen")+'</div><div class="kv">'+fristen.length+'</div><div class="ks">'+t("in 60 Tagen")+'</div></a>'+
+    '<div class="kpis">'+
+      '<a class="kpi" href="#/kosten"><div class="kl">'+t("Pro Monat")+'</div><div class="kv">'+eur0(mk)+'</div><div class="ks">'+tf("{0} im Jahr",eur0(mk*12))+'</div></a>'+
+      '<a class="kpi" href="#/fristen"><div class="kl">'+t("Fristen")+'</div><div class="kv">'+fristen.length+'</div><div class="ks">'+t("in 60 Tagen")+'</div></a>'+
     '</div>'+
-    (fristen.length
-      ?'<div class="sect">'+t("Als Nächstes")+'</div><section class="card">'+
-        fristen.slice(0,4).map(terminZeile).join("")+
-        (fristen.length>4?'<a class="lnk" href="#/termine">'+tf("alle {0} Fristen ansehen",fristen.length)+'</a>':"")+
-       '</section>'
-      :'<div class="sect">'+t("Als Nächstes")+'</div><section class="card"><div class="empty">'+
-        '<div class="ei">'+ic("check",28)+'</div><h3>'+t("Nichts Dringendes")+'</h3>'+
-        '<p>'+t("In den nächsten 60 Tagen läuft keine Frist aus.")+'</p></div></section>')+
-    zuletztBlock()+
-    vorschlagBlock(schon)+
-    '<div class="sect">'+t("Dein Haushalt")+'</div>'+
-    gruppenUebersicht(true);
-}
-/* Kompakte Gruppenübersicht für Start: nur Gruppen mit Inhalt */
-function gruppenUebersicht(kurz){
-  var zeilen=GRUPPEN.map(function(g){
-    var arten=artenDerGruppe(g.k).filter(artAktiv);
-    if(!arten.length)return "";
-    var kosten=arten.reduce(function(s,k){return s+artMonatskosten(k);},0);
-    var offen=arten.filter(function(k){return !vertraegeDerArt(k).length&&!spiegelArt(k);}).length;
-    return '<a class="slot" href="#/vertraege?g='+g.k+'">'+
-      '<span class="ai">'+g.icon+'</span>'+
-      '<span class="sb3"><span class="sn">'+t(g.label)+'</span>'+
-      '<span class="ss">'+tn(arten.length,"{0} Art","{0} Arten")+(offen?' · '+tf("{0} noch leer",offen):"")+'</span></span>'+
-      '<span class="srt">'+(kosten>0?'<span class="scost">'+eur0(kosten)+'</span>':"")+'<span class="go">'+ic("right",18)+'</span></span>'+
-    '</a>';
-  }).filter(Boolean).join("");
-  if(!zeilen)return '<section class="card"><div class="empty"><div class="ei">'+ic("house",28)+'</div>'+
-    '<h3>'+t("Noch nichts eingerichtet")+'</h3><p>'+t("Hake einmal ab, welche Verträge dein Haushalt hat.")+'</p>'+
-    '<a class="btn" href="#/einrichten" style="margin-top:12px">'+t("Jetzt einrichten")+'</a></div></section>';
-  return '<div class="slots">'+zeilen+'</div>';
+    '<div class="sect">'+t("Zu erledigen")+(offen.length?'<span class="more">'+offen.length+'</span>':"")+'</div>'+
+    '<section class="card aufliste">'+
+      (offen.length?offen.slice(0,5).map(aufgZeile).join("")
+        :'<div class="aufleer">'+ic("check",18)+'<span>'+t("Nichts zu tun")+'</span></div>')+
+      '<a class="lnk auflnk" href="#/erledigen">'+(offen.length>5?tf("Alle {0} anzeigen",offen.length):t("Alle anzeigen"))+'</a>'+
+    '</section>'+
+    adminZeile()+
+    lueckenKarte()+
+    zuletztBlock();
 }
 
 /* ================= Verträge: Plätze je Gruppe ================= */
@@ -4346,7 +4357,8 @@ function viewKosten(){
            '<span class="kv">'+eur0(p.m)+'</span></div>';
        }).join("")+'</section>'
       :'<section class="card"><div class="empty"><div class="ei">'+ic("euro",28)+'</div>'+
-       '<h3>'+t("Noch keine Kosten erfasst")+'</h3><p>'+t("Trage bei deinen Verträgen die Kosten ein, dann erscheint hier die Aufschlüsselung.")+'</p></div></section>');
+       '<h3>'+t("Noch keine Kosten erfasst")+'</h3><p>'+t("Trage bei deinen Verträgen die Kosten ein, dann erscheint hier die Aufschlüsselung.")+'</p></div></section>')+
+    sparTippHtml();
 }
 
 /* ================= Mehr ================= */
@@ -5052,21 +5064,16 @@ function dokListe(c){
       '<span class="dm"><span>'+ty.label+'</span><span>'+fmtDate(docDatum(d))+'</span>'+
       (d.extracted&&d.extracted.betrag!=null?'<span>'+eur(d.extracted.betrag)+'</span>':"")+'</span></span>');
   }).join("");
-  /* Dokumenten-Lücken: welche Unterlage fehlt? */
-  var vorhanden={};doks.forEach(function(d){vorhanden[d.doc_type]=1;});
+  /* Dokumenten-Lücken: welche Unterlage fehlt? „Brauche ich nicht“ (Haushalt vervollständigen) blendet sie aus */
   var soll=sollDoks(c);
-  var luecken=Object.keys(soll).filter(function(k){
-    if(vorhanden[k])return false;
-    if(k==="police"&&vorhanden.vertrag)return false;   /* Versicherung: ein Vertragsdokument genügt statt der Police */
-    return true;
-  }).map(function(k){
+  var fehlt=(istErledigt("unterlagen:"+c.id)?[]:fehlendeDoks(c)).map(function(k){
     return '<a class="drow3 fehlt" href="#/neu?vertrag='+c.id+'">'+
       '<span class="di">'+ic("plus",16)+'</span>'+
       '<span class="db"><span class="dn">'+t(soll[k])+' '+t("fehlt")+'</span>'+
       '<span class="dm"><span>'+t("tippen zum Hinzufügen")+'</span></span></span></a>';
   }).join("");
-  if(!zeilen&&!luecken)return '<p class="hint">'+t("Noch keine Dokumente zugeordnet.")+'</p>';
-  return '<div class="dlist">'+zeilen+luecken+'</div>';
+  if(!zeilen&&!fehlt)return '<p class="hint">'+t("Noch keine Dokumente zugeordnet.")+'</p>';
+  return '<div class="dlist">'+zeilen+fehlt+'</div>';
 }
 
 /* ================= Hochladen ================= */
@@ -7077,17 +7084,17 @@ function medCsv(){
 }
 
 /* ================= Intelligente Funktionen =================
-   Acht Gruppen, jede einzeln abschaltbar (PREFS.smart).
-   Ein Vorschlag erscheint nur, wenn er auch etwas zu sagen hat. */
+   Acht Schalter je Person (PREFS.smart) für „Zu erledigen“, „Haushalt vervollständigen“ und den Spar-Tipp.
+   Ein Eintrag erscheint nur, wenn er auch etwas zu sagen hat. */
 var SMART_GRUPPEN=[
-  {k:"fristen",  label:"Kündigungsfristen",        text:"Warnt, bevor eine Frist abläuft."},
-  {k:"luecken",  label:"Vollständigkeits-Check",   text:"Zeigt, welche Verträge dem Haushalt noch fehlen."},
-  {k:"preis",    label:"Preiserhöhungen",          text:"Startet die Uhr für das Sonderkündigungsrecht."},
-  {k:"termine",  label:"Pflichttermine",           text:"HU/TÜV, Ausweise, Wartung."},
-  {k:"kosten",   label:"Kosten & Wechsel",         text:"Größte Posten und ob ein Wechsel lohnt."},
-  {k:"doppelt",  label:"Doppelt versichert",       text:"Zwei Verträge derselben Art."},
-  {k:"dokumente",label:"Dokumenten-Lücken",        text:"Fehlende Police, Rechnung, Mandat."},
-  {k:"nebenkosten",label:"Nebenkosten",            text:"Auffälligkeiten, Fristen, offene Nachzahlung."}
+  {k:"fristen",    label:"Kündigungsfristen",         text:"Fristen und fehlende Kündigungsbestätigungen."},
+  {k:"preis",      label:"Preiserhöhungen",           text:"Sonderkündigungsrecht, auch aus AllTrack."},
+  {k:"termine",    label:"Pflichttermine",            text:"HU/TÜV, Ausweise, Wartung."},
+  {k:"doppelt",    label:"Doppelt versichert",        text:"Zwei Verträge derselben Art."},
+  {k:"dokumente",  label:"Offene Dokumente",          text:"Ohne Vertrag oder noch nicht ausgelesen."},
+  {k:"nebenkosten",label:"Nebenkosten",               text:"Auffälligkeiten, Fristen, offene Nachzahlung."},
+  {k:"luecken",    label:"Haushalt vervollständigen", text:"Leere Arten, fehlende Unterlagen und Laufzeiten."},
+  {k:"kosten",     label:"Spar-Tipps",                text:"Größter Posten unter Haushaltskosten."}
 ];
 function smartAn(k){
   var s=PREFS.smart;
@@ -7129,213 +7136,376 @@ function wegAbgleichen(){
   if(weggeklickt().length>db.length)wegSpeichern(weggeklickt(),true);
 }
 
-/* ---------------- Die Vorschläge sammeln ---------------- */
+/* ---------------- Preiserhöhung: Daten aus dem Schreiben ---------------- */
 /* Ab wann gilt der neue Preis (butler-extract v26: gueltigAb)? Nur ein plausibles Datum nach dem Schreiben */
 function preisAb(d){
   var ab=d&&d.extracted&&d.extracted.gueltigAb,dt=d&&(d.doc_date||tsTag(d.created_at));
   return (typeof ab==="string"&&/^\d{4}-\d\d-\d\d$/.test(ab)&&(!dt||ab>=dt))?ab:null;
 }
-function vorschlaege(){
-  var v=[];
+/* Bis wann gilt das Sonderkündigungsrecht? Tag vor dem neuen Preis (laut Schreiben), sonst rund einen Monat
+   nach dem Schreiben – das frühere zählt, frühestens das Schreiben selbst */
+function preisFrist(d){
+  var dt=d&&(d.doc_date||tsTag(d.created_at));if(!istIsoDatum(dt))return null;dt=String(dt).slice(0,10);
+  var ab=preisAb(d),bis=plusTage(dt,28);
+  if(ab&&plusTage(ab,-1)<bis)bis=plusTage(ab,-1)<dt?dt:plusTage(ab,-1);
+  return bis;
+}
 
-  /* 1 – Kündigungsfristen */
+/* ================= Zu erledigen (1.26.0) =================
+   Entscheidungen vom 06.12.2026: nur Frist/Geld und offene Dokumente, jedes Ereignis (ev) nur einmal.
+   Erledigt gilt für den ganzen Haushalt (butler.erledigt, mit Name), Später nur für mich (user_settings.spaeter).
+   Fristen kommen spätestens 7 Tage vorher zurück; danach gibt es kein Später mehr.
+   Lücken sammelt die Karte „Haushalt vervollständigen“, Spar-Tipps stehen unter Haushaltskosten und am Vertrag. */
+var ERLEDIGT=[];
+function erledigtZeile(key){for(var i=0;i<ERLEDIGT.length;i++)if(ERLEDIGT[i].schluessel===key)return ERLEDIGT[i];return null;}
+function istErledigt(keys){return (Array.isArray(keys)?keys:[keys]).some(function(k){return !!erledigtZeile(k);});}
+/* Erinnerungen: die Einwendungsfrist hängt am zusammengefassten Nebenkosten-Eintrag */
+function erinnerungErledigt(key){
+  var m=/^nkeinwand:(.+)$/.exec(key||"");
+  return istErledigt(key)||(!!m&&istErledigt("nkab:"+m[1]));
+}
+function spaeterBis(key){
+  var s=PREFS&&PREFS.spaeter,d=(s&&typeof s==="object")?s[key]:null;
+  return (typeof d==="string"&&istIsoDatum(d)&&d>todayISO())?d:null;
+}
+async function ladeErledigt(hh){
+  try{
+    var r=await sb.from("erledigt").select("*").eq("household_id",hh).order("erledigt_am",{ascending:false}).limit(1000);
+    if(!r||r.error||!HH||HH.id!==hh)return;
+    ERLEDIGT=r.data||[];
+    if(["start","erledigen","vorschlaege"].indexOf(route().name)>=0)render();
+  }catch(e){}
+}
+
+function aufgaben(){
+  var v=[],heute=todayISO();
   if(smartAn("fristen")){
+    /* Kündigungsfrist in den nächsten 60 Tagen */
     CONTRACTS.forEach(function(c){
       if(c.status!=="aktiv")return;
-      var f=fristInfo(c);
-      if(f.days==null||f.days>45)return;
+      var f=fristInfo(c);if(f.days==null||f.days>60||!f.lastDay)return;
       var a=artInfo(c.art||"sonstiges");
-      v.push({key:"frist:"+c.id+":"+f.lastDay,art:f.days<=14?"bad":"warn",icon:"clock",
-        titel:tn(f.days,"{0} ist nur noch {1} Tag kündbar","{0} ist nur noch {1} Tage kündbar",c.anbieter||a.label,f.days),
-        text:tf("Letzter Kündigungstag: {0}",fmtDate(f.lastDay)),
-        knopf:t("Öffnen"),href:"#/vertrag?id="+c.id});
+      v.push({key:"frist:"+c.id+":"+f.lastDay,ev:"c:"+c.id+":kuendigen",datum:f.lastDay,
+        titel:terminTitel(c,a),text:(artFehltImNamen(c,a)?a.label+" · ":"")+t("Letzter Kündigungstag")+" · "+fmtDate(f.lastDay),href:"#/vertrag?id="+c.id});
     });
-    /* Neuer Vertrag steht fest, der alte läuft ungekündigt weiter */
+    /* Neuer Vertrag steht fest, der alte läuft ungekündigt weiter – dasselbe Ereignis wie seine Frist */
     CONTRACTS.forEach(function(c){
       if(vertragPhase(c)!=="laufend")return;
       var n=nachfolgerVon(c);if(!n)return;
-      var a=artInfo(c.art||"sonstiges");
-      v.push({key:"abloesen:"+c.id+":"+n.id,art:"warn",icon:"alert",
-        titel:tf("{0} läuft noch",c.anbieter||a.label),
-        text:tf("{0} beginnt am {1} – alten Vertrag kündigen?",n.anbieter||a.label,fmtDate(n.vertragsstart)),
-        knopf:t("Öffnen"),href:"#/vertrag?id="+c.id});
+      var a=artInfo(c.art||"sonstiges"),ab=istIsoDatum(n.vertragsstart)?String(n.vertragsstart).slice(0,10):null;
+      v.push({key:"abloesen:"+c.id+":"+n.id,ev:"c:"+c.id+":kuendigen",datum:ab&&ab>=heute?ab:null,level:"amber",
+        titel:terminTitel(c,a),text:tf("{0} beginnt am {1} – alten Vertrag kündigen?",n.anbieter||a.label,fmtDate(n.vertragsstart)),href:"#/vertrag?id="+c.id});
     });
-    /* Fristdaten fehlen → kann nicht überwacht werden */
+    /* Kündigung ohne Bestätigung: 14 Tage nach „Als gekündigt markieren“, bis 90 Tage nach dem Vertragsende */
     CONTRACTS.forEach(function(c){
-      if(c.status!=="aktiv"||!hatFristen(c.art))return;
-      if(fristInfo(c).kind!=="unbekannt")return;
+      if(c.status!=="gekuendigt")return;
+      if(istIsoDatum(c.gekuendigt_zum)&&daysUntil(c.gekuendigt_zum)<-90)return;
+      if(istIsoDatum(c.gekuendigt_am)&&daysUntil(c.gekuendigt_am)>-14)return;
+      if(DOCS.some(function(d){return d.contract_id===c.id&&d.doc_type==="kuendigung";}))return;
       var a=artInfo(c.art||"sonstiges");
-      v.push({key:"fristlos:"+c.id,art:"info",icon:"alert",
-        titel:tf("{0}: Fristen unbekannt",c.anbieter||a.label),
-        /* genau sagen, was fehlt */
-        text:(!c.vertragsstart&&numOrNull(c.mindestlaufzeit_monate)==null)?t("Vertragsbeginn und Mindestlaufzeit fehlen – ohne sie kann All-Home nicht warnen."):
-             (!c.vertragsstart?t("Der Vertragsbeginn fehlt – ohne ihn kann All-Home nicht warnen."):t("Die Mindestlaufzeit fehlt (0 = jederzeit kündbar) – ohne sie kann All-Home nicht warnen.")),
-        knopf:t("Laufzeit ergänzen"),aktion:"v-laufzeit",id:c.id});
+      v.push({key:"kbest:"+c.id,ev:"c:"+c.id+":kbest",level:"amber",
+        titel:terminTitel(c,a),text:t("Kündigungsbestätigung fehlt")+(istIsoDatum(c.gekuendigt_am)?" · "+tf("gekündigt am {0}",fmtDate(c.gekuendigt_am)):""),
+        href:"#/vertrag?id="+c.id});
     });
   }
-
-  /* 2 – Vollständigkeits-Check: angehakte Arten ohne Vertrag + Übliches nicht angehakt */
-  if(smartAn("luecken")){
-    var leer=aktiveArten().filter(function(k){
-      var a=artInfo(k);
-      return !spiegelArt(k)&&!vertraegeDerArt(k).length;
-    });
-    if(leer.length){
-      v.push({key:"leer:"+leer.length,art:"info",icon:"folder",
-        titel:tn(leer.length,"{0} angehakte Art ist noch leer","{0} angehakte Arten sind noch leer"),
-        text:leer.slice(0,4).map(function(k){return artInfo(k).label;}).join(", ")+(leer.length>4?" …":""),
-        knopf:t("Verträge"),href:"#/vertraege"});
-    }
-    var fehltUeblich=standardArten().filter(function(k){return !artAktiv(k);});
-    if(fehltUeblich.length){
-      v.push({key:"ueblich:"+fehltUeblich.join(","),art:"info",icon:"sparkles",
-        titel:t("Fast jeder Haushalt hat das"),
-        text:fehltUeblich.map(function(k){return artInfo(k).label;}).join(", ")+" – "+t("bei dir nicht angehakt."),
-        knopf:t("Prüfen"),href:"#/einrichten"});
-    }
-  }
-
-  /* 3 – Preiserhöhung → Sonderkündigungsrecht (14 Tage ab Dokumentdatum sichtbar) */
   if(smartAn("preis")){
+    /* AllTrack zuerst: dort steht die Frist aus dem Brief. Nur Erhöhung mit Sonderkündigung. */
+    var schon={};
+    Object.keys(ARTEN).forEach(function(k){
+      var sp=spiegelArt(k);if(!sp||schon[sp])return;schon[sp]=1;
+      var x=atKommend(sp);if(!x||!x.erhoehung||!istIsoDatum(x.frist)||x.frist<heute||daysUntil(x.frist)>60)return;
+      var a=artInfo(k);
+      v.push({key:"at:"+sp+":"+x.ab,ev:"at:"+sp,datum:x.frist,
+        titel:a.label+(x.anbieter?" · "+x.anbieter:""),text:tf("Preiserhöhung ab {0} · Sonderkündigung bis {1}",fmtDate(x.ab),fmtDate(x.frist)),href:"#/art?k="+k});
+    });
     DOCS.forEach(function(d){
       if(d.doc_type!=="preisaenderung")return;
-      var c=d.contract_id?vertragById(d.contract_id):null;
-      var dt=d.doc_date||tsTag(d.created_at);
-      var alter=dt?-daysUntil(dt):999;
-      if(alter>90)return;                      /* älter als 3 Monate: nicht mehr aktuell */
-      v.push({key:"preis:"+d.id,art:"warn",icon:"alert",
-        titel:t("Preiserhöhung erkannt"),
-        text:(c?(c.anbieter||"")+" · ":"")+(preisAb(d)?tf("Schreiben vom {0}, neuer Preis ab {1}. Sonderkündigung meist nur bis dahin.",fmtDate(dt),fmtDate(preisAb(d)))
-          :tf("Schreiben vom {0}. Bei einer Erhöhung hast du meist ein Sonderkündigungsrecht – oft nur bis zum Wirksamwerden.",fmtDate(dt))),
-        knopf:c?t("Zum Vertrag"):t("Öffnen"),
-        href:c?("#/vertrag?id="+c.id):null,aktion:c?null:"d-open",id:c?null:d.id});
+      var bis=preisFrist(d);if(!bis||bis<heute)return;
+      var dt=String(d.doc_date||tsTag(d.created_at)).slice(0,10),ab=preisAb(d);
+      var c=d.contract_id?vertragById(d.contract_id):null,a=c?artInfo(c.art||"sonstiges"):null,sp=c?spiegelArt(c.art||""):null;
+      v.push({key:"preis:"+d.id,ev:sp?"at:"+sp:(c?"c:"+c.id+":preis":"d:"+d.id+":preis"),datum:bis,
+        titel:c?terminTitel(c,a):t("Preiserhöhung"),
+        text:(c?t("Preiserhöhung")+" · ":"")+(ab?tf("neuer Preis ab {0}",fmtDate(ab)):tf("Schreiben vom {0}",fmtDate(dt)))+" · "+tf("Sonderkündigung bis {0}",fmtDate(bis)),
+        href:c?"#/vertrag?id="+c.id:null,aktion:c?null:"d-open",id:c?null:d.id});
     });
   }
-
-  /* 4 – Pflichttermine (HU/TÜV, Ausweise, Wartung) */
-  if(smartAn("termine")){
-    CONTRACTS.forEach(function(c){
-      var a=artInfo(c.art||"sonstiges");
-      if(imArchiv(c)||!a.termin||!c.details||!c.details[a.termin.k])return;
-      var d=daysUntil(c.details[a.termin.k]);
-      if(d==null||d>60)return;
-      v.push({key:"termin:"+c.id+":"+c.details[a.termin.k],art:d<=14?"bad":"warn",icon:"calendar",
-        titel:a.icon+" "+t(a.termin.l)+": "+tageTxt(d),
-        text:(c.anbieter||a.label)+" · "+fmtDate(c.details[a.termin.k]),
-        knopf:t("Öffnen"),href:"#/vertrag?id="+c.id});
-    });
-  }
-
-  /* 5 – Kosten & Wechsel: größter Posten ohne Recherche */
-  if(smartAn("kosten")){
-    var teuerste=null;
-    aktiveArten().forEach(function(k){
-      var a=artInfo(k);
-      if(spiegelArt(k))return;                 /* Energie läuft über AllTrack */
-      if({miete:1,abgabe:1,finanzierung:1,sparen:1,versorger:1,dokument:1,sache:1}[(ART_PROFIL[k]||{}).p])return;   /* kein Markt zum Vergleichen */
-      if({miete:1,abgabe:1,finanzierung:1,sparen:1,versorger:1,dokument:1,sache:1}[(ART_PROFIL[k]||{}).p])return;   /* kein Markt zum Vergleichen */
-      vertraegeDerArt(k).forEach(function(c){
-        if(c.status!=="aktiv")return;
-        var m=monatskosten(c);
-        if(m<=0)return;
-        if(!teuerste||m>teuerste.m)teuerste={m:m,c:c,a:a};
-      });
-    });
-    if(teuerste&&teuerste.m>=15&&!teuerste.c.recherche){
-      v.push({key:"wechsel:"+teuerste.c.id,art:"info",icon:"euro",
-        titel:tf("{0} kostet {1} im Monat",teuerste.c.anbieter||teuerste.a.label,eur(teuerste.m)),
-        text:t("Das ist dein größter Posten. Lohnt ein Vergleich?"),
-        knopf:t("Markt prüfen"),aktion:"recherche",id:teuerste.c.id});
-    }
-  }
-
-  /* 6 – Doppelt versichert */
-  if(smartAn("doppelt")){
-    Object.keys(ARTEN).forEach(function(k){
-      if(!ARTEN[k].einzig)return;
-      var aktiv=vertraegeDerArt(k).filter(function(c){return vertragPhase(c)==="laufend";});
-      if(aktiv.length<2)return;
-      var a=artInfo(k);
-      v.push({key:"doppelt:"+k+":"+aktiv.length,art:"bad",icon:"alert",
-        titel:tf("Zwei Verträge für {0}",a.label),
-        text:aktiv.map(function(c){return c.anbieter||"?";}).join(" · ")+" – "+t("meist zahlt man einen davon umsonst."),
-        knopf:t("Öffnen"),href:"#/art?k="+k});
-    });
-  }
-
-  /* 7 – Dokumenten-Lücken */
+  /* Pflichttermine (HU/TÜV, Ausweise, Wartung) */
+  if(smartAn("termine"))CONTRACTS.forEach(function(c){
+    var a=artInfo(c.art||"sonstiges");
+    if(imArchiv(c)||!a.termin||!c.details||!istIsoDatum(c.details[a.termin.k]))return;
+    var dt=String(c.details[a.termin.k]).slice(0,10);if(daysUntil(dt)>60)return;
+    v.push({key:"termin:"+c.id+":"+c.details[a.termin.k],ev:"c:"+c.id+":termin",datum:dt,
+      titel:terminTitel(c,a),text:(artFehltImNamen(c,a)?a.label+" · ":"")+t(a.termin.l)+" · "+fmtDate(dt),href:"#/vertrag?id="+c.id});
+  });
+  /* Doppelt bezahlt */
+  if(smartAn("doppelt"))Object.keys(ARTEN).forEach(function(k){
+    if(!ARTEN[k].einzig)return;
+    var l=vertraegeDerArt(k).filter(function(c){return vertragPhase(c)==="laufend";});if(l.length<2)return;
+    var a=artInfo(k);
+    v.push({key:"doppelt:"+k+":"+l.length,ev:"art:"+k+":doppelt",level:"red",
+      titel:tf("Zwei Verträge für {0}",a.label),text:l.map(function(c){return c.anbieter||"?";}).join(" · "),href:"#/art?k="+k});
+  });
+  /* Offene Dokumente */
   if(smartAn("dokumente")){
-    var ohne=CONTRACTS.filter(function(c){
-      if(c.status!=="aktiv"||!Object.keys(sollDoks(c)).length)return false;
-      return !DOCS.some(function(d){return d.contract_id===c.id;});
-    });
-    if(ohne.length){
-      v.push({key:"dok:"+ohne.length,art:"info",icon:"doc",
-        titel:tn(ohne.length,"{0} Vertrag ohne Unterlagen","{0} Verträge ohne Unterlagen"),
-        text:ohne.slice(0,3).map(function(c){return c.anbieter||artInfo(c.art).label;}).join(", ")+(ohne.length>3?" …":""),
-        knopf:t("Verträge"),href:"#/vertraege"});
-    }
-    /* Dokumente, die keinem Vertrag zugeordnet sind */
     var frei=dokumenteOhneVertrag().filter(function(d){return !kiFehlt(d);});
     if(frei.length){
-      v.push({key:"frei:"+frei.length,art:"info",icon:"link",
+      var zv=zuordnungsVorschlaege(frei).length;
+      v.push({key:"frei:"+frei.length,ev:"dok:frei",level:"gray",
         titel:tn(frei.length,"{0} Dokument ohne Vertrag","{0} Dokumente ohne Vertrag"),
-        text:(function(){var zv=zuordnungsVorschlaege(frei).length;
-          return zv?tn(zv,"Ein Vorschlag zum Zuordnen liegt bereit.","{0} Vorschläge zum Zuordnen liegen bereit."):t("Zuordnen hilft dem Archiv und den Fristen.");})(),
-        knopf:t("Öffnen"),href:"#/dokumente?f=ohne&von=start"});
+        text:zv?tn(zv,"Ein Vorschlag zum Zuordnen liegt bereit.","{0} Vorschläge zum Zuordnen liegen bereit."):t("Einem Vertrag zuordnen"),
+        href:"#/dokumente?f=ohne&von=start"});
     }
-    /* Noch nicht ausgelesen (Guthaben/Budget war weg, Netzfehler) */
-    var offen=dokumenteOhneKi();
-    if(offen.length){
-      v.push({key:"kipend:"+offen.length,art:"warn",icon:"refresh",
-        titel:tn(offen.length,"{0} Dokument wartet auf die KI","{0} Dokumente warten auf die KI"),
-        text:t("Jetzt auslesen und dem passenden Vertrag zuordnen?"),
-        knopf:t("Jetzt lesen"),aktion:"d-alle-nachholen"});
-    }
+    var ohneKi=dokumenteOhneKi();
+    if(ohneKi.length)v.push({key:"kipend:"+ohneKi.length,ev:"dok:ki",level:"amber",
+      titel:tn(ohneKi.length,"{0} Dokument wartet auf die KI","{0} Dokumente warten auf die KI"),
+      text:t("Jetzt auslesen und dem passenden Vertrag zuordnen?"),href:"#/dokumente?von=start"});
   }
+  if(smartAn("nebenkosten"))v=v.concat(nkAufgaben());
 
-  if(smartAn("nebenkosten"))v=v.concat(nkVorschlaege());
-  v=regVorschlaege().concat(ztVorschlaege(),v);   /* Superadmin: wartende Registrierungen ganz vorn – nicht abschaltbar */
-  return v.filter(function(x){return !istWeg(x.key)&&!x.weg;});
+  /* Ein Ereignis nur einmal: der erste Eintrag vertritt es – auch wenn er erledigt oder verschoben ist */
+  var gesehen={},raus=[];
+  v.forEach(function(x,i){
+    if(x.ev){if(gesehen[x.ev])return;gesehen[x.ev]=1;}
+    x.keys=[x.key].concat(x.keys||[]);
+    x.erledigt=istErledigt(x.keys);
+    x.weg=!!x.weg||x.keys.some(istWeg);          /* früher weggeklickt (je Person) */
+    x.days=x.datum?daysUntil(x.datum):null;
+    if(!x.level)x.level=x.days!=null?ampel(x.days):"gray";
+    /* Später geht nur bis 7 Tage vor der Frist */
+    x.spMax=x.datum?plusTage(x.datum,-7):null;
+    x.bis=spaeterBis(x.key);
+    if(x.bis&&x.spMax&&x.bis>x.spMax)x.bis=x.spMax>heute?x.spMax:null;
+    x.nr=i;
+    raus.push(x);
+  });
+  function rang(x){return x.days!=null?x.days:(x.level==="red"?15:(x.level==="amber"?45:90));}
+  return raus.sort(function(a,b){return rang(a)-rang(b)||a.nr-b.nr;});
 }
-function vorschlagHtml(x){
-  var knopf=x.href
-    ?'<a class="btn sm" href="'+x.href+'">'+esc(x.knopf)+'</a>'
-    :'<button class="btn sm" data-a="'+esc(x.aktion||"noop")+'"'+(x.id?' data-id="'+x.id+'"':"")+(x.k?' data-k="'+x.k+'"':"")+'>'+esc(x.knopf)+'</button>';
-  return '<div class="sug '+x.art+'">'+
-    '<span class="si">'+ic(x.icon)+'</span>'+
-    '<div class="sb2"><div class="st">'+esc(x.titel)+'</div><div class="sx">'+esc(x.text)+'</div>'+
-      '<div class="sa">'+knopf+'</div></div>'+
-    '<button class="dis" data-a="weg" data-key="'+esc(x.key)+'" title="'+t("Ausblenden")+'">'+ic("x",16)+'</button>'+
+function aufgabenOffen(){return aufgaben().filter(function(x){return !x.erledigt&&!x.weg&&!x.bis;});}
+function aufgabeVon(key){return aufgaben().filter(function(x){return x.key===key;})[0]||null;}
+function aufgStufe(x){return x.level==="red"?"red":(x.level==="amber"?"amber":"gray");}
+/* Trennpunkt nie am Zeilenanfang */
+function escPunkt(s){return esc(s).replace(/ · /g,"&nbsp;· ");}
+function aufgZeile(x){
+  var lv=aufgStufe(x),rechts=x.days!=null?tageTxt(x.days):(x.betrag?eur(x.betrag):"");
+  var inhalt='<span class="aufx"><span class="auft">'+escPunkt(x.titel)+'</span>'+(x.text?'<span class="aufs">'+escPunkt(x.text)+'</span>':"")+'</span>'+
+    (rechts?'<span class="aufw '+lv+'">'+esc(rechts)+'</span>':"");
+  var koerper=x.href?'<a class="aufb" href="'+esc(x.href)+'">'+inhalt+'</a>'
+    :'<button class="aufb" type="button" data-a="'+esc(x.aktion||"noop")+'"'+(x.id?' data-id="'+esc(x.id)+'"':"")+'>'+inhalt+'</button>';
+  return '<div class="aufg"><button class="aufk '+lv+'" type="button" data-a="aufg" data-k="'+esc(x.key)+'" aria-label="'+esc(tf("Erledigt oder später: {0}",x.titel))+'">'+
+    '<span class="aufkr"></span></button>'+koerper+'</div>';
+}
+/* Kreis antippen: Erledigt (für alle) oder Später (nur für mich) */
+function aufgBlatt(key){
+  var x=aufgabeVon(key);if(!x)return;
+  var heute=todayISO(),morgen=plusTage(heute,1),woche=plusTage(heute,7),max=x.spMax,opt=[];
+  if(!max||max>=morgen){
+    opt.push([morgen,t("Morgen")]);
+    if(!max||max>=woche)opt.push([woche,t("In einer Woche")]);
+    else if(max>morgen)opt.push([max,tf("Bis {0}",fmtDate(max))]);
+  }
+  openModal('<h2 class="mhead aufmh">'+esc(x.titel)+'</h2>'+
+    (x.text?'<p class="hint aufmt">'+escPunkt(x.text)+'</p>':"")+
+    '<div class="auflbl">'+t("Für alle im Haushalt")+'</div>'+
+    '<button class="btn full" type="button" data-a="erl-ok" data-k="'+esc(key)+'">'+ic("check")+' '+t("Erledigt")+'</button>'+
+    (opt.length?'<div class="auflbl">'+t("Später – nur für dich")+'</div><div class="aufsp">'+opt.map(function(o){
+      return '<button class="btn line" type="button" data-a="sp-ok" data-k="'+esc(key)+'" data-d="'+esc(o[0])+'">'+esc(o[1])+'</button>';
+    }).join("")+'</div>':"")+
+    '<div class="factions"><button class="btn ghost full" type="button" data-a="modal-close">'+t("Schließen")+'</button></div>');
+}
+async function erledigtSetzen(key){
+  var x=aufgabeVon(key);if(!x||!HH)return;
+  var hh=HH.id,titel=String(x.titel||"").slice(0,300);
+  var neu={id:"lokal:"+key,household_id:hh,schluessel:key,art:"erledigt",titel:titel,user_id:me?me.id:null,user_name:null,erledigt_am:new Date().toISOString()};
+  closeModal(true);
+  ERLEDIGT=[neu].concat(ERLEDIGT);render();
+  try{
+    var r=await sb.from("erledigt").upsert({household_id:hh,schluessel:key,art:"erledigt",titel:titel},{onConflict:"household_id,schluessel",ignoreDuplicates:true});
+    if(r&&r.error)throw r.error;
+    toast(t("Erledigt")+" ✅");
+    ladeErledigt(hh);
+  }catch(e){
+    ERLEDIGT=ERLEDIGT.filter(function(z){return z!==neu;});render();
+    toast(t("Speichern fehlgeschlagen")+": "+errMsg(e),true);
+  }
+}
+/* Später: je Person, abgelaufene Einträge fliegen beim Speichern raus */
+async function spaeterSetzen(key,bis){
+  if(!me)return;
+  var heute=todayISO(),vorher=PREFS.spaeter,s={};
+  var alt=(vorher&&typeof vorher==="object"&&!Array.isArray(vorher))?vorher:{};
+  Object.keys(alt).filter(function(k){return typeof alt[k]==="string"&&istIsoDatum(alt[k])&&alt[k]>heute;})
+    .sort(function(a,b){return alt[a]<alt[b]?1:-1;}).slice(0,300).forEach(function(k){s[k]=alt[k];});
+  if(bis&&istIsoDatum(bis)&&bis>heute)s[key]=bis;else delete s[key];
+  closeModal(true);
+  PREFS.spaeter=s;render();
+  try{
+    var r=await sb.from("user_settings").upsert({user_id:me.id,lang:curLang,spaeter:s,updated_at:new Date().toISOString()});
+    if(r&&r.error)throw r.error;
+    toast(bis?tf("Kommt am {0} wieder",fmtDate(bis)):t("Wieder offen"));
+  }catch(e){PREFS.spaeter=vorher;render();toast(t("Speichern fehlgeschlagen")+": "+errMsg(e),true);}
+}
+/* Wieder öffnen: die Zeile löschen; „Brauche ich nicht“ bei einer leeren Art hakt sie wieder an */
+async function erledigtZurueck(key){
+  var z=erledigtZeile(key);if(!z||!HH)return;
+  var hh=HH.id,vorher=ERLEDIGT;
+  ERLEDIGT=ERLEDIGT.filter(function(x){return x.schluessel!==key;});render();
+  try{
+    var r=await sb.from("erledigt").delete().eq("household_id",hh).eq("schluessel",key);
+    if(r&&r.error)throw r.error;
+    var m=/^art:([a-z0-9_]+):leer$/.exec(key);
+    if(m&&ARTEN[m[1]]&&!artAktiv(m[1])){await speichereSetup(aktiveArten().concat([m[1]]),true);render();}
+    toast(t("Wieder offen"));
+  }catch(e){ERLEDIGT=vorher;render();toast(t("Speichern fehlgeschlagen")+": "+errMsg(e),true);}
+}
+
+/* ---------------- Haushalt vervollständigen ----------------
+   Lücken als eine Karte mit Fortschritt; je Lücke „Brauche ich nicht“ für den ganzen Haushalt.
+   Bei 100 % verschwindet die Karte. */
+var LUECKEN_AUF=false;
+function fehlendeDoks(c){
+  var da={};DOCS.forEach(function(d){if(d.contract_id===c.id)da[d.doc_type]=1;});
+  return Object.keys(sollDoks(c)).filter(function(k){
+    if(da[k])return false;
+    if(k==="police"&&da.vertrag)return false;   /* Versicherung: ein Vertragsdokument genügt statt der Police */
+    return true;
+  });
+}
+function luecken(){
+  var v=[],ok=0;
+  /* Laufzeit fehlt – ohne sie gibt es keine Fristwarnung (Energie aus AllTrack: Laufzeit und Unterlagen liegen dort) */
+  CONTRACTS.forEach(function(c){
+    if(c.status!=="aktiv"||vertragPhase(c)!=="laufend"||!hatFristen(c.art)||spiegelArt(c.art||""))return;
+    if(fristInfo(c).kind!=="unbekannt"||istErledigt("fristen:"+c.id)||istWeg("fristlos:"+c.id)){ok++;return;}
+    var a=artInfo(c.art||"sonstiges"),ohneStart=!istIsoDatum(c.vertragsstart),ohneMl=numOrNull(c.mindestlaufzeit_monate)==null;
+    v.push({key:"fristen:"+c.id,icon:a.icon,titel:terminTitel(c,a),
+      text:ohneStart&&ohneMl?t("Vertragsbeginn und Mindestlaufzeit fehlen"):(ohneStart?t("Vertragsbeginn fehlt"):(ohneMl?t("Mindestlaufzeit fehlt"):t("Laufzeit prüfen"))),
+      aktion:"v-laufzeit",id:c.id});
+  });
+  /* Angehakte Art ohne Vertrag */
+  aktiveArten().forEach(function(k){
+    if(!ARTEN[k])return;
+    if(spiegelArt(k)||vertraegeDerArt(k).length||istErledigt("art:"+k+":leer")){ok++;return;}
+    var a=artInfo(k);
+    v.push({key:"art:"+k+":leer",icon:a.icon,titel:a.label,text:t("noch nichts hinterlegt"),href:"#/neu?art="+k});
+  });
+  /* Unterlagen fehlen */
+  CONTRACTS.forEach(function(c){
+    if(c.status!=="aktiv"||imArchiv(c)||spiegelArt(c.art||""))return;
+    var soll=sollDoks(c);if(!Object.keys(soll).length)return;
+    var fehlt=fehlendeDoks(c);
+    if(!fehlt.length||istErledigt("unterlagen:"+c.id)){ok++;return;}
+    var a=artInfo(c.art||"sonstiges");
+    v.push({key:"unterlagen:"+c.id,icon:a.icon,titel:terminTitel(c,a),
+      text:tf("Fehlt: {0}",fehlt.map(function(k){return t(soll[k]);}).join(", ")),href:"#/vertrag?id="+c.id});
+  });
+  /* Übliches, das nicht angehakt ist */
+  standardArten().forEach(function(k){
+    if(artAktiv(k))return;
+    if(istErledigt("art:"+k)||istErledigt("art:"+k+":leer")){ok++;return;}
+    var a=artInfo(k);
+    v.push({key:"art:"+k,icon:a.icon,titel:a.label,text:t("Fast jeder Haushalt hat das"),href:"#/einrichten"});
+  });
+  var n=ok+v.length,p=n?Math.floor(ok/n*100):100;
+  if(v.length&&p>99)p=99;
+  return {liste:v,prozent:p};
+}
+function lueckeZeile(x){
+  var inhalt='<span class="vi">'+esc(x.icon)+'</span><span class="aufx"><span class="auft">'+escPunkt(x.titel)+'</span><span class="aufs">'+escPunkt(x.text)+'</span></span>';
+  var koerper=x.href?'<a class="vbody" href="'+esc(x.href)+'">'+inhalt+'</a>'
+    :'<button class="vbody" type="button" data-a="'+esc(x.aktion)+'" data-id="'+esc(x.id)+'">'+inhalt+'</button>';
+  return '<div class="vrow">'+koerper+'<button class="vno" type="button" data-a="nicht-noetig" data-k="'+esc(x.key)+'">'+t("Brauche ich nicht")+'</button></div>';
+}
+function lueckenKarte(){
+  if(!smartAn("luecken"))return "";
+  var l=luecken();if(!l.liste.length)return "";
+  var zeige=LUECKEN_AUF?l.liste:l.liste.slice(0,3);
+  return '<div class="sect">'+t("Haushalt vervollständigen")+'<span class="more">'+l.prozent+' %</span></div>'+
+    '<section class="card vcard"><div class="vbar" role="img" aria-label="'+l.prozent+' %"><i style="width:'+l.prozent+'%"></i></div>'+
+    zeige.map(lueckeZeile).join("")+
+    (l.liste.length>3?'<button class="lnk vmehr" type="button" data-a="luecken-auf" aria-expanded="'+LUECKEN_AUF+'">'+
+      (LUECKEN_AUF?t("Weniger anzeigen"):tf("Alle {0} anzeigen",l.liste.length))+'</button>':"")+
+  '</section>';
+}
+async function nichtNoetig(key){
+  var g=luecken().liste.filter(function(x){return x.key===key;})[0];if(!g||!HH)return;
+  var hh=HH.id,titel=String(g.titel||"").slice(0,300);
+  var neu={id:"lokal:"+key,household_id:hh,schluessel:key,art:"nicht_noetig",titel:titel,user_id:me?me.id:null,user_name:null,erledigt_am:new Date().toISOString()};
+  ERLEDIGT=[neu].concat(ERLEDIGT);render();
+  try{
+    var r=await sb.from("erledigt").upsert({household_id:hh,schluessel:key,art:"nicht_noetig",titel:titel},{onConflict:"household_id,schluessel",ignoreDuplicates:true});
+    if(r&&r.error)throw r.error;
+    var m=/^art:([a-z0-9_]+):leer$/.exec(key);
+    if(m&&artAktiv(m[1])){await speichereSetup(aktiveArten().filter(function(k){return k!==m[1];}),true);render();}
+    ladeErledigt(hh);
+  }catch(e){
+    ERLEDIGT=ERLEDIGT.filter(function(z){return z!==neu;});render();
+    toast(t("Speichern fehlgeschlagen")+": "+errMsg(e),true);
+  }
+}
+
+/* ---------------- Verwaltung: eine Zeile, nur für den Superadmin ---------------- */
+function adminZeile(){
+  var reg=regWartend(),zt=ztHinweise();
+  if(!reg.length&&!zt.length)return "";
+  var teile=(reg.length?[tn(reg.length,"{0} Registrierung wartet auf Freigabe","{0} Registrierungen warten auf Freigabe")]:[]).concat(zt);
+  return '<a class="adminz" href="#/zentrale?tab='+(reg.length?"konten":"ki")+'">'+ic("user",18)+'<span>'+esc(teile.join(" · "))+'</span>'+ic("right",16)+'</a>';
+}
+
+/* ---------------- Spar-Tipp: nur unter Haushaltskosten (und am Vertrag) ---------------- */
+function sparTipp(){
+  if(!smartAn("kosten"))return null;
+  var teuerste=null;
+  aktiveArten().forEach(function(k){
+    if(spiegelArt(k))return;                 /* Energie läuft über AllTrack */
+    if({miete:1,abgabe:1,finanzierung:1,sparen:1,versorger:1,dokument:1,sache:1}[(ART_PROFIL[k]||{}).p])return;   /* kein Markt zum Vergleichen */
+    vertraegeDerArt(k).forEach(function(c){
+      if(c.status!=="aktiv")return;
+      var m=monatskosten(c);if(m<=0)return;
+      if(!teuerste||m>teuerste.m)teuerste={m:m,c:c,a:artInfo(k)};
+    });
+  });
+  if(!teuerste||teuerste.m<15||teuerste.c.recherche||istWeg("wechsel:"+teuerste.c.id))return null;
+  return teuerste;
+}
+function sparTippHtml(){
+  var x=sparTipp();if(!x)return "";
+  return '<div class="sug info spartipp"><span class="si">'+ic("euro")+'</span>'+
+    '<div class="sb2"><div class="st">'+esc(tf("{0} kostet {1} im Monat",x.c.anbieter||x.a.label,eur(x.m)))+'</div>'+
+      '<div class="sx">'+esc(t("Das ist dein größter Posten. Lohnt ein Vergleich?"))+'</div>'+
+      '<div class="sa"><button class="btn sm" type="button" data-a="recherche" data-id="'+esc(x.c.id)+'">'+esc(t("Markt prüfen"))+'</button></div></div>'+
+    '<button class="dis" type="button" data-a="weg" data-key="'+esc("wechsel:"+x.c.id)+'" title="'+esc(t("Ausblenden"))+'" aria-label="'+esc(t("Ausblenden"))+'">'+ic("x",16)+'</button>'+
   '</div>';
 }
-/* Vorschlagsblock für die Startseite */
-/* Dringendes zuerst – auf Start und in der Liste gleich */
-function vorschlaegeSortiert(){
-  var reihe={bad:0,warn:1,info:2};
-  function rang(x){return (x.art in reihe)?reihe[x.art]:3;}
-  return vorschlaege().map(function(x,i){return [x,i];}).sort(function(a,b){return rang(a[0])-rang(b[0])||a[1]-b[1];}).map(function(p){return p[0];});
-}
-/* schon: Ziele, die auf Start bereits unter „Als Nächstes“ stehen – dieselbe Frist nicht doppelt zeigen */
-function vorschlagBlock(schon){
-  var v=vorschlaegeSortiert();
-  var rest=schon?v.filter(function(x){return !(/^(frist|termin):/.test(x.key||"")&&schon[x.href]);}):v;
-  if(!rest.length)return "";
-  var zeige=rest.slice(0,3);
-  return '<div class="sect">'+t("All-Home schlägt vor")+'</div>'+
-    '<div class="sugs">'+zeige.map(vorschlagHtml).join("")+'</div>'+
-    (v.length>3?'<a class="lnk" href="#/vorschlaege" style="margin-top:10px;display:inline-block">'+tf("alle {0} Vorschläge",v.length)+'</a>':"");
-}
-function viewVorschlaege(){
-  var v=vorschlaegeSortiert();
-  return zurueck("#/start",t("Start"))+seitenTitel(t("Vorschläge"))+
-    (v.length?'<div class="sugs">'+v.map(vorschlagHtml).join("")+'</div>'
-      :'<section class="card"><div class="empty"><div class="ei">'+ic("check",28)+'</div>'+
-       '<h3>'+t("Alles im Lot")+'</h3><p>'+t("Im Moment gibt es nichts zu tun.")+'</p></div></section>')+
-    '<div class="sect">'+t("Welche Vorschläge willst du sehen?")+'</div>'+
+
+/* ---------------- Seite „Zu erledigen“ (ersetzt „Vorschläge“) ---------------- */
+function viewErledigen(){
+  var alle=aufgaben(),heute=todayISO();
+  var offen=alle.filter(function(x){return !x.erledigt&&!x.weg&&!x.bis;});
+  var spaeter=alle.filter(function(x){return !x.erledigt&&!x.weg&&x.bis;});
+  var grenze=plusTage(heute,-30);
+  /* neueste zuerst, Tag in Ortszeit (die Datenbank liefert UTC) */
+  var verlauf=ERLEDIGT.filter(function(z){return tsTag(z.erledigt_am)>=grenze;})
+    .sort(function(a,b){return (Date.parse(b.erledigt_am)||0)-(Date.parse(a.erledigt_am)||0);}).slice(0,60);
+  return zurueck("#/start",t("Start"))+seitenTitel(t("Zu erledigen"))+
+    '<section class="card aufliste">'+(offen.length?offen.map(aufgZeile).join("")
+      :'<div class="aufleer">'+ic("check",18)+'<span>'+t("Nichts zu tun")+'</span></div>')+'</section>'+
+    (spaeter.length?'<div class="sect">'+t("Später")+'</div><section class="card aufliste">'+spaeter.map(function(x){
+      return '<div class="aufg"><span class="aufi">'+ic("clock",18)+'</span>'+
+        '<span class="aufx aufb"><span class="auft">'+escPunkt(x.titel)+'</span><span class="aufs">'+esc(tf("Bis {0}",fmtDate(x.bis)))+'</span></span>'+
+        '<button class="btn sm line" type="button" data-a="sp-weg" data-k="'+esc(x.key)+'">'+t("Wieder zeigen")+'</button></div>';
+    }).join("")+'</section>':"")+
+    (verlauf.length?'<div class="sect">'+t("Zuletzt erledigt")+'</div><section class="card aufliste">'+verlauf.map(function(z){
+      var wer=(me&&z.user_id===me.id)?t("Du"):(z.user_name||t("Jemand"));
+      var sub=(z.art==="nicht_noetig"?t("Brauche ich nicht")+" · ":"")+wer+" · "+fmtDate(tsTag(z.erledigt_am));
+      return '<div class="aufg"><span class="aufi ok">'+ic("check",18)+'</span>'+
+        '<span class="aufx aufb"><span class="auft">'+escPunkt(z.titel||t("Eintrag"))+'</span><span class="aufs">'+escPunkt(sub)+'</span></span>'+
+        '<button class="btn sm line" type="button" data-a="erl-weg" data-k="'+esc(z.schluessel)+'">'+t("Wieder öffnen")+'</button></div>';
+    }).join("")+'</section>':"")+
+    '<div class="sect">'+t("Welche Hinweise willst du sehen?")+'</div>'+
     '<section class="card"><div class="pickliste">'+SMART_GRUPPEN.map(function(g){
       var an=smartAn(g.k);
-      return '<button class="artpick'+(an?" on":"")+'" data-a="smart" data-k="'+g.k+'" data-v="'+(an?"0":"1")+'">'+
+      return '<button class="artpick'+(an?" on":"")+'" type="button" data-a="smart" data-k="'+g.k+'" data-v="'+(an?"0":"1")+'">'+
         '<span class="pn">'+t(g.label)+'<br><span class="mut" style="font-size:var(--fs2);font-weight:var(--fw-meta)">'+t(g.text)+'</span></span>'+
         '<span class="ck">'+ic("check",14)+'</span></button>';
     }).join("")+'</div></section>';
@@ -11205,7 +11375,7 @@ function nkCsv(){
   lade(new Blob([csv],{type:"text/csv;charset=utf-8"}),"nebenkosten-steuer.csv");
 }
 
-/* ================= Einbindung: Termine, Vorschläge, Kosten ================= */
+/* ================= Einbindung: Fristen, Zu erledigen, Kosten ================= */
 function nkTermine(){
   var raus=[],neu=nkNeueste(),heute=todayISO();if(!neu)return raus;
   var e=nkFristEinwand(neu);
@@ -11217,30 +11387,34 @@ function nkTermine(){
     titel:t("Nächste Nebenkostenabrechnung"),text:t("Muss spätestens kommen")+" · "+fmtDate(spaetestens),href:"#/nebenkosten"});
   return raus;
 }
-function nkVorschlaege(){
+/* Zu erledigen (1.26.0): je Abrechnung ein Eintrag – Nachzahlung, Auffälligkeiten und Einwendungsfrist zusammen.
+   Früher je Person Weggeklicktes (nk:…, nkzahl:…, nkeinwand:…) bleibt weg. */
+function nkAufgaben(){
   var v=[],neu=nkNeueste(),heute=todayISO(),offen=nkOhneAbrechnung().concat(nkLeerMitDok());
-  if(offen.length)v.push({key:"nkoffen:"+offen.length,art:"info",icon:"euro",titel:tn(offen.length,"{0} Nebenkostenabrechnung noch nicht erfasst","{0} Nebenkostenabrechnungen noch nicht erfasst"),
-    text:t("All-Home liest sie aus und ordnet sie dem Zeitraum zu."),knopf:t("Erfassen"),aktion:"nk-alle"});
+  if(offen.length)v.push({key:"nkoffen:"+offen.length,ev:"nk:offen",level:"gray",
+    titel:tn(offen.length,"{0} Nebenkostenabrechnung noch nicht erfasst","{0} Nebenkostenabrechnungen noch nicht erfasst"),
+    href:"#/nebenkosten"});
   if(!neu)return v;
-  var bad=nkAuffaellig(neu),erg=nkErgebnis(neu);
-  if(bad.length){
-    var sum=bad.reduce(function(s,x){return s+(x.betrag||0);},0);
-    var badIds=bad.map(function(x){return String(x.id).split(":").slice(1).join(":");}).sort();
-    v.push({key:"nk:"+neu.id+":"+badIds.join("+"),weg:nkVorschlagWeg(neu.id,badIds),art:"bad",icon:"alert",titel:tf("Nebenkosten {0}: {1}",nkLabel(neu),tn(bad.length,"{0} Auffälligkeit","{0} Auffälligkeiten")),
-      text:bad.map(function(x){return x.titel;}).join(" · ")+(sum>0?" · "+tf("bis zu {0}",eur(sum)):""),knopf:t("Öffnen"),href:"#/nebenkosten?id="+neu.id});
+  var bad=nkAuffaellig(neu),erg=nkErgebnis(neu),e=nkFristEinwand(neu);
+  var badIds=bad.map(function(x){return String(x.id).split(":").slice(1).join(":");}).sort();
+  if(bad.length&&nkVorschlagWeg(neu.id,badIds))bad=[];
+  var zahl=erg!=null&&erg>0&&!neu.erledigt&&!istWeg("nkzahl:"+neu.id);
+  var einw=(bad.length&&e&&e>=heute&&!istWeg("nkeinwand:"+neu.id))?e:null;
+  if(bad.length||zahl){
+    var sum=bad.reduce(function(s,x){return s+(x.betrag||0);},0),teile=[];
+    if(zahl)teile.push(tf("Nachzahlung {0} offen",eur(erg)));
+    if(bad.length)teile.push(tn(bad.length,"{0} Auffälligkeit","{0} Auffälligkeiten")+(sum>0?" ("+tf("bis zu {0}",eur(sum))+")":""));
+    if(einw)teile.push(tf("Einwände bis {0}",fmtDate(einw)));
+    v.push({key:"nkab:"+neu.id,keys:["nkeinwand:"+neu.id],ev:"nk:"+neu.id,
+      datum:einw&&daysUntil(einw)<=60?einw:null,level:bad.length?"red":"amber",
+      titel:tf("Nebenkosten {0}",nkLabel(neu)),text:teile.join(" · "),betrag:zahl?erg:null,href:"#/nebenkosten?id="+neu.id});
   }
-  if(erg!=null&&erg>0&&!neu.erledigt)v.push({key:"nkzahl:"+neu.id,art:"warn",icon:"euro",titel:tf("Nachzahlung {0} offen",eur(erg)),
-    text:tf("Nebenkosten {0}",nkLabel(neu))+(bad.length?" · "+t("vorher die Auffälligkeiten klären"):""),knopf:t("Öffnen"),href:"#/nebenkosten?id="+neu.id});
-  var e=nkFristEinwand(neu);
-  if(e&&e>=heute&&daysUntil(e)<=30&&bad.length)v.push({key:"nkeinwand:"+neu.id,art:"warn",icon:"clock",titel:tf("Einwände nur noch bis {0}",fmtDate(e)),
-    text:t("Danach gilt die Abrechnung als anerkannt."),knopf:t("Öffnen"),href:"#/nebenkosten?id="+neu.id});
   var spaet=addMonthsISO(addMonthsISO(neu.bis,12),12);
-  if(spaet<heute&&!NK.some(function(n){return n.von>neu.bis;}))v.push({key:"nkfehlt:"+neu.bis,art:"info",icon:"clock",
-    titel:t("Nebenkostenabrechnung überfällig"),text:tf("Für den Zeitraum nach {0} hätte der Vermieter bis {1} abrechnen müssen. Eine Nachzahlung kann er dann meist nicht mehr verlangen.",fmtDate(neu.bis),fmtDate(spaet)),
-    knopf:t("Öffnen"),href:"#/nebenkosten"});
+  if(spaet<heute&&!NK.some(function(n){return n.von>neu.bis;}))v.push({key:"nkfehlt:"+neu.bis,ev:"nk:fehlt",level:"gray",
+    titel:t("Nebenkostenabrechnung überfällig"),text:tf("Hätte bis {0} kommen müssen",fmtDate(spaet)),href:"#/nebenkosten"});
   var c=nkMieteVertrag(neu),vz=numOrNull(neu.vorauszahlung_neu);
-  if(c&&vz!=null&&numOrNull((c.details||{}).nebenkosten)!==vz)v.push({key:"nkvz:"+neu.id+":"+vz,art:"info",icon:"link",
-    titel:tf("Neue Vorauszahlung {0}",eur(vz)),text:t("In den Mietvertrag übernehmen, damit die Haushaltskosten stimmen."),knopf:t("Übernehmen"),aktion:"nk-vz",id:neu.id});
+  if(c&&vz!=null&&numOrNull((c.details||{}).nebenkosten)!==vz)v.push({key:"nkvz:"+neu.id+":"+vz,ev:"nk:"+neu.id+":vz",level:"gray",
+    titel:tf("Neue Vorauszahlung {0}",eur(vz)),text:t("In den Mietvertrag übernehmen"),href:"#/nebenkosten?id="+neu.id});
   return v;
 }
 /* Vorauszahlung aus den Mietverträgen (Feld „Nebenkosten (€/Monat)“) */
@@ -11663,7 +11837,7 @@ async function ladeRegistrierungen(){
   try{var r=await sbPub.rpc("registrierungen_liste");if(r.error)throw r.error;REG.zeilen=r.data||[];REG.fehler=null;}
   catch(e){REG.fehler=errMsg(e);if(!REG.zeilen)REG.zeilen=[];}
   REG.am=Date.now();REG.laedt=false;
-  if(["registrierungen","zentrale","mehr","start","vorschlaege"].indexOf(route().name)>=0)render();
+  if(["registrierungen","zentrale","mehr","start","vorschlaege","erledigen"].indexOf(route().name)>=0)render();
 }
 window.addEventListener("hashchange",function(){if(REG)REG.am=0;});
 function regOffen(){return ((REG&&REG.zeilen)||[]).filter(function(z){return z.status!=="freigegeben";});}
@@ -11688,13 +11862,8 @@ async function regPasswort(mail){
     toast(tf("Link an {0} geschickt ✅",mail));}
   catch(e){toast(t("Senden fehlgeschlagen")+": "+loginFehler(e),true);}
 }
-function regVorschlaege(){
-  if(!IST_SUPERADMIN)return [];
-  var offen=regOffen().filter(function(z){return z.email_bestaetigt;});if(!offen.length)return [];
-  return [{key:"reg:"+offen.map(function(z){return z.user_id;}).join(","),art:"warn",icon:"user",
-    titel:tn(offen.length,"{0} Registrierung wartet auf Freigabe","{0} Registrierungen warten auf Freigabe"),
-    text:offen.map(function(z){return regName(z)||z.email;}).join(" · "),knopf:t("Öffnen"),href:"#/zentrale?tab=konten"}];
-}
+/* Startseite: wartende Registrierungen (E-Mail bestätigt) für die Verwaltungszeile */
+function regWartend(){return IST_SUPERADMIN?regOffen().filter(function(z){return z.email_bestaetigt;}):[];}
 
 /* ================= Umzug: Verträge, Dokumente, Arztdokumente, Nebenkosten in einen anderen Haushalt =================
    Regeln (mit dem User abgestimmt, 18.10.2026):
@@ -12131,7 +12300,7 @@ async function ladeZentrale(){
   try{var r=await sbPub.rpc("zentrale_daten");if(r.error)throw r.error;ZT.daten=r.data||null;ZT.fehler=null;}
   catch(e){ZT.fehler=errMsg(e);}
   ZT.am=Date.now();ZT.laedt=false;
-  if(["zentrale","registrierungen","mehr","start","vorschlaege"].indexOf(route().name)>=0)render();
+  if(["zentrale","registrierungen","mehr","start","vorschlaege","erledigen"].indexOf(route().name)>=0)render();
 }
 window.addEventListener("hashchange",function(){if(ZT)ZT.am=0;});
 
@@ -12161,17 +12330,13 @@ function ztOffen(){return ztKonten().filter(function(k){return k.status==="offen
 /* Zahl am Eintrag „Zentrale“: wartende Registrierungen + neue Warnungen/Fehler */
 function ztZahl(){return ztOffen().filter(function(k){return k.email_bestaetigt;}).length+ztNeu().length;}
 
-/* ---------- Hinweis auf der Startseite (nur Superadmin) ---------- */
-function ztVorschlaege(){
+/* ---------- Hinweis auf der Startseite (nur Superadmin): Teil der Verwaltungszeile ---------- */
+function ztHinweise(){
   if(!IST_SUPERADMIN)return [];
   var b=ztBudget();if(!b)return [];
-  var v=[],qt=ztAnteil(b.heute,b.tag),qm=ztAnteil(b.monat,b.monatBudget),tag=new Date(ztTagBeginn()).toISOString().slice(0,10);
-  if(qm>=0.8)v.push({key:"ztmonat:"+tag.slice(0,7)+":"+(qm>=1?"voll":"80"),art:qm>=1?"bad":"warn",icon:"euro",
-    titel:qm>=1?t("KI-Monatsbudget ausgeschöpft"):tf("KI-Monatsbudget zu {0} % verbraucht",Math.round(qm*100)),
-    text:tf("{0} von {1} in diesem Monat",usd(b.monat),usd(b.monatBudget)),knopf:t("Ändern"),href:"#/zentrale?tab=ki"});
-  if(qt>=0.8)v.push({key:"zttag:"+tag+":"+(qt>=1?"voll":"80")+":"+b.tag,art:qt>=1?"bad":"warn",icon:"euro",
-    titel:qt>=1?t("KI-Tagesbudget ausgeschöpft"):tf("KI-Tagesbudget zu {0} % verbraucht",Math.round(qt*100)),
-    text:tf("{0} von {1} heute · neuer Tag ab {2} Uhr",usd(b.heute),usd(b.tag),ztNeuerTag()),knopf:tf("Nur heute +{0} $",ZT_PLUS),aktion:"zt-plus"});
+  var v=[],qt=ztAnteil(b.heute,b.tag),qm=ztAnteil(b.monat,b.monatBudget);
+  if(qm>=0.8)v.push(qm>=1?t("KI-Monatsbudget ausgeschöpft"):tf("KI-Monatsbudget zu {0} % verbraucht",Math.round(qm*100)));
+  if(qt>=0.8)v.push(qt>=1?t("KI-Tagesbudget ausgeschöpft"):tf("KI-Tagesbudget zu {0} % verbraucht",Math.round(qt*100)));
   return v;
 }
 
@@ -13470,7 +13635,7 @@ async function fertigeSeitenDazu(bloecke){
 
 /* ================= Erinnerungen =================
    Lokal geplant, kein Server: bei jedem Öffnen für alle Haushalte neu.
-   Dieselben Regeln und Schalter wie die Vorschläge; Weggeklicktes erinnert nicht. */
+   Dieselben Regeln und Schalter wie „Zu erledigen“: Erledigtes und Weggeklicktes erinnert nicht, Später erst danach. */
 function erinnerungenAn(){try{return localStorage.getItem(APP_ERINNERN_KEY)==="1";}catch(e){return false;}}
 async function erinnerungenSchalten(an,still){
   var LN=appP("LocalNotifications");if(!LN)return;
@@ -13493,18 +13658,20 @@ async function haushaltDaten(id){
     sb.from("documents").select(DOK_SPALTEN).eq("household_id",id).eq("doc_type","preisaenderung"),
     sb.from("persons").select("*").eq("household_id",id),
     sb.from("nk_abrechnungen").select("*").eq("household_id",id).order("von",{ascending:true}),
-    sb.from("household_setup").select("*").eq("household_id",id).maybeSingle()
+    sb.from("household_setup").select("*").eq("household_id",id).maybeSingle(),
+    sb.from("erledigt").select("schluessel").eq("household_id",id).limit(1000)
   ]);
-  for(var i=0;i<a.length;i++)if(a[i].error)throw a[i].error;
-  return {contracts:a[0].data||[],docs:a[1].data||[],persons:a[2].data||[],nk:a[3].data||[],setup:a[4].data||{household_id:id,arten:[],eingerichtet:true}};
+  for(var i=0;i<5;i++)if(a[i].error)throw a[i].error;
+  return {contracts:a[0].data||[],docs:a[1].data||[],persons:a[2].data||[],nk:a[3].data||[],setup:a[4].data||{household_id:id,arten:[],eingerichtet:true},
+    erledigt:(a[5]&&!a[5].error&&a[5].data)||[]};
 }
 /* Rechnet mit den Daten eines anderen Haushalts, ohne die Anzeige anzufassen (alles synchron) */
 function mitHaushalt(h,daten,fn){
   if(!daten)return fn(h);
-  var alt=[HH,CONTRACTS,DOCS,PERSONS,NK,SETUP];
-  HH=h;CONTRACTS=daten.contracts;DOCS=daten.docs;PERSONS=daten.persons;NK=daten.nk;SETUP=daten.setup;
+  var alt=[HH,CONTRACTS,DOCS,PERSONS,NK,SETUP,ERLEDIGT];
+  HH=h;CONTRACTS=daten.contracts;DOCS=daten.docs;PERSONS=daten.persons;NK=daten.nk;SETUP=daten.setup;ERLEDIGT=daten.erledigt||[];
   try{return fn(h);}
-  finally{HH=alt[0];CONTRACTS=alt[1];DOCS=alt[2];PERSONS=alt[3];NK=alt[4];SETUP=alt[5];}
+  finally{HH=alt[0];CONTRACTS=alt[1];DOCS=alt[2];PERSONS=alt[3];NK=alt[4];SETUP=alt[5];ERLEDIGT=alt[6];}
 }
 /* Name in der Benachrichtigung: Kennzeichen vor dem Versicherer, bei Ausweisen der Inhaber */
 function erinnerungName(c){var a=artInfo(c.art||"sonstiges"),d=c.details||{},n=terminTitel(c,a);
@@ -13524,8 +13691,7 @@ function fristenDesHaushalts(h){
   if(smartAn("preis"))DOCS.forEach(function(d){
     if(d.doc_type!=="preisaenderung")return;
     var dt=d.doc_date||tsTag(d.created_at);if(!dt)return;
-    /* Frist: Tag vor dem neuen Preis (laut Schreiben), sonst rund einen Monat nach dem Schreiben – das frühere zählt */
-    var ab=preisAb(d),bis=plusTage(dt,28);if(ab&&plusTage(ab,-1)<bis)bis=plusTage(ab,-1)<dt?dt:plusTage(ab,-1);if(bis<heute)return;
+    var ab=preisAb(d),bis=preisFrist(d);if(!bis||bis<heute)return;
     var c=d.contract_id?vertragById(d.contract_id):null;
     aus.push({key:"preis:"+d.id,datum:bis,art:"preis",name:(c&&c.anbieter)||t("Preiserhöhung"),vom:dt,ab:ab,href:c?"#/vertrag?id="+c.id:"#/dokumente"});
   });
@@ -13540,7 +13706,7 @@ function fristenDesHaushalts(h){
     if(neu){var e=nkFristEinwand(neu);
       if(e&&e>=heute&&nkAuffaellig(neu).length)aus.push({key:"nkeinwand:"+neu.id,datum:e,art:"nk",name:tf("Nebenkosten {0}",nkLabel(neu)),href:"#/nebenkosten?id="+neu.id});}
   }
-  return aus.filter(function(x){return !istWeg(x.key);}).map(function(x){x.hh=h.id;x.haus=h.name||"";return x;});
+  return aus.filter(function(x){return !istWeg(x.key)&&!erinnerungErledigt(x.key);}).map(function(x){x.hh=h.id;x.haus=h.name||"";x.bis=spaeterBis(x.key);return x;});
 }
 function erinnerungText(f,vorher){
   var wann=vorher===0?t("heute"):tn(vorher,"in {0} Tag","in {0} Tagen");
@@ -13569,6 +13735,7 @@ async function erinnerungenPlanen(){
     (f.art==="preis"?[7,0]:[30,7,0]).forEach(function(v){
       var p=f.datum.split("-"),at=new Date(+p[0],+p[1]-1,+p[2]-v,9,0,0);
       if(at.getTime()<=jetzt)return;
+      if(f.bis){var sp=f.bis.split("-");if(at<new Date(+sp[0],+sp[1]-1,+sp[2],0,0,0))return;}   /* Später: vorher nicht erinnern */
       var tx=erinnerungText(f,v);
       liste.push({at:at,titel:tx.titel,text:tx.text+(mehrHaeuser&&f.haus?" · "+f.haus:""),hh:f.hh,href:f.href});
     });
@@ -13780,6 +13947,14 @@ document.addEventListener("click",function(ev){
   if(a==="nkh-auf"){NKH_AUF[b.dataset.k]=!NKH_AUF[b.dataset.k];render();return;}
   if(a==="nkh-ein"){laeuft(b,einblenden(function(k){return k.indexOf("nkh:"+id+":")===0;}));return;}
   if(a==="smart"){laeuft(b,smartSchalten(b.dataset.k,b.dataset.v==="1"));return;}
+  /* --- Zu erledigen (1.26.0) --- */
+  if(a==="aufg"){aufgBlatt(b.dataset.k);return;}
+  if(a==="erl-ok"){laeuft(b,erledigtSetzen(b.dataset.k));return;}
+  if(a==="sp-ok"){laeuft(b,spaeterSetzen(b.dataset.k,b.dataset.d));return;}
+  if(a==="sp-weg"){laeuft(b,spaeterSetzen(b.dataset.k,null));return;}
+  if(a==="erl-weg"){laeuft(b,erledigtZurueck(b.dataset.k));return;}
+  if(a==="nicht-noetig"){laeuft(b,nichtNoetig(b.dataset.k));return;}
+  if(a==="luecken-auf"){LUECKEN_AUF=!LUECKEN_AUF;render();var lz=document.querySelector('[data-a="luecken-auf"]');if(lz)lz.focus({preventScroll:true});return;}
   if(a==="recherche"){laeuft(b,rechercheVertrag(id));return;}
 
   /* --- Nebenkosten --- */
