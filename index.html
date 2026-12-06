@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-4EBleEjv8Cw3/rYfQU0qqqWKUaY/4rEFSQy5/LzuzLY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-YhPCNPJRrnTS+UUpygjblfcjcLNLKoMfViwDJr8H/a0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -299,6 +299,7 @@ button.mrow2:hover,a.mrow2:hover{background:var(--surface-2)}
 .slot .ai{width:40px;height:40px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;font-size:1.15rem;flex:none}
 .slot .sb3{flex:1;min-width:0}
 .slot .sn{font-weight:900;font-size:.98rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot .sart{display:block;color:var(--muted);font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:1px}
 .slot .ss{color:var(--muted);font-size:.84rem;font-weight:700;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .slot .srt{flex:none;display:flex;align-items:center;gap:8px}
 .slot .scost{font-weight:900;font-size:.95rem;white-space:nowrap}
@@ -599,6 +600,8 @@ ul.hint li+li,ol.hint li+li{margin-top:4px}
 .regz .dm span{overflow-wrap:anywhere}
 .regz .factions{margin:0}
 .authc .kvl .kw{overflow-wrap:anywhere}
+.kvr.notiz{flex-wrap:wrap}
+.kvr.notiz .kw{flex-basis:100%;margin-left:0;text-align:left;font-weight:600;white-space:pre-line;line-height:1.5}
 
 /* ================= 1.9.2: Kästen untereinander brauchen Luft ================= */
 main>.sug+.card,main>.sug+.sug,main>.card+.sug,main>.card+.card{margin-top:12px}
@@ -1007,7 +1010,7 @@ textarea#nka_frage{width:100%;resize:vertical}
    Backend: Supabase-Schema "butler" (Haushalte aus public wiederverwendet).
    ====================================================================== */
 
-var APP_VERSION="1.21.2";
+var APP_VERSION="1.22.0";
 
 /* ---------- Anbindung ---------- */
 var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
@@ -4180,16 +4183,17 @@ function artSlot(k){
   var ti=!fr&&liste.length===1?terminInfo(liste[0]):null;
   if(ti)fr={level:ti.level,f:{label:ti.label}};
   var ziel=liste.length===1?("#/vertrag?id="+liste[0].id):("#/art?k="+k);
+  var kopf=liste.length===1?artZeile(liste[0],a):"";
   var untertitel=liste.length===1
-    ?(fr?esc(fr.f.label):esc(a.label))
+    ?(fr?esc(fr.f.label):(kopf?"":esc(a.label)))
     :tn(liste.length,"{0} Vertrag","{0} Verträge");
   var fz=liste.length===1?fahrzeugZeile(liste[0])
         :liste.map(function(c){var f=fahrzeugVon(c);return f&&f.kz?kzHtml(f.kz):"";}).join("");
   if(fz)fz='<span class="ss fzss">'+fz+'</span>';
   return '<a class="slot" href="'+ziel+'">'+
     (liste.length===1?anbieterKachel(liste[0].anbieter,a.icon):'<span class="ai">'+a.icon+'</span>')+
-    '<span class="sb3"><span class="sn">'+esc(liste.length===1?(liste[0].anbieter||a.label):a.label)+'</span>'+
-    fz+'<span class="ss">'+(fr?'<span class="dot '+fr.level+'"></span> ':"")+untertitel+'</span></span>'+
+    '<span class="sb3">'+kopf+'<span class="sn">'+esc(liste.length===1?(liste[0].anbieter||a.label):a.label)+'</span>'+
+    fz+(untertitel?'<span class="ss">'+(fr?'<span class="dot '+fr.level+'"></span> ':"")+untertitel+'</span>':"")+'</span>'+
     '<span class="srt">'+(kosten>0?'<span class="scost">'+eur0(kosten)+'</span>':"")+
     (liste.length>1?'<span class="cnt">'+liste.length+'</span>':"")+
     '<span class="go">'+ic("right",18)+'</span></span></a>';
@@ -4197,6 +4201,9 @@ function artSlot(k){
 
 /* ================= Termine ================= */
 /* Kennzeichen zuerst: es unterscheidet zwei Autos beim selben Versicherer und darf nicht abgeschnitten werden */
+/* Steht als Name der Anbieter oder die Person, fehlt die Art – zweimal „Telekom“ oder dreimal derselbe Name wären sonst nicht zu unterscheiden */
+function artFehltImNamen(c,a){var n=String(c.anbieter||"").trim().toLowerCase();return !!n&&n.indexOf(String(a.label).toLowerCase())<0;}
+function artZeile(c,a){return artFehltImNamen(c,a)?'<span class="sart">'+esc(a.label)+'</span>':"";}
 function terminTitel(c,a){var f=fahrzeugVon(c);return (f&&f.kz?f.kz+" · ":"")+(c.anbieter||a.label);}
 /* Sammelt Kündigungsfristen und Pflichttermine der nächsten n Tage */
 function naheTermine(tage){
@@ -4208,7 +4215,7 @@ function naheTermine(tage){
       var f=fristInfo(c);
       if(f.days!=null&&f.days<=tage)
         raus.push({days:f.days,level:f.level,icon:a.icon,
-                   titel:terminTitel(c,a),text:t("Letzter Kündigungstag")+" · "+fmtDate(f.lastDay),
+                   titel:terminTitel(c,a),text:(artFehltImNamen(c,a)?a.label+" · ":"")+t("Letzter Kündigungstag")+" · "+fmtDate(f.lastDay),
                    href:"#/vertrag?id="+c.id});
     }
     /* Pflichttermin aus den Zusatzfeldern */
@@ -4216,7 +4223,7 @@ function naheTermine(tage){
       var d=daysUntil(c.details[a.termin.k]);
       if(d!=null&&d<=tage)
         raus.push({days:d,level:ampel(d),icon:a.icon,
-                   titel:terminTitel(c,a),text:t(a.termin.l)+" · "+fmtDate(c.details[a.termin.k]),
+                   titel:terminTitel(c,a),text:(artFehltImNamen(c,a)?a.label+" · ":"")+t(a.termin.l)+" · "+fmtDate(c.details[a.termin.k]),
                    href:"#/vertrag?id="+c.id});
     }
   });
@@ -4545,7 +4552,7 @@ function viewVertrag(id){
       (function(){var n=nachfolgerVon(c),v=vorgaengerVon(c);
         return (n?kv(t("Nachfolger"),'<a class="lnk" href="#/vertrag?id='+n.id+'">'+esc(n.anbieter||artInfo(n.art).label)+'</a> · '+tf("ab {0}",fmtDate(n.vertragsstart))):"")+
                (v?kv(t("Ersetzt"),'<a class="lnk" href="#/vertrag?id='+v.id+'">'+esc(v.anbieter||artInfo(v.art).label)+'</a>'):"");})()+
-      (c.notizen?kv(t("Notizen"),esc(c.notizen)):"")+
+      (c.notizen?'<div class="kvr notiz"><span class="kk">'+esc(t("Notizen"))+'</span><span class="kw">'+esc(c.notizen)+'</span></div>':"")+
     '</div></section>'+
     rechercheKarte(c)+
     nkVertragKarte(c)+
@@ -4673,7 +4680,7 @@ function vertragFormular(){
     '</div>':"")+
     (g("vl")?fld(t("Verlängerung (Monate)"),inp("f_vl",v("verlaengerung_monate","verlaengerungMonate"),"number",ph("vl"))):"")+
     (pr.felder.length&&zusatz?'<div class="mgrp">'+t("Zusätzliche Angaben")+'</div>'+zusatz:"")+
-    fld(t("Notizen"),'<textarea class="inp" id="f_notizen" rows="2">'+esc(v("notizen"))+'</textarea>')+
+    fld(t("Notizen"),'<textarea class="inp" id="f_notizen" rows="'+Math.min(12,Math.max(2,String(v("notizen")||"").split("\n").length+1))+'">'+esc(v("notizen"))+'</textarea>')+
     '<div id="fVorschau" class="sug info" hidden><span class="si">'+ic("clock")+'</span><div class="sb2"><div class="sx" id="fVorschauTxt"></div></div></div>'+
     '<p class="pfl-leg"><b class="pfl">*</b> '+t("Pflichtangabe")+'</p>'+
     '<div class="factions">'+
@@ -13282,7 +13289,9 @@ function mitHaushalt(h,daten,fn){
   finally{HH=alt[0];CONTRACTS=alt[1];DOCS=alt[2];PERSONS=alt[3];NK=alt[4];SETUP=alt[5];}
 }
 /* Name in der Benachrichtigung: Kennzeichen vor dem Versicherer, bei Ausweisen der Inhaber */
-function erinnerungName(c){var a=artInfo(c.art||"sonstiges"),d=c.details||{};return terminTitel(c,a)+(a.kein_anbieter&&d.inhaber?" · "+d.inhaber:"");}
+function erinnerungName(c){var a=artInfo(c.art||"sonstiges"),d=c.details||{},n=terminTitel(c,a);
+  if(a.kein_anbieter&&d.inhaber&&n.indexOf(d.inhaber)<0)n+=" · "+d.inhaber;
+  return n+(artFehltImNamen(c,a)?" ("+a.label+")":"");}
 function plusTage(iso,n){var d=new Date(iso+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
 /* Fristen eines Haushalts: {key, datum, art, name, text, href} */
 function fristenDesHaushalts(h){
