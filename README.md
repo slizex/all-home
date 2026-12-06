@@ -109,6 +109,8 @@ sonst wie im Browser die AllTrack-Seite (seit 1.14.1).
 ## Technik
 
 - Eine `index.html`, kein Build. Design und Rahmen aus AllTrack (Nunito, warme Palette).
+  Schrift seit 1.25.0 in sieben Größen (`--fs1` … `--fs7`) und fünf Stärken (`--fw-text` … `--fw-strong`);
+  neue Angaben nur über diese Variablen.
 - Supabase: Schema `butler` (Verträge, Dokumente, Personen, Einrichtung, Nebenkostenabrechnungen),
   Haushalte aus `public` wiederverwendet, privater Bucket `butler-documents`.
 - Edge Functions: `butler-extract` (auslesen; Seitenbilder eines Scans in einem Aufruf, Modus `text` für den Volltext, Modi `nk` und `nk-bewertung` für Nebenkostenabrechnungen), `butler-research` (Markt),
