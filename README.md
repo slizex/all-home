@@ -29,8 +29,9 @@ Kamera-App oder Fotos aus der Galerie. Langer Druck aufs App-Symbol (Android, PC
 
 **Dokumente gehören zum Vertrag.** PDF oder Foto hochladen, die KI liest Anbieter,
 Laufzeit, Kündigungsfrist, Kosten und Nummern aus und schlägt die Zuordnung vor.
-Gespeichert wird erst, wenn du bestätigst. Alle Dokumente zusammen, auch die aus Gesundheit, findest du unter
-**Mehr › Dokumente**: neueste zuerst, mit Suche, dem Filter „Ohne Vertrag“ und einer Auswahl zum gezielten Löschen.
+Gespeichert wird erst, wenn du bestätigst. Alle Dokumente zusammen findest du unter **Dokumente** in der Leiste:
+neueste zuerst, mit Suche, den Reitern Alle · Verträge · Gesundheit · Nebenkosten · Ohne Vertrag und einer Auswahl
+zum gezielten Löschen. Gesundheit und Nebenkosten öffnen ihren ganzen Bereich.
 Ein Tipp auf ein Dokument öffnet ein Blatt mit Vorschau (Fotos überall, PDF-Seiten in der App), „Öffnen“ als
 großem Knopf und der Leiste Laden · Teilen · Seiten · Zuordnen · Neu lesen. Am Vertrag führt ein Knopf
 „Dokument hinzufügen“ zu Scannen oder Datei auswählen.
@@ -39,6 +40,13 @@ großem Knopf und der Leiste Laden · Teilen · Seiten · Zuordnen · Neu lesen.
 Seltenes. Löschen steht dort zuletzt, rot und abgesetzt. Vor dem Löschen fragt ein eigenes Blatt nach und nennt,
 was verloren geht. Umkehrbares fragt nicht vorher, sondern bietet 6 Sekunden „Rückgängig“: als gekündigt oder
 wieder aktiv markieren, Erledigt, Später, „Brauche ich nicht“ und ausgeblendete Hinweise.
+
+**Navigation.** Unten fünf Plätze: Start · Verträge · ＋ · Dokumente · Mehr. Mehr ist nach Haushalt (Häuser &
+Mitglieder, Personen), Einstellungen (Vertragsarten, AllTrack-Verbindung, KI-Stufe, Sprache, Darstellung), App,
+Verwaltung (nur für Admins) und Konto geordnet. In ein anderes Haus verschieben geht über Häuser & Mitglieder, am
+Vertrag über ⋯ und in Dokumente über die Auswahl. Am Rechner steht links eine Seitenleiste mit „Neu hinzufügen“
+ganz oben, Gesundheit und Nebenkosten eingerückt unter Dokumente. Start und Vertrag sind dort zweispaltig: links
+„Zu erledigen“ bzw. die Angaben, rechts Haushalt und Zuletzt abgelegt bzw. Frist und Dokumente.
 
 **Start: Zu erledigen.** Oben stehen die Kosten pro Monat (mit dem Jahr) und die Fristen der nächsten 60 Tage.
 Darunter höchstens fünf Einträge, das Dringendste zuerst, jedes Ereignis nur einmal:
@@ -59,11 +67,11 @@ fehlende Laufzeiten. „Brauche ich nicht“ gilt für den ganzen Haushalt, bei 
 Unter Haushaltskosten steht ein Spar-Tipp zum größten Posten mit Markt-Recherche. Jede Hinweis-Art ist einzeln
 abschaltbar.
 
-**Gesundheit** als eigener Bereich: Arztrechnungen und Befunde, Erklärung der
+**Gesundheit** als eigener Bereich (Reiter in Dokumente): Arztrechnungen und Befunde, Erklärung der
 Abrechnungsziffern (GOÄ/GOZ) in Alltagssprache samt verwendeter Materialien, und eine
 Steuerübersicht als CSV — nach Person getrennt.
 
-**Nebenkostenabrechnung, Jahr für Jahr.** Unter Mehr › Nebenkosten und am Mietvertrag: Abrechnung scannen,
+**Nebenkostenabrechnung, Jahr für Jahr.** Unter Dokumente › Nebenkosten und am Mietvertrag: Abrechnung scannen,
 hochladen oder von Hand eintragen. Die KI liest jede Position mit Kategorie nach § 2 BetrKV, Verteilerschlüssel,
 Hauskosten und Anteil aus, dazu Wohnfläche, Vorauszahlungen, Ergebnis und die Heizkosten-Angaben. Alles bleibt
 von Hand änderbar. Je Abrechnungszeitraum gibt es genau eine Abrechnung („2025“ oder „2024/25“). Eine Korrektur
@@ -114,7 +122,7 @@ stehen in Klammern hinter der Übersetzung, damit man sie auf dem Papier wiedere
 All-Home funktioniert ohne [AllTrack](https://github.com/slizex/verbrauchs-tracker). Strom, Gas und
 Wasser sind dann ganz normale Vertragsarten — eintragen, Dokumente hochladen, Fristen verfolgen.
 
-Wer AllTrack nutzt, kann je Haus die **AllTrack-Verbindung** einschalten (Mehr › Haushalt):
+Wer AllTrack nutzt, kann je Haus die **AllTrack-Verbindung** einschalten (Mehr › Einstellungen):
 Automatisch (Standard, an sobald AllTrack für das Haus Tarife hat), An oder Aus. Ist sie an,
 **spiegelt** All-Home den aktuellen Tarif, zeigt ihn an und verlinkt dorthin — keine Doppelpflege.
 Eigene Einträge derselben Art bleiben sichtbar, zählen dann aber nicht doppelt zu den Kosten.

@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-Ko+7N+jTTCkucmb4h8t+0/e4CVr6+SC6JOIVC5ChR74='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-JmBLhjxMJH5JnJR/Ad54fgfE9HOibM1NohvkVcsOmCI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -534,7 +534,7 @@ html.dark .logo{box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}/* Vertragskopf:
 .drow3.wahl .wtxt{flex:1;min-width:0;text-align:left;padding:3px 0}
 .drow3.wahl .wtxt .dn{display:block;font-weight:var(--fw-label);font-size:var(--fs3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .drow3.wahl .wtxt .dm{color:var(--muted);font-size:var(--fs1);font-weight:var(--fw-meta);margin-top:1px;display:flex;gap:8px;flex-wrap:wrap}
-.drow3.wahl.an{background:var(--neg-bg);border-radius:10px}/* Dokumente unter Mehr */
+.drow3.wahl.an{background:var(--neg-bg);border-radius:10px}/* Dokumente */
 
 
 .dokf{margin-bottom:12px}
@@ -1108,6 +1108,33 @@ textarea#nka_frage{width:100%;resize:vertical}
 /* Vertrag: ein Knopf für Dokumente · Arztdokument: Öffnen mit Symbolleiste */
 .dhinzu{margin-top:12px}
 .medoeff{margin-top:14px}
+/* ================= 1.28.0: Navigation ================= */
+/* Dokumente: Reiter in einer wischbaren Reihe; am Handy bis an den Rand, damit man sieht, dass es weitergeht */
+.langrow.doktabs{display:flex;overflow-x:auto;scrollbar-width:none;gap:8px}
+.langrow.doktabs::-webkit-scrollbar{display:none}
+.doktabs .lb{flex:1 0 auto;white-space:nowrap}
+@media (max-width:899px){.langrow.doktabs{margin-left:-16px;margin-right:-16px;padding:0 16px;scroll-padding:0 16px}}
+/* Rechner: Seitenleiste mit „Neu“ oben, Unterbereiche eingerückt, Häuser · Zentrale · Mehr unten */
+@media (min-width:900px){
+  .side{overflow-y:auto}
+  .sb-add{margin:0 0 12px}
+  .sb.sub{margin-left:20px;padding-top:9px;padding-bottom:9px}
+  .sb.sbab{margin-top:auto}
+  .sb span{min-width:0}
+  .mehrw{max-width:760px}
+}
+/* Rechner: Start und Vertrag zweispaltig; am Handy bleibt die Reihenfolge wie bisher */
+.vleer{display:none}
+@media (min-width:1100px){
+  .spalten{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--gap);align-items:start}
+  .vspalten{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"ang frist" "ang dok";column-gap:var(--gap);align-items:start}
+  .vfrist{grid-area:frist}
+  .vang{grid-area:ang}
+  .vdok{grid-area:dok}
+  .vleer{display:flex;visibility:hidden}
+  .vfrist>.vleer,.vang>.sect:first-child{margin-top:0}
+}
+.hhum{margin-top:var(--gap)}
 </style>
 </head>
 <body>
@@ -1126,7 +1153,7 @@ textarea#nka_frage{width:100%;resize:vertical}
    Backend: Supabase-Schema "butler" (Haushalte aus public wiederverwendet).
    ====================================================================== */
 
-var APP_VERSION="1.27.0";
+var APP_VERSION="1.28.0";
 
 /* ---------- Anbindung ---------- */
 var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
@@ -1791,7 +1818,6 @@ var T={ru:{
   "Nebenkosten-Vorauszahlung":"Аванс за коммунальные услуги",
   "Nebenkosten":"Коммунальные платежи",
   "zuletzt {0}":"последний {0}",
-  "Jährliche Abrechnung auswerten":"Анализ ежегодного расчёта",
   "Sieht nach einer Nebenkostenabrechnung aus":"Похоже на расчёт коммунальных платежей",
   "Dann liest All-Home jede Position aus, vergleicht mit den Vorjahren und prüft Fristen und Heizkosten.":"Тогда All-Home считает каждую позицию, сравнит с прошлыми годами и проверит сроки и расходы на отопление.",
   "Als Nebenkostenabrechnung auswerten":"Проанализировать как расчёт коммунальных платежей",
@@ -2220,8 +2246,7 @@ var T={ru:{
   "Letzter Kündigungstag für {0}. Kündbar zum {1} – ohne Kündigung verlängert sich der Vertrag.":"Последний день для расторжения договора {0}. Расторгнуть можно к {1} – без расторжения договор продлится.",
 
 
-/* ---- Dokumente unter Mehr ---- */
-  "{0} ohne Vertrag":"{0} без договора",
+/* ---- Dokumente ---- */
   "Noch keine Dokumente":"Документов пока нет",
   "Hochladen":"Загрузить",
   "Alle":"Все",
@@ -2451,7 +2476,6 @@ var T={ru:{
   "Haushaltskosten":"Расходы хозяйства",
   "Noch keine Kosten erfasst":"Расходы пока не внесены",
   "Trage bei deinen Verträgen die Kosten ein, dann erscheint hier die Aufschlüsselung.":"Укажите расходы в договорах — здесь появится разбивка.",
-  "Vertragsarten anpassen":"Изменить виды договоров",
   "{0} von {1} angehakt":"отмечено {0} из {1}",
   "Angemeldet als {0}":"Вы вошли как {0}",
   "Abmelden":"Выйти",
@@ -2495,7 +2519,7 @@ var T={ru:{
   "Zusammengeführte Abrechnungen":"Объединённые расчёты",
   "Die alten Einträge im bisherigen Haushalt ließen sich nicht löschen – bitte dort von Hand entfernen.":"Старые записи в прежнем хозяйстве удалить не удалось – удалите их там вручную.",
   "Vertragsarten im Ziel nicht angehakt":"Типы договоров в новом хозяйстве не отмечены",
-  "bitte im Ziel unter Mehr › Vertragsarten anpassen anhaken, sonst bleiben die Verträge dort unsichtbar.":"отметьте их там в разделе «Ещё › Изменить виды договоров», иначе договоры не будут видны.",
+  "bitte im Ziel unter Mehr › Vertragsarten anhaken, sonst bleiben die Verträge dort unsichtbar.":"отметьте их там в разделе «Ещё › Виды договоров», иначе договоры не будут видны.",
   "Frist in den Kalender":"Срок в календарь",
   "Angaben":"Данные",
   "Kosten":"Расходы",
@@ -2932,7 +2956,9 @@ var T={ru:{
   "Ausgeblendet":"Скрыто",
   "Die Datei ist bereit.":"Файл готов.",
   "Teilen fehlgeschlagen":"Не удалось поделиться",
-  "Teilen geht hier nicht – die Datei wurde heruntergeladen.":"Здесь нельзя поделиться — файл скачан."
+  "Teilen geht hier nicht – die Datei wurde heruntergeladen.":"Здесь нельзя поделиться — файл скачан.",
+  /* 1.28.0 Navigation */
+  "Vertragsarten":"Виды договоров"
 }};
 
 function t(s){
@@ -3562,18 +3588,36 @@ window.addEventListener("hashchange",function(ev){
 });
 
 /* ================= Rahmen ================= */
+/* Leiste (1.28.0, Variante B): Start · Verträge · ＋ · Dokumente · Mehr.
+   Gesundheit und Nebenkosten sind Reiter in Dokumente und öffnen ihren ganzen Bereich. */
 var NAV=[
   ["start",     "house", "Start"],
   ["vertraege", "doc",   "Verträge"],
   ["neu",       "plus",  "Neu"],
-  ["gesundheit","health","Gesundheit"],
+  ["dokumente", "folder","Dokumente"],
   ["mehr",      "more",  "Mehr"]
 ];
-function shell(content,cur,noNav){
+/* Seitenleiste am Rechner: „Neu“ ganz oben, alle Bereiche; Gesundheit und Nebenkosten eingerückt unter Dokumente,
+   Häuser, Zentrale und Mehr unten. [Seite, Symbol, Text, eingerückt, unten] */
+function seitenLeiste(){
+  return [
+    ["start","house","Start"],
+    ["vertraege","doc","Verträge"],
+    ["dokumente","folder","Dokumente"],
+    ["gesundheit","health","Gesundheit",1],
+    ["nebenkosten","euro","Nebenkosten",1],
+    ["haushalte","users","Häuser & Mitglieder",0,1],
+    IST_SUPERADMIN?["zentrale","gauge","Zentrale"]:null,
+    ["mehr","more","Mehr"]
+  ].filter(Boolean);
+}
+/* cur = Eintrag der Leiste unten, seite = Eintrag der Seitenleiste (feiner, z. B. Gesundheit unter Dokumente) */
+function shell(content,cur,noNav,seite){
+  seite=seite||cur;
   var side='<nav class="side" aria-label="'+t("Hauptnavigation")+'"><div class="brand"><img class="logo" src="icon.svg?v=2" alt="">All-Home</div>'+
-    NAV.map(function(n){
-      if(n[0]==="neu")return '<a class="sb sb-add" href="#/neu"'+(cur==="neu"?' aria-current="page"':"")+'>'+ic("plus")+' '+t("Neu hinzufügen")+'</a>';
-      return '<a class="sb" href="#/'+n[0]+'"'+(cur===n[0]?' aria-current="page"':"")+'>'+ic(n[1])+t(n[2])+'</a>';
+    '<a class="sb sb-add" href="#/neu"'+(seite==="neu"?' aria-current="page"':"")+'>'+ic("plus")+' '+t("Neu hinzufügen")+'</a>'+
+    seitenLeiste().map(function(n){
+      return '<a class="sb'+(n[3]?" sub":"")+(n[4]?" sbab":"")+'" href="#/'+n[0]+'"'+(seite===n[0]?' aria-current="page"':"")+'>'+ic(n[1])+'<span>'+t(n[2])+'</span></a>';
     }).join("")+
   '</nav>';
   var bottom='<nav class="bnav" aria-label="'+t("Hauptnavigation")+'">'+NAV.map(function(n){
@@ -3695,12 +3739,13 @@ function render(){
     return;
   }
   if(rt.name!=="dokumente"&&rt.name!=="ablage")DOK_Q="";   /* Suche gilt nur, solange man dort bleibt */
-  var inhalt="",cur=rt.name;
+  /* cur = Leiste unten, seite = Seitenleiste am Rechner (leer = wie cur) */
+  var inhalt="",cur=rt.name,seite="",von=rt.params.von;
   try{
   if(rt.name==="start")           inhalt=viewStart();
   else if(rt.name==="vertraege")  inhalt=viewVertraege();
   else if(rt.name==="neu")        inhalt=viewNeu();
-  else if(rt.name==="gesundheit") inhalt=viewGesundheit();
+  else if(rt.name==="gesundheit"){inhalt=viewGesundheit();cur="dokumente";seite="gesundheit";}
   else if(rt.name==="mehr")       inhalt=viewMehr();
   else if(rt.name==="einrichten"){inhalt=viewEinrichten(false);cur="mehr";}
   else if(rt.name==="art")       {inhalt=viewArt(rt.params.k);cur="vertraege";}
@@ -3709,16 +3754,16 @@ function render(){
   else if(rt.name==="termine"||rt.name==="fristen"){inhalt=viewTermine();cur="start";}
   else if(rt.name==="kosten")    {inhalt=viewKosten();cur="start";}
   else if(rt.name==="vorschlaege"||rt.name==="erledigen"){inhalt=viewErledigen();cur="start";}
-  else if(rt.name==="haushalte") {inhalt=viewHaushalte();cur="mehr";}
-  else if(rt.name==="haushalt")  {inhalt=viewHaushalt(rt.params.id);cur="mehr";}
+  else if(rt.name==="haushalte") {inhalt=viewHaushalte();cur="mehr";seite="haushalte";}
+  else if(rt.name==="haushalt")  {inhalt=viewHaushalt(rt.params.id);cur="mehr";seite="haushalte";}
   else if(rt.name==="logos")     {inhalt=viewLogos();cur="mehr";}
   else if(rt.name==="kikosten")  {inhalt=viewKiKosten();cur="mehr";}
-  else if(rt.name==="registrierungen"){ZT_ANSICHT.tab="konten";inhalt=viewZentrale();cur="mehr";}
-  else if(rt.name==="zentrale")  {inhalt=viewZentrale();cur="mehr";}
-  else if(rt.name==="nkanalyse") {inhalt=viewNkAnalyse();cur="mehr";}
-  else if(rt.name==="nebenkosten"){inhalt=viewNebenkosten();cur=rt.params.von==="vertrag"?"vertraege":"mehr";}
-  else if(rt.name==="umzug")     {inhalt=viewUmzug();cur="mehr";}
-  else if(rt.name==="dokumente"||rt.name==="ablage"){inhalt=viewDokumente();cur=rt.params.von==="start"?"start":"mehr";}
+  else if(rt.name==="registrierungen"){ZT_ANSICHT.tab="konten";inhalt=viewZentrale();cur="mehr";seite="zentrale";}
+  else if(rt.name==="zentrale")  {inhalt=viewZentrale();cur="mehr";seite="zentrale";}
+  else if(rt.name==="nkanalyse") {inhalt=viewNkAnalyse();cur="dokumente";seite="nebenkosten";}
+  else if(rt.name==="nebenkosten"){inhalt=viewNebenkosten();cur=von==="vertrag"?"vertraege":"dokumente";seite="nebenkosten";}
+  else if(rt.name==="umzug")     {inhalt=viewUmzug();cur=von==="vertrag"?"vertraege":(von==="dokumente"?"dokumente":"mehr");seite=cur==="mehr"?"haushalte":cur;}
+  else if(rt.name==="dokumente"||rt.name==="ablage"){inhalt=viewDokumente();cur="dokumente";}
   else                            inhalt=viewStart();
   }catch(e){
     /* Eine Ansicht scheitert an unerwarteten Daten: sichtbar melden, Navigation bleibt */
@@ -3726,13 +3771,13 @@ function render(){
     inhalt=zurueck("#/start",t("Start"))+fehlerKarte(t("Diese Ansicht ließ sich nicht aufbauen. Deine Daten sind nicht betroffen."))+
       '<button class="btn" type="button" data-a="neu-laden">'+t("Neu laden")+'</button>';
   }
-  r.innerHTML=shell(inhalt,cur);
+  r.innerHTML=shell(inhalt,cur,false,seite);
   if(rt.name==="nebenkosten"&&typeof nkmNachZeichnen==="function"){try{nkmNachZeichnen();}catch(e){try{console.error(e);}catch(_){}}}
   reiterImBlick();
 }
 /* Wischbare Reiterleisten (1.24.0): der gewählte Reiter steht nach dem Zeichnen im Blick */
 function reiterImBlick(){
-  document.querySelectorAll("#root .langrow.zttabs,#root .langrow.medtabs").forEach(function(leiste){
+  document.querySelectorAll("#root .langrow.zttabs,#root .langrow.medtabs,#root .langrow.doktabs").forEach(function(leiste){
     var on=leiste.querySelector(".lb.on");if(!on||leiste.scrollWidth<=leiste.clientWidth+1)return;
     var a=on.getBoundingClientRect(),b=leiste.getBoundingClientRect();
     if(a.left<b.left||a.right>b.right)leiste.scrollLeft+=a.left-b.left-(b.width-a.width)/2;
@@ -4326,15 +4371,19 @@ function viewStart(){
       '<a class="kpi" href="#/kosten"><div class="kl">'+t("Pro Monat")+'</div><div class="kv">'+eur0(mk)+'</div><div class="ks">'+tf("{0} im Jahr",eur0(mk*12))+'</div></a>'+
       '<a class="kpi" href="#/fristen"><div class="kl">'+t("Fristen")+'</div><div class="kv">'+fristen.length+'</div><div class="ks">'+t("in 60 Tagen")+'</div></a>'+
     '</div>'+
-    '<div class="sect">'+t("Zu erledigen")+(offen.length?'<span class="more">'+offen.length+'</span>':"")+'</div>'+
-    '<section class="card aufliste">'+
-      (offen.length?offen.slice(0,5).map(aufgZeile).join("")
-        :'<div class="aufleer">'+ic("check",18)+'<span>'+t("Nichts zu tun")+'</span></div>')+
-      '<a class="lnk auflnk" href="#/erledigen">'+(offen.length>5?tf("Alle {0} anzeigen",offen.length):t("Alle anzeigen"))+'</a>'+
-    '</section>'+
-    adminZeile()+
-    lueckenKarte()+
-    zuletztBlock();
+    startSpalten(
+      '<div class="sect">'+t("Zu erledigen")+(offen.length?'<span class="more">'+offen.length+'</span>':"")+'</div>'+
+      '<section class="card aufliste">'+
+        (offen.length?offen.slice(0,5).map(aufgZeile).join("")
+          :'<div class="aufleer">'+ic("check",18)+'<span>'+t("Nichts zu tun")+'</span></div>')+
+        '<a class="lnk auflnk" href="#/erledigen">'+(offen.length>5?tf("Alle {0} anzeigen",offen.length):t("Alle anzeigen"))+'</a>'+
+      '</section>'+
+      adminZeile(),
+      lueckenKarte()+zuletztBlock());
+}
+/* Rechner (1.28.0): links „Zu erledigen“, rechts Haushalt vervollständigen und Zuletzt abgelegt; am Handy untereinander */
+function startSpalten(links,rechts){
+  return rechts?'<div class="spalten"><div class="sp1">'+links+'</div><div class="sp2">'+rechts+'</div></div>':links;
 }
 
 /* ================= Verträge: Plätze je Gruppe ================= */
@@ -4502,78 +4551,69 @@ function viewKosten(){
     sparTippHtml();
 }
 
-/* ================= Mehr ================= */
+/* ================= Mehr (1.28.0): Haushalt · Einstellungen · App · Verwaltung · Konto =================
+   Dokumente und Nebenkosten stehen in der Leiste (Dokumente), „Verschieben“ unter Häuser & Mitglieder.
+   Sprache und Darstellung sind Zeilen mit eigenem Blatt wie die KI-Stufe. */
 function viewMehr(){
-  return topBar()+seitenTitel(t("Mehr"))+
+  var thema=themeWahl(),th={auto:["halb","Automatisch"],light:["sun","Hell"],dark:["moon","Dunkel"]}[thema]||["halb","Automatisch"];
+  return topBar()+seitenTitel(t("Mehr"))+'<div class="mehrw">'+
     '<div class="mgrp">'+t("Haushalt")+'</div>'+
     '<section class="card">'+
-      '<a class="drow3" href="#/dokumente"><span class="di">'+ic("folder")+'</span>'+
-        '<span class="db"><span class="dn">'+t("Dokumente")+'</span>'+
-        '<span class="dm"><span>'+tn(alleDokumente().length,"{0} Dokument","{0} Dokumente")+
-          (dokumenteOhneVertrag().length?' · '+tf("{0} ohne Vertrag",dokumenteOhneVertrag().length):"")+'</span></span></span>'+
-        '<span class="go">'+ic("right",18)+'</span></a>'+
-      '<a class="drow3" href="#/nebenkosten"><span class="di">'+ic("euro")+'</span>'+
-        '<span class="db"><span class="dn">'+t("Nebenkosten")+'</span>'+
-        '<span class="dm"><span>'+(NK.length?tn(NK.length,"{0} Abrechnung","{0} Abrechnungen")+' · '+tf("zuletzt {0}",nkLabel(nkNeueste())):t("Jährliche Abrechnung auswerten"))+'</span></span></span>'+
-        '<span class="go">'+ic("right",18)+'</span></a>'+
-      (HOUSEHOLDS.length>1?'<a class="drow3" href="#/umzug"><span class="di">'+ic("house")+'</span>'+
-        '<span class="db"><span class="dn">'+t("In anderen Haushalt verschieben")+'</span>'+
-        '<span class="dm"><span>'+t("Verträge, Dokumente, Nebenkosten")+'</span></span></span>'+
-        '<span class="go">'+ic("right",18)+'</span></a>':"")+
-      '<a class="drow3" href="#/einrichten"><span class="di">'+ic("tool")+'</span>'+
-        '<span class="db"><span class="dn">'+t("Vertragsarten anpassen")+'</span>'+
-        '<span class="dm">'+tf("{0} von {1} angehakt",aktiveArten().length,Object.keys(ARTEN).length-1)+'</span></span>'+
-        '<span class="go">'+ic("right",18)+'</span></a>'+
-      '<button class="drow3" data-a="alltrack-blatt"><span class="di">'+ic("link")+'</span>'+
-        '<span class="db"><span class="dn">'+t("AllTrack-Verbindung")+'</span>'+
-        '<span class="dm"><span>'+esc(alltrackStatus())+'</span></span></span>'+
-        '<span class="go">'+ic("right",18)+'</span></button>'+
-      '<a class="drow3" href="#/haushalte"><span class="di">'+ic("users")+'</span>'+
-        '<span class="db"><span class="dn">'+t("Häuser & Mitglieder")+'</span>'+
-        '<span class="dm">'+tn(HOUSEHOLDS.length,"{0} Haus","{0} Häuser")+(HH?' · '+tn(mitgliederZahl(HH.id),"{0} Mitglied","{0} Mitglieder")+' '+t("hier"):"")+'</span></span>'+
-        '<span class="go">'+ic("right",18)+'</span></a>'+
-      '<button class="drow3" data-a="pers-verw"><span class="di">'+ic("user")+'</span>'+
-        '<span class="db"><span class="dn">'+t("Personen")+'</span>'+
-        '<span class="dm">'+(PERSONS.length?tn(PERSONS.length,"{0} Person","{0} Personen"):t("Noch keine Personen."))+'</span></span>'+
-        '<span class="go">'+ic("right",18)+'</span></button>'+
+      mehrZeile("#/haushalte","users",t("Häuser & Mitglieder"),
+        tn(HOUSEHOLDS.length,"{0} Haus","{0} Häuser")+(HH?' · '+tn(mitgliederZahl(HH.id),"{0} Mitglied","{0} Mitglieder")+' '+t("hier"):""))+
+      mehrZeile("pers-verw","user",t("Personen"),PERSONS.length?tn(PERSONS.length,"{0} Person","{0} Personen"):t("Noch keine Personen."))+
     '</section>'+
-    '<div class="mgrp">'+t("KI")+'</div>'+
-    '<section class="card"><button class="drow3" data-a="ki-blatt"><span class="di">'+ic("sparkles")+'</span>'+
-      '<span class="db"><span class="dn">'+t("KI-Stufe")+'</span>'+
-      '<span class="dm"><span>'+t(KI_STUFEN[kiStufe()].name)+' · '+esc(KI_STUFEN[kiStufe()].model)+'</span></span></span>'+
-      '<span class="go">'+ic("right",18)+'</span></button></section>'+
+    '<div class="mgrp">'+t("Einstellungen")+'</div>'+
+    '<section class="card">'+
+      mehrZeile("#/einrichten","tool",t("Vertragsarten"),tf("{0} von {1} angehakt",aktiveArten().length,Object.keys(ARTEN).length-1))+
+      mehrZeile("alltrack-blatt","link",t("AllTrack-Verbindung"),esc(alltrackStatus()))+
+      mehrZeile("ki-blatt","sparkles",t("KI-Stufe"),t(KI_STUFEN[kiStufe()].name)+' · '+esc(KI_STUFEN[kiStufe()].model))+
+      mehrZeile("sprache-blatt","globe",t("Sprache"),esc(LANGS[curLang].label))+
+      mehrZeile("darst-blatt",th[0],t("Darstellung"),t(th[1]))+
+    '</section>'+
+    appMehrBlock()+
     (IST_SUPERADMIN||IST_APP_ADMIN||(HH&&ichAdmin(HH.id))?'<div class="mgrp">'+t("Verwaltung")+'</div><section class="card">'+
       (IST_SUPERADMIN?ztMehrEintrag():"")+
-      (HH&&ichAdmin(HH.id)?'<a class="drow3" href="#/kikosten"><span class="di">'+ic("euro")+'</span>'+
-        '<span class="db"><span class="dn">'+t("KI-Kosten")+'</span>'+
-        '<span class="dm"><span>'+t("Wer, wann, wie viel")+'</span></span></span>'+
-        '<span class="go">'+ic("right",18)+'</span></a>':"")+
-      (IST_APP_ADMIN?'<a class="drow3" href="#/logos"><span class="di">'+ic("folder")+'</span>'+
-        '<span class="db"><span class="dn">'+t("Anbieter-Logos")+'</span>'+
-        '<span class="dm"><span>'+tn(LOGO_REG.length,"{0} Logo","{0} Logos")+(anbieterOhneLogo().length?' · '+tn(anbieterOhneLogo().length,"{0} Anbieter ohne Logo","{0} Anbieter ohne Logo"):"")+'</span></span></span>'+
-        '<span class="go">'+ic("right",18)+'</span></a>':"")+
+      (HH&&ichAdmin(HH.id)?mehrZeile("#/kikosten","euro",t("KI-Kosten"),t("Wer, wann, wie viel")):"")+
+      (IST_APP_ADMIN?mehrZeile("#/logos","folder",t("Anbieter-Logos"),
+        tn(LOGO_REG.length,"{0} Logo","{0} Logos")+(anbieterOhneLogo().length?' · '+tn(anbieterOhneLogo().length,"{0} Anbieter ohne Logo","{0} Anbieter ohne Logo"):"")):"")+
       '</section>':"")+
-    appMehrBlock()+
-    '<div class="mgrp">'+t("Sprache")+'</div>'+
-    '<section class="card">'+
-      '<p class="hint" style="margin:0 0 10px">'+t("Gilt nur für dich – andere im Haushalt behalten ihre Sprache.")+'</p>'+
-      '<div class="langrow">'+Object.keys(LANGS).map(function(l){
-        return '<button class="lb'+(curLang===l?" on":"")+'" data-a="lang" data-l="'+l+'">'+LANGS[l].flag+' '+LANGS[l].label+'</button>';
-      }).join("")+'</div>'+
-    '</section>'+
-    '<div class="mgrp">'+t("Darstellung")+'</div>'+
-    '<section class="card optcard">'+[["auto","halb","Automatisch"],["light","sun","Hell"],["dark","moon","Dunkel"]].map(function(o){
-        var an=themeWahl()===o[0];
-        return '<button class="opt'+(an?" on":"")+'" data-a="theme-set" data-d="'+o[0]+'" aria-pressed="'+an+'">'+ic(o[1])+' '+t(o[2])+
-          (an?'<span class="ck">'+ic("check",18)+'</span>':"")+'</button>';
-      }).join("")+
-    '</section>'+
     '<div class="mgrp">'+t("Konto")+'</div>'+
     '<section class="card">'+
       '<p class="hint" style="margin:0 0 10px">'+tf("Angemeldet als {0}",esc(me?me.email:""))+'</p>'+
       '<button class="btn ghost full" data-a="logout">'+ic("logout")+' '+t("Abmelden")+'</button>'+
     '</section>'+
-    '<p class="hint" style="text-align:center;margin-top:18px">All-Home '+APP_VERSION+'</p>';
+    '<p class="hint" style="text-align:center;margin-top:18px">All-Home '+APP_VERSION+'</p></div>';
+}
+/* Eine Zeile in Mehr: Ziel „#/…“ = Seite, sonst Aktion (Blatt). meta ist fertiges HTML. */
+function mehrZeile(ziel,icon,label,meta){
+  var seite=ziel.charAt(0)==="#";
+  return (seite?'<a class="drow3" href="'+esc(ziel)+'">':'<button class="drow3" type="button" data-a="'+esc(ziel)+'">')+
+    '<span class="di">'+ic(icon)+'</span>'+
+    '<span class="db"><span class="dn">'+esc(label)+'</span>'+(meta?'<span class="dm"><span>'+meta+'</span></span>':"")+'</span>'+
+    '<span class="go">'+ic("right",18)+'</span>'+(seite?'</a>':'</button>');
+}
+/* Sprache und Darstellung: Auswahl im Blatt wie bei der KI-Stufe, die Wahl gilt sofort */
+function spracheBlatt(){
+  openModal('<h2 class="mhead">'+t("Sprache")+'</h2>'+
+    '<div class="mlist">'+Object.keys(LANGS).map(function(l){
+      var an=curLang===l;
+      return '<button class="setupcat'+(an?" on":"")+'" type="button" data-a="lang" data-l="'+l+'" aria-pressed="'+an+'">'+
+        '<span aria-hidden="true">'+LANGS[l].flag+'</span><span style="flex:1"><span class="hhw">'+esc(LANGS[l].label)+'</span></span>'+
+        '<span class="ck">'+ic("check",18)+'</span></button>';
+    }).join("")+'</div>'+
+    '<p class="hint" style="margin:12px 4px 0">'+t("Gilt nur für dich – andere im Haushalt behalten ihre Sprache.")+'</p>'+
+    '<div class="factions"><button class="btn ghost full" type="button" data-a="modal-close">'+t("Schließen")+'</button></div>');
+}
+function darstellungBlatt(){
+  var akt=themeWahl();
+  openModal('<h2 class="mhead">'+t("Darstellung")+'</h2>'+
+    '<div class="mlist">'+[["auto","halb","Automatisch"],["light","sun","Hell"],["dark","moon","Dunkel"]].map(function(o){
+      var an=akt===o[0];
+      return '<button class="setupcat'+(an?" on":"")+'" type="button" data-a="theme-set" data-d="'+o[0]+'" aria-pressed="'+an+'">'+ic(o[1])+
+        '<span style="flex:1"><span class="hhw">'+t(o[2])+'</span></span><span class="ck">'+ic("check",18)+'</span></button>';
+    }).join("")+'</div>'+
+    '<div class="factions"><button class="btn ghost full" type="button" data-a="modal-close">'+t("Schließen")+'</button></div>');
 }
 
 /* ================= Formular-Bausteine ================= */
@@ -4757,6 +4797,8 @@ function viewVertrag(id){
       (fahrzeugVon(c)?'<div class="vfzg">'+fahrzeugZeile(c,true)+'</div>':"")+
       (c.produkt?'<div class="greet">'+esc(c.produkt)+'</div>':"")+
     '</div></div></div>'+
+    /* 1.28.0: am Rechner zweispaltig – links Angaben, rechts Frist und Dokumente; am Handy Reihenfolge wie bisher */
+    '<div class="vspalten"><div class="vfrist"><div class="sect vleer" aria-hidden="true">&nbsp;</div>'+
     abloeseKarte(c)+
     /* Frist bzw. Pflichttermin */
     (!hatFristen(a.key)?terminKarte(c):'<section class="card">'+
@@ -4768,9 +4810,9 @@ function viewVertrag(id){
         '<div class="st">'+t("Neues Recht")+'</div><div class="sx">'+t("Nach der Mindestlaufzeit jederzeit mit höchstens 1 Monat Frist kündbar – das ist hier schon eingerechnet.")+'</div>'+
       '</div></div>':"")+
       (f.lastDay?'<div class="factions" style="margin-top:12px"><button class="btn ghost" data-a="ics" data-id="'+c.id+'">'+ic("calendar")+' '+t("Frist in den Kalender")+'</button></div>':"")+
-    '</section>')+
+    '</section>')+'</div>'+
     /* Angaben */
-    '<div class="sect">'+t("Angaben")+'</div>'+
+    '<div class="vang"><div class="sect">'+t("Angaben")+'</div>'+
     (plan.zeilen.length?'<div class="sug info"><span class="si">'+ic("doc")+'</span><div class="sb2">'+
       '<div class="st">'+tn(plan.zeilen.length,"{0} Angabe aus den Dokumenten","{0} Angaben aus den Dokumenten")+'</div>'+
       '<div class="sx">'+esc(plan.zeilen.map(function(z){return z.label+": "+z.neu;}).join(" · "))+'</div>'+
@@ -4793,12 +4835,12 @@ function viewVertrag(id){
       (c.notizen?'<div class="kvr notiz"><span class="kk">'+esc(t("Notizen"))+'</span><span class="kw">'+esc(c.notizen)+'</span></div>':"")+
     '</div></section>'+
     rechercheKarte(c)+
-    nkVertragKarte(c)+
+    nkVertragKarte(c)+'</div>'+
     /* Dokumente */
-    '<div class="sect">'+t("Dokumente")+'</div>'+
+    '<div class="vdok"><div class="sect">'+t("Dokumente")+'</div>'+
     '<section class="card">'+dokListe(c)+
       '<button class="btn line full dhinzu" type="button" data-a="dok-hinzu" data-vertrag="'+c.id+'">'+ic("plus")+' '+t("Dokument hinzufügen")+'</button>'+
-    '</section>';
+    '</section></div></div>';
 }
 
 /* ================= Kopf mit Stift und ⋯ (1.27.0) =================
@@ -6265,9 +6307,9 @@ async function dokumentLoeschen(id){
     toast(t("Dokument gelöscht ✅"));
   }catch(e){toast(t("Löschen fehlgeschlagen")+": "+errMsg(e),true);}
 }
-/* ---- Dokumente: alle an einem Ort, erreichbar über Mehr ----
-   „Alle“ zeigt auch Arztdokumente, „Ohne Vertrag“ lässt sie aus. Filter, Auswahl-Modus und
-   Herkunft stehen in der Adresse (#/dokumente?f=ohne&wahl=1&von=start). */
+/* ---- Dokumente: alle an einem Ort, eigener Platz in der Leiste (1.28.0) ----
+   „Alle“ zeigt auch Arztdokumente, „Verträge“ nur zugeordnete (ohne Nebenkosten), „Ohne Vertrag“ lässt
+   Arztdokumente aus. Filter, Auswahl-Modus und Herkunft stehen in der Adresse (#/dokumente?f=ohne&wahl=1&von=start). */
 /* Zugeordnet ist nur, was an einem Vertrag DIESES Hauses hängt – ein Verweis auf
    einen Vertrag, den es hier nicht gibt, ließe das Dokument sonst nirgends erscheinen. */
 function hatVertrag(d){return !!(d.contract_id&&vertragById(d.contract_id));}
@@ -6295,8 +6337,10 @@ function nachholKarte(){
     '<div class="st">'+tn(n,"{0} Dokument noch nicht ausgelesen","{0} Dokumente noch nicht ausgelesen")+'</div>'+
     '<div class="sa"><button class="btn sm" data-a="d-alle-nachholen">'+ic("sparkles")+' '+t("Jetzt lesen")+'</button></div></div></div>';
 }
-function dokFilterAktiv(){var rt=route();return (rt.name==="ablage"||rt.params.f==="ohne")?"ohne":"alle";}
-function dokListeAktuell(){return dokFilterAktiv()==="ohne"?dokumenteOhneVertrag():alleDokumente();}
+function dokFilterAktiv(){var rt=route();if(rt.name==="ablage"||rt.params.f==="ohne")return "ohne";return rt.params.f==="vertraege"?"vertraege":"alle";}
+function dokListeAktuell(){var f=dokFilterAktiv();return f==="ohne"?dokumenteOhneVertrag():(f==="vertraege"?dokumenteMitVertrag():alleDokumente());}
+/* Reiter „Verträge“: an einem Vertrag dieses Hauses, ohne Arzt- und Nebenkosten-Dokumente (die haben eigene Reiter) */
+function dokumenteMitVertrag(){return alleDokumente().filter(function(d){return !istMed(d)&&!d.nk_id&&hatVertrag(d);});}
 function dokSuchtext(d){
   if(istMed(d))return [docTitel(d),d.filename,d.arzt,medTypInfo(d.med_typ).label,t("Gesundheit"),personName(d.person_id),fmtDate(medDatum(d))]
     .filter(Boolean).join(" ").toLowerCase();
@@ -6350,25 +6394,22 @@ function viewDokumente(){
   var rt=route(),p=rt.params;
   if(rt.name==="ablage")p.f="ohne";
   var f=dokFilterAktiv(),wahl=p.wahl==="1";
-  var liste=dokListeAktuell(),nAlle=alleDokumente().length,nOhne=dokumenteOhneVertrag().length;
+  var liste=dokListeAktuell(),nAlle=alleDokumente().length;
   if(!wahl)ABLAGE_WAHL={};
   Object.keys(ABLAGE_WAHL).forEach(function(id){if(!liste.some(function(d){return d.id===id;}))delete ABLAGE_WAHL[id];});
   var n=ablageAuswahl().length,sicht=liste.filter(dokPasst);
   var alle=sicht.length&&sicht.every(function(d){return ABLAGE_WAHL[d.id];});
-  var kopf=(p.von==="start"?zurueck("#/start",t("Start")):zurueck("#/mehr",t("Mehr")))+seitenTitel(t("Dokumente"));
+  /* eigener Platz in der Leiste: Kopfzeile wie Start; aus „Zu erledigen“ kommend zurück zum Start */
+  var kopf=(p.von==="start"?zurueck("#/start",t("Start")):topBar())+seitenTitel(t("Dokumente"))+dokReiter(p,f);
   if(!nAlle)return kopf+'<section class="card"><div class="empty"><div class="ei">'+ic("folder",28)+'</div>'+
     '<h3>'+t("Noch keine Dokumente")+'</h3></div>'+
     '<div class="factions"><a class="btn" href="#/neu">'+ic("plus")+' '+t("Hinzufügen")+'</a></div></section>';
   return kopf+
-    '<div class="langrow dokf">'+
-      '<a class="lb'+(f==="alle"?" on":"")+'" href="'+dokAdresse(p,{f:"",wahl:""})+'">'+t("Alle")+' <span class="pill">'+nAlle+'</span></a>'+
-      '<a class="lb'+(f==="ohne"?" on":"")+'" href="'+dokAdresse(p,{f:"ohne",wahl:""})+'">'+t("Ohne Vertrag")+' <span class="pill">'+nOhne+'</span></a>'+
-    '</div>'+
     (f==="ohne"&&!wahl?nachholKarte()+vorschlagListe(liste):"")+
     (liste.length
       ?'<div class="filt dsrow"><input class="inp" id="dsuche" type="search" value="'+esc(DOK_Q)+'" placeholder="'+esc(t("Dokument suchen"))+'" aria-label="'+esc(t("Dokument suchen"))+'" autocomplete="off">'+
           '<a class="btn ghost sm" href="'+dokAdresse(p,{wahl:wahl?"":"1"})+'">'+(wahl?t("Fertig"):t("Auswählen"))+'</a></div>'+
-        '<section class="card"><div class="dlist" id="dliste">'+liste.map(function(d){return dokZeile(d,wahl,f==="alle");}).join("")+'</div>'+
+        '<section class="card"><div class="dlist" id="dliste">'+liste.map(function(d){return dokZeile(d,wahl,f!=="ohne");}).join("")+'</div>'+
           '<p class="hint" id="dleer"'+(sicht.length?" hidden":"")+'>'+t("Nichts gefunden.")+'</p></section>'+
         (wahl?'<div class="factions">'+
           '<button class="btn danger" data-a="d-del-wahl"'+(n?"":" disabled")+'>'+ic("trash")+' '+
@@ -6376,7 +6417,23 @@ function viewDokumente(){
           (n&&HOUSEHOLDS.length>1&&HH&&ichAdmin(HH.id)?'<button class="btn ghost" data-a="uz-doks">'+ic("house")+' '+t("In anderen Haushalt")+'</button>':"")+
           '<button class="btn ghost" data-a="ab-alle">'+(alle?t("Auswahl aufheben"):t("Alle auswählen"))+'</button>'+
         '</div>':"")
-      :'<section class="card"><div class="empty"><div class="ei">'+ic("check",28)+'</div><h3>'+t("Alles zugeordnet")+'</h3></div></section>');
+      :'<section class="card"><div class="empty"><div class="ei">'+ic(f==="ohne"?"check":"folder",28)+'</div><h3>'+(f==="ohne"?t("Alles zugeordnet"):t("Noch keine Dokumente"))+'</h3></div></section>');
+}
+/* Reiter (1.28.0): Alle · Verträge · Gesundheit · Nebenkosten · Ohne Vertrag – immer sichtbar, auch ohne Dokumente,
+   denn Gesundheit und Nebenkosten sind nur hier erreichbar. Diese beiden öffnen ihren ganzen Bereich.
+   Die Zahl zählt, was man dahinter sieht: Dokumente, bei Nebenkosten die Abrechnungen. */
+function dokReiter(p,f){
+  var nG=DOCS.filter(istMed).length;
+  function reiter(href,label,n,an){
+    return '<a class="lb'+(an?" on":"")+'" href="'+href+'"'+(an?' aria-current="page"':"")+'>'+esc(label)+(n?' <span class="pill">'+n+'</span>':"")+'</a>';
+  }
+  return '<nav class="langrow dokf doktabs" aria-label="'+esc(t("Dokumente"))+'">'+
+    reiter(dokAdresse(p,{f:"",wahl:""}),t("Alle"),alleDokumente().length,f==="alle")+
+    reiter(dokAdresse(p,{f:"vertraege",wahl:""}),t("Verträge"),dokumenteMitVertrag().length,f==="vertraege")+
+    reiter("#/gesundheit",t("Gesundheit"),nG,false)+
+    reiter("#/nebenkosten",t("Nebenkosten"),NK.length,false)+
+    reiter(dokAdresse(p,{f:"ohne",wahl:""}),t("Ohne Vertrag"),dokumenteOhneVertrag().length,f==="ohne")+
+  '</nav>';
 }
 /* Live-Suche ohne neu zu zeichnen – der Begriff bleibt für die nächste Zeichnung stehen */
 function dokFilter(q){
@@ -6763,7 +6820,7 @@ function viewGesundheit(){
   if(p.doc){var d=DOCS.filter(function(x){return x.id===p.doc;})[0];if(d)return medDetail(d);}
   var meds=DOCS.filter(istMed);
   if(!meds.length){
-    return topBar()+seitenTitel(t("Gesundheit"))+
+    return zurueck("#/dokumente",t("Dokumente"))+seitenTitel(t("Gesundheit"))+
       '<section class="card"><div class="empty"><div class="ei">'+ic("health",28)+'</div>'+
       '<h3>'+t("Noch keine Arztdokumente")+'</h3>'+
       '<p>'+t("Lade eine Arztrechnung oder einen Befund hoch. All-Home erkennt Fachrichtung, Arzt und Betrag selbst – und erklärt dir auf Wunsch, was abgerechnet wurde.")+'</p>'+
@@ -6785,7 +6842,7 @@ function viewGesundheit(){
   var ansichten=[["zeit",t("Zeitleiste")],["aerzte",t("Ärzte")],["art",t("Art")],["ereignisse",t("Ereignisse")]];
   var evOpts=[["",t("Alle Ereignisse")],["diagnosen","📋 "+t("Diagnosen")],["medikamente","💊 "+t("Medikamente")],["laborwerte","🧪 "+t("Laborwerte")]]
     .concat(Object.keys(MED_EREIGNIS).filter(function(k){return arten[k];}).map(function(k){return [k,ereignisInfo(k).icon+" "+ereignisInfo(k).label];}));
-  return topBar()+seitenTitel(t("Gesundheit"))+
+  return zurueck("#/dokumente",t("Dokumente"))+seitenTitel(t("Gesundheit"))+
     (Math.abs(kostenJahr-kostenGes)<0.005
       ?'<div class="kpis eins"><div class="kpi"><div class="kl">'+tf("Arztkosten {0}",jahr)+'</div><div class="kv">'+eur0(kostenJahr)+'</div><div class="ks">'+tn(meds.length,"{0} Dokument","{0} Dokumente")+'</div></div></div>'
       :'<div class="kpis">'+
@@ -7948,7 +8005,9 @@ function viewHaushalte(){
     '<div class="factions">'+
       '<button class="btn" data-a="hh-neu">'+ic("plus")+' '+t("Neues Haus anlegen")+'</button>'+
       '<button class="btn ghost" data-a="hh-join">'+ic("link")+' '+t("Mit Einladungscode beitreten")+'</button>'+
-    '</div>';
+    '</div>'+
+    /* 1.28.0: „Verschieben“ gehört hierher (vorher eigene Zeile in Mehr) */
+    (HOUSEHOLDS.length>1?'<section class="card hhum">'+mehrZeile("#/umzug","swap",t("In anderen Haushalt verschieben"),esc(t("Verträge, Dokumente, Nebenkosten")))+'</section>':"");
 }
 
 /* ---- Ein Haus: Adresse, Mitglieder, Einladen, Verlassen/Löschen ---- */
@@ -10873,7 +10932,7 @@ function viewNebenkosten(){
   var p=route().params;
   if(p.id){var n=nkById(p.id);if(n)return nkDetail(n);}
   var alle=nkSortiert(),liste=nkMitWerten(alle),c=nkMieteVertrag(null);
-  var kopf=zurueck(p.von==="vertrag"&&c?"#/vertrag?id="+c.id:"#/mehr",p.von==="vertrag"&&c?(c.anbieter||t("Miete")):t("Mehr"))+
+  var kopf=zurueck(p.von==="vertrag"&&c?"#/vertrag?id="+c.id:"#/dokumente",p.von==="vertrag"&&c?(c.anbieter||t("Miete")):t("Dokumente"))+
     seitenTitel(t("Nebenkosten"));
   if(!alle.length)return kopf+'<section class="card"><div class="empty"><div class="ei">'+ic("euro",28)+'</div>'+
     '<h3>'+t("Noch keine Abrechnung")+'</h3>'+
@@ -12399,7 +12458,7 @@ async function umzugAusfuehren(plan,zd,melde){
   if(fehlt.length){
     var ru;try{ru=await sb.from("household_setup").upsert({household_id:Z,arten:arten.concat(fehlt),eingerichtet:zd.setup?!!zd.setup.eingerichtet:false,updated_at:new Date().toISOString()});}catch(e){ru={error:e};}
     var artNamen=fehlt.map(function(a){return artInfo(a).label;}).join(", ");
-    if(ru&&ru.error)zeilen.push({icon:"⚠️",name:t("Vertragsarten im Ziel nicht angehakt"),text:artNamen+" – "+t("bitte im Ziel unter Mehr › Vertragsarten anpassen anhaken, sonst bleiben die Verträge dort unsichtbar.")});
+    if(ru&&ru.error)zeilen.push({icon:"⚠️",name:t("Vertragsarten im Ziel nicht angehakt"),text:artNamen+" – "+t("bitte im Ziel unter Mehr › Vertragsarten anhaken, sonst bleiben die Verträge dort unsichtbar.")});
     else zeilen.push({icon:"🧩",name:t("Vertragsarten im Ziel angehakt"),text:artNamen});
   }
   plan.hinweise.forEach(function(h){zeilen.push({icon:"ℹ️",name:t("Hinweis"),text:h});});
@@ -12530,7 +12589,10 @@ function umzugListe(e){
     :'<section class="card"><p class="hint">'+t("Hier gibt es nichts zu verschieben.")+'</p></section>';
 }
 function viewUmzug(){
-  var kopf=zurueck("#/mehr",t("Mehr"))+seitenTitel(t("In anderen Haushalt verschieben"));
+  /* zurück dorthin, wo es losging: Vertrag, Dokumente oder Häuser & Mitglieder */
+  var pz=route().params,cz=pz.von==="vertrag"&&pz.id?vertragById(pz.id):null;
+  var kopf=(cz?zurueck("#/vertrag?id="+cz.id,cz.anbieter||artInfo(cz.art).label)
+    :(pz.von==="dokumente"?zurueck("#/dokumente",t("Dokumente")):zurueck("#/haushalte",t("Häuser & Mitglieder"))))+seitenTitel(t("In anderen Haushalt verschieben"));
   umzugBereit();
   var ziele=umzugZiele();
   if(!ziele.length)return kopf+'<section class="card"><p class="hint">'+t("Dafür brauchst du einen zweiten Haushalt.")+'</p>'+
@@ -14095,8 +14157,8 @@ document.addEventListener("click",function(ev){
   var a=b.dataset.a,id=b.dataset.id;
 
   /* --- Rahmen --- */
-  if(a==="theme-set"){themeSetzen(b.dataset.d);render();return;}
-  if(a==="lang"){laeuft(b,setzeSprache(b.dataset.l));return;}
+  if(a==="theme-set"){closeModal(true);themeSetzen(b.dataset.d);render();return;}
+  if(a==="lang"){closeModal(true);laeuft(b,setzeSprache(b.dataset.l));return;}
   if(a==="modal-close"){closeModal();return;}
   if(a==="rf-ja"){rueckfrageZu(true);return;}
   if(a==="rf-nein"){rueckfrageZu(false);return;}
@@ -14156,6 +14218,8 @@ document.addEventListener("click",function(ev){
   if(a==="hh-pick"){laeuft(b,haushaltSetzen(b.dataset.id));return;}
   if(a==="ki-set"){laeuft(b,setzeKiStufe(b.dataset.v));return;}
   if(a==="ki-blatt"){laeuft(b,kiStufeBlatt());return;}
+  if(a==="sprache-blatt"){spracheBlatt();return;}
+  if(a==="darst-blatt"){darstellungBlatt();return;}
   if(a==="alltrack-blatt"){laeuft(b,alltrackBlatt());return;}
   if(a==="alltrack-set"){laeuft(b,setzeAlltrack(b.dataset.v));return;}
   if(a==="logo-neu"){laeuft(b,logoFormular(null,b.dataset.name||""));return;}
@@ -14296,8 +14360,8 @@ document.addEventListener("click",function(ev){
   if(a==="uz-zurueck"){laeuft(b,umzugRueckgaengig());return;}
   if(a==="uz-fertig"){UMZUG.bericht=null;closeModal(true);render();return;}
   if(a==="uz-wechseln"){UMZUG.bericht=null;laeuft(b,haushaltSetzen(id));return;}
-  if(a==="uz-vertrag"){umzugMit({v:[id]});UMZUG.ansicht="vertraege";go("#/umzug");return;}
-  if(a==="uz-doks"){umzugMit({d:Object.keys(ABLAGE_WAHL)});UMZUG.ansicht="dokumente";go("#/umzug");return;}
+  if(a==="uz-vertrag"){umzugMit({v:[id]});UMZUG.ansicht="vertraege";go("#/umzug?von=vertrag&id="+encodeURIComponent(id));return;}
+  if(a==="uz-doks"){umzugMit({d:Object.keys(ABLAGE_WAHL)});UMZUG.ansicht="dokumente";go("#/umzug?von=dokumente");return;}
   if(a==="v-ergaenzen"){laeuft(b,vertragAusDokumenten(id));return;}
   if(a==="nkm-opt"){var nkmO=b.dataset.o,nkmV=b.dataset.v;NKM[nkmO]=nkmO==="anzahl"?Number(nkmV):nkmV;nkmMerken();nkmNeuZeichnen();return;}
   if(a==="nkm-kat"){var nkmK=b.dataset.k;if(NKM.offen[nkmK])delete NKM.offen[nkmK];else NKM.offen[nkmK]=1;if(NKM.wahl&&NKM.wahl.k===nkmK&&!NKM.offen[nkmK])NKM.wahl=null;nkmNeuZeichnen();return;}
