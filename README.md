@@ -42,6 +42,10 @@ Seltenes. Löschen steht dort zuletzt, rot und abgesetzt. Vor dem Löschen fragt
 was verloren geht. Umkehrbares fragt nicht vorher, sondern bietet 6 Sekunden „Rückgängig“: als gekündigt oder
 wieder aktiv markieren, Erledigt, Später, „Brauche ich nicht“ und ausgeblendete Hinweise.
 
+**Eine Bildsprache.** Jede Vertragsart, jeder Dokumenttyp, jede Fachrichtung und jede Nebenkostenart hat ein
+eigenes Linien-Symbol in einer ruhigen, neutralen Kachel. Farbe zeigt nur einen Status (Frist, Warnung) oder das
+Logo eines Anbieters. Erfolgsmeldungen tragen ein Häkchen; Emoji stehen nur noch dort, wo du sie selbst schreibst.
+
 **Navigation.** Unten fünf Plätze: Start · Verträge · ＋ · Dokumente · Mehr. Mehr ist nach Haushalt (Häuser &
 Mitglieder, Personen), Einstellungen (Vertragsarten, AllTrack-Verbindung, KI, Sprache, Darstellung), App,
 Verwaltung (nur für Admins) und Konto geordnet. In ein anderes Haus verschieben geht über Häuser & Mitglieder, am

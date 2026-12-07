@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-PzCyI7sXKmDqwWxItJIxGdxBkbAmjmpcBh02FBRBVxc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-/m/dNoNlI4SKyV0b7p3YrKKCK+15oUr3YmW3g/6cMhY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -1146,6 +1146,17 @@ textarea#nka_frage{width:100%;resize:vertical}
 .nwege .hint.kih{margin:0 4px}
 .nkaknoepfe .kil{margin:0 0 -4px 4px}
 .sug.nziel{align-items:center}
+/* 1.30.0 Eine Bildsprache: eigene Linien-Symbole in neutralen Kacheln, Farbe nur für Status und Logos */
+.sym{width:1.2em;height:1.2em}
+.grp .gi .sym,.artpick .pi .sym{width:18px;height:18px}
+.slot .ai .sym,.lvor .ai .sym{width:22px;height:22px}
+.drow3 .di .sym,.vi .sym{width:19px;height:19px}
+.sug .si .sym,.setupcat .sym,.mhead .sym{width:20px;height:20px}
+.empty .ei .sym{width:30px;height:30px}
+.hhi .sym{width:28px;height:28px}
+#toast .tok{display:grid;place-items:center;flex:none;margin-right:-4px}
+/* Listenzeile ohne Symbolspalte (Sprachen): Text beginnt links */
+.mlist .setupcat>span.mtext{flex:1;display:block;width:auto;place-items:normal}
 </style>
 </head>
 <body>
@@ -1164,7 +1175,7 @@ textarea#nka_frage{width:100%;resize:vertical}
    Backend: Supabase-Schema "butler" (Haushalte aus public wiederverwendet).
    ====================================================================== */
 
-var APP_VERSION="1.29.0";
+var APP_VERSION="1.30.0";
 
 /* ---------- Anbindung ---------- */
 var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
@@ -1190,15 +1201,15 @@ var NEUES_RECHT_AB="2022-03-01";          /* Gesetz für faire Verbrauchervertr�
 var INTERVALL={monatlich:1,vierteljaehrlich:3,halbjaehrlich:6,jaehrlich:12};
 var INTERVALL_LABEL={monatlich:"monatlich",vierteljaehrlich:"vierteljährlich",halbjaehrlich:"halbjährlich",jaehrlich:"jährlich",einmalig:"einmalig"};
 var DOCTYPE={
-  vertrag:{label:"Vertrag",icon:"📑"},
-  rechnung:{label:"Rechnung",icon:"🧾"},
-  police:{label:"Police",icon:"🛡️"},
-  kuendigung:{label:"Kündigung",icon:"✂️"},
-  preisaenderung:{label:"Preisänderung",icon:"📈"},
-  schreiben:{label:"Schreiben",icon:"✉️"},
-  fahrzeugschein:{label:"Fahrzeugschein",icon:"🪪"},
-  nebenkosten:{label:"Nebenkostenabrechnung",icon:"🧾"},
-  sonstiges:{label:"Dokument",icon:"📄"}
+  vertrag:{label:"Vertrag",icon:"vertrag"},
+  rechnung:{label:"Rechnung",icon:"beleg"},
+  police:{label:"Police",icon:"dok_schild"},
+  kuendigung:{label:"Kündigung",icon:"schere"},
+  preisaenderung:{label:"Preisänderung",icon:"preisschild"},
+  schreiben:{label:"Schreiben",icon:"brief"},
+  fahrzeugschein:{label:"Fahrzeugschein",icon:"auto"},
+  nebenkosten:{label:"Nebenkostenabrechnung",icon:"beleg_haus"},
+  sonstiges:{label:"Dokument",icon:"doc"}
 };
 /* Welche Unterlagen gehören zu einem vollständigen Vertrag? (Dokumenten-Lücken) */
 /* Erwartete Unterlagen je Vertragsart (1.24.0): Schlüssel = Dokumentart, Wert = Bezeichnung.
@@ -1229,7 +1240,7 @@ var loaded=false,booting=true;
    Schlüssel ist der deutsche Text selbst. Fehlt eine Übersetzung, erscheint das
    Original – die Oberfläche kann nie leer werden.
    Achtung: Keine Variable und kein Parameter darf "t" heißen, das überdeckt t(). */
-var LANGS={de:{label:"Deutsch",flag:"🇩🇪"},ru:{label:"Русский",flag:"🇷🇺"}};
+var LANGS={de:{label:"Deutsch"},ru:{label:"Русский"}};
 var curLang="de";
 var T={ru:{
 
@@ -1318,7 +1329,6 @@ var T={ru:{
   "Diese Version ({0}) wird nicht mehr unterstützt.":"Эта версия ({0}) больше не поддерживается.",
   "Lädt … {0} %":"Загрузка … {0} %",
   "Ohne die Erlaubnis „Apps installieren“ geht es nicht – bitte erneut tippen und erlauben.":"Без разрешения «Установка приложений» не получится — нажми ещё раз и разреши.",
-  "Gespeichert ✅":"Сохранено ✅",
   "Öffnen mit":"Открыть с помощью",
   "Teilen":"Поделиться",
   "Seite öffnen mit …":"Открыть страницу с помощью …",
@@ -1537,7 +1547,6 @@ var T={ru:{
   "Wird zurückgeschoben …":"Возвращается …",
   "{0} Eintrag konnte nicht zurückgeschoben werden.":"{0} запись не удалось вернуть.",
   "{0} Einträge konnten nicht zurückgeschoben werden.":"Не удалось вернуть записей: {0}.",
-  "Zurückgeschoben ✅":"Возвращено ✅",
   "kommt mit":"переносится вместе",
   "ohne Vertrag":"без договора",
   "Hier gibt es nichts zu verschieben.":"Здесь нечего перемещать.",
@@ -1594,8 +1603,6 @@ var T={ru:{
   "Medizinische Angaben":"Медицинские сведения",
   "Dokumente werden vorbereitet …":"Документы подготавливаются …",
   "Dokument {0} von {1} wird erschlossen …":"Обрабатывается документ {0} из {1} …",
-  "{0} Dokument erschlossen ✅":"{0} документ обработан ✅",
-  "{0} Dokumente erschlossen ✅":"Документов обработано: {0} ✅",
 
 
 /* ---- 1.9.5 Vertrag aus Dokumenten ---- */
@@ -1657,7 +1664,6 @@ var T={ru:{
   "Anders zuordnen":"Привязать иначе",
   "Ein Vorschlag zum Zuordnen liegt bereit.":"Есть предложение по привязке.",
   "{0} Vorschläge zum Zuordnen liegen bereit.":"Предложений по привязке: {0}.",
-  "{0} Dokumente zugeordnet ✅":"Документов привязано: {0} ✅",
 
 
 /* ---- 1.9.2 ---- */
@@ -1679,11 +1685,9 @@ var T={ru:{
   "nie angemeldet":"ни разу не входил(а)",
   "Passwort-Link senden":"Отправить ссылку для пароля",
   "Neue Konten sehen nichts, bis du sie freigibst. Sobald jemand seine E-Mail-Adresse bestätigt hat, bekommst du eine Mail mit Freigeben und Ablehnen.":"Новые аккаунты ничего не видят, пока вы их не подтвердите. Как только кто-то подтвердит свой e-mail, вы получите письмо с кнопками «Подтвердить» и «Отклонить».",
-  "{0} ist freigegeben ✅":"{0}: аккаунт подтверждён ✅",
   "Freigeben fehlgeschlagen":"Не удалось подтвердить",
   "Registrierung abgelehnt, Konto gelöscht":"Регистрация отклонена, аккаунт удалён",
   "Ablehnen fehlgeschlagen":"Не удалось отклонить",
-  "Link an {0} geschickt ✅":"Ссылка отправлена на {0} ✅",
   "Senden fehlgeschlagen":"Не удалось отправить",
   "{0} Registrierung wartet auf Freigabe":"{0} регистрация ожидает подтверждения",
   "{0} Registrierungen warten auf Freigabe":"{0} регистрации ожидают подтверждения",
@@ -1720,7 +1724,6 @@ var T={ru:{
 /* ---- 1.8.5: Knöpfe ---- */
   "Wieder offen":"Снова открыто",
   "Als bezahlt markiert":"Отмечено как оплаченное",
-  "Einschätzung erstellt ✅":"Оценка готова ✅",
 
 
 /* ---- 1.8.4: Personen-Bestätigung ---- */
@@ -1731,7 +1734,6 @@ var T={ru:{
 /* ---- 1.8.4: Personen nicht doppelt ---- */
   "„{0}“ zuordnen":"Назначить «{0}»",
   "„{0}“ gibt es schon.":"«{0}» уже есть.",
-  "„{0}“ zugeordnet ✅":"«{0}» назначен ✅",
 
 
 /* ---- Gesamtprüfung (1.8.2) d ---- */
@@ -2556,15 +2558,11 @@ var T={ru:{
   "Für „{0}“ gibt es schon einen aktiven Vertrag. Doppelt versichert?":"Для «{0}» уже есть действующий договор. Двойное страхование?",
   "Gespeichert":"Сохранено",
   "Speichern fehlgeschlagen":"Не удалось сохранить",
-  "Als gekündigt markiert ✂️":"Отмечен как расторгнутый ✂️",
-  "Wieder aktiv ✅":"Снова активен ✅",
   "Änderung fehlgeschlagen":"Не удалось изменить",
-  "Vertrag gelöscht ✅":"Договор удалён ✅",
   "Löschen fehlgeschlagen":"Не удалось удалить",
   "Für diesen Vertrag ist keine Frist berechenbar.":"Для этого договора срок рассчитать невозможно.",
   "Kündigungsfrist: {0}":"Срок расторжения: {0}",
   "In 14 Tagen: Kündigungsfrist {0}":"Через 14 дней: срок расторжения {0}",
-  "Kalender-Datei erstellt 📅":"Файл календаря создан 📅",
   "fehlt":"отсутствует",
   "tippen zum Hinzufügen":"нажмите, чтобы добавить",
   "Noch keine Dokumente zugeordnet.":"Документы пока не привязаны.",
@@ -2640,15 +2638,12 @@ var T={ru:{
   "Öffnen":"Открыть",
   "Zuordnen":"Привязать",
   "Konnte Dokument nicht öffnen":"Не удалось открыть документ",
-  "Dokument gelöscht ✅":"Документ удалён ✅",
   "Lege zuerst einen Vertrag an.":"Сначала создайте договор.",
   "Dokument zuordnen":"Привязать документ",
-  "Dokument zugeordnet ✅":"Документ привязан ✅",
   "Zuordnen fehlgeschlagen":"Не удалось привязать",
   "Analyse wird nachgeholt …":"Анализ выполняется …",
   "Datei konnte nicht geladen werden.":"Не удалось загрузить файл.",
   "Nichts erkannt.":"Ничего не распознано.",
-  "Analyse nachgeholt ✅":"Анализ выполнен ✅",
   "Das KI-Guthaben ist noch leer.":"Лимит ИИ всё ещё исчерпан.",
   "Nachholen fehlgeschlagen":"Не удалось выполнить",
   "Noch keine Arztdokumente":"Медицинских документов пока нет",
@@ -2685,7 +2680,6 @@ var T={ru:{
   "Neu erklären lassen":"Объяснить заново",
   "All-Home liest das Dokument und recherchiert Abrechnungsziffern und Fachbegriffe im Internet … das kann bis zu einer Minute dauern.":"All-Home читает документ и ищет в интернете тарифные коды и медицинские термины … это может занять до минуты.",
   "Keine Erklärung erhalten.":"Объяснение не получено.",
-  "Erklärung erstellt ✅":"Объяснение готово ✅",
   "Das KI-Guthaben ist aufgebraucht – bitte später erneut.":"Лимит ИИ исчерпан — попробуйте позже.",
   "Erklären fehlgeschlagen":"Не удалось объяснить",
   "Arztdokument erkannt":"Распознан медицинский документ",
@@ -2701,17 +2695,14 @@ var T={ru:{
   "Betrag (€)":"Сумма (€)",
   "Behandlung / Anlass":"Лечение / причина",
   "Kein Arztdokument":"Не медицинский документ",
-  "Zurück in die Dokumente verschoben ✅":"Возвращено в документы ✅",
   "Verschieben fehlgeschlagen":"Не удалось переместить",
   "Personen":"Люди",
   "Personen dienen nur dazu, Arztdokumente einem Familienmitglied zuzuordnen – für die Steuerübersicht.":"Люди нужны только для того, чтобы привязать медицинский документ к члену семьи — для сводки в налоговую.",
   "Noch keine Personen.":"Людей пока нет.",
   "Neue Person":"Новый человек",
   "Name":"Имя",
-  "Person „{0}“ angelegt ✅":"Человек «{0}» создан ✅",
   "Anlegen fehlgeschlagen":"Не удалось создать",
   "{0} Dokumente verlieren die Zuordnung.":"Документов потеряют привязку: {0}.",
-  "Person gelöscht ✅":"Человек удалён ✅",
   "Keine Arztkosten mit Betrag erfasst.":"Медицинские расходы с суммой не найдены.",
   "Jahr":"Год",
   "Datum":"Дата",
@@ -2719,7 +2710,6 @@ var T={ru:{
   "Summen je Jahr und Person":"Итоги по годам и людям",
   "Anzahl":"Количество",
   "Summe (EUR)":"Итого (EUR)",
-  "Steuerübersicht erstellt 📄":"Сводка для налоговой создана 📄",
   "Einstellung konnte nicht gespeichert werden.":"Не удалось сохранить настройку.",
   "Letzter Kündigungstag: {0}":"Последний день для расторжения: {0}",
   "Ergänzen":"Дополнить",
@@ -2742,7 +2732,6 @@ var T={ru:{
   "Bitte zuerst einen Anbieter eintragen.":"Сначала укажите поставщика.",
   "All-Home recherchiert öffentliche Angaben zu „{0}“ … das kann eine Minute dauern.":"All-Home ищет общедоступные сведения о «{0}» … это может занять минуту.",
   "Keine Antwort erhalten.":"Ответ не получен.",
-  "Recherche fertig ✅":"Поиск завершён ✅",
   "Recherche fehlgeschlagen":"Поиск не удался",
   "Markt-Recherche":"Обзор рынка",
   "öffentliche Angaben – können von deinem Vertrag abweichen.":"общедоступные сведения — могут отличаться от вашего договора.",
@@ -2967,7 +2956,25 @@ var T={ru:{
   "Genauer lesen":"Прочитать точнее",
   "Noch einmal lesen":"Прочитать ещё раз",
   "Für knifflige Dokumente, dauert länger":"Для сложных документов, дольше",
-  "Genauigkeit konnte nicht dauerhaft gespeichert werden.":"Не удалось сохранить точность."
+  "Genauigkeit konnte nicht dauerhaft gespeichert werden.":"Не удалось сохранить точность.",
+  /* 1.30.0 Bildsprache: Meldungen ohne Emoji */
+  "Zurückgeschoben":"Возвращено",
+  "{0} Dokument erschlossen":"{0} документ обработан",
+  "{0} Dokumente erschlossen":"Документов обработано: {0}",
+  "{0} ist freigegeben":"{0}: аккаунт подтверждён",
+  "Link an {0} geschickt":"Ссылка отправлена на {0}",
+  "„{0}“ zugeordnet":"«{0}» назначен",
+  "Als gekündigt markiert":"Отмечен как расторгнутый",
+  "Wieder aktiv":"Снова активен",
+  "Vertrag gelöscht":"Договор удалён",
+  "Kalender-Datei erstellt":"Файл календаря создан",
+  "Dokument gelöscht":"Документ удалён",
+  "Erklärung erstellt":"Объяснение готово",
+  "Zurück in die Dokumente verschoben":"Возвращено в документы",
+  "Person „{0}“ angelegt":"Человек «{0}» создан",
+  "Person gelöscht":"Человек удалён",
+  "Steuerübersicht erstellt":"Сводка для налоговой создана",
+  "Recherche fertig":"Поиск завершён"
 }};
 
 function t(s){
@@ -3054,13 +3061,107 @@ var ICONS={
   crop:'<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>',
   drehen:'<rect x="3" y="10" width="10" height="11" rx="1.5"/><path d="M10 3a8 8 0 0 1 8 8"/><path d="m15 8 3 3 3-3"/>',
   filter:'<path d="m15 4 1.5 3L20 8.5 16.5 10 15 13l-1.5-3L10 8.5 13.5 7z"/><path d="M4 20 12 12"/>',
-  rahmen:'<path d="M4 8V5a1 1 0 0 1 1-1h3"/><path d="M16 4h3a1 1 0 0 1 1 1v3"/><path d="M20 16v3a1 1 0 0 1-1 1h-3"/><path d="M8 20H5a1 1 0 0 1-1-1v-3"/>'
+  rahmen:'<path d="M4 8V5a1 1 0 0 1 1-1h3"/><path d="M16 4h3a1 1 0 0 1 1 1v3"/><path d="M20 16v3a1 1 0 0 1-1 1h-3"/><path d="M8 20H5a1 1 0 0 1-1-1v-3"/>',
+  /* 1.30.0 Bildsprache: eigene Linien-Symbole für Inhalte (Quelle werkzeug/bildsprache/symbole.js) */
+  auto:'<path d="M5 11.5 6.6 7a2 2 0 0 1 1.9-1.4h7a2 2 0 0 1 1.9 1.4l1.6 4.5"/><rect x="3" y="11.5" width="18" height="6.5" rx="2"/><path d="M6 18v2"/><path d="M18 18v2"/><path d="M6.5 14.8h1.5"/><path d="M16 14.8h1.5"/>',
+  handy:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  muenzen:'<circle cx="12" cy="12" r="9.5"/><path d="M16.7 8.5a5 5 0 1 0 0 7"/><path d="M6.6 10.3h7"/><path d="M6.6 13.7h7"/>',
+  ticket:'<path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h15A1.5 1.5 0 0 1 21 7.5V10a2 2 0 0 0 0 4v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5V14a2 2 0 0 0 0-4z"/><path d="M15 6.5v1.5"/><path d="M15 11.2v1.6"/><path d="M15 16v1.5"/>',
+  stempel:'<path d="M9.8 11V8.4a3.2 3.2 0 1 1 4.4 0V11"/><path d="M5.5 11h13a1 1 0 0 1 1 1v3.5h-15V12a1 1 0 0 1 1-1z"/><path d="M5 19.5h14"/>',
+  schluessel:'<circle cx="7.5" cy="16.5" r="4"/><path d="m10.4 13.6 9.6-9.6"/><path d="m17.5 6.5 2.5 2.5"/><path d="m14.5 9.5 2.2 2.2"/>',
+  haus_geld:'<path d="M2.5 10 10 3.5 17.5 10"/><path d="M4.5 8.5v10a1 1 0 0 0 1 1H12"/><path d="M15.5 8.5v1.5"/><path d="M7.8 19.5v-4.3h3.4v4.3"/><path d="m15.3 21.8 6.6-7.6"/><circle cx="16.4" cy="15.4" r="1.2"/><circle cx="20.8" cy="20.6" r="1.2"/>',
+  heizkoerper:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7.5 6v12"/><path d="M12 6v12"/><path d="M16.5 6v12"/><path d="M6 18v2.5"/><path d="M18 18v2.5"/>',
+  fass:'<path d="M6.5 3.5h11"/><path d="M6.5 20.5h11"/><path d="M7.5 3.5C6.4 6 6 9 6 12s.4 6 1.5 8.5"/><path d="M16.5 3.5C17.6 6 18 9 18 12s-.4 6-1.5 8.5"/><path d="M6.2 8.5h11.6"/><path d="M6.2 15.5h11.6"/>',
+  gebaeude:'<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7.5h.01"/><path d="M15 7.5h.01"/><path d="M9 11.5h.01"/><path d="M15 11.5h.01"/><path d="M9 15.5h.01"/><path d="M15 15.5h.01"/><path d="M10.5 21v-2.8h3V21"/>',
+  kamin:'<path d="M3 12.5 12 5l9 7.5"/><path d="M5 11v9.5h14V11"/><path d="M15.5 7.9V3.5H18V10"/>',
+  tonne:'<path d="M4 7.5h16"/><path d="M5.5 7.5 6.5 5a1 1 0 0 1 .9-.6h9.2a1 1 0 0 1 .9.6l1 2.5"/><path d="M5.5 7.5 6.8 18.5h10.4L18.5 7.5"/><circle cx="8.5" cy="20" r="1.5"/><circle cx="15.5" cy="20" r="1.5"/>',
+  garage:'<path d="M3 20.5V9.5L12 4l9 5.5v11"/><path d="M7 20.5V12.5h10v8"/><path d="M7 16.5h10"/>',
+  kennzeichen:'<rect x="2" y="8" width="20" height="8.5" rx="2"/><path d="M6 8v8.5"/><path d="M9.5 12.25h3"/><path d="M15.5 12.25h3"/>',
+  auto_geld:'<path d="M3.5 10.5 4.8 7a1.6 1.6 0 0 1 1.5-1h6.4a1.6 1.6 0 0 1 1.5 1l1.3 3.5"/><path d="M12.5 15.5h-9a1.5 1.5 0 0 1-1.5-1.5v-2a1.5 1.5 0 0 1 1.5-1.5h12"/><path d="M5 15.5v2"/><path d="M5 13h1.2"/><path d="m15.3 21.8 6.6-7.6"/><circle cx="16.4" cy="15.4" r="1.2"/><circle cx="20.8" cy="20.6" r="1.2"/>',
+  bahn:'<rect x="5" y="3" width="14" height="14.5" rx="3"/><path d="M5 10.5h14"/><path d="M8.5 14h.01"/><path d="M15.5 14h.01"/><path d="m8 17.5-2 3.5"/><path d="m16 17.5 2 3.5"/>',
+  fahrrad:'<circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16 9.5 9h6"/><path d="M11 16 9.5 9"/><path d="m11 16 4.5-6.5"/><path d="M5.5 16H11"/><path d="m15.5 9.5 3 6.5"/><path d="M14.5 6.5h2.5"/><path d="M8 9h3"/>',
+  schild_person:'<path d="M12 3l7.5 3v6c0 4.4-3.1 7.9-7.5 9-4.4-1.1-7.5-4.6-7.5-9V6z"/><circle cx="12" cy="9.6" r="2"/><path d="M8.6 15.8a3.4 3.4 0 0 1 6.8 0"/>',
+  sofa:'<path d="M5.5 11V8a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v3"/><path d="M3 13a2 2 0 0 1 4 0v1.5h10V13a2 2 0 0 1 4 0v4a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17z"/><path d="M6 18.5V20"/><path d="M18 18.5V20"/>',
+  haus_schild:'<path d="M2.5 10 10 3.5 17.5 10"/><path d="M4.5 8.5v10a1 1 0 0 0 1 1H12"/><path d="M15.5 8.5v1.5"/><path d="M7.8 19.5v-4.3h3.4v4.3"/><path d="M18 12.2l4 1.5v3.1c0 2.5-1.7 4.3-4 5-2.3-.7-4-2.5-4-5v-3.1z"/>',
+  auto_schild:'<path d="M3.5 10.5 4.8 7a1.6 1.6 0 0 1 1.5-1h6.4a1.6 1.6 0 0 1 1.5 1l1.3 3.5"/><path d="M12.5 15.5h-9a1.5 1.5 0 0 1-1.5-1.5v-2a1.5 1.5 0 0 1 1.5-1.5h12"/><path d="M5 15.5v2"/><path d="M5 13h1.2"/><path d="M18 12.2l4 1.5v3.1c0 2.5-1.7 4.3-4 5-2.3-.7-4-2.5-4-5v-3.1z"/>',
+  waage:'<path d="M12 4v16"/><path d="M8.5 20h7"/><path d="M5 7h14"/><path d="M5 7 2.5 13a2.5 2.5 0 0 0 5 0z"/><path d="M19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/>',
+  kreuz:'<path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z"/>',
+  zahn:'<path d="M7.5 3.5C5 3.5 3.5 5.5 3.5 8c0 2.4 1.1 3.9 1.7 6.4.5 2.2.9 6.1 2.8 6.1 1.6 0 1.8-3.4 2.6-5 .4-.8.9-1.1 1.4-1.1s1 .3 1.4 1.1c.8 1.6 1 5 2.6 5 1.9 0 2.3-3.9 2.8-6.1.6-2.5 1.7-4 1.7-6.4 0-2.5-1.5-4.5-4-4.5-1.9 0-2.8 1-4.5 1s-2.6-1-4.5-1z"/>',
+  koffer_arbeit:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/><path d="M11 12.5v1.5h2v-1.5"/>',
+  pflaster:'<g transform="rotate(-45 12 12)"><rect x="1.8" y="8.2" width="20.4" height="7.6" rx="3.8"/><path d="M8.6 8.2v7.6"/><path d="M15.4 8.2v7.6"/><path d="M11 11h.01"/><path d="M13 13h.01"/></g>',
+  herz:'<path d="M12 20s-7.5-4.6-7.5-10.4A4.3 4.3 0 0 1 12 6.8a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/>',
+  hund:'<path d="M8 5.5h8"/><path d="M8 5.5C5.5 5.5 3 7 3 10.5c0 1.8 1 2.8 2 2.8.8 0 1.5-.6 1.9-1.5"/><path d="M16 5.5c2.5 0 5 1.5 5 5 0 1.8-1 2.8-2 2.8-.8 0-1.5-.6-1.9-1.5"/><path d="M7 9v5.5c0 3 2.2 5 5 5s5-2 5-5V9"/><path d="M10.5 15.5h3l-1.5 1.5z"/><path d="M9.8 11.5h.01"/><path d="M14.2 11.5h.01"/>',
+  pfote:'<path d="M8 15.8c0-2.4 1.8-4.3 4-4.3s4 1.9 4 4.3c0 2.2-1.6 3.7-4 3.7s-4-1.5-4-3.7z"/><circle cx="5.2" cy="10.4" r="1.8"/><circle cx="9.3" cy="6.4" r="1.8"/><circle cx="14.7" cy="6.4" r="1.8"/><circle cx="18.8" cy="10.4" r="1.8"/>',
+  flugzeug:'<path d="M21 5.2c.6-.9-.3-1.8-1.2-1.2l-3.6 2.7-11-3-1.7 1.6 8.4 4.9-3.4 3.6-3.2-.6-1.3 1.3 3.6 2.1 2.1 3.6 1.3-1.3-.6-3.2 3.6-3.4 4.9 8.4 1.6-1.7-3-11z"/>',
+  handy_schild:'<rect x="5" y="2.5" width="9" height="16" rx="2.2"/><path d="M8.5 15.5h2"/><path d="M18 12.2l4 1.5v3.1c0 2.5-1.7 4.3-4 5-2.3-.7-4-2.5-4-5v-3.1z"/>',
+  rad_schild:'<circle cx="5.5" cy="15" r="3.5"/><path d="M5.5 15 8.5 9h5"/><path d="M10 15 8.5 9"/><path d="M10 15l3.5-5"/><path d="M5.5 15H10"/><path d="M12.5 6.5h2.5"/><path d="M7.5 9h2.5"/><path d="M13.5 10l1 2"/><path d="M18 12.2l4 1.5v3.1c0 2.5-1.7 4.3-4 5-2.3-.7-4-2.5-4-5v-3.1z"/>',
+  schild_mehr:'<path d="M12 3l7.5 3v6c0 4.4-3.1 7.9-7.5 9-4.4-1.1-7.5-4.6-7.5-9V6z"/><path d="M8.6 12h.01"/><path d="M12 12h.01"/><path d="M15.4 12h.01"/>',
+  wlan:'<path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"/><path d="M8.8 16a5 5 0 0 1 6.4 0"/><path d="M12 19.5h.01"/>',
+  play:'<rect x="2.5" y="4.5" width="19" height="13" rx="2.5"/><path d="M10 8.3v5.4l4.5-2.7z"/><path d="M8 20.5h8"/>',
+  note:'<path d="M9 17.5V5.5l11-2v12"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/><path d="M9 9.5l11-2"/>',
+  zeitung:'<path d="M6 4.5h13a1.5 1.5 0 0 1 1.5 1.5v12a2.5 2.5 0 0 1-2.5 2.5H6"/><path d="M6 4.5V18a2.5 2.5 0 0 1-5 0v-7.5h5"/><path d="M10 8.5h6.5"/><path d="M10 12.5h6.5"/><path d="M10 16.5h4"/>',
+  wolke:'<path d="M7 18.5a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.5 1.7 3.7 3.7 0 0 1-.4 7.3z"/>',
+  geldboerse:'<path d="M19 7.5V6a1.5 1.5 0 0 0-1.5-1.5h-12A2.5 2.5 0 0 0 3 7v10.5A2.5 2.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/><path d="M3 7a2.5 2.5 0 0 0 2.5 2.5h13A1.5 1.5 0 0 1 20 11v1"/><path d="M15.5 12h5.5v3h-5.5a1.5 1.5 0 0 1 0-3z"/>',
+  karte:'<rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19"/><path d="M6.5 14.5h3"/>',
+  kurve:'<path d="M3.5 3.5V19a1.5 1.5 0 0 0 1.5 1.5h15.5"/><path d="m7.5 15.5 4-4 3 3 5.5-6.5"/><path d="M16.5 8h3.5v3.5"/>',
+  sparschwein:'<path d="M18.5 10.5c-.6-3-3.5-5-7-5-4.1 0-7.5 2.7-7.5 6.3 0 1.9.9 3.6 2.5 4.7V19h3v-1.6c.6.1 1.3.2 2 .2s1.4-.1 2-.2V19h3v-2.6a6 6 0 0 0 1.8-2.4H20.5v-3.5z"/><path d="M10 5.7c.2-1.4 1.3-2.2 2.5-2.2"/><path d="M15 9.5h.01"/>',
+  senior:'<circle cx="10" cy="4.5" r="2"/><path d="M10.5 8.5c-1.8.4-3 2-3 4v2.5l2 1.5v4.5"/><path d="M10.5 8.5l2.5 2.5 2.5.5"/><path d="M9.5 15 8 20.5"/><path d="M15.5 11.5h.5a1 1 0 0 1 1 1v8"/>',
+  geldschein:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5h.01"/><path d="M18 14.5h.01"/>',
+  hantel:'<path d="M2.5 10.5v3"/><path d="M21.5 10.5v3"/><rect x="4.5" y="7" width="3.5" height="10" rx="1.2"/><rect x="16" y="7" width="3.5" height="10" rx="1.2"/><path d="M8 12h8"/>',
+  ball:'<circle cx="12" cy="12" r="9"/><path d="m12 8.6 3.2 2.3-1.2 3.8h-4l-1.2-3.8z" fill="currentColor"/><path d="M12 8.6V3.2"/><path d="m15.2 10.9 5.1-1.6"/><path d="m14 14.7 3.2 4.4"/><path d="m10 14.7-3.2 4.4"/><path d="M8.8 10.9 3.7 9.3"/>',
+  strasse:'<path d="M8.5 3 4 21"/><path d="M15.5 3 20 21"/><path d="M12 4v2.5"/><path d="M12 10.5v3"/><path d="M12 17.5v3"/>',
+  fernseher:'<rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="m8 3 4 4.5L16 3"/>',
+  amt:'<path d="M3 8.5 12 3.5l9 5"/><path d="M4 8.5h16"/><path d="M6 11.5v6"/><path d="M10 11.5v6"/><path d="M14 11.5v6"/><path d="M18 11.5v6"/><path d="M3.5 20.5h17"/>',
+  ausweis:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8.5" cy="10.8" r="2"/><path d="M5.6 15.6c.6-1.2 1.7-1.8 2.9-1.8s2.3.6 2.9 1.8"/><path d="M14.5 10h4"/><path d="M14.5 13.5h3"/>',
+  pass:'<rect x="4.5" y="2.5" width="15" height="19" rx="2"/><circle cx="12" cy="10" r="4.5"/><path d="M7.5 10h9"/><path d="M12 5.5c-1.4 1.2-2.2 2.7-2.2 4.5s.8 3.3 2.2 4.5c1.4-1.2 2.2-2.7 2.2-4.5s-.8-3.3-2.2-4.5z"/><path d="M9.5 18h5"/>',
+  fuehrerschein:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M3.2 11.2c2.6-.6 4.6-.7 6.3-.3"/><path d="M20.8 11.2c-2.6-.6-4.6-.7-6.3-.3"/><path d="M12 14.5v6.4"/>',
+  vertrag:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 12.5h7"/><path d="M8.5 17.2c.9-1.4 1.6-1.4 2.2 0s1.3 1.4 2.1 0 1.5-1.3 2.2 0"/>',
+  beleg:'<path d="M5.5 3.5h13v17l-2.2-1.5-2.1 1.5-2.2-1.5-2.2 1.5-2.1-1.5-2.2 1.5z"/><path d="M9 8.5h6"/><path d="M9 12h6"/><path d="M9 15.5h3.5"/>',
+  beleg_haus:'<path d="M5.5 3.5h13v17l-2.2-1.5-2.1 1.5-2.2-1.5-2.2 1.5-2.1-1.5-2.2 1.5z"/><path d="m8.5 10.5 3.5-3 3.5 3"/><path d="M9.5 9.7V14h5V9.7"/>',
+  dok_schild:'<path d="M12.5 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4.5"/><path d="M12.5 3l4.5 4.5V10"/><path d="M12.5 3v4.5H17"/><path d="M8.5 11.5h4"/><path d="M8.5 15h2.5"/><path d="M18 12.2l4 1.5v3.1c0 2.5-1.7 4.3-4 5-2.3-.7-4-2.5-4-5v-3.1z"/>',
+  preisschild:'<path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1a1 1 0 0 1 .7.3l7.4 7.4a1 1 0 0 1 0 1.4l-8.1 8.1a1 1 0 0 1-1.4 0l-7.4-7.4a1 1 0 0 1-.3-.7z"/><circle cx="8" cy="8" r="1.5"/>',
+  brief:'<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>',
+  eimer:'<path d="M4.5 9h15l-1.6 10.7a1.5 1.5 0 0 1-1.5 1.3H7.6a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M5.5 9a6.5 5.5 0 0 1 13 0"/><path d="M8 13h8"/>',
+  baum:'<path d="M12 21v-5.5"/><path d="M12 15.5h-4a4 4 0 0 1-1.2-7.8 5.3 5.3 0 0 1 10.4 0 4 4 0 0 1-1.2 7.8z"/><path d="m12 18 2.5-2"/>',
+  aufzug:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="m9 9.5 3-3 3 3"/><path d="m9 14.5 3 3 3-3"/>',
+  birne:'<path d="M9 18h6"/><path d="M10 21h4"/><path d="M8.6 14.6C7.1 13.5 6 11.7 6 9.6a6 6 0 0 1 12 0c0 2.1-1.1 3.9-2.6 5-.6.5-.9 1.1-.9 1.9v1.5h-5v-1.5c0-.8-.3-1.4-.9-1.9z"/>',
+  besen:'<path d="M12 2.5V12"/><rect x="5" y="12" width="14" height="4" rx="1.2"/><path d="M6.5 16v4.5"/><path d="M10 16v4.5"/><path d="M14 16v4.5"/><path d="M17.5 16v4.5"/>',
+  antenne:'<path d="M12 12v9"/><circle cx="12" cy="10" r="2"/><path d="M8.2 6.2a5.4 5.4 0 0 0 0 7.6"/><path d="M15.8 6.2a5.4 5.4 0 0 1 0 7.6"/><path d="M5.3 3.3a9.5 9.5 0 0 0 0 13.4"/><path d="M18.7 3.3a9.5 9.5 0 0 1 0 13.4"/>',
+  waschmaschine:'<rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M4 7.5h16"/><path d="M7.5 5h.01"/><path d="M10.5 5h.01"/><circle cx="12" cy="14" r="4.3"/>',
+  verbot:'<circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/>',
+  stethoskop:'<path d="M5 3.5V8a4.5 4.5 0 0 0 9 0V3.5"/><path d="M9.5 12.5V15a4.5 4.5 0 0 0 9 0v-1"/><circle cx="18.5" cy="11.5" r="2.5"/>',
+  zahnspange:'<path d="M7.5 3.5C5 3.5 3.5 5.5 3.5 8c0 2.4 1.1 3.9 1.7 6.4.5 2.2.9 6.1 2.8 6.1 1.6 0 1.8-3.4 2.6-5 .4-.8.9-1.1 1.4-1.1s1 .3 1.4 1.1c.8 1.6 1 5 2.6 5 1.9 0 2.3-3.9 2.8-6.1.6-2.5 1.7-4 1.7-6.4 0-2.5-1.5-4.5-4-4.5-1.9 0-2.8 1-4.5 1s-2.6-1-4.5-1z"/><path d="M4 9.5h16"/><rect x="10.5" y="8" width="3" height="3" rx=".5"/>',
+  brille:'<circle cx="6.5" cy="14" r="3.5"/><circle cx="17.5" cy="14" r="3.5"/><path d="M10 14c.6-.7 1.3-1 2-1s1.4.3 2 1"/><path d="M3 14 4.5 7.5"/><path d="M21 14l-1.5-6.5"/>',
+  knochen:'<path transform="rotate(-45 12 12)" d="M8.01 10H15.99A2.9 2.9 0 1 1 19.86 12A2.9 2.9 0 1 1 15.99 14H8.01A2.9 2.9 0 1 1 4.14 12A2.9 2.9 0 1 1 8.01 10z"/>',
+  flasche:'<rect x="7" y="9" width="10" height="12" rx="2"/><path d="M10 9V6.5h4V9"/><path d="M12 6.5V4h3"/><path d="M10 14h4"/>',
+  ohr:'<path d="M6.5 9a5.5 5.5 0 0 1 11 0c0 3.2-2.6 4.1-3.2 6.6-.5 2.3-1.6 4.4-4 4.4A3.3 3.3 0 0 1 7 16.7"/><path d="M10 9.5a2 2 0 0 1 4 0c0 1.3-1 1.7-1.6 2.5"/>',
+  venus:'<circle cx="12" cy="9" r="5.5"/><path d="M12 14.5v7"/><path d="M9 18.5h6"/>',
+  niere:'<path d="M14.5 3.5c-3.6 0-6.5 3.8-6.5 8.5s2.9 8.5 6.5 8.5c2.4 0 4-1.7 4-4 0-1.6-1.2-2.4-1.2-4.5s1.2-2.9 1.2-4.5c0-2.3-1.6-4-4-4z"/><path d="M8.3 12H5.5v8.5"/>',
+  gehirn:'<path d="M12 4.5V20"/><path d="M12 6a3 3 0 0 0-5.6-1.5A3.3 3.3 0 0 0 4 9.7a3.4 3.4 0 0 0 .7 5.3A3.2 3.2 0 0 0 8.5 19.5c1.6.4 3.5-.2 3.5-2"/><path d="M12 6a3 3 0 0 1 5.6-1.5A3.3 3.3 0 0 1 20 9.7a3.4 3.4 0 0 1-.7 5.3 3.2 3.2 0 0 1-3.8 4.5c-1.6.4-3.5-.2-3.5-2"/><path d="M7.5 9.5c1.2 0 2 .8 2 2"/><path d="M16.5 9.5c-1.2 0-2 .8-2 2"/>',
+  herz_puls:'<path d="M12 20s-7.5-4.6-7.5-10.4A4.3 4.3 0 0 1 12 6.8a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/><path d="M6.5 12.5h3l1.3-2.5 2 4.5 1.4-2h3.3"/>',
+  roentgen:'<rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M12 7v10"/><path d="M8 9.5h8"/><path d="M8.5 12.5h7"/><path d="M9 15.5h6"/>',
+  teddy:'<path d="M7.7 7.4a2.6 2.6 0 1 1 3.3-2.2"/><path d="M16.3 7.4A2.6 2.6 0 1 0 13 5.2"/><circle cx="12" cy="13" r="7"/><path d="M10.2 16.2a2.4 2 0 1 0 3.6 0"/><path d="M9.5 11.5h.01"/><path d="M14.5 11.5h.01"/><path d="M12 15.6h.01"/>',
+  sprechblasen:'<path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h9A1.5 1.5 0 0 1 15 5.5v5.5a1.5 1.5 0 0 1-1.5 1.5H8l-3.5 3v-3A1.5 1.5 0 0 1 3 11z"/><path d="M15 9h4.5a1.5 1.5 0 0 1 1.5 1.5V16a1.5 1.5 0 0 1-1.5 1.5v3l-3.5-3h-5.5A1.5 1.5 0 0 1 9 16v-1"/>',
+  bewegung:'<circle cx="12" cy="4.5" r="2"/><path d="M5 7.5l4 2h6l4-2"/><path d="M9 9.5l.5 5-2.5 6"/><path d="M15 9.5l-.5 5 2.5 6"/><path d="M9.5 14.5h5"/>',
+  kapsel:'<path d="M10.5 20.5a5 5 0 0 1-7-7l6-6a5 5 0 0 1 7 7z"/><path d="m8.5 8.5 7 7"/>',
+  kolben:'<path d="M9 3h6"/><path d="M10 3v6L4.6 18.9A1.5 1.5 0 0 0 5.9 21h12.2a1.5 1.5 0 0 0 1.3-2.1L14 9V3"/><path d="M7.3 15h9.4"/>',
+  klinik:'<path d="M4 21V8.5A1.5 1.5 0 0 1 5.5 7H8V4.5A1.5 1.5 0 0 1 9.5 3h5A1.5 1.5 0 0 1 16 4.5V7h2.5A1.5 1.5 0 0 1 20 8.5V21"/><path d="M2.5 21h19"/><path d="M12 6v4.5"/><path d="M9.8 8.2h4.4"/><path d="M10 21v-4h4v4"/>',
+  klemmbrett:'<path d="M9 4.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-13a2 2 0 0 0-2-2h-2"/><rect x="9" y="2.5" width="6" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h4"/>',
+  attest:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m8.8 14.2 2.2 2.2 4.2-4.6"/>',
+  weiter:'<circle cx="12" cy="12" r="9"/><path d="M7.5 12h9"/><path d="m13 8.5 3.5 3.5-3.5 3.5"/>',
+  spritze:'<g transform="rotate(-45 12 12)"><path d="M2.5 9.5v5"/><path d="M2.5 12h3.5"/><rect x="6" y="9.5" width="10" height="5" rx="1"/><path d="M9.5 9.5v2.2"/><path d="M12.5 9.5v2.2"/><path d="M16 12h5.5"/></g>',
+  kiste:'<rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M4.5 9v9.5A1.5 1.5 0 0 0 6 20h12a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M10 13h4"/>',
+  sanduhr:'<path d="M6 3h12"/><path d="M6 21h12"/><path d="M7 3v2.5c0 2.4 2.2 4.1 5 6.5 2.8-2.4 5-4.1 5-6.5V3"/><path d="M7 21v-2.5c0-2.4 2.2-4.1 5-6.5 2.8 2.4 5 4.1 5 6.5V21"/>',
+  ueberspringen:'<path d="m5 5 7 7-7 7"/><path d="m12 5 7 7-7 7"/>',
+  klammer:'<path d="m20 11.5-8.3 8.3a5 5 0 0 1-7-7l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.4 8.4a1.7 1.7 0 0 1-2.4-2.4l7.7-7.7"/>'
 };
 
 /* ================= Kleine Helfer ================= */
 function $(s,r){return (r||document).querySelector(s);}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-function ic(n,s){return '<svg class="ico" width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||"")+'</svg>';}
+function ic(n,s,cls){return '<svg class="ico'+(cls?" "+cls:"")+'" width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||"")+'</svg>';}
+/* Inhalts-Symbol (1.30.0): Vertragsart, Dokumenttyp, Fachrichtung … – die Größe kommt aus der Kachel (.sym) */
+function sym(n,s){return ic(n,s,"sym");}
 function errMsg(e){if(!e)return t("Unbekannter Fehler");if(typeof e==="string")return e;return e.message||e.error_description||e.msg||JSON.stringify(e);}
 /* Zahl aus Eingabe oder Datenbank. Versteht „9,90", „9.90", „1.234,56", „12,50 €"
    und „65.000" (deutscher Tausenderpunkt). „0.086" bleibt 0,086. */
@@ -3230,10 +3331,11 @@ function monatskosten(c){
    Bis 1.26.0 setzte toast() die Klasse „show“, das Aussehen kennt aber nur „on“: Die Leiste war seit 1.0.0 unsichtbar.
    Mit Aktion (z. B. „Rückgängig“) und bei Fehlern bleibt sie 6 Sekunden stehen. Bei offenem Blatt erscheint sie oben. */
 var toastTimer,TOAST_AKTION=null;
-function toast(msg,err,aktion){
+function toast(msg,err,aktion,ok){
   var el=$("#toast");if(!el)return;
   TOAST_AKTION=(aktion&&typeof aktion.fn==="function")?aktion:null;
   el.textContent="";
+  if(ok&&!err){var hk=document.createElement("span");hk.className="tok";hk.innerHTML=ic("check",18);el.appendChild(hk);}
   var tx=document.createElement("span");tx.textContent=String(msg==null?"":msg);el.appendChild(tx);
   if(TOAST_AKTION){
     var k=document.createElement("button");
@@ -3249,7 +3351,9 @@ function toastWeg(){
   var el=$("#toast");if(el)el.className="";
 }
 /* Umkehrbares fragt nicht vorher, sondern bietet 6 Sekunden „Rückgängig“ an */
-function toastRueck(msg,fn){toast(msg,false,{label:t("Rückgängig"),fn:fn});}
+function toastRueck(msg,fn,ok){toast(msg,false,{label:t("Rückgängig"),fn:fn},ok);}
+/* Erfolgsmeldung mit Häkchen-Symbol (1.30.0) */
+function toastOk(msg){toast(msg,false,null,true);}
 /* ================= Katalog der Vertragsarten =================
    53 Arten in 7 Gruppen. Ein Haushalt hakt an, was er hat (butler.household_setup.arten);
    nur Angehaktes erscheint irgendwo in der Oberfläche.
@@ -3264,13 +3368,13 @@ function toastRueck(msg,fn){toast(msg,false,{label:t("Rückgängig"),fn:fn});}
    Welche GRUNDFELDER (Kosten, Laufzeit …) eine Art zeigt, regelt ihr Profil (ART_PROFIL unten). */
 
 var GRUPPEN=[
-  {k:"wohnen",  label:"Wohnen & Energie",      icon:"🏠"},
-  {k:"mobil",   label:"Mobilität",             icon:"🚗"},
-  {k:"vers",    label:"Versicherungen",        icon:"🛡️"},
-  {k:"komm",    label:"Kommunikation & Medien",icon:"📱"},
-  {k:"geld",    label:"Finanzen",              icon:"💶"},
-  {k:"mitglied",label:"Mitgliedschaften",      icon:"🎫"},
-  {k:"pflicht", label:"Pflichten & Ausweise",  icon:"📄"}
+  {k:"wohnen",  label:"Wohnen & Energie",      icon:"house"},
+  {k:"mobil",   label:"Mobilität",             icon:"auto"},
+  {k:"vers",    label:"Versicherungen",        icon:"shield"},
+  {k:"komm",    label:"Kommunikation & Medien",icon:"handy"},
+  {k:"geld",    label:"Finanzen",              icon:"muenzen"},
+  {k:"mitglied",label:"Mitgliedschaften",      icon:"ticket"},
+  {k:"pflicht", label:"Pflichten & Ausweise",  icon:"stempel"}
 ];
 
 /* Zusatzfelder: einmal definiert, von den Arten per Schlüssel referenziert */
@@ -3324,73 +3428,73 @@ var FELDER={
 
 var ARTEN={
   /* ---------- Wohnen & Energie ---------- */
-  miete:          {g:"wohnen",label:"Miete",                      icon:"🔑",std:1,einzig:1,felder:["objekt","flaeche","zimmer","nebenkosten"]},
-  eigentum:       {g:"wohnen",label:"Wohneigentum / Finanzierung", icon:"🏡",felder:["objekt","flaeche","restschuld","zinssatz","laufzeit_bis"]},
-  strom:          {g:"wohnen",label:"Strom",                      icon:"⚡",std:1,spiegel:"strom",felder:["zaehlernummer","malo","jahresverbrauch","arbeitspreis","grundpreis"]},
-  gas:            {g:"wohnen",label:"Gas",                        icon:"🔥",spiegel:"gas",felder:["zaehlernummer","malo","jahresverbrauch","arbeitspreis","grundpreis"]},
-  wasser:         {g:"wohnen",label:"Wasser & Abwasser",           icon:"💧",std:1,spiegel:"wasser",felder:["zaehlernummer","jahresverbrauch"]},
-  fernwaerme:     {g:"wohnen",label:"Fernwärme",                   icon:"🌡️",felder:["zaehlernummer","jahresverbrauch","arbeitspreis","grundpreis"]},
-  heizoel:        {g:"wohnen",label:"Heizöl / Pellets",            icon:"🛢️",felder:["jahresverbrauch"]},
-  hausverwaltung: {g:"wohnen",label:"Hausverwaltung / WEG",        icon:"🏢",felder:["objekt","leistungsumfang"]},
-  heizungswartung:{g:"wohnen",label:"Heizungswartung",             icon:"🔧",felder:["leistungsumfang","wartung_bis"],termin:{k:"wartung_bis",l:"Nächste Wartung"}},
-  schornsteinfeger:{g:"wohnen",label:"Schornsteinfeger",           icon:"🧹",felder:["kehr_bis"],termin:{k:"kehr_bis",l:"Nächster Kehrtermin"}},
-  muell:          {g:"wohnen",label:"Müllabfuhr",                  icon:"🗑️",std:1,einzig:1,felder:["objekt","beitragsnummer"]},
-  garage:         {g:"wohnen",label:"Garage / Stellplatz",         icon:"🛖",felder:["objekt"]},
+  miete:          {g:"wohnen",label:"Miete",                      icon:"schluessel",std:1,einzig:1,felder:["objekt","flaeche","zimmer","nebenkosten"]},
+  eigentum:       {g:"wohnen",label:"Wohneigentum / Finanzierung", icon:"haus_geld",felder:["objekt","flaeche","restschuld","zinssatz","laufzeit_bis"]},
+  strom:          {g:"wohnen",label:"Strom",                      icon:"strom",std:1,spiegel:"strom",felder:["zaehlernummer","malo","jahresverbrauch","arbeitspreis","grundpreis"]},
+  gas:            {g:"wohnen",label:"Gas",                        icon:"gas",spiegel:"gas",felder:["zaehlernummer","malo","jahresverbrauch","arbeitspreis","grundpreis"]},
+  wasser:         {g:"wohnen",label:"Wasser & Abwasser",           icon:"wasser",std:1,spiegel:"wasser",felder:["zaehlernummer","jahresverbrauch"]},
+  fernwaerme:     {g:"wohnen",label:"Fernwärme",                   icon:"heizkoerper",felder:["zaehlernummer","jahresverbrauch","arbeitspreis","grundpreis"]},
+  heizoel:        {g:"wohnen",label:"Heizöl / Pellets",            icon:"fass",felder:["jahresverbrauch"]},
+  hausverwaltung: {g:"wohnen",label:"Hausverwaltung / WEG",        icon:"gebaeude",felder:["objekt","leistungsumfang"]},
+  heizungswartung:{g:"wohnen",label:"Heizungswartung",             icon:"tool",felder:["leistungsumfang","wartung_bis"],termin:{k:"wartung_bis",l:"Nächste Wartung"}},
+  schornsteinfeger:{g:"wohnen",label:"Schornsteinfeger",           icon:"kamin",felder:["kehr_bis"],termin:{k:"kehr_bis",l:"Nächster Kehrtermin"}},
+  muell:          {g:"wohnen",label:"Müllabfuhr",                  icon:"tonne",std:1,einzig:1,felder:["objekt","beitragsnummer"]},
+  garage:         {g:"wohnen",label:"Garage / Stellplatz",         icon:"garage",felder:["objekt"]},
 
   /* ---------- Mobilität ---------- */
-  fahrzeug:       {g:"mobil",label:"Fahrzeug",                    icon:"🚗",std:1,kein_anbieter:1,felder:["kennzeichen","marke","modell","fin","hsn","tsn","erstzulassung","hu_bis"],termin:{k:"hu_bis",l:"HU / TÜV fällig"}},
-  kfz_steuer:     {g:"mobil",label:"KFZ-Steuer",                  icon:"🧾",felder:["kennzeichen","marke","modell","steuernummer"]},
-  leasing:        {g:"mobil",label:"Leasing / Autofinanzierung",    icon:"📄",felder:["kennzeichen","marke","modell","fin","laufzeit_bis","restschuld"]},
-  oepnv:          {g:"mobil",label:"Deutschlandticket / ÖPNV",     icon:"🚆",felder:["tarif_stufe"]},
-  fahrrad:        {g:"mobil",label:"Fahrrad / E-Bike",            icon:"🚲",kein_anbieter:1,felder:["marke","modell"]},
+  fahrzeug:       {g:"mobil",label:"Fahrzeug",                    icon:"auto",std:1,kein_anbieter:1,felder:["kennzeichen","marke","modell","fin","hsn","tsn","erstzulassung","hu_bis"],termin:{k:"hu_bis",l:"HU / TÜV fällig"}},
+  kfz_steuer:     {g:"mobil",label:"KFZ-Steuer",                  icon:"kennzeichen",felder:["kennzeichen","marke","modell","steuernummer"]},
+  leasing:        {g:"mobil",label:"Leasing / Autofinanzierung",    icon:"auto_geld",felder:["kennzeichen","marke","modell","fin","laufzeit_bis","restschuld"]},
+  oepnv:          {g:"mobil",label:"Deutschlandticket / ÖPNV",     icon:"bahn",felder:["tarif_stufe"]},
+  fahrrad:        {g:"mobil",label:"Fahrrad / E-Bike",            icon:"fahrrad",kein_anbieter:1,felder:["marke","modell"]},
 
   /* ---------- Versicherungen ---------- */
-  haftpflicht:    {g:"vers",label:"Privathaftpflicht",            icon:"🛡️",std:1,einzig:1,felder:["deckungssumme","selbstbeteiligung","versichert"]},
-  hausrat:        {g:"vers",label:"Hausrat",                      icon:"🛋️",std:1,einzig:1,felder:["objekt","deckungssumme","selbstbeteiligung"]},
-  wohngebaeude:   {g:"vers",label:"Wohngebäude",                   icon:"🏠",einzig:1,felder:["objekt","deckungssumme","selbstbeteiligung"]},
-  kfz_vers:       {g:"vers",label:"KFZ-Versicherung",             icon:"🚘",std:1,felder:["kennzeichen","marke","modell","fin","hsn","tsn","deckungsart","sf_klasse","sf_prozent","selbstbeteiligung"]},
-  rechtsschutz:   {g:"vers",label:"Rechtsschutz",                  icon:"⚖️",einzig:1,felder:["deckungsart","selbstbeteiligung"]},
-  kranken:        {g:"vers",label:"Krankenversicherung",          icon:"🏥",std:1,felder:["tarif_stufe","inhaber"]},
-  zahnzusatz:     {g:"vers",label:"Zahnzusatz",                   icon:"🦷",felder:["tarif_stufe","inhaber"]},
-  bu:             {g:"vers",label:"Berufsunfähigkeit",             icon:"💼",std:1,felder:["deckungssumme","inhaber","laufzeit_bis"]},
-  unfall:         {g:"vers",label:"Unfallversicherung",            icon:"🩹",felder:["deckungssumme","inhaber"]},
-  risikoleben:    {g:"vers",label:"Risikoleben",                   icon:"💜",felder:["deckungssumme","inhaber","laufzeit_bis"]},
-  tierhalter:     {g:"vers",label:"Tierhalterhaftpflicht",         icon:"🐕",felder:["versichert","deckungssumme"]},
-  tierkranken:    {g:"vers",label:"Tierkrankenversicherung",        icon:"🐾",felder:["versichert","selbstbeteiligung"]},
-  reise_vers:     {g:"vers",label:"Reiseversicherung",             icon:"✈️",felder:["deckungsart"]},
-  elektronik:     {g:"vers",label:"Handy / Elektronik",            icon:"📲",felder:["versichert","selbstbeteiligung"]},
-  fahrrad_vers:   {g:"vers",label:"Fahrradversicherung",           icon:"🚴",felder:["versichert","deckungssumme"]},
-  vers_sonst:     {g:"vers",label:"Weitere Versicherung",          icon:"🛡️",felder:["versichert","deckungsart","deckungssumme"]},
+  haftpflicht:    {g:"vers",label:"Privathaftpflicht",            icon:"schild_person",std:1,einzig:1,felder:["deckungssumme","selbstbeteiligung","versichert"]},
+  hausrat:        {g:"vers",label:"Hausrat",                      icon:"sofa",std:1,einzig:1,felder:["objekt","deckungssumme","selbstbeteiligung"]},
+  wohngebaeude:   {g:"vers",label:"Wohngebäude",                   icon:"haus_schild",einzig:1,felder:["objekt","deckungssumme","selbstbeteiligung"]},
+  kfz_vers:       {g:"vers",label:"KFZ-Versicherung",             icon:"auto_schild",std:1,felder:["kennzeichen","marke","modell","fin","hsn","tsn","deckungsart","sf_klasse","sf_prozent","selbstbeteiligung"]},
+  rechtsschutz:   {g:"vers",label:"Rechtsschutz",                  icon:"waage",einzig:1,felder:["deckungsart","selbstbeteiligung"]},
+  kranken:        {g:"vers",label:"Krankenversicherung",          icon:"kreuz",std:1,felder:["tarif_stufe","inhaber"]},
+  zahnzusatz:     {g:"vers",label:"Zahnzusatz",                   icon:"zahn",felder:["tarif_stufe","inhaber"]},
+  bu:             {g:"vers",label:"Berufsunfähigkeit",             icon:"koffer_arbeit",std:1,felder:["deckungssumme","inhaber","laufzeit_bis"]},
+  unfall:         {g:"vers",label:"Unfallversicherung",            icon:"pflaster",felder:["deckungssumme","inhaber"]},
+  risikoleben:    {g:"vers",label:"Risikoleben",                   icon:"herz",felder:["deckungssumme","inhaber","laufzeit_bis"]},
+  tierhalter:     {g:"vers",label:"Tierhalterhaftpflicht",         icon:"hund",felder:["versichert","deckungssumme"]},
+  tierkranken:    {g:"vers",label:"Tierkrankenversicherung",        icon:"pfote",felder:["versichert","selbstbeteiligung"]},
+  reise_vers:     {g:"vers",label:"Reiseversicherung",             icon:"flugzeug",felder:["deckungsart"]},
+  elektronik:     {g:"vers",label:"Handy / Elektronik",            icon:"handy_schild",felder:["versichert","selbstbeteiligung"]},
+  fahrrad_vers:   {g:"vers",label:"Fahrradversicherung",           icon:"rad_schild",felder:["versichert","deckungssumme"]},
+  vers_sonst:     {g:"vers",label:"Weitere Versicherung",          icon:"schild_mehr",felder:["versichert","deckungsart","deckungssumme"]},
 
   /* ---------- Kommunikation & Medien ---------- */
-  internet:       {g:"komm",label:"Internet / Festnetz",          icon:"🌐",std:1,einzig:1,felder:["geschwindigkeit","router","rufnummer"]},
-  mobilfunk:      {g:"komm",label:"Mobilfunk",                    icon:"📱",std:1,felder:["rufnummer","datenvolumen","endgeraet"]},
-  streaming_video:{g:"komm",label:"Streaming Video",              icon:"🎬",felder:["tarif_stufe","profile"]},
-  streaming_musik:{g:"komm",label:"Streaming Musik",              icon:"🎵",felder:["tarif_stufe","profile"]},
-  presse:         {g:"komm",label:"Zeitung / Zeitschrift",         icon:"📰",felder:["tarif_stufe"]},
-  cloud:          {g:"komm",label:"Cloud / Software-Abo",          icon:"☁️",felder:["tarif_stufe","profile"]},
+  internet:       {g:"komm",label:"Internet / Festnetz",          icon:"wlan",std:1,einzig:1,felder:["geschwindigkeit","router","rufnummer"]},
+  mobilfunk:      {g:"komm",label:"Mobilfunk",                    icon:"handy",std:1,felder:["rufnummer","datenvolumen","endgeraet"]},
+  streaming_video:{g:"komm",label:"Streaming Video",              icon:"play",felder:["tarif_stufe","profile"]},
+  streaming_musik:{g:"komm",label:"Streaming Musik",              icon:"note",felder:["tarif_stufe","profile"]},
+  presse:         {g:"komm",label:"Zeitung / Zeitschrift",         icon:"zeitung",felder:["tarif_stufe"]},
+  cloud:          {g:"komm",label:"Cloud / Software-Abo",          icon:"wolke",felder:["tarif_stufe","profile"]},
 
   /* ---------- Finanzen ---------- */
-  girokonto:      {g:"geld",label:"Girokonto",                    icon:"🏦",std:1,felder:["iban"]},
-  kreditkarte:    {g:"geld",label:"Kreditkarte",                  icon:"💳",felder:["tarif_stufe","zinssatz"]},
-  depot:          {g:"geld",label:"Depot / Sparplan",              icon:"📈",felder:["depotnummer"]},
-  bauspar:        {g:"geld",label:"Bausparvertrag",                icon:"🏗️",felder:["depotnummer","zinssatz","laufzeit_bis"]},
-  rente:          {g:"geld",label:"Private Rente / Riester",       icon:"👴",felder:["depotnummer","inhaber","laufzeit_bis"]},
-  kredit:         {g:"geld",label:"Ratenkredit",                   icon:"💸",felder:["depotnummer","zinssatz","restschuld","laufzeit_bis"]},
+  girokonto:      {g:"geld",label:"Girokonto",                    icon:"geldboerse",std:1,felder:["iban"]},
+  kreditkarte:    {g:"geld",label:"Kreditkarte",                  icon:"karte",felder:["tarif_stufe","zinssatz"]},
+  depot:          {g:"geld",label:"Depot / Sparplan",              icon:"kurve",felder:["depotnummer"]},
+  bauspar:        {g:"geld",label:"Bausparvertrag",                icon:"sparschwein",felder:["depotnummer","zinssatz","laufzeit_bis"]},
+  rente:          {g:"geld",label:"Private Rente / Riester",       icon:"senior",felder:["depotnummer","inhaber","laufzeit_bis"]},
+  kredit:         {g:"geld",label:"Ratenkredit",                   icon:"geldschein",felder:["depotnummer","zinssatz","restschuld","laufzeit_bis"]},
 
   /* ---------- Mitgliedschaften ---------- */
-  fitness:        {g:"mitglied",label:"Fitnessstudio",            icon:"🏋️",felder:["mitgliedsnummer","leistungsumfang"]},
-  verein:         {g:"mitglied",label:"Verein",                   icon:"⚽",felder:["mitgliedsnummer","leistungsumfang"]},
-  autoclub:       {g:"mitglied",label:"Automobilclub",            icon:"🛣️",felder:["mitgliedsnummer","leistungsumfang"]},
+  fitness:        {g:"mitglied",label:"Fitnessstudio",            icon:"hantel",felder:["mitgliedsnummer","leistungsumfang"]},
+  verein:         {g:"mitglied",label:"Verein",                   icon:"ball",felder:["mitgliedsnummer","leistungsumfang"]},
+  autoclub:       {g:"mitglied",label:"Automobilclub",            icon:"strasse",felder:["mitgliedsnummer","leistungsumfang"]},
 
   /* ---------- Pflichten & Ausweise ---------- */
-  rundfunk:       {g:"pflicht",label:"Rundfunkbeitrag",           icon:"📺",std:1,einzig:1,felder:["beitragsnummer","objekt"]},
-  grundsteuer:    {g:"pflicht",label:"Grundsteuer",               icon:"🏛️",felder:["objekt","steuernummer","gueltig_bis"],termin:{k:"gueltig_bis",l:"Nächste Fälligkeit"}},
-  personalausweis:{g:"pflicht",label:"Personalausweis",            icon:"🪪",kein_anbieter:1,einzig:0,felder:["inhaber","dok_nummer","gueltig_bis","behoerde"],termin:{k:"gueltig_bis",l:"Läuft ab"}},
-  reisepass:      {g:"pflicht",label:"Reisepass",                 icon:"🛂",kein_anbieter:1,felder:["inhaber","dok_nummer","gueltig_bis","behoerde"],termin:{k:"gueltig_bis",l:"Läuft ab"}},
-  fuehrerschein:  {g:"pflicht",label:"Führerschein",               icon:"🪧",kein_anbieter:1,felder:["inhaber","dok_nummer","gueltig_bis","behoerde"],termin:{k:"gueltig_bis",l:"Umtausch fällig"}},
+  rundfunk:       {g:"pflicht",label:"Rundfunkbeitrag",           icon:"fernseher",std:1,einzig:1,felder:["beitragsnummer","objekt"]},
+  grundsteuer:    {g:"pflicht",label:"Grundsteuer",               icon:"amt",felder:["objekt","steuernummer","gueltig_bis"],termin:{k:"gueltig_bis",l:"Nächste Fälligkeit"}},
+  personalausweis:{g:"pflicht",label:"Personalausweis",            icon:"ausweis",kein_anbieter:1,einzig:0,felder:["inhaber","dok_nummer","gueltig_bis","behoerde"],termin:{k:"gueltig_bis",l:"Läuft ab"}},
+  reisepass:      {g:"pflicht",label:"Reisepass",                 icon:"pass",kein_anbieter:1,felder:["inhaber","dok_nummer","gueltig_bis","behoerde"],termin:{k:"gueltig_bis",l:"Läuft ab"}},
+  fuehrerschein:  {g:"pflicht",label:"Führerschein",               icon:"fuehrerschein",kein_anbieter:1,felder:["inhaber","dok_nummer","gueltig_bis","behoerde"],termin:{k:"gueltig_bis",l:"Umtausch fällig"}},
 
-  sonstiges:      {g:"pflicht",label:"Sonstiges",                 icon:"📄",felder:[]}
+  sonstiges:      {g:"pflicht",label:"Sonstiges",                 icon:"doc",felder:[]}
 };
 
 /* ---------- Profile: welche Grundfelder eine Art braucht ----------
@@ -3446,7 +3550,7 @@ function hatFristen(k){return grundfeld(k||"sonstiges","ml");}
 /* ---------- Helfer rund um den Katalog ---------- */
 function artInfo(k){
   var a=ARTEN[k];
-  if(!a)return {key:"sonstiges",icon:"📄",label:t("Sonstiges"),g:"pflicht",felder:[]};
+  if(!a)return {key:"sonstiges",icon:"doc",label:t("Sonstiges"),g:"pflicht",felder:[]};
   return {key:k,icon:a.icon,label:t(a.label),g:a.g,spiegel:a.spiegel,einzig:a.einzig,
           felder:a.felder||[],termin:a.termin,kein_anbieter:a.kein_anbieter};
 }
@@ -4069,7 +4173,7 @@ async function setzeAlltrack(modus){
     if(r&&r.error)throw r.error;
     SETUP=(r&&r.data)||Object.assign({},SETUP,reihe);
     closeModal(true);render();
-    toast(t("Gespeichert")+" ✅");
+    toastOk(t("Gespeichert"));
   }catch(e){toast(t("Speichern fehlgeschlagen")+": "+errMsg(e),true);}
 }
 function alltrackStatus(){
@@ -4118,7 +4222,7 @@ async function setzeSprache(v){
   if(v===curLang)return;
   curLang=v;applyLangAttr();
   try{localStorage.setItem("ah_lang",v);}catch(e){}
-  render();toast(t("Sprache umgestellt")+" ✅");
+  render();toastOk(t("Sprache umgestellt"));
   if(!me)return;
   try{
     var r=await sb.from("user_settings").upsert({user_id:me.id,lang:v,updated_at:new Date().toISOString()});
@@ -4246,7 +4350,7 @@ async function doCode(){
     if(r.error){RESET_WARTET=false;authMsg(/expired|invalid/i.test(errMsg(r.error))?"Der Code ist falsch oder abgelaufen.":loginFehler(r.error),"err");return;}
     AUTH_CODE=null;
     if(art==="recovery"){AUTH_MODE="reset";RESET_WARTET=false;render();authMsg("Code bestätigt – jetzt das neue Passwort.","ok");}
-    else{AUTH_MODE="login";authMsg("E-Mail bestätigt ✅","ok");}
+    else{AUTH_MODE="login";authMsg("E-Mail bestätigt","ok");}
   }catch(e){RESET_WARTET=false;authMsg(loginFehler(e),"err");}
 }
 async function codeNeuSenden(){
@@ -4271,8 +4375,8 @@ async function doSetPass(){
     AUTH_MODE="login";
     try{history.replaceState(null,"",location.pathname);}catch(e){}
     /* Die Sitzung aus Link/Code ist gültig – jetzt erst in die App */
-    if(me){await starteSitzung();toast("Passwort geändert ✅");}
-    else{render();authMsg("Passwort geändert ✅","ok");}
+    if(me){await starteSitzung();toastOk("Passwort geändert");}
+    else{render();authMsg("Passwort geändert","ok");}
   }catch(e){authMsg(loginFehler(e),"err");}
 }
 /* Neues Passwort doch nicht vergeben: die Sitzung aus Link/Code beenden, zurück zur Anmeldung */
@@ -4316,10 +4420,10 @@ function kostenPosten(){
   });
   var weitere=CONTRACTS.filter(function(c){var k=c.art||"sonstiges";return !imArchiv(c)&&(k==="sonstiges"||!ARTEN[k]||!artAktiv(k));})
     .reduce(function(s,c){return s+monatskosten(c);},0);
-  if(weitere>0)posten.push({k:"weitere",label:t("Weitere"),icon:"📄",m:weitere});
+  if(weitere>0)posten.push({k:"weitere",label:t("Weitere"),icon:"doc",m:weitere});
   /* Nebenkosten-Vorauszahlung aus dem Mietvertrag – die „zweite Miete“ */
   var nkm=nkVorauszahlungMonat();
-  if(nkm>0)posten.push({k:"nebenkosten",label:t("Nebenkosten-Vorauszahlung"),icon:"🧾",m:nkm});
+  if(nkm>0)posten.push({k:"nebenkosten",label:t("Nebenkosten-Vorauszahlung"),icon:"beleg_haus",m:nkm});
   return posten.sort(function(a,b){return b.m-a.m;});
 }
 /* Die dringendste Frist einer Art */
@@ -4342,12 +4446,12 @@ function viewEinrichten(erstmalig){
   var gruppen=GRUPPEN.map(function(g){
     var arten=artenDerGruppe(g.k);
     var an=arten.filter(function(k){return setupWahl.indexOf(k)>=0;}).length;
-    return '<div class="grp"><span class="gi">'+g.icon+'</span>'+t(g.label)+
+    return '<div class="grp"><span class="gi">'+sym(g.icon)+'</span>'+t(g.label)+
              '<span class="gn">'+tf("{0} von {1}",an,arten.length)+'</span></div>'+
            '<div class="setupgrid">'+arten.map(function(k){
              var a=artInfo(k),on=setupWahl.indexOf(k)>=0;
              return '<button class="artpick'+(on?" on":"")+'" data-a="art-toggle" data-k="'+k+'">'+
-               '<span class="pi">'+a.icon+'</span>'+
+               '<span class="pi">'+sym(a.icon)+'</span>'+
                '<span class="pn">'+esc(a.label)+'</span>'+
                (ARTEN[k].std&&!on?'<span class="rec">'+t("üblich")+'</span>':"")+
                '<span class="ck">'+ic("check",14)+'</span>'+
@@ -4408,23 +4512,23 @@ function viewVertraege(){
     var arten=artenDerGruppe(g.k).filter(artAktiv);
     if(!arten.length)return "";
     var kosten=arten.reduce(function(s,k){return s+artMonatskosten(k);},0);
-    return '<div class="grp" id="grp-'+g.k+'"><span class="gi">'+g.icon+'</span>'+t(g.label)+
+    return '<div class="grp" id="grp-'+g.k+'"><span class="gi">'+sym(g.icon)+'</span>'+t(g.label)+
              (kosten>0?'<span class="gn">'+eur0(kosten)+' / '+t("Monat")+'</span>':"")+'</div>'+
            '<div class="slots">'+arten.filter(function(k){return !artLeer(k);}).map(artSlot).join("")+leerBuendel(g.k,arten.filter(artLeer))+'</div>';
   }).filter(Boolean).join("");
   var weitere=CONTRACTS.filter(function(c){var k=c.art||"sonstiges";return !imArchiv(c)&&(k==="sonstiges"||!ARTEN[k]||!artAktiv(k));});
-  if(weitere.length)body+='<div class="grp"><span class="gi">📄</span>'+t("Weitere")+'</div>'+
+  if(weitere.length)body+='<div class="grp"><span class="gi">'+sym("doc")+'</span>'+t("Weitere")+'</div>'+
     '<div class="slots">'+weitere.map(function(c){
       var a=artInfo(c.art||"sonstiges"),f=fristInfo(c);
-      return '<a class="slot" href="#/vertrag?id='+c.id+'">'+anbieterKachel(c.anbieter,a.icon)+
+      return '<a class="slot" href="#/vertrag?id='+c.id+'">'+anbieterKachel(c.anbieter,sym(a.icon))+
         '<span class="sb3"><span class="sn">'+esc(c.anbieter||a.label)+'</span>'+
         '<span class="ss"><span class="dot '+f.level+'"></span> '+esc(a.label)+'</span></span>'+
         '<span class="srt">'+(monatskosten(c)>0?'<span class="scost">'+eur0(monatskosten(c))+'</span>':"")+
         '<span class="go">'+ic("right",18)+'</span></span></a>';
     }).join("")+'</div>';
   var nArchiv=CONTRACTS.filter(imArchiv).length;
-  if(nArchiv)body+='<div class="grp"><span class="gi">📦</span>'+t("Archiv")+'</div>'+
-    '<div class="slots"><a class="slot" href="#/archiv"><span class="ai">📦</span>'+
+  if(nArchiv)body+='<div class="grp"><span class="gi">'+sym("kiste")+'</span>'+t("Archiv")+'</div>'+
+    '<div class="slots"><a class="slot" href="#/archiv"><span class="ai">'+sym("kiste")+'</span>'+
       '<span class="sb3"><span class="sn">'+t("Beendete Verträge")+'</span><span class="ss">'+tn(nArchiv,"{0} Vertrag","{0} Verträge")+'</span></span>'+
       '<span class="srt"><span class="go">'+ic("right",18)+'</span></span></a></div>';
   return topBar()+seitenTitel(t("Verträge"))+body+
@@ -4459,7 +4563,7 @@ function artSlot(k){
   if(sp){
     var e=energieInfo(sp);
     return '<a class="slot mirror" href="#/art?k='+k+'">'+
-      anbieterKachel(e.anbieter,a.icon)+
+      anbieterKachel(e.anbieter,sym(a.icon))+
       '<span class="sb3"><span class="sn">'+esc(e.anbieter||a.label)+'</span>'+
       '<span class="ss">'+esc(a.label)+' · <span class="mlink">'+t("aus AllTrack")+'</span></span></span>'+
       '<span class="srt">'+(e.abschlag?'<span class="scost">'+eur0(e.abschlag)+'</span>':"")+
@@ -4486,7 +4590,7 @@ function artSlot(k){
         :liste.map(function(c){var f=fahrzeugVon(c);return f&&f.kz?kzHtml(f.kz):"";}).join("");
   if(fz)fz='<span class="ss fzss">'+fz+'</span>';
   return '<a class="slot" href="'+ziel+'">'+
-    (liste.length===1?anbieterKachel(liste[0].anbieter,a.icon):'<span class="ai">'+a.icon+'</span>')+
+    (liste.length===1?anbieterKachel(liste[0].anbieter,sym(a.icon)):'<span class="ai">'+sym(a.icon)+'</span>')+
     '<span class="sb3">'+kopf+'<span class="sn">'+esc(liste.length===1?(liste[0].anbieter||a.label):a.label)+'</span>'+
     fz+(untertitel?'<span class="ss">'+(fr?'<span class="dot '+fr.level+'"></span> ':"")+untertitel+'</span>':"")+'</span>'+
     '<span class="srt">'+(kosten>0?'<span class="scost">'+eur0(kosten)+'</span>':"")+
@@ -4551,7 +4655,7 @@ function viewKosten(){
     '<div class="kpi"><div class="kl">'+t("Pro Jahr")+'</div><div class="kv">'+eur0(ges*12)+'</div></div></div>'+
     (posten.length
       ?'<section class="card">'+posten.map(function(p){
-         return '<div class="krow"><span class="kl">'+p.icon+' '+esc(p.label)+'</span>'+
+         return '<div class="krow"><span class="kl">'+sym(p.icon)+' '+esc(p.label)+'</span>'+
            '<span class="kbarw"><span class="kbar" style="width:'+Math.max(4,Math.round(p.m/max*100))+'%"></span></span>'+
            '<span class="kv">'+eur0(p.m)+'</span></div>';
        }).join("")+'</section>'
@@ -4608,7 +4712,7 @@ function spracheBlatt(){
     '<div class="mlist">'+Object.keys(LANGS).map(function(l){
       var an=curLang===l;
       return '<button class="setupcat'+(an?" on":"")+'" type="button" data-a="lang" data-l="'+l+'" aria-pressed="'+an+'">'+
-        '<span aria-hidden="true">'+LANGS[l].flag+'</span><span style="flex:1"><span class="hhw">'+esc(LANGS[l].label)+'</span></span>'+
+        '<span class="mtext"><span class="hhw">'+esc(LANGS[l].label)+'</span></span>'+
         '<span class="ck">'+ic("check",18)+'</span></button>';
     }).join("")+'</div>'+
     '<p class="hint" style="margin:12px 4px 0">'+t("Gilt nur für dich – andere im Haushalt behalten ihre Sprache.")+'</p>'+
@@ -4660,7 +4764,7 @@ function viewArt(k){
   var sp=spiegelArt(a.key);
   if(sp){
     var e=energieInfo(sp);
-    return zurueck("#/vertraege",t("Verträge"))+seitenTitel(a.icon+" "+a.label)+
+    return zurueck("#/vertraege",t("Verträge"))+seitenTitel(a.label)+
       '<section class="card">'+
         '<div class="sug info"><span class="si">'+ic("link")+'</span><div class="sb2">'+
           '<div class="st">'+t("Wird in AllTrack geführt")+'</div>'+
@@ -4681,7 +4785,7 @@ function viewArt(k){
       (liste.length?'<div class="sect">'+t("Auch in All-Home erfasst")+'</div>'+
         '<p class="hint" style="margin:-4px 4px 10px">'+t("Zählt nicht zu den Kosten, solange AllTrack verbunden ist.")+'</p>'+
         '<div class="slots">'+liste.map(function(c){
-          return '<a class="slot" href="#/vertrag?id='+c.id+'">'+anbieterKachel(c.anbieter,a.icon)+
+          return '<a class="slot" href="#/vertrag?id='+c.id+'">'+anbieterKachel(c.anbieter,sym(a.icon))+
             '<span class="sb3"><span class="sn">'+esc(c.anbieter||a.label)+'</span><span class="ss">'+esc(fristInfo(c).label)+'</span></span>'+
             '<span class="srt"><span class="go">'+ic("right",18)+'</span></span></a>';
         }).join("")+'</div>':"")+
@@ -4689,21 +4793,21 @@ function viewArt(k){
         '<button class="btn ghost" data-a="alltrack-blatt">'+ic("link")+' '+t("AllTrack-Verbindung")+'</button>'+
       '</div>';
   }
-  return zurueck("#/vertraege",t("Verträge"))+seitenTitel(a.icon+" "+a.label)+
+  return zurueck("#/vertraege",t("Verträge"))+seitenTitel(a.label)+
     (liste.length
       ?'<div class="slots">'+liste.map(function(c){
          var f=fristInfo(c),nd=DOCS.filter(function(d){return d.contract_id===c.id;}).length;
          return '<a class="slot" href="#/vertrag?id='+c.id+'">'+
-           anbieterKachel(c.anbieter,a.icon)+
+           anbieterKachel(c.anbieter,sym(a.icon))+
            '<span class="sb3"><span class="sn">'+esc(c.anbieter||a.label)+'</span>'+
            (fahrzeugVon(c)?'<span class="ss">'+fahrzeugZeile(c)+'</span>':"")+
            '<span class="ss"><span class="dot '+f.level+'"></span> '+esc(f.label)+(c.person_id&&personName(c.person_id)&&personName(c.person_id)!==c.anbieter?' · '+esc(personName(c.person_id)):"")+(nd?' · '+tf("{0} Dok.",nd):"")+'</span></span>'+
            '<span class="srt">'+(monatskosten(c)>0?'<span class="scost">'+eur0(monatskosten(c))+'</span>':"")+
            '<span class="go">'+ic("right",18)+'</span></span></a>';
        }).join("")+'</div>'
-      :'<section class="card"><div class="empty"><div class="ei">'+a.icon+'</div>'+
+      :'<section class="card"><div class="empty"><div class="ei">'+sym(a.icon)+'</div>'+
        '<h3>'+t("Noch nichts hinterlegt")+'</h3><p>'+t("Lade ein Dokument hoch oder trage den Vertrag von Hand ein.")+'</p></div></section>')+
-    (function(){var n=vertraegeDerArt(a.key,true).filter(imArchiv).length;return n?'<a class="lnk" href="#/archiv?k='+a.key+'" style="display:inline-block;margin-top:12px">📦 '+tn(n,"{0} beendeter Vertrag im Archiv","{0} beendete Verträge im Archiv")+'</a>':"";})()+
+    (function(){var n=vertraegeDerArt(a.key,true).filter(imArchiv).length;return n?'<a class="lnk" href="#/archiv?k='+a.key+'" style="display:inline-block;margin-top:12px">'+sym("kiste")+' '+tn(n,"{0} beendeter Vertrag im Archiv","{0} beendete Verträge im Archiv")+'</a>':"";})()+
     '<div class="factions" style="margin-top:18px">'+
       '<a class="btn" href="#/neu?art='+a.key+'">'+ic("plus")+' '+t("Hinzufügen")+'</a>'+
       '<button class="btn ghost" data-a="v-neu" data-k="'+a.key+'">'+ic("pencil")+' '+t("Von Hand eintragen")+'</button>'+
@@ -4751,10 +4855,10 @@ function vorgaengerVon(c){
 function tagDavor(iso){var d=new Date(String(iso).slice(0,10)+"T00:00:00Z");d.setUTCDate(d.getUTCDate()-1);return isoAusUTC(d);}
 function statusText(c){
   var ph=vertragPhase(c);
-  if(ph==="laufend")return "✅ "+t("aktiv");
-  if(ph==="kommend")return "🕒 "+tf("beginnt am {0}",fmtDate(c.vertragsstart));
-  if(ph==="gekuendigt")return "✂️ "+(c.gekuendigt_zum?tf("gekündigt zum {0}",fmtDate(c.gekuendigt_zum)):t("gekündigt"));
-  return "📦 "+t("beendet")+" · "+t("Im Archiv");
+  if(ph==="laufend")return sym("check")+" "+t("aktiv");
+  if(ph==="kommend")return sym("clock")+" "+tf("beginnt am {0}",fmtDate(c.vertragsstart));
+  if(ph==="gekuendigt")return sym("schere")+" "+(c.gekuendigt_zum?tf("gekündigt zum {0}",fmtDate(c.gekuendigt_zum)):t("gekündigt"));
+  return sym("kiste")+" "+t("beendet")+" · "+t("Im Archiv");
 }
 /* Läuft der alte Vertrag noch, obwohl ein Nachfolger feststeht? Dann gleich passend als gekündigt markieren */
 function abloeseKarte(c){
@@ -4775,11 +4879,11 @@ function viewArchiv(){
   var k=route().params.k||"";if(!ARTEN[k])k="";   /* nur bekannte Arten */
   var l=CONTRACTS.filter(function(c){return imArchiv(c)&&(!k||(c.art||"sonstiges")===k);})
     .sort(function(x,y){return String(y.gekuendigt_zum||y.updated_at||"").localeCompare(String(x.gekuendigt_zum||x.updated_at||""));});
-  var kopf=zurueck(k?"#/art?k="+k:"#/vertraege",k?artInfo(k).label:t("Verträge"))+seitenTitel("📦 "+t("Archiv"));
-  if(!l.length)return kopf+'<section class="card"><div class="empty"><div class="ei">📦</div><h3>'+t("Noch nichts im Archiv")+'</h3></div></section>';
+  var kopf=zurueck(k?"#/art?k="+k:"#/vertraege",k?artInfo(k).label:t("Verträge"))+seitenTitel(t("Archiv"));
+  if(!l.length)return kopf+'<section class="card"><div class="empty"><div class="ei">'+sym("kiste")+'</div><h3>'+t("Noch nichts im Archiv")+'</h3></div></section>';
   return kopf+'<div class="slots">'+l.map(function(c){
     var a=artInfo(c.art||"sonstiges"),f=fristInfo(c),nd=DOCS.filter(function(d){return d.contract_id===c.id;}).length;
-    return '<a class="slot" href="#/vertrag?id='+c.id+'">'+anbieterKachel(c.anbieter,a.icon)+
+    return '<a class="slot" href="#/vertrag?id='+c.id+'">'+anbieterKachel(c.anbieter,sym(a.icon))+
       '<span class="sb3"><span class="sn">'+esc(c.anbieter||a.label)+'</span>'+(fahrzeugVon(c)?'<span class="ss">'+fahrzeugZeile(c)+'</span>':"")+
       '<span class="ss">'+esc(a.label)+' · '+esc(f.label)+(nd?' · '+tf("{0} Dok.",nd):"")+'</span></span>'+
       '<span class="srt"><span class="go">'+ic("right",18)+'</span></span></a>';
@@ -4800,7 +4904,7 @@ function viewVertrag(id){
   var doks=DOCS.filter(function(d){return d.contract_id===c.id;});
   var plan=ergaenzungPlan(c,doks.map(function(d){return d.id;}));
   return kopfLeiste(zurueck("#/vertraege",t("Verträge")),kopfKnopf("v-edit",c.id,"pencil",t("Bearbeiten"))+kopfKnopf("v-menue",c.id,"more",t("Weitere Aktionen"),true))+
-    '<div class="top vkopf" style="margin-bottom:12px"><div class="vk">'+anbieterKachel(c.anbieter,a.icon,"hhi",28)+'<div style="min-width:0">'+
+    '<div class="top vkopf" style="margin-bottom:12px"><div class="vk">'+anbieterKachel(c.anbieter,sym(a.icon),"hhi",28)+'<div style="min-width:0">'+
       '<div class="greet">'+esc(a.label)+'</div>'+
       '<div class="hh">'+esc(c.anbieter||a.label)+'</div>'+
       (fahrzeugVon(c)?'<div class="vfzg">'+fahrzeugZeile(c,true)+'</div>':"")+
@@ -4975,10 +5079,10 @@ function artAuswahl(akt){
     GRUPPEN.map(function(g){
       return '<optgroup label="'+esc(t(g.label))+'">'+artenDerGruppe(g.k).map(function(k){
         var a=artInfo(k);
-        return '<option value="'+k+'"'+(k===akt?" selected":"")+'>'+a.icon+' '+esc(a.label)+'</option>';
+        return '<option value="'+k+'"'+(k===akt?" selected":"")+'>'+esc(a.label)+'</option>';
       }).join("")+'</optgroup>';
     }).join("")+
-    '<option value="sonstiges"'+(akt==="sonstiges"?" selected":"")+'>📄 '+t("Sonstiges")+'</option>'+
+    '<option value="sonstiges"'+(akt==="sonstiges"?" selected":"")+'>'+t("Sonstiges")+'</option>'+
   '</select>';
 }
 /* Was steht gerade im Formular? (damit ein Wechsel der Art nichts verliert) */
@@ -5033,7 +5137,7 @@ function vertragFormular(){
     return feldHtml(fd);
   }).join("");
   var titel=c?t("Vertrag bearbeiten"):(FORM.art?a.label:t("Vertrag eintragen"));
-  return '<h2 class="mhead">'+(FORM.art?a.icon+' ':"")+esc(titel)+'</h2>'+
+  return '<h2 class="mhead">'+(FORM.art?sym(a.icon)+' ':"")+esc(titel)+'</h2>'+
     '<form id="vForm" novalidate>'+
     fld(t("Vertragsart"),artAuswahl(FORM.art||""),true)+
     (PERSONS.length?fld(t("Person"),sel("f_person",[["",t("keine")]].concat(PERSONS.map(function(x){return [x.id,x.name];})),
@@ -5104,7 +5208,7 @@ function formVorschau(){
   if(m>0&&c.kosten_intervall!=="monatlich")teile.push(tf("Entspricht {0} pro Monat ({1} pro Jahr).",eur(m),eur(m*12)));
   else if(m>0)teile.push(tf("{0} pro Jahr.",eur(m*12)));
   if(c.kuendigungsfrist_monate!=null&&c.mindestlaufzeit_monate>0&&c.kuendigungsfrist_monate>c.mindestlaufzeit_monate)
-    teile.push("⚠️ "+t("Die Kündigungsfrist ist länger als die Mindestlaufzeit – bitte prüfen."));
+    teile.push(sym("alert")+" "+t("Die Kündigungsfrist ist länger als die Mindestlaufzeit – bitte prüfen."));
   box.hidden=!teile.length;
   var txt=$("#fVorschauTxt");if(txt)txt.innerHTML=teile.join("<br>");
 }
@@ -5214,7 +5318,7 @@ async function speichereVertrag(){
     var zielId=FORM.id;
     FORM=null;closeModal(true);
     await ladeDaten();
-    toast(t("Gespeichert")+" ✅");
+    toastOk(t("Gespeichert"));
     go("#/vertrag?id="+zielId);
   }catch(e){toast(t("Speichern fehlgeschlagen")+": "+errMsg(e),true);}
 }
@@ -5242,9 +5346,9 @@ async function setzeStatus(id,status,zum){
     if(r.error)throw r.error;
     if(!r.data||!r.data.length)throw new Error(t("Nichts gespeichert – fehlende Berechtigung oder der Vertrag ist weg."));
     await ladeDaten();render();
-    var msg=status==="gekuendigt"?t("Als gekündigt markiert ✂️"):t("Wieder aktiv ✅");
-    if(vorher&&vorher.status!==status)toastRueck(msg,function(){return statusZurueck(id,vorher);});
-    else toast(msg);
+    var msg=status==="gekuendigt"?t("Als gekündigt markiert"):t("Wieder aktiv"),wiederAktiv=status!=="gekuendigt";
+    if(vorher&&vorher.status!==status)toastRueck(msg,function(){return statusZurueck(id,vorher);},wiederAktiv);
+    else toast(msg,false,null,wiederAktiv);
   }catch(e){toast(t("Änderung fehlgeschlagen")+": "+errMsg(e),true);}
 }
 /* Rückgängig: genau der alte Stand, auch Kündigungstermin und -datum (der Trigger übernimmt ein früheres Datum) */
@@ -5268,7 +5372,7 @@ async function loescheVertrag(id){
     if(r.error)throw r.error;
     if(!r.data||!r.data.length)throw new Error(t("Es wurde nichts gelöscht – fehlende Berechtigung oder der Vertrag ist schon weg."));
     await ladeDaten();
-    toast(t("Vertrag gelöscht ✅"));
+    toastOk(t("Vertrag gelöscht"));
     go("#/vertraege");
   }catch(e){toast(t("Löschen fehlgeschlagen")+": "+errMsg(e),true);}
 }
@@ -5292,7 +5396,7 @@ function icsExport(id){
     "END:VEVENT","END:VCALENDAR"];
   var blob=new Blob([zeilen.join("\r\n")],{type:"text/calendar;charset=utf-8"});
   lade(blob,"kuendigungsfrist-"+(c.anbieter||"vertrag").toLowerCase().replace(/[^a-z0-9]+/g,"-")+".ics");
-  toast(t("Kalender-Datei erstellt 📅"));
+  toastOk(t("Kalender-Datei erstellt"));
 }
 function lade(blob,name){
   if(istApp()){appSpeichern(blob,name);return;}
@@ -5340,7 +5444,7 @@ function blickZeile(d,aktion,inhalt,attr){
 /* Symbol, Titel, Art und Datum – für Suche und „Zuletzt abgelegt“ */
 function dokKurzInhalt(d,datum){
   var ty=istMed(d)?medTypInfo(d.med_typ):dtInfo(d.doc_type);
-  return '<span class="di">'+ty.icon+'</span><span class="db"><span class="dn">'+esc(docTitel(d))+'</span>'+
+  return '<span class="di">'+sym(ty.icon)+'</span><span class="db"><span class="dn">'+esc(docTitel(d))+'</span>'+
     '<span class="dm"><span>'+ty.label+'</span><span>'+fmtDate(datum||docDatum(d))+'</span></span></span>';
 }
 /* Start: die drei zuletzt abgelegten Dokumente (auch Arztdokumente), neueste zuerst */
@@ -5359,7 +5463,7 @@ function dokListe(c){
   var zeilen=doks.map(function(d){
     var ty=dtInfo(d.doc_type);
     return blickZeile(d,"d-open",
-      '<span class="di">'+ty.icon+'</span>'+
+      '<span class="di">'+sym(ty.icon)+'</span>'+
       '<span class="db"><span class="dn">'+esc(docTitel(d))+'</span>'+
       '<span class="dm"><span>'+ty.label+'</span><span>'+fmtDate(docDatum(d))+'</span>'+
       (d.extracted&&d.extracted.betrag!=null?'<span>'+eur(d.extracted.betrag)+'</span>':"")+'</span></span>');
@@ -5394,7 +5498,7 @@ function viewNeu(){
   return topBar()+seitenTitel(t("Neu hinzufügen"))+
     (zielVertrag?'<div class="sug info nziel"><span class="si">'+ic("link")+'</span><div class="sb2">'+
       '<div class="st">'+tf("Wird {0} zugeordnet",esc(zielVertrag.anbieter||artInfo(zielVertrag.art).label))+'</div></div></div>':"")+
-    (zielArt&&!zielVertrag?'<div class="sug info nziel"><span class="si">'+zielArt.icon+'</span><div class="sb2">'+
+    (zielArt&&!zielVertrag?'<div class="sug info nziel"><span class="si">'+sym(zielArt.icon)+'</span><div class="sb2">'+
       '<div class="st">'+esc(zielArt.label)+'</div></div></div>':"")+
     '<section class="card">'+
       neuWege({vertrag:zv,art:za,hand:!zv})+
@@ -5484,7 +5588,7 @@ async function dateienVerarbeiten(files,ziel){
     zeigeArbeit(files.length>1?tf("Dokument {0} von {1} wird gelesen …",i+1,files.length)
                               :t("All-Home liest das Dokument … (10–30 Sek.)"));
     try{await einesVerarbeiten(files[i],ziel);}
-    catch(e){IMPORT.ergebnisse.push({name:files[i].name||t("Datei"),icon:"⚠️",text:errMsg(e)});}
+    catch(e){IMPORT.ergebnisse.push({name:files[i].name||t("Datei"),icon:"alert",text:errMsg(e)});}
   }
   await ladeDaten();
   /* Was laut KI zusammengehört (Vorder-/Rückseite, Seiten eines Schreibens), wird gleich ein Dokument */
@@ -5494,7 +5598,7 @@ async function dateienVerarbeiten(files,ziel){
   /* Am Vertrag hochgeladen: leere Vertragsfelder gleich aus dem Dokument füllen */
   if(ziel&&ziel.vertrag){
     var ergU=await vertragErgaenzen(ziel.vertrag,IMPORT.ergebnisse.map(function(r){return r.docId;}).filter(Boolean));
-    if(ergU.length){await ladeDaten();toast(tf("Ergänzt: {0}",ergU.join(", "))+" ✅");}
+    if(ergU.length){await ladeDaten();toastOk(tf("Ergänzt: {0}",ergU.join(", ")));}
   }
   IMPORT.laeuft=false;versteckeArbeit();
   /* Genau ein Dokument → direkt zur Bestätigung (Nebenkosten: zur Abrechnung), sonst Sammelbericht */
@@ -5521,7 +5625,7 @@ async function einesVerarbeiten(file,ziel){
   if(hash){
     var dup=DOCS.filter(function(d){return d.content_hash===hash;})[0];
     if(dup){
-      IMPORT.ergebnisse.push({name:name,icon:"⏭️",
+      IMPORT.ergebnisse.push({name:name,icon:"ueberspringen",
         text:tf("übersprungen – gleich wie „{0}“",dup.filename||"?"),docId:null});
       return;
     }
@@ -5548,28 +5652,28 @@ async function einesVerarbeiten(file,ziel){
     if(e&&e.code==="ki_guthaben"){
       IMPORT.guthabenLeer=true;
       try{await sb.from("documents").update({ki_pending:true}).eq("id",reihe.id);}catch(_e){}
-      IMPORT.ergebnisse.push({name:name,icon:"⏳",text:t("gespeichert – KI-Guthaben leer, Analyse später"),docId:reihe.id});
+      IMPORT.ergebnisse.push({name:name,icon:"sanduhr",text:t("gespeichert – KI-Guthaben leer, Analyse später"),docId:reihe.id});
       return;
     }
     if(nkKiGesperrt(e)){
       try{await sb.from("documents").update({ki_pending:true}).eq("id",reihe.id);}catch(_e){}
-      IMPORT.ergebnisse.push({name:name,icon:"⏳",text:t("gespeichert – Analyse später")+": "+errMsg(e),docId:reihe.id});
+      IMPORT.ergebnisse.push({name:name,icon:"sanduhr",text:t("gespeichert – Analyse später")+": "+errMsg(e),docId:reihe.id});
       return;
     }
-    IMPORT.ergebnisse.push({name:name,icon:"⚠️",text:t("abgelegt, aber KI-Analyse fehlgeschlagen"),docId:reihe.id});
+    IMPORT.ergebnisse.push({name:name,icon:"alert",text:t("abgelegt, aber KI-Analyse fehlgeschlagen"),docId:reihe.id});
     return;
   }
   if(!ext){
-    IMPORT.ergebnisse.push({name:name,icon:"⚠️",text:t("abgelegt, nichts erkannt"),docId:reihe.id});
+    IMPORT.ergebnisse.push({name:name,icon:"alert",text:t("abgelegt, nichts erkannt"),docId:reihe.id});
     return;
   }
   /* Ließ sich das Gelesene nicht speichern, darf nicht „eingelesen“ dastehen */
   var kiSp=null;
   try{var ku=await sb.from("documents").update(kiFelder(ext,name,false)).eq("id",reihe.id);if(ku&&ku.error)kiSp=ku.error;}catch(e){kiSp=e;}
-  if(kiSp){IMPORT.ergebnisse.push({name:name,icon:"⚠️",text:t("abgelegt, aber KI-Analyse fehlgeschlagen")+": "+errMsg(kiSp),docId:reihe.id});return;}
+  if(kiSp){IMPORT.ergebnisse.push({name:name,icon:"alert",text:t("abgelegt, aber KI-Analyse fehlgeschlagen")+": "+errMsg(kiSp),docId:reihe.id});return;}
   /* Arztdokument: Volltext für die Suche im Hintergrund (günstigstes Modell) */
   if(ext.istMedizin){if(istPdf)volltextAusPdf(reihe.id,bytes);else volltextHolen(reihe.id,[bytes],"");}
-  IMPORT.ergebnisse.push({name:name,icon:"✅",text:t("eingelesen"),docId:reihe.id});
+  IMPORT.ergebnisse.push({name:name,icon:"check",text:t("eingelesen"),docId:reihe.id});
 }
 /* Was die KI gelesen hat → Spalten des Dokuments. med: im Gesundheitsbereich gescannt */
 function kiFelder(ext,name,med){
@@ -5811,7 +5915,7 @@ function vorschlagKarte(g){
   var rp=g.docs.length>=2?rueckseitePartner(g.docs[0]):null,rpAlle=rp?[rp.vorne].concat(rp.seiten):[];
   var paar=rp&&rpAlle.length===g.docs.length&&rpAlle.every(function(x){return g.docs.indexOf(x)>=0;})
     ?'<button class="btn ghost sm" data-a="rv-rueckseite" data-id="'+rp.vorne.id+'" data-k="'+rp.seiten.map(function(x){return x.id;}).join(",")+'">'+t(rp.schreiben?"Seiten zusammenführen":"Als Seite anhängen")+'</button>':"";
-  return '<div class="sug info"><span class="si">'+a.icon+'</span><div class="sb2">'+
+  return '<div class="sug info"><span class="si">'+sym(a.icon)+'</span><div class="sb2">'+
       '<div class="st">'+(a.kein_anbieter?tf("Neuer Eintrag: {0}",esc(a.label)):tf("Neuer Vertrag: {0}",esc(a.label)))+(name?' · '+esc(name):"")+'</div>'+
       '<div class="sx">'+esc(unten)+'</div>'+
       '<div class="sa"><button class="btn sm" data-a="zv-neu" data-id="'+ids+'" data-k="'+esc(g.art)+'">'+ic("plus")+' '+t("Anlegen")+'</button>'+paar+anders+'</div>'+
@@ -5830,7 +5934,7 @@ async function vorschlagZuordnen(ids,cid){
     await ladeDaten();
     var ergV=await vertragErgaenzen(cid,g.docs.map(function(d){return d.id;}));if(ergV.length)await ladeDaten();
     REVIEW=DOCS.filter(function(d){return d.id===g.docs[0].id;})[0]||null;REVIEW_WAHL=null;REVIEW_TROTZDEM=false;
-    toast(ergaenztText(ergV,tn(g.docs.length,"Dokument zugeordnet","{0} Dokumente zugeordnet")));
+    toastOk(ergaenztText(ergV,tn(g.docs.length,"Dokument zugeordnet","{0} Dokumente zugeordnet")));
     if(REVIEW){go("#/neu");window.scrollTo(0,0);}else render();
   }catch(e){toast(t("Zuordnen fehlgeschlagen")+": "+errMsg(e),true);await ladeDaten();render();}
 }
@@ -5847,14 +5951,14 @@ function reviewKarte(){
   var kopf='<section class="card">'+
     '<div class="sug good"><span class="si">'+ic("sparkles")+'</span><div class="sb2">'+
       '<div class="st">'+esc(docTitel(d))+'</div>'+
-      '<div class="sx">'+ty.icon+' '+ty.label+' · '+a.icon+' '+esc(a.label)+
+      '<div class="sx">'+sym(ty.icon)+' '+ty.label+' · '+sym(a.icon)+' '+esc(a.label)+
         (ext.anbieter?' · '+esc(ext.anbieter):"")+(d.seiten>1?' · '+tn(d.seiten,"{0} Seite","{0} Seiten"):"")+'</div>'+
     '</div></div>'+
     (aiVal(d,"zusammenfassung")?'<p style="margin:14px 0 0">'+esc(aiVal(d,"zusammenfassung"))+'</p>':"")+
     (Array.isArray(wichtig)&&wichtig.length
       ?'<ul class="hint" style="margin:10px 0 0;padding-left:20px">'+wichtig.map(function(w){return '<li>'+esc(w)+'</li>';}).join("")+'</ul>':"")+
     (hinweise?'<div class="sug info" style="margin-top:12px"><span class="si">'+ic("info")+'</span><div class="sb2"><div class="sx">'+esc(hinweise)+'</div></div></div>':"")+
-    (nkVerdacht(d)?'<div class="sug info" style="margin-top:12px"><span class="si">🧾</span><div class="sb2"><div class="st">'+t("Sieht nach einer Nebenkostenabrechnung aus")+'</div>'+
+    (nkVerdacht(d)?'<div class="sug info" style="margin-top:12px"><span class="si">'+sym("beleg_haus")+'</span><div class="sb2"><div class="st">'+t("Sieht nach einer Nebenkostenabrechnung aus")+'</div>'+
       '<div class="sx">'+t("Dann liest All-Home jede Position aus, vergleicht mit den Vorjahren und prüft Fristen und Heizkosten.")+'</div>'+
       '<div class="sa"><button class="btn sm" data-a="nk-aus-dok" data-id="'+d.id+'">'+t("Als Nebenkostenabrechnung auswerten")+'</button></div></div></div>':"")+
     reviewPersonHtml(d)+rueckseiteHtml(d,"rv-rueckseite");
@@ -6024,7 +6128,7 @@ async function abgleichUebernehmen(){
     var r=await sb.from("contracts").update(upd).eq("id",c.id).select("id");
     if(r.error)throw r.error;
     if(!r.data||!r.data.length)throw new Error(t("Es wurde nichts geändert – fehlende Berechtigung?"));
-    await ladeDaten();toast(t("Übernommen")+" ✅");abgleichFertig();
+    await ladeDaten();toastOk(t("Übernommen"));abgleichFertig();
   }catch(e){toast(t("Speichern fehlgeschlagen")+": "+errMsg(e),true);}
 }
 /* Was die zugeordneten Dokumente zu LEEREN Feldern des Vertrags beitragen – neueste Angabe zuerst, nie überschreiben.
@@ -6054,12 +6158,12 @@ async function vertragErgaenzen(cid,ids){
   }catch(e){return [];}
   return p.zeilen.map(function(z){return z.label;});
 }
-function ergaenztText(namen,grund){return namen.length?tf("{0} · ergänzt: {1}",grund,namen.join(", ")):grund+" ✅";}
+function ergaenztText(namen,grund){return namen.length?tf("{0} · ergänzt: {1}",grund,namen.join(", ")):grund;}
 /* Knopf am Vertrag: Angaben aus allen zugeordneten Dokumenten übernehmen */
 async function vertragAusDokumenten(id){
   var namen=await vertragErgaenzen(id,DOCS.filter(function(d){return d.contract_id===id;}).map(function(d){return d.id;}));
   await ladeDaten();render();
-  toast(namen.length?tf("Ergänzt: {0}",namen.join(", "))+" ✅":t("Nichts zu ergänzen"));
+  toast(namen.length?tf("Ergänzt: {0}",namen.join(", ")):t("Nichts zu ergänzen"),false,null,!!namen.length);
 }
 function abgleichFertig(){
   var d=REVIEW,cid=d&&d.contract_id;
@@ -6073,7 +6177,7 @@ function importBericht(){
       '<div class="sx">'+t("Die Dokumente sind gespeichert, die Analyse lässt sich später nachholen.")+'</div></div></div>':"")+
     '<div class="dlist">'+IMPORT.ergebnisse.map(function(r){
       var dz=r.docId?DOCS.filter(function(x){return x.id===r.docId;})[0]:null,nz=dz&&dz.nk_id?nkById(dz.nk_id):null,cz=!nz&&dz&&hatVertrag(dz)?vertragById(dz.contract_id):null;
-      return '<div class="drow3"><span class="di">'+(nz?"🧾":(cz?"🔗":r.icon))+'</span>'+
+      return '<div class="drow3"><span class="di">'+sym(nz?"beleg_haus":(cz?"link":r.icon))+'</span>'+
         '<span class="db"><span class="dn">'+esc(r.name)+'</span>'+
         '<span class="dm"><span>'+(nz?"→ "+esc(tf("Nebenkosten {0}",nkLabel(nz))):(cz?"→ "+esc(cz.anbieter||artInfo(cz.art||"sonstiges").label):esc(r.text)))+'</span></span></span>'+
         (r.docId?'<button class="lnk" data-a="d-open" data-id="'+r.docId+'">'+t("ansehen")+'</button>':"")+'</div>';
@@ -6355,7 +6459,7 @@ async function dokumentLoeschen(id){
     if(r.error)throw r.error;
     if(!r.data||!r.data.length)throw new Error(t("Es wurde nichts gelöscht – fehlende Berechtigung oder das Dokument ist schon weg."));
     closeModal(true);await ladeDaten();render();
-    toast(t("Dokument gelöscht ✅"));
+    toastOk(t("Dokument gelöscht"));
   }catch(e){toast(t("Löschen fehlgeschlagen")+": "+errMsg(e),true);}
 }
 /* ---- Dokumente: alle an einem Ort, eigener Platz in der Leiste (1.28.0) ----
@@ -6438,7 +6542,7 @@ function dokZeile(d,wahl,mitVertrag){
     '<button class="wtxt" data-a="ab-wahl" data-id="'+d.id+'"><span class="dn">'+esc(docTitel(d))+'</span>'+meta+'</button>'+
     '<button class="ibtn" data-a="d-open" data-id="'+d.id+'" aria-label="'+esc(t("Öffnen"))+'">'+ic("doc",18)+'</button></div>';
   return blickZeile(d,"d-open",
-    '<span class="di">'+ty.icon+'</span>'+
+    '<span class="di">'+sym(ty.icon)+'</span>'+
     '<span class="db"><span class="dn">'+esc(docTitel(d))+'</span>'+meta+'</span>',such);
 }
 function viewDokumente(){
@@ -6531,7 +6635,7 @@ async function dokumenteAuswahlLoeschen(){
     if(weg<liste.length)throw new Error(tf("Nur {0} von {1} Dokumenten wurden gelöscht – fehlende Berechtigung?",weg,liste.length));
     ABLAGE_WAHL={};
     await ladeDaten();render();
-    toast(tn(liste.length,"{0} Dokument gelöscht","{0} Dokumente gelöscht")+" ✅");
+    toastOk(tn(liste.length,"{0} Dokument gelöscht","{0} Dokumente gelöscht"));
   }catch(x){
     toast(t("Löschen fehlgeschlagen")+": "+errMsg(x),true);
     await ladeDaten();render();
@@ -6551,7 +6655,7 @@ function dokumentZuordnen(id){
     liste.map(function(c){
       var a=artInfo(c.art||"sonstiges");
       return '<button class="setupcat" data-a="d-link-pick" data-id="'+esc(id)+'" data-cid="'+c.id+'">'+
-        '<span>'+a.icon+'</span><span><b>'+esc(c.anbieter||a.label)+'</b><br><span class="mut" style="font-size:var(--fs2)">'+esc(a.label)+'</span></span>'+
+        '<span>'+sym(a.icon)+'</span><span><b>'+esc(c.anbieter||a.label)+'</b><br><span class="mut" style="font-size:var(--fs2)">'+esc(a.label)+'</span></span>'+
         (c.id===passt?'<span class="pill">'+t("passt")+'</span>':"")+'</button>';
     }).join("")+'</div>'+
     '<div class="factions"><button class="btn ghost full" data-a="modal-close">'+t("Abbrechen")+'</button></div>');
@@ -6570,7 +6674,7 @@ async function dokumentVerknuepfen(ids,cid){
     var ergL=cid?await vertragErgaenzen(cid,liste):[];if(ergL.length)await ladeDaten();
     if(REVIEW&&liste.indexOf(REVIEW.id)>=0){REVIEW=DOCS.filter(function(x){return x.id===REVIEW.id;})[0]||REVIEW;REVIEW_WAHL=null;REVIEW_TROTZDEM=false;}
     render();
-    toast(ergaenztText(ergL,tn(liste.length,"Dokument zugeordnet","{0} Dokumente zugeordnet")));
+    toastOk(ergaenztText(ergL,tn(liste.length,"Dokument zugeordnet","{0} Dokumente zugeordnet")));
   }catch(e){toast(t("Zuordnen fehlgeschlagen")+": "+errMsg(e),true);await ladeDaten();render();}
 }
 /* Datei eines Dokuments für die KI: Scan-Seiten als Bilder, sonst das PDF */
@@ -6600,7 +6704,7 @@ async function analyseAlleNachholen(){
     if(ergN.length)await ladeDaten();
     go("#/dokumente?f=ohne");render();
     if(stopp)toast((gut.length?tn(gut.length,"{0} Dokument ausgelesen","{0} Dokumente ausgelesen")+" · ":"")+stopp,true);
-    else toast(gut.length?ergaenztText(ergN,tn(gut.length,"{0} Dokument ausgelesen","{0} Dokumente ausgelesen"))+(fehler?" · "+tn(fehler,"{0} ging nicht","{0} gingen nicht"):""):t("Nichts ausgelesen"),!gut.length);
+    else toast(gut.length?ergaenztText(ergN,tn(gut.length,"{0} Dokument ausgelesen","{0} Dokumente ausgelesen"))+(fehler?" · "+tn(fehler,"{0} ging nicht","{0} gingen nicht"):""):t("Nichts ausgelesen"),!gut.length,null,!!gut.length);
   }catch(e){closeModal(true);toast(t("Nachholen fehlgeschlagen")+": "+errMsg(e),true);}
   finally{NACHHOLEN=false;}
 }
@@ -6621,7 +6725,7 @@ async function analyseNachholen(id,stufe,knopfEl){
     var ergN=d.contract_id?await vertragErgaenzen(d.contract_id,[id]):[];if(ergN.length)await ladeDaten();
     REVIEW=DOCS.filter(function(x){return x.id===id;})[0]||null;REVIEW_WAHL=null;REVIEW_TROTZDEM=false;
     if(REVIEW)go("#/neu");else render();
-    toast(ergaenztText(ergN,t("Analyse nachgeholt")));
+    toastOk(ergaenztText(ergN,t("Analyse nachgeholt")));
   }catch(e){toast(t("Nachholen fehlgeschlagen")+": "+errMsg(e),true);}
   finally{NACHHOLEN=false;if(knopf&&knopf.isConnected){knopf.disabled=false;knopf.innerHTML=knopfVorher;}}
 }
@@ -6658,23 +6762,23 @@ async function uebersetzeDok(id){
    Eigener Bereich: Arztdokumente, Erklärung der Abrechnungsziffern,
    Steuerübersicht. Personen gibt es NUR hier (als Patient). */
 var FACH={
-  hausarzt:{label:"Hausarzt",icon:"🩺"},zahnarzt:{label:"Zahnarzt",icon:"🦷"},
-  kieferorthopaede:{label:"Kieferorthopäde",icon:"🦷"},augenarzt:{label:"Augenarzt",icon:"👁️"},
-  orthopaede:{label:"Orthopäde",icon:"🦴"},hautarzt:{label:"Hautarzt",icon:"🧴"},
-  hno:{label:"HNO-Arzt",icon:"👂"},frauenarzt:{label:"Frauenarzt",icon:"🌸"},
-  urologe:{label:"Urologe",icon:"🩺"},neurologe:{label:"Neurologe",icon:"🧠"},
-  kardiologe:{label:"Kardiologe",icon:"❤️"},radiologe:{label:"Radiologe",icon:"🩻"},
-  kinderarzt:{label:"Kinderarzt",icon:"🧸"},psychotherapie:{label:"Psychotherapie",icon:"🧠"},
-  physiotherapie:{label:"Physiotherapie",icon:"💪"},apotheke:{label:"Apotheke",icon:"💊"},
-  labor:{label:"Labor",icon:"🧪"},krankenhaus:{label:"Krankenhaus",icon:"🏥"},
-  sonstiges:{label:"Sonstige",icon:"⚕️"}
+  hausarzt:{label:"Hausarzt",icon:"stethoskop"},zahnarzt:{label:"Zahnarzt",icon:"zahn"},
+  kieferorthopaede:{label:"Kieferorthopäde",icon:"zahnspange"},augenarzt:{label:"Augenarzt",icon:"brille"},
+  orthopaede:{label:"Orthopäde",icon:"knochen"},hautarzt:{label:"Hautarzt",icon:"flasche"},
+  hno:{label:"HNO-Arzt",icon:"ohr"},frauenarzt:{label:"Frauenarzt",icon:"venus"},
+  urologe:{label:"Urologe",icon:"niere"},neurologe:{label:"Neurologe",icon:"gehirn"},
+  kardiologe:{label:"Kardiologe",icon:"herz_puls"},radiologe:{label:"Radiologe",icon:"roentgen"},
+  kinderarzt:{label:"Kinderarzt",icon:"teddy"},psychotherapie:{label:"Psychotherapie",icon:"sprechblasen"},
+  physiotherapie:{label:"Physiotherapie",icon:"bewegung"},apotheke:{label:"Apotheke",icon:"kapsel"},
+  labor:{label:"Labor",icon:"kolben"},krankenhaus:{label:"Krankenhaus",icon:"klinik"},
+  sonstiges:{label:"Sonstige",icon:"kreuz"}
 };
 var MEDTYP={
-  rechnung:{label:"Arztrechnung",icon:"🧾"},befund:{label:"Befund",icon:"📋"},
-  rezept:{label:"Rezept",icon:"💊"},attest:{label:"Attest / AU",icon:"📃"},
-  laborwerte:{label:"Laborwerte",icon:"🧪"},ueberweisung:{label:"Überweisung",icon:"➡️"},
-  impfung:{label:"Impfung",icon:"💉"},roentgen:{label:"Röntgen / Bild",icon:"🩻"},
-  arztbrief:{label:"Arztbrief",icon:"✉️"},sonstiges:{label:"Sonstiges",icon:"⚕️"}
+  rechnung:{label:"Arztrechnung",icon:"beleg"},befund:{label:"Befund",icon:"klemmbrett"},
+  rezept:{label:"Rezept",icon:"kapsel"},attest:{label:"Attest / AU",icon:"attest"},
+  laborwerte:{label:"Laborwerte",icon:"kolben"},ueberweisung:{label:"Überweisung",icon:"weiter"},
+  impfung:{label:"Impfung",icon:"spritze"},roentgen:{label:"Röntgen / Bild",icon:"roentgen"},
+  arztbrief:{label:"Arztbrief",icon:"brief"},sonstiges:{label:"Sonstiges",icon:"kreuz"}
 };
 function fachInfo(k){var o=FACH[k]||FACH.sonstiges;return {icon:o.icon,label:t(o.label)};}
 function medTypInfo(k){var o=MEDTYP[k]||MEDTYP.sonstiges;return {icon:o.icon,label:t(o.label)};}
@@ -6684,10 +6788,10 @@ function personName(id){var p=personById(id);return p?p.name:null;}
 var medFilter={fach:"",jahr:"",person:"",ansicht:"zeit",ereignis:"",q:"",offen:false};
 /* Ereignisarten der KI (butler-extract v23: extracted.medizin.ereignisse[].art) */
 var MED_EREIGNIS={
-  untersuchung:{label:"Untersuchung",icon:"🩺"},diagnose:{label:"Diagnose",icon:"📋"},behandlung:{label:"Behandlung",icon:"🩹"},
-  eingriff:{label:"Eingriff / OP",icon:"🏥"},impfung:{label:"Impfung",icon:"💉"},rezept:{label:"Rezept",icon:"💊"},
-  labor:{label:"Labor",icon:"🧪"},bildgebung:{label:"Bildgebung",icon:"🩻"},ueberweisung:{label:"Überweisung",icon:"➡️"},
-  krankschreibung:{label:"Krankschreibung",icon:"📃"},termin:{label:"Termin",icon:"📅"},sonstiges:{label:"Sonstiges",icon:"⚕️"}
+  untersuchung:{label:"Untersuchung",icon:"stethoskop"},diagnose:{label:"Diagnose",icon:"klemmbrett"},behandlung:{label:"Behandlung",icon:"pflaster"},
+  eingriff:{label:"Eingriff / OP",icon:"klinik"},impfung:{label:"Impfung",icon:"spritze"},rezept:{label:"Rezept",icon:"kapsel"},
+  labor:{label:"Labor",icon:"kolben"},bildgebung:{label:"Bildgebung",icon:"roentgen"},ueberweisung:{label:"Überweisung",icon:"weiter"},
+  krankschreibung:{label:"Krankschreibung",icon:"attest"},termin:{label:"Termin",icon:"calendar"},sonstiges:{label:"Sonstiges",icon:"kreuz"}
 };
 function ereignisInfo(k){var o=MED_EREIGNIS[k]||MED_EREIGNIS.sonstiges;return {icon:o.icon,label:t(o.label)};}
 /* Ohne ausgelesene Ereignisse ist das Dokument selbst das Ereignis */
@@ -6787,7 +6891,7 @@ function medGefiltert(){
 function medNeuesteZuerst(a,b){return medDatum(b).localeCompare(medDatum(a));}
 function medSumme(liste){return liste.reduce(function(s,d){return d.betrag!=null?s+Number(d.betrag):s;},0);}
 function medGruppe(icon,name,info,inhalt){
-  return '<div class="grp"><span class="gi">'+icon+'</span>'+esc(name)+'<span class="gn">'+esc(info)+'</span></div><section class="card">'+inhalt+'</section>';
+  return '<div class="grp"><span class="gi">'+sym(icon)+'</span>'+esc(name)+'<span class="gn">'+esc(info)+'</span></div><section class="card">'+inhalt+'</section>';
 }
 function medGruppenInfo(liste){var s=medSumme(liste);return tf("{0} Dok.",liste.length)+(s>0?" · "+eur0(s):"");}
 /* Arzt/Praxis als Schlüssel: Titel, Initialen und Satzzeichen egal („Dr. med. A. Meier“ = „Praxis Meier“) */
@@ -6842,17 +6946,17 @@ function medInhalt(){
   if(a==="ereignisse")return medEreignisListe(liste);
   /* Zeitleiste: nach Jahren, neueste oben */
   liste.slice().sort(medNeuesteZuerst).forEach(function(d){dazu(medDatum(d).slice(0,4)||"–",d);});
-  return keys.map(function(j){var l=gr[j];return medGruppe("📅",j,medGruppenInfo(l),l.map(function(d){return medZeile(d);}).join(""));}).join("");
+  return keys.map(function(j){var l=gr[j];return medGruppe("calendar",j,medGruppenInfo(l),l.map(function(d){return medZeile(d);}).join(""));}).join("");
 }
 /* Ereignisse, Diagnosen, Medikamente, Laborwerte über alle (gefilterten) Dokumente */
 function medEreignisListe(liste){
   var f=medFilter.ereignis,zeilen=[];
   liste.forEach(function(d){
     var mi=medInfo(d),dat=medDatum(d),wer=[d.arzt,personName(d.person_id)].filter(Boolean).join(" · ");
-    if(f==="medikamente")mi.medikamente.forEach(function(x){zeilen.push({datum:dat,icon:"💊",text:x.name+(x.dosierung?" · "+x.dosierung:""),info:[x.wirkstoff,wer].filter(Boolean).join(" · "),d:d});});
-    else if(f==="laborwerte")mi.laborwerte.forEach(function(x){zeilen.push({datum:dat,icon:x.auffaellig?"⚠️":"🧪",text:x.name+": "+x.wert+(x.einheit?" "+x.einheit:""),
+    if(f==="medikamente")mi.medikamente.forEach(function(x){zeilen.push({datum:dat,icon:"kapsel",text:x.name+(x.dosierung?" · "+x.dosierung:""),info:[x.wirkstoff,wer].filter(Boolean).join(" · "),d:d});});
+    else if(f==="laborwerte")mi.laborwerte.forEach(function(x){zeilen.push({datum:dat,icon:x.auffaellig?"alert":"kolben",text:x.name+": "+x.wert+(x.einheit?" "+x.einheit:""),
       info:[x.referenz?tf("Referenz {0}",x.referenz):"",x.auffaellig?t("auffällig"):"",wer].filter(Boolean).join(" · "),d:d});});
-    else if(f==="diagnosen")mi.diagnosen.forEach(function(x){zeilen.push({datum:dat,icon:"📋",text:x.text,info:[x.icd,wer].filter(Boolean).join(" · "),d:d});});
+    else if(f==="diagnosen")mi.diagnosen.forEach(function(x){zeilen.push({datum:dat,icon:"klemmbrett",text:x.text,info:[x.icd,wer].filter(Boolean).join(" · "),d:d});});
     else medEreignisse(d).forEach(function(e){if(!f||e.art===f)zeilen.push({datum:e.datum,icon:ereignisInfo(e.art).icon,text:e.text,info:[ereignisInfo(e.art).label,wer].filter(Boolean).join(" · "),d:d});});
   });
   if(!zeilen.length)return '<section class="card"><p class="hint">'+t("Keine Einträge für diese Auswahl.")+'</p></section>';
@@ -6860,8 +6964,8 @@ function medEreignisListe(liste){
   var gr={},keys=[];
   zeilen.forEach(function(z){var j=String(z.datum).slice(0,4)||"–";if(!gr[j]){gr[j]=[];keys.push(j);}gr[j].push(z);});
   return keys.map(function(j){
-    return medGruppe("📅",j,tn(gr[j].length,"{0} Eintrag","{0} Einträge"),gr[j].map(function(z){
-      return '<button class="drow3" data-a="med-open" data-id="'+z.d.id+'"><span class="di">'+z.icon+'</span>'+
+    return medGruppe("calendar",j,tn(gr[j].length,"{0} Eintrag","{0} Einträge"),gr[j].map(function(z){
+      return '<button class="drow3" data-a="med-open" data-id="'+z.d.id+'"><span class="di">'+sym(z.icon)+'</span>'+
         '<span class="db"><span class="dn">'+esc(z.text)+'</span><span class="dm"><span>'+fmtDate(z.datum)+'</span>'+(z.info?'<span>'+esc(z.info)+'</span>':"")+'</span></span>'+
         '<span class="go">'+ic("right",16)+'</span></button>';
     }).join(""));
@@ -6892,8 +6996,8 @@ function viewGesundheit(){
   });
   var nFilt=(medFilter.fach?1:0)+(medFilter.person?1:0)+(medFilter.jahr?1:0);
   var ansichten=[["zeit",t("Zeitleiste")],["aerzte",t("Ärzte")],["art",t("Art")],["ereignisse",t("Ereignisse")]];
-  var evOpts=[["",t("Alle Ereignisse")],["diagnosen","📋 "+t("Diagnosen")],["medikamente","💊 "+t("Medikamente")],["laborwerte","🧪 "+t("Laborwerte")]]
-    .concat(Object.keys(MED_EREIGNIS).filter(function(k){return arten[k];}).map(function(k){return [k,ereignisInfo(k).icon+" "+ereignisInfo(k).label];}));
+  var evOpts=[["",t("Alle Ereignisse")],["diagnosen",t("Diagnosen")],["medikamente",t("Medikamente")],["laborwerte",t("Laborwerte")]]
+    .concat(Object.keys(MED_EREIGNIS).filter(function(k){return arten[k];}).map(function(k){return [k,ereignisInfo(k).label];}));
   return zurueck("#/dokumente",t("Dokumente"))+seitenTitel(t("Gesundheit"))+
     (Math.abs(kostenJahr-kostenGes)<0.005
       ?'<div class="kpis eins"><div class="kpi"><div class="kl">'+tf("Arztkosten {0}",jahr)+'</div><div class="kv">'+eur0(kostenJahr)+'</div><div class="ks">'+tn(meds.length,"{0} Dokument","{0} Dokumente")+'</div></div></div>'
@@ -6916,7 +7020,7 @@ function viewGesundheit(){
       (!medFilter.offen?"":'<select class="sel" id="mfFach" aria-label="'+esc(t("Fachrichtung"))+'">'+
         '<option value="">'+t("Fach")+'</option>'+
         Object.keys(faecher).map(function(f){
-          return '<option value="'+f+'"'+(medFilter.fach===f?" selected":"")+'>'+fachInfo(f).icon+' '+esc(fachInfo(f).label)+'</option>';
+          return '<option value="'+f+'"'+(medFilter.fach===f?" selected":"")+'>'+esc(fachInfo(f).label)+'</option>';
         }).join("")+'</select>'+
       (PERSONS.length?'<select class="sel" id="mfPerson" aria-label="'+esc(t("Patient"))+'">'+
         '<option value="">'+t("Patient")+'</option>'+
@@ -6940,13 +7044,13 @@ function medZeile(d,fund){
   var mt=medTypInfo(d.med_typ),pn=personName(d.person_id);
   var beh=aiExt(d,"behandlung");
   return blickZeile(d,"med-open",
-    '<span class="di">'+mt.icon+'</span>'+
+    '<span class="di">'+sym(mt.icon)+'</span>'+
     '<span class="db"><span class="dn">'+esc(aiVal(d,"titel")||d.arzt||mt.label)+'</span>'+
     '<span class="dm"><span>'+mt.label+'</span>'+
-      (pn?'<span>👤 '+esc(pn)+'</span>':"")+
+      (pn?'<span>'+sym("user")+' '+esc(pn)+'</span>':"")+
       '<span>'+fmtDate(medDatum(d))+'</span>'+
       (d.betrag!=null?'<span><b>'+eur(d.betrag)+'</b></span>':"")+
-    '</span>'+(fund?'<span class="dm"><span>🔎 '+esc(fund)+'</span></span>':(beh?'<span class="dm"><span>'+esc(beh)+'</span></span>':""))+'</span>');
+    '</span>'+(fund?'<span class="dm"><span>'+sym("search")+' '+esc(fund)+'</span></span>':(beh?'<span class="dm"><span>'+esc(beh)+'</span></span>':""))+'</span>');
 }
 /* ---- Strukturierte Angaben im Detail ---- */
 function medStrukturKarte(d){
@@ -6955,18 +7059,18 @@ function medStrukturKarte(d){
     '<div class="st">'+t("Diagnosen und Ereignisse noch nicht ausgelesen")+'</div>'+
     '<div class="sa"><button class="btn sm" data-a="med-nachholen" data-id="'+d.id+'">'+t("Jetzt lesen")+'</button></div></div></div>';
   var teile=[];
-  if(mi.diagnosen.length)teile.push('<div class="mgrp">📋 '+t("Diagnosen")+'</div>'+mi.diagnosen.map(function(x){
+  if(mi.diagnosen.length)teile.push('<div class="mgrp">'+sym("klemmbrett")+' '+t("Diagnosen")+'</div>'+mi.diagnosen.map(function(x){
     return '<div class="cause"><b>'+esc(x.text)+'</b>'+(x.icd?' <span class="pill">'+esc(x.icd)+'</span>':"")+'</div>';}).join(""));
-  if(mi.ereignisse.length)teile.push('<div class="mgrp">🗓️ '+t("Ereignisse")+'</div>'+mi.ereignisse.map(function(x){
-    var ei=ereignisInfo(x.art);return '<div class="cause"><b>'+ei.icon+' '+esc(x.text)+'</b><div class="hint">'+esc([x.datum?fmtDate(x.datum):"",ei.label].filter(Boolean).join(" · "))+'</div></div>';}).join(""));
-  if(mi.medikamente.length)teile.push('<div class="mgrp">💊 '+t("Medikamente")+'</div>'+mi.medikamente.map(function(x){
+  if(mi.ereignisse.length)teile.push('<div class="mgrp">'+sym("calendar")+' '+t("Ereignisse")+'</div>'+mi.ereignisse.map(function(x){
+    var ei=ereignisInfo(x.art);return '<div class="cause"><b>'+sym(ei.icon)+' '+esc(x.text)+'</b><div class="hint">'+esc([x.datum?fmtDate(x.datum):"",ei.label].filter(Boolean).join(" · "))+'</div></div>';}).join(""));
+  if(mi.medikamente.length)teile.push('<div class="mgrp">'+sym("kapsel")+' '+t("Medikamente")+'</div>'+mi.medikamente.map(function(x){
     return '<div class="cause"><b>'+esc(x.name)+'</b>'+((x.wirkstoff||x.dosierung)?'<div class="hint">'+esc([x.wirkstoff,x.dosierung].filter(Boolean).join(" · "))+'</div>':"")+'</div>';}).join(""));
-  if(mi.laborwerte.length)teile.push('<div class="mgrp">🧪 '+t("Laborwerte")+'</div>'+mi.laborwerte.map(function(x){
+  if(mi.laborwerte.length)teile.push('<div class="mgrp">'+sym("kolben")+' '+t("Laborwerte")+'</div>'+mi.laborwerte.map(function(x){
     return '<div class="cause'+(x.auffaellig?" auff":"")+'"><b>'+esc(x.name)+': '+esc(x.wert)+(x.einheit?" "+esc(x.einheit):"")+'</b>'+(x.auffaellig?' <span class="pill warnp">'+t("auffällig")+'</span>':"")+
       (x.referenz?'<div class="hint">'+tf("Referenz {0}",esc(x.referenz))+'</div>':"")+'</div>';}).join(""));
-  if(mi.leistungen.length)teile.push('<div class="mgrp">🧾 '+t("Leistungen")+'</div>'+mi.leistungen.map(function(x){
+  if(mi.leistungen.length)teile.push('<div class="mgrp">'+sym("beleg")+' '+t("Leistungen")+'</div>'+mi.leistungen.map(function(x){
     return '<div class="cause"><b>'+(x.ziffer?esc(x.ziffer)+" · ":"")+esc(x.text)+'</b>'+(x.betrag!=null?'<div class="hint">'+eur(x.betrag)+'</div>':"")+'</div>';}).join(""));
-  if(mi.folgetermin)teile.push('<div class="mgrp">📅 '+t("Folgetermin")+'</div><div class="cause"><b>'+fmtDate(mi.folgetermin)+'</b></div>');
+  if(mi.folgetermin)teile.push('<div class="mgrp">'+sym("calendar")+' '+t("Folgetermin")+'</div><div class="cause"><b>'+fmtDate(mi.folgetermin)+'</b></div>');
   if(!teile.length)return "";
   return '<div class="sect">'+t("Medizinische Angaben")+'</div><section class="card">'+teile.join("")+'</section>';
 }
@@ -7003,7 +7107,7 @@ async function medNachholen(ids){
     await ladeDaten();MED_VT.versucht=false;await medVolltextLaden(true);
   }finally{MED_NACH=false;closeModal(true);render();}
   if(abbruch)toast(abbruch,true);
-  else toast(tn(fertig,"{0} Dokument erschlossen ✅","{0} Dokumente erschlossen ✅"));
+  else toastOk(tn(fertig,"{0} Dokument erschlossen","{0} Dokumente erschlossen"));
 }
 /* ---- Detail eines Arztdokuments ---- */
 function medDetail(d){
@@ -7012,7 +7116,7 @@ function medDetail(d){
   var rc=medRecherche(d);
   return kopfLeiste(zurueck("#/gesundheit",t("Gesundheit")),kopfKnopf("med-edit",d.id,"pencil",t("Bearbeiten"))+kopfKnopf("med-menue",d.id,"more",t("Weitere Aktionen"),true))+
     '<div class="top" style="margin-bottom:12px"><div>'+
-      '<div class="greet">'+fa.icon+' '+esc(fa.label)+' · '+mt.label+'</div>'+
+      '<div class="greet">'+sym(fa.icon)+' '+esc(fa.label)+' · '+mt.label+'</div>'+
       '<div class="hh">'+esc(aiVal(d,"titel")||d.arzt||mt.label)+'</div>'+
     '</div></div>'+
     '<section class="card"><div class="kvl">'+
@@ -7059,9 +7163,9 @@ function medErklaerungKarte(d,rc){
     '<p class="hint" style="margin:0 0 10px">'+tf("Stand {0}",fmtDate(tsTag(d.med_recherche_am)))+
       ' · '+t("KI-Recherche mit Internetsuche – ersetzt keine ärztliche oder rechtliche Beratung.")+'</p>'+
     (rc.erklaerung?'<p>'+esc(String(rc.erklaerung))+'</p>':"")+
-    liste("🧾 "+t("Was wurde abgerechnet?"),rc.leistungen,"position","erklaerung")+
-    liste("🧰 "+t("Verwendete Materialien"),rc.materialien,"material","erklaerung")+
-    liste("📖 "+t("Begriffe einfach erklärt"),rc.begriffe,"begriff","erklaerung")+
+    liste(t("Was wurde abgerechnet?"),rc.leistungen,"position","erklaerung")+
+    liste(t("Verwendete Materialien"),rc.materialien,"material","erklaerung")+
+    liste(t("Begriffe einfach erklärt"),rc.begriffe,"begriff","erklaerung")+
     ((Array.isArray(rc.auffaellig)&&rc.auffaellig.length)
       ?'<div class="sug warn" style="margin-top:12px"><span class="si">'+ic("alert")+'</span><div class="sb2">'+
         '<div class="st">'+t("Auffälligkeiten")+'</div><div class="sx"><ul style="margin:4px 0 0;padding-left:18px">'+
@@ -7100,7 +7204,7 @@ async function medErklaeren(id){
     var r=await sb.from("documents").update(upd).eq("id",id);
     if(r.error)throw r.error;
     closeModal(true);await ladeDaten();go("#/gesundheit?doc="+id);
-    toast(t("Erklärung erstellt ✅"));
+    toastOk(t("Erklärung erstellt"));
   }catch(e){
     closeModal(true);
     if(e&&e.code==="ki_guthaben")toast(t("Das KI-Guthaben ist aufgebraucht – bitte später erneut."),true);
@@ -7113,7 +7217,7 @@ function medReviewKarte(d){
   var ext=d.extracted||{};
   var vorschlag=ext.vertragspartner||null;
   return '<section class="card">'+
-    '<div class="sug good"><span class="si">'+fa.icon+'</span><div class="sb2">'+
+    '<div class="sug good"><span class="si">'+sym(fa.icon)+'</span><div class="sb2">'+
       '<div class="st">'+t("Arztdokument erkannt")+'</div>'+
       '<div class="sx">'+esc(fa.label)+' · '+mt.label+(d.arzt?' · '+esc(d.arzt):"")+
         (d.betrag!=null?' · <b>'+eur(d.betrag)+'</b>':"")+'</div>'+
@@ -7125,7 +7229,7 @@ function medReviewKarte(d){
         tf(personMitNamen(vorschlag)?"„{0}“ zuordnen":"„{0}“ als Person anlegen",esc(vorschlag))+'</button></div></div></div>':"")+
     /* Bestätigung nach dem Zuordnen – statt des Knopfs */
     (d.person_id&&personById(d.person_id)?'<div class="sug good" style="margin-top:12px"><span class="si">'+ic("user")+'</span><div class="sb2">'+
-      '<div class="st">'+tf("Patient: {0}",esc(personById(d.person_id).name))+' ✅</div></div></div>':"")+
+      '<div class="st">'+tf("Patient: {0}",esc(personById(d.person_id).name))+' '+sym("check")+'</div></div></div>':"")+
     '<div class="factions" style="margin-top:16px">'+
       '<button class="btn" data-a="med-edit" data-id="'+d.id+'">'+ic("pencil")+' '+t("Prüfen / anpassen")+'</button>'+
       '<button class="btn ghost" data-a="rv-med-ok" data-id="'+d.id+'">'+ic("check")+' '+t("So ablegen")+'</button>'+
@@ -7134,8 +7238,8 @@ function medReviewKarte(d){
 /* ---- Arztdokument bearbeiten ---- */
 function medFormular(id){
   var d=DOCS.filter(function(x){return x.id===id;})[0];if(!d)return;
-  var fachOpts=Object.keys(FACH).map(function(f){return [f,fachInfo(f).icon+" "+fachInfo(f).label];});
-  var typOpts=Object.keys(MEDTYP).map(function(k){return [k,medTypInfo(k).icon+" "+medTypInfo(k).label];});
+  var fachOpts=Object.keys(FACH).map(function(f){return [f,fachInfo(f).label];});
+  var typOpts=Object.keys(MEDTYP).map(function(k){return [k,medTypInfo(k).label];});
   var persOpts=[["",""+t("keine")]].concat(PERSONS.map(function(p){return [p.id,p.name];}));
   openModal('<h2 class="mhead">'+ic("pencil")+' '+t("Arztdokument bearbeiten")+'</h2>'+
     '<form id="medForm" novalidate data-id="'+id+'">'+
@@ -7173,7 +7277,7 @@ async function medSpeichern(id){
     if(r.error)throw r.error;
     kiKorrektur(id,kiL);
     REVIEW=null;closeModal(true);await ladeDaten();go("#/gesundheit?doc="+id);
-    toast(t("Gespeichert")+" ✅");
+    toastOk(t("Gespeichert"));
   }catch(e){toast(t("Speichern fehlgeschlagen")+": "+errMsg(e),true);}
 }
 async function medZuVertrag(id){
@@ -7183,7 +7287,7 @@ async function medZuVertrag(id){
     var kiD=DOCS.filter(function(x){return x.id===id;})[0];
     if(kiD&&kiD.extracted&&kiD.extracted.istMedizin===true&&!kiD.ohne_ki)kiKorrektur(id,[{feld:"istMedizin",ki:"true",neu:"false"}]);
     REVIEW=null;closeModal(true);await ladeDaten();go("#/vertraege");
-    toast(t("Zurück in die Dokumente verschoben ✅"));
+    toastOk(t("Zurück in die Dokumente verschoben"));
   }catch(e){toast(t("Verschieben fehlgeschlagen")+": "+errMsg(e),true);}
 }
 /* ---- Personen (nur im Gesundheits-Bereich) ---- */
@@ -7355,7 +7459,7 @@ async function rueckseiteAnhaengen(vorneId,hintenIds,ausModal,still){
   if(IMPORT&&IMPORT.ergebnisse)IMPORT.ergebnisse=IMPORT.ergebnisse.filter(function(x){return hIds.indexOf(x.docId)<0;});
   if(still)return true;
   await ladeDaten();
-  toast((hs.length>1||(qv&&qv.teil==="seite")?tf("{0} Seiten zusammengeführt",1+hs.length):t("Rückseite angehängt"))+" ✅");
+  toastOk(hs.length>1||(qv&&qv.teil==="seite")?tf("{0} Seiten zusammengeführt",1+hs.length):t("Rückseite angehängt"));
   if(ausModal){closeModal(true);dokumentOeffnen(v.id);}else render();
   return true;
 }
@@ -7386,7 +7490,7 @@ function reviewPersonHtml(d){
     PERS_AUTO[d.id]=1;d.person_id=p.id;
     sb.from("documents").update({person_id:p.id}).eq("id",d.id).then(function(r){if(r&&r.error){d.person_id=null;PERS_AUTO[d.id]=0;}});
   }
-  if(p)return '<div class="sug good" style="margin-top:12px"><span class="si">'+ic("user")+'</span><div class="sb2"><div class="st">'+esc(p.name)+' ✅</div></div></div>';
+  if(p)return '<div class="sug good" style="margin-top:12px"><span class="si">'+ic("user")+'</span><div class="sb2"><div class="st">'+esc(p.name)+' '+sym("check")+'</div></div></div>';
   return '<div class="sug info" style="margin-top:12px"><span class="si">'+ic("user")+'</span><div class="sb2"><div class="st">'+esc(name)+'</div>'+
     '<div class="sa"><button class="btn sm" data-a="rv-person" data-id="'+d.id+'">'+t("Als Person anlegen")+'</button></div></div></div>';
 }
@@ -7425,7 +7529,7 @@ async function vertragPersonSetzen(cid){
   var ids=DOCS.filter(function(d){return d.contract_id===cid&&!d.person_id&&!istMed(d);}).map(function(d){return d.id;});
   if(ids.length){var ud=await sb.from("documents").update({person_id:p.id}).in("id",ids);if(ud.error)toast(t("Die Dokumente ließen sich der Person nicht zuordnen.")+" "+errMsg(ud.error),true);}
   await ladeDaten();render();
-  toast(tf("„{0}“ zugeordnet ✅",p.name));
+  toastOk(tf("„{0}“ zugeordnet",p.name));
 }
 var PERS_BUSY=false;
 async function personAnlegen(name,docId){
@@ -7439,8 +7543,8 @@ async function personAnlegen(name,docId){
       var r=await sb.from("persons").insert({household_id:HH.id,name:name}).select("*").single();
       if(r.error)throw r.error;
       p=r.data;
-      toast(tf("Person „{0}“ angelegt ✅",name));
-    }else toast(tf("„{0}“ zugeordnet ✅",p.name));
+      toastOk(tf("Person „{0}“ angelegt",name));
+    }else toastOk(tf("„{0}“ zugeordnet",p.name));
     if(docId){var u=await sb.from("documents").update({person_id:p.id}).eq("id",docId);if(u.error)throw u.error;}
     await ladeDaten();
     return p;
@@ -7456,7 +7560,7 @@ async function personLoeschen(id){
     var r=await sb.from("persons").delete().eq("id",id);
     if(r.error)throw r.error;
     await ladeDaten();closeModal(true);personenVerwalten();
-    toast(t("Person gelöscht ✅"));
+    toastOk(t("Person gelöscht"));
   }catch(e){toast(t("Löschen fehlgeschlagen")+": "+errMsg(e),true);}
 }
 /* ---- Steuerübersicht als CSV ---- */
@@ -7490,7 +7594,7 @@ function medCsv(){
   });
   var csv="﻿"+reihen.map(function(r){return r.map(z).join(";");}).join("\r\n");
   lade(new Blob([csv],{type:"text/csv;charset=utf-8"}),"arztkosten-steuer.csv");
-  toast(t("Steuerübersicht erstellt 📄"));
+  toastOk(t("Steuerübersicht erstellt"));
 }
 
 /* ================= Intelligente Funktionen =================
@@ -7737,7 +7841,7 @@ async function erledigtSetzen(key){
   try{
     var r=await sb.from("erledigt").upsert({household_id:hh,schluessel:key,art:"erledigt",titel:titel},{onConflict:"household_id,schluessel",ignoreDuplicates:true});
     if(r&&r.error)throw r.error;
-    toastRueck(t("Erledigt")+" ✅",function(){return erledigtZurueck(key);});
+    toastRueck(t("Erledigt"),function(){return erledigtZurueck(key);},true);
     ladeErledigt(hh);
   }catch(e){
     ERLEDIGT=ERLEDIGT.filter(function(z){return z!==neu;});render();
@@ -7828,7 +7932,7 @@ function luecken(){
   return {liste:v,prozent:p};
 }
 function lueckeZeile(x){
-  var inhalt='<span class="vi">'+esc(x.icon)+'</span><span class="aufx"><span class="auft">'+escPunkt(x.titel)+'</span><span class="aufs">'+escPunkt(x.text)+'</span></span>';
+  var inhalt='<span class="vi">'+sym(x.icon)+'</span><span class="aufx"><span class="auft">'+escPunkt(x.titel)+'</span><span class="aufs">'+escPunkt(x.text)+'</span></span>';
   var koerper=x.href?'<a class="vbody" href="'+esc(x.href)+'">'+inhalt+'</a>'
     :'<button class="vbody" type="button" data-a="'+esc(x.aktion)+'" data-id="'+esc(x.id)+'">'+inhalt+'</button>';
   return '<div class="vrow">'+koerper+'<button class="vno" type="button" data-a="nicht-noetig" data-k="'+esc(x.key)+'">'+t("Brauche ich nicht")+'</button></div>';
@@ -7947,7 +8051,7 @@ async function rechercheVertrag(id){
     var r=await sb.from("contracts").update({recherche:b.recherche,recherche_am:new Date().toISOString(),ai_lang:curLang}).eq("id",id);
     if(r.error)throw r.error;
     closeModal(true);await ladeDaten();go("#/vertrag?id="+id);
-    toast(t("Recherche fertig ✅"));
+    toastOk(t("Recherche fertig"));
   }catch(e){
     closeModal(true);
     if(e&&e.code==="ki_guthaben")toast(t("Das KI-Guthaben ist aufgebraucht – bitte später erneut."),true);
@@ -8123,7 +8227,7 @@ async function haushaltSetzen(id){
   try{await ladeSetup();await ladeDaten();await ladeEnergie();}
   catch(e){LADEFEHLER=errMsg(e);}
   setupWahl=null;
-  toast(tf("Jetzt in „{0}“",HH.name||t("Haushalt"))+" 🏠");
+  toast(tf("Jetzt in „{0}“",HH.name||t("Haushalt")));
   render();
 }
 
@@ -8152,13 +8256,13 @@ async function hausSpeichern(id){
       if(r.error)throw r.error;
       if(!r.data||!r.data.length)throw new Error("not_admin");
       closeModal(true);await haeuserNeuLaden();render();
-      toast(t("Gespeichert")+" ✅");
+      toastOk(t("Gespeichert"));
     }else{
       var c=await sbPub.rpc("create_household",{p_name:name,p_adresse:adresse||null});
       if(c.error)throw c.error;
       await haeuserNeuLaden();
       closeModal(true);
-      toast(tf("„{0}“ angelegt",name)+" 🏠");
+      toastOk(tf("„{0}“ angelegt",name));
       await haushaltSetzen(c.data);
       go("#/einrichten");
     }
@@ -8212,7 +8316,7 @@ async function einladen(hid){
   }catch(e){toast(hausFehler(e),true);}
 }
 async function kopieren(text){
-  try{await navigator.clipboard.writeText(text);toast(t("Kopiert")+" ✅");}
+  try{await navigator.clipboard.writeText(text);toastOk(t("Kopiert"));}
   catch(e){toast(t("Kopieren ging nicht – bitte den Code abschreiben."),true);}
 }
 async function teilen(text){
@@ -8244,7 +8348,7 @@ async function mitgliedAdmin(hid,uid,wert){
     var r=await sbPub.rpc("set_member_admin",{p_household_id:hid,p_user_id:uid,p_is_admin:!!wert});
     if(r.error)throw r.error;
     closeModal(true);await ladeRollen();await ladeMitglieder(hid);render();
-    toast(wert?t("Ist jetzt Admin")+" 🛡️":t("Admin-Rechte entzogen"));
+    toast(wert?t("Ist jetzt Admin"):t("Admin-Rechte entzogen"));
   }catch(e){toast(hausFehler(e),true);}
   finally{hhBusy=false;}
 }
@@ -8625,7 +8729,7 @@ async function logoHolen(){
   try{
     var b=await edgeRuf(EDGE_LOGO,{domain:dom});
     logoVorschau(b.url);
-    toast(t("Logo gefunden")+" ✅");
+    toastOk(t("Logo gefunden"));
   }catch(e){toast(errMsg(e),true);}
   finally{if(k)k.disabled=false;}
 }
@@ -8654,7 +8758,7 @@ async function logoDatei(file){
     var up=await sb.storage.from(LOGO_BUCKET).upload(pfad,blob,{contentType:"image/png",upsert:false});
     if(up.error)throw up.error;
     logoVorschau(sb.storage.from(LOGO_BUCKET).getPublicUrl(pfad).data.publicUrl);
-    toast(t("Bild übernommen")+" ✅");
+    toastOk(t("Bild übernommen"));
   }catch(e){toast(t("Hochladen fehlgeschlagen")+": "+errMsg(e),true);}
 }
 async function logoSpeichern(){
@@ -8668,7 +8772,7 @@ async function logoSpeichern(){
                       :await sb.from("anbieter_logos").insert(reihe);
     if(r.error)throw r.error;
     closeModal(true);await ladeLogos();render();
-    toast(t("Gespeichert")+" ✅");
+    toastOk(t("Gespeichert"));
   }catch(e){toast(t("Speichern fehlgeschlagen")+": "+errMsg(e),true);}
 }
 async function logoLoeschen(id){
@@ -10382,7 +10486,7 @@ async function scanSpeichern(){
       if(sd&&sd.nk_id){SCAN_SPEICHERN=null;scannerAus();SCAN_INAPP=false;nkZugeordnetMelden(sd.nk_id);location.replace("#/nebenkosten?id="+sd.nk_id);return;}
     }
     /* Am Vertrag gescannt: leere Vertragsfelder gleich aus dem Dokument füllen */
-    if(opt.ki&&ziel.vertrag){var ergS=await vertragErgaenzen(ziel.vertrag,[dok.id]);if(ergS.length){await ladeDaten();toast(tf("Ergänzt: {0}",ergS.join(", "))+" ✅");}}
+    if(opt.ki&&ziel.vertrag){var ergS=await vertragErgaenzen(ziel.vertrag,[dok.id]);if(ergS.length){await ladeDaten();toastOk(tf("Ergänzt: {0}",ergS.join(", ")));}}
     scanFertig(dok.id,opt.ki,ziel);
   }catch(e){
     scanFehlerZeigen(errMsg(e));
@@ -10475,7 +10579,7 @@ function scanFertig(docId,mitKi,ziel){
   ziel=ziel||{};SCAN_SPEICHERN=null;
   scannerAus();SCAN_INAPP=false;
   if(mitKi&&d&&!d.ki_pending&&d.extracted){REVIEW=d;REVIEW_WAHL=null;REVIEW_TROTZDEM=false;location.replace("#/neu");return;}
-  toast(t("Gespeichert")+" ✅");
+  toastOk(t("Gespeichert"));
   if(ziel.vertrag)location.replace("#/vertrag?id="+ziel.vertrag);
   else if(ziel.med)location.replace(d?"#/gesundheit?doc="+d.id:"#/gesundheit");
   else location.replace("#/dokumente");
@@ -10532,7 +10636,7 @@ async function anfuegenAusfuehren(d,seiten,opt){
   var neu=DOCS.filter(function(x){return x.id===d.id;})[0]||d;
   SCAN_SPEICHERN=null;scannerAus();SCAN_INAPP=false;
   if(kiNeu&&neu.extracted&&!neu.ki_pending){REVIEW=neu;REVIEW_WAHL=null;REVIEW_TROTZDEM=false;location.replace("#/neu");return;}
-  toast(tn(seiten.length,"{0} Seite angefügt","{0} Seiten angefügt")+" ✅");
+  toastOk(tn(seiten.length,"{0} Seite angefügt","{0} Seiten angefügt"));
   location.replace(med?"#/gesundheit?doc="+d.id:(d.contract_id&&vertragById(d.contract_id)?"#/vertrag?id="+d.contract_id:"#/dokumente"));
 }
 /* Bilder eines JPG-Dokuments (für die KI): höchstens SCAN_KI_SEITEN */
@@ -10566,7 +10670,7 @@ async function pdfAnhaengen(docId,datei){
     if(r.error||!r.data||!r.data.length){await dateienWeg([pfad]);throw new Error(r.error?netzFehler(r.error):t("Das Dokument ließ sich nicht ändern."));}
     await dateienWeg([d.storage_path]);
     closeModal(true);await ladeDaten();render();
-    toast(tn(neu.getPageCount(),"{0} Seite angehängt","{0} Seiten angehängt")+" ✅");
+    toastOk(tn(neu.getPageCount(),"{0} Seite angehängt","{0} Seiten angehängt"));
   }catch(e){toast(t("Anhängen fehlgeschlagen")+": "+errMsg(e),true);}
 }
 /* Seiten hinzufügen: bei PDFs Wahl zwischen Scannen und PDF-Datei */
@@ -10723,22 +10827,22 @@ var NK_SPIEGEL={jahr:2024,gesamt:2.67,max:3.68};
 /* Kategorien nach § 2 BetrKV, zusammengefasst wie im Betriebskostenspiegel.
    sp = Durchschnitt €/m²/Monat, p35a = übliche Einordnung für die Steuer */
 var NK_KAT={
-  heizung:          {l:"Heizung & Warmwasser",            icon:"🔥",sp:1.32},
-  wasser:           {l:"Wasser & Abwasser",               icon:"💧",sp:0.29},
-  grundsteuer:      {l:"Grundsteuer",                     icon:"🏛️",sp:0.18},
-  versicherung:     {l:"Versicherungen",                  icon:"🛡️",sp:0.31},
-  hauswart:         {l:"Hauswart",                        icon:"🧰",sp:0.21,p35a:"dienstleistung"},
-  gebaeudereinigung:{l:"Gebäudereinigung",                icon:"🧽",sp:0.21,p35a:"dienstleistung"},
-  muell:            {l:"Müllbeseitigung",                 icon:"🗑️",sp:0.16},
-  garten:           {l:"Gartenpflege",                    icon:"🌳",sp:0.15,p35a:"dienstleistung"},
-  aufzug:           {l:"Aufzug",                          icon:"🛗",sp:0.20,p35a:"handwerk"},
-  beleuchtung:      {l:"Allgemeinstrom",                  icon:"💡",sp:0.06},
-  strassenreinigung:{l:"Straßenreinigung & Winterdienst", icon:"🧹",sp:0.04,p35a:"dienstleistung"},
-  schornstein:      {l:"Schornsteinfeger",                icon:"🧑‍🏭",sp:0.04,p35a:"handwerk"},
-  antenne:          {l:"Antenne, Kabel, Glasfaser",       icon:"📡",sp:0.07},
-  waesche:          {l:"Wäschepflege",                    icon:"🧺",sp:null},
-  sonstige:         {l:"Sonstige Betriebskosten",         icon:"📄",sp:0.07},
-  nicht_umlagefaehig:{l:"Nicht umlagefähig",              icon:"⛔",sp:null}
+  heizung:          {l:"Heizung & Warmwasser",            icon:"heizkoerper",sp:1.32},
+  wasser:           {l:"Wasser & Abwasser",               icon:"wasser",sp:0.29},
+  grundsteuer:      {l:"Grundsteuer",                     icon:"amt",sp:0.18},
+  versicherung:     {l:"Versicherungen",                  icon:"shield",sp:0.31},
+  hauswart:         {l:"Hauswart",                        icon:"tool",sp:0.21,p35a:"dienstleistung"},
+  gebaeudereinigung:{l:"Gebäudereinigung",                icon:"eimer",sp:0.21,p35a:"dienstleistung"},
+  muell:            {l:"Müllbeseitigung",                 icon:"tonne",sp:0.16},
+  garten:           {l:"Gartenpflege",                    icon:"baum",sp:0.15,p35a:"dienstleistung"},
+  aufzug:           {l:"Aufzug",                          icon:"aufzug",sp:0.20,p35a:"handwerk"},
+  beleuchtung:      {l:"Allgemeinstrom",                  icon:"birne",sp:0.06},
+  strassenreinigung:{l:"Straßenreinigung & Winterdienst", icon:"besen",sp:0.04,p35a:"dienstleistung"},
+  schornstein:      {l:"Schornsteinfeger",                icon:"kamin",sp:0.04,p35a:"handwerk"},
+  antenne:          {l:"Antenne, Kabel, Glasfaser",       icon:"antenne",sp:0.07},
+  waesche:          {l:"Wäschepflege",                    icon:"waschmaschine",sp:null},
+  sonstige:         {l:"Sonstige Betriebskosten",         icon:"doc",sp:0.07},
+  nicht_umlagefaehig:{l:"Nicht umlagefähig",              icon:"verbot",sp:null}
 };
 var NK_SCHLUESSEL=[["","–"],["flaeche","Wohnfläche"],["personen","Personen"],["verbrauch","Verbrauch"],["einheiten","Wohneinheiten"],
   ["miteigentum","Miteigentumsanteile"],["direkt","Direkt zugeordnet"],["sonstig","Sonstiger Schlüssel"]];
@@ -10998,7 +11102,7 @@ function viewNebenkosten(){
       '<div class="kpi"><div class="kl">'+t("Je m² und Monat")+'</div><div class="kv">'+(jm!=null?eur(jm):"–")+'</div>'+
         '<div class="ks">'+tf("Schnitt {0}",eur(NK_SPIEGEL.gesamt))+'</div></div>'+
       '<div class="kpi"><div class="kl">'+(erg!=null&&erg<0?t("Guthaben"):t("Nachzahlung"))+'</div><div class="kv">'+(erg!=null?eur0(Math.abs(erg)):"–")+'</div>'+
-        '<div class="ks">'+(neu.erledigt?"✅ "+t("erledigt"):(erg!=null&&erg!==0?t("offen"):""))+'</div></div>'+
+        '<div class="ks">'+(neu.erledigt?sym("check")+" "+t("erledigt"):(erg!=null&&erg!==0?t("offen"):""))+'</div></div>'+
     '</div>'+
     /* Hinweise des neuesten Zeitraums */
     (hinweise.some(function(x){return !nkHinweisWeg(x);})?'<div class="sect">'+tf("Auffälligkeiten {0}",nkLabel(neu))+'</div>'+nkHinweisListe(hinweise,"u:"+neu.id,null):"")+
@@ -11020,12 +11124,12 @@ function nkListeKarte(alle){
     '<section class="card"><div class="dlist">'+alle.slice().reverse().map(function(n){
       var leer=nkOhneWerte(n),e=nkErgebnis(n),auff=leer?0:nkAuffaellig(n).length;
       return '<a class="drow3" href="#/nebenkosten?id='+n.id+'">'+
-        '<span class="di">🧾</span><span class="db"><span class="dn">'+esc(nkLabel(n))+(leer?"":' · '+eur(nkSumme(n)))+'</span>'+
+        '<span class="di">'+sym("beleg_haus")+'</span><span class="db"><span class="dn">'+esc(nkLabel(n))+(leer?"":' · '+eur(nkSumme(n)))+'</span>'+
         '<span class="dm"><span>'+fmtDate(n.von)+'–'+fmtDate(n.bis)+'</span>'+
           (leer?'<span class="pill warnp">'+t("noch nicht ausgelesen")+'</span>':"")+
           (e!=null?'<span>'+(e<0?t("Guthaben")+" "+eur(-e):t("Nachzahlung")+" "+eur(e))+'</span>':"")+
           (auff?'<span class="pill warnp">'+tn(auff,"{0} Auffälligkeit","{0} Auffälligkeiten")+'</span>':"")+
-          (n.erledigt?'<span>✅</span>':"")+'</span></span>'+
+          (n.erledigt?'<span>'+sym("check")+'</span>':"")+'</span></span>'+
         '<span class="go">'+ic("right",16)+'</span></a>';
     }).join("")+'</div>'+nkHinzuKnoepfe()+'</section>';
 }
@@ -11067,7 +11171,7 @@ function nkTreiber(n,vor){
   if(!l.length)return "";
   return '<div class="sect">'+tf("Kostentreiber {0} gegenüber {1}",nkLabel(n),nkLabel(vor))+'</div><section class="card"><div class="nktreib">'+
     l.map(function(x){
-      return '<div class="nktr"><span>'+NK_KAT[x.k].icon+' '+esc(t(NK_KAT[x.k].l))+'</span>'+
+      return '<div class="nktr"><span>'+sym(NK_KAT[x.k].icon)+' '+esc(t(NK_KAT[x.k].l))+'</span>'+
         '<span class="nkd '+(x.diff>0?"hoch":"runter")+'">'+(x.diff>0?"+":"−")+eur0(Math.abs(x.diff))+(x.alt>0?" ("+prozent(x.diff/x.alt)+")":"")+'</span></div>';
     }).join("")+'</div><p class="hint" style="margin-top:8px">'+t("Auf 12 Monate gerechnet.")+'</p></section>';
 }
@@ -11163,7 +11267,7 @@ function nkDetail(n){
     (nkPos(n).length?Object.keys(NK_KAT).filter(function(k){return gruppen[k];}).map(function(k){
       var sp=nkSpiegel(k,n),jm=nkJeM2(kat[k],n),va=vor?(nkKat(vor)[k]||0):null;
       var d=va!=null&&va>0&&nkVergleichbarKat(k,n,vor)?nkDelta(kat[k]*nkFaktor(n),va*nkFaktor(vor)):null;
-      return '<div class="nkgr"><div class="nkgk"><span>'+NK_KAT[k].icon+' '+esc(t(NK_KAT[k].l))+'</span><b>'+eur(kat[k])+'</b></div>'+
+      return '<div class="nkgr"><div class="nkgk"><span>'+sym(NK_KAT[k].icon)+' '+esc(t(NK_KAT[k].l))+'</span><b>'+eur(kat[k])+'</b></div>'+
         '<div class="nkgm">'+(jm!=null?'<span>'+eur(jm)+' / m²</span>':"")+(sp&&jm!=null?'<span class="'+(jm>sp*1.5?"nkd hoch":"")+'">'+tf("Schnitt {0}",eur(sp))+'</span>':"")+
           (d!=null?'<span class="nkd '+(d>0.1?"hoch":(d<-0.05?"runter":""))+'">'+prozent(d)+' '+t("ggü. Vorjahr")+'</span>':"")+'</div>'+
         gruppen[k].map(function(p){
@@ -11183,9 +11287,9 @@ function nkDetail(n){
       (numOrNull(heiz.verbrauch)!=null?kv(t("Verbrauch"),esc(num(numOrNull(heiz.verbrauch),0)+" "+(heiz.einheit||""))):"")+
       (numOrNull(heiz.warmwasser_m3)!=null?kv(t("Warmwasser"),esc(num(numOrNull(heiz.warmwasser_m3),1))+" m³"):"")+
       (numOrNull(heiz.verbrauchsanteil_pct)!=null?kv(t("Nach Verbrauch"),esc(num(numOrNull(heiz.verbrauchsanteil_pct),0))+" %"):"")+
-      kv(t("CO2-Aufteilung"),heiz.co2_ausgewiesen===true?("✅ "+[numOrNull(heiz.co2_stufe)?tf("Stufe {0}",num(numOrNull(heiz.co2_stufe),0)):"",numOrNull(heiz.co2_mieteranteil_pct)!=null?tf("dein Anteil {0} %",num(numOrNull(heiz.co2_mieteranteil_pct),0)):"",numOrNull(heiz.co2_kosten)!=null?eur(numOrNull(heiz.co2_kosten)):""].filter(Boolean).join(" · ")):
-        (heiz.co2_ausgewiesen===false?"⚠️ "+t("fehlt"):t("unbekannt")))+
-      kv(t("Monatliche Verbrauchsinfo"),heiz.uvi===true?"✅ "+t("erhalten"):(heiz.uvi===false?"⚠️ "+t("nicht erhalten"):t("unbekannt")))+
+      kv(t("CO2-Aufteilung"),heiz.co2_ausgewiesen===true?(sym("check")+" "+[numOrNull(heiz.co2_stufe)?tf("Stufe {0}",num(numOrNull(heiz.co2_stufe),0)):"",numOrNull(heiz.co2_mieteranteil_pct)!=null?tf("dein Anteil {0} %",num(numOrNull(heiz.co2_mieteranteil_pct),0)):"",numOrNull(heiz.co2_kosten)!=null?eur(numOrNull(heiz.co2_kosten)):""].filter(Boolean).join(" · ")):
+        (heiz.co2_ausgewiesen===false?sym("alert")+" "+t("fehlt"):t("unbekannt")))+
+      kv(t("Monatliche Verbrauchsinfo"),heiz.uvi===true?sym("check")+" "+t("erhalten"):(heiz.uvi===false?sym("alert")+" "+t("nicht erhalten"):t("unbekannt")))+
       (heiz.messdienst?kv(t("Messdienst"),esc(heiz.messdienst)):"")+
     '</div></section>':"")+
     /* Steuer */
@@ -11208,7 +11312,7 @@ function nkDetail(n){
     /* Dokumente */
     '<div class="sect">'+t("Dokumente")+'</div><section class="card">'+
       (doks.length?'<div class="dlist">'+doks.map(function(d){
-        return blickZeile(d,"d-open",'<span class="di">📄</span><span class="db"><span class="dn">'+esc(docTitel(d))+'</span>'+
+        return blickZeile(d,"d-open",'<span class="di">'+sym("doc")+'</span><span class="db"><span class="dn">'+esc(docTitel(d))+'</span>'+
           '<span class="dm"><span>'+fmtDate(docDatum(d))+'</span>'+(d.seiten>1?'<span>'+tn(d.seiten,"{0} Seite","{0} Seiten")+'</span>':"")+'</span></span>');
       }).join("")+'</div>':'<p class="hint">'+t("Noch kein Dokument – etwa die Heizkostenabrechnung des Messdienstes dazulegen.")+'</p>')+
       nkHinzuKnoepfe(n.id)+
@@ -11238,12 +11342,12 @@ function nkFormZeichnen(){
   var F=NK_FORM,w=F.w,h=F.heizung;
   var miete=CONTRACTS.filter(function(c){return c.art==="miete"||c.art==="garage";});
   var vOpts=[["",t("ohne Zuordnung")]].concat(miete.map(function(c){return [c.id,(c.anbieter||artInfo(c.art).label)+" · "+artInfo(c.art).label];}));
-  var katOpts=Object.keys(NK_KAT).map(function(k){return [k,NK_KAT[k].icon+" "+t(NK_KAT[k].l)];});
+  var katOpts=Object.keys(NK_KAT).map(function(k){return [k,t(NK_KAT[k].l)];});
   var schlOpts=NK_SCHLUESSEL.map(function(s){return [s[0],t(s[1])];});
   var p35Opts=[["",t("nicht absetzbar")],["dienstleistung",t("Haushaltsnahe Dienstleistung")],["handwerk",t("Handwerkerleistung")]];
   var jn=[["",t("unbekannt")],["ja",t("ja")],["nein",t("nein")]];
   function jnWert(v){return v===true?"ja":(v===false?"nein":"");}
-  openModal('<h2 class="mhead">'+(F.id?ic("pencil")+' '+t("Abrechnung bearbeiten"):'🧾 '+t("Nebenkostenabrechnung"))+'</h2>'+
+  openModal('<h2 class="mhead">'+(F.id?ic("pencil")+' '+t("Abrechnung bearbeiten"):sym("beleg_haus")+' '+t("Nebenkostenabrechnung"))+'</h2>'+
     (F.ki?'<div class="sug info" style="margin-bottom:12px"><span class="si">'+ic("sparkles")+'</span><div class="sb2"><div class="st">'+t("Von der KI gelesen – bitte prüfen")+'</div>'+
       '<div class="sx">'+esc(F.ki.hinweise||t("Gleich die Summen mit dem Papier vergleichen, dann speichern."))+'</div></div></div>':"")+
     '<form id="nkForm" novalidate>'+
@@ -11332,7 +11436,7 @@ async function nkSpeichern(){
       if(dr.error)throw dr.error;
     }
     NK_FORM=null;closeModal(true);await ladeDaten();
-    go("#/nebenkosten?id="+id);toast(t("Gespeichert")+" ✅");
+    go("#/nebenkosten?id="+id);toastOk(t("Gespeichert"));
   }catch(x){toast(t("Speichern fehlgeschlagen")+": "+errMsg(x),true);}
   finally{NK_BUSY=false;}
 }
@@ -11350,7 +11454,7 @@ async function nkErledigt(id){
   var n=nkById(id);if(!n)return;
   try{var r=await sb.from("nk_abrechnungen").update({erledigt:!n.erledigt}).eq("id",id).select("id");
     if(r.error)throw r.error;await ladeDaten();render();
-    toast(n.erledigt?t("Wieder offen"):t("Als bezahlt markiert")+" ✅");}
+    toast(n.erledigt?t("Wieder offen"):t("Als bezahlt markiert"),false,null,!n.erledigt);}
   catch(x){toast(t("Speichern fehlgeschlagen")+": "+errMsg(x),true);}
 }
 /* Neue Vorauszahlung in den Mietvertrag (Feld „Nebenkosten (€/Monat)“) */
@@ -11359,7 +11463,7 @@ async function nkVzUebernehmen(id){
   var det=Object.assign({},c.details||{});det.nebenkosten=numOrNull(n.vorauszahlung_neu);
   try{var r=await sb.from("contracts").update({details:det}).eq("id",c.id).select("id");
     if(r.error)throw r.error;if(!r.data||!r.data.length)throw new Error(t("Es wurde nichts geändert – fehlende Berechtigung?"));
-    await ladeDaten();render();toast(t("Übernommen")+" ✅");}
+    await ladeDaten();render();toastOk(t("Übernommen"));}
   catch(x){toast(t("Speichern fehlgeschlagen")+": "+errMsg(x),true);}
 }
 
@@ -11426,8 +11530,8 @@ function nkDateienHochladen(dateien,nkId){
     return '<button class="setupcat" data-a="nk-modus" data-k="'+k+'"><span>'+icon+'</span><span><b>'+titel+'</b><br><span class="mut" style="font-size:var(--fs2)">'+unter+'</span></span></button>';
   }
   openModal('<h2 class="mhead">'+tn(dateien.length,"{0} Datei","{0} Dateien")+'</h2><div class="mlist">'+
-    wahl("eine","🧾",t("Eine Abrechnung"),t("Teile derselben Abrechnung, z. B. Heizkosten und Anlagen"))+
-    wahl("jahre","📚",t("Mehrere Jahre"),t("Jede Datei einzeln lesen und dem Zeitraum zuordnen"))+'</div>'+
+    wahl("eine",sym("beleg_haus"),t("Eine Abrechnung"),t("Teile derselben Abrechnung, z. B. Heizkosten und Anlagen"))+
+    wahl("jahre",sym("calendar"),t("Mehrere Jahre"),t("Jede Datei einzeln lesen und dem Zeitraum zuordnen"))+'</div>'+
     '<div class="factions"><button class="btn ghost full" data-a="modal-close">'+t("Abbrechen")+'</button></div>');
 }
 function nkModus(k){
@@ -11567,7 +11671,7 @@ async function nkMehrereJahre(dateien){
       try{
         var v=await nkVorbereiten(f);name=v.name;
         var dup=nkDublettenPruefung(v.hash,gesehen,null);
-        if(dup&&dup.weg){fuss.push({icon:"⏭️",name:name,text:dup.weg,nk:dup.nk||null});continue;}
+        if(dup&&dup.weg){fuss.push({icon:"ueberspringen",name:name,text:dup.weg,nk:dup.nk||null});continue;}
         var p={id:dup&&dup.doc?dup.doc.id:await nkAblegen(v,null,c),name:name};
         if(kiAus)p.fehler=kiAus;
         else try{var b=await nkKiLesen([{data:bytesBase64(v.bytes),mime:v.mime}]);p.vorschlag=nkAusKi(b.abrechnung,b.modell);}
@@ -11576,10 +11680,10 @@ async function nkMehrereJahre(dateien){
           if(x&&(x.code==="ki_guthaben"||x.code==="limit"||x.code==="budget"))kiAus=p.fehler;
         }
         posten.push(p);
-      }catch(x){fuss.push({icon:"⚠️",name:name,text:errMsg(x)});}
+      }catch(x){fuss.push({icon:"alert",name:name,text:errMsg(x)});}
     }
     kopf=(await nkBuendeln(posten,kiAus,nkArbeitText)).zeilen;
-  }catch(x){fuss.push({icon:"⚠️",name:t("Datei"),text:errMsg(x)});}
+  }catch(x){fuss.push({icon:"alert",name:t("Datei"),text:errMsg(x)});}
   finally{NK_LAEUFT=false;}
   NK_BERICHT={zeilen:kopf.concat(fuss)};
   closeModal(true);
@@ -11611,12 +11715,12 @@ async function nkBuendeln(posten,kiAus,melde){
       }
       var dr=await sb.from("documents").update({nk_id:ziel,contract_id:da?da.contract_id:(c?c.id:null),doc_type:"nebenkosten"}).in("id",ids).select("id");
       if(dr.error)throw dr.error;
-      kopf.push({icon:da?"📎":"✅",name:tf("Nebenkosten {0}",label),nk:ziel,
+      kopf.push({icon:da?"klammer":"check",name:tf("Nebenkosten {0}",label),nk:ziel,
         text:da?t("an die vorhandene Abrechnung angehängt – Werte unverändert")
           :[eur(nkSumme(vorschlag)),nkErgebnisText(numOrNull(vorschlag.ergebnis)),ids.length>1?tn(ids.length,"{0} Datei","{0} Dateien"):"",notiz].filter(Boolean).join(" · ")});
-    }catch(x){kopf.push({icon:"⚠️",name:tf("Nebenkosten {0}",label),text:t("Speichern fehlgeschlagen")+": "+errMsg(x)});}
+    }catch(x){kopf.push({icon:"alert",name:tf("Nebenkosten {0}",label),text:t("Speichern fehlgeschlagen")+": "+errMsg(x)});}
   }
-  g.offen.forEach(function(p){kopf.push({icon:"⚠️",name:p.name,text:p.fehler||(p.vorschlag&&p.vorschlag.von?t("keine Positionen erkannt"):t("Zeitraum nicht erkannt")),doc:p.id,vorschlag:p.vorschlag||null});});
+  g.offen.forEach(function(p){kopf.push({icon:"alert",name:p.name,text:p.fehler||(p.vorschlag&&p.vorschlag.von?t("keine Positionen erkannt"):t("Zeitraum nicht erkannt")),doc:p.id,vorschlag:p.vorschlag||null});});
   await ladeDaten();
   return {zeilen:kopf};
 }
@@ -11643,7 +11747,7 @@ async function nkNachUpload(ids,melde){
   if(!liste.length)return;
   try{await nkDokumenteErfassen(liste,melde);}catch(e){try{await ladeDaten();}catch(_e){}}
 }
-function nkZugeordnetMelden(nkId){var n=nkById(nkId);toast(tf("Zugeordnet: Nebenkosten {0}",n?nkLabel(n):"")+" ✅");}
+function nkZugeordnetMelden(nkId){var n=nkById(nkId);toastOk(tf("Zugeordnet: Nebenkosten {0}",n?nkLabel(n):""));}
 /* „Noch nicht erfasst“ in einem Rutsch */
 async function nkAlleErfassen(){
   var ids=nkOhneAbrechnung().map(function(d){return d.id;}),leer=nkLeerMitDok();
@@ -11654,7 +11758,7 @@ async function nkAlleErfassen(){
     var a=leer.length?await nkLeereFuellen(leer,nkArbeitText):{zeilen:[],kiAus:null};
     r.zeilen=a.zeilen;
     if(ids.length)r.zeilen=r.zeilen.concat((await nkDokumenteErfassen(ids,nkArbeitText,a.kiAus)).zeilen);
-  }catch(x){r.zeilen.push({icon:"⚠️",name:t("Datei"),text:errMsg(x)});}
+  }catch(x){r.zeilen.push({icon:"alert",name:t("Datei"),text:errMsg(x)});}
   finally{NK_LAEUFT=false;}
   NK_BERICHT={zeilen:r.zeilen};closeModal(true);
   nkNach("#/nebenkosten",nkBerichtZeigen);
@@ -11676,23 +11780,23 @@ async function nkLeereFuellen(leer,melde){
   var kopf=[],kiAus=null;
   for(var i=0;i<leer.length;i++){
     var n=leer[i],name=tf("Nebenkosten {0}",nkLabel(n));
-    if(kiAus){kopf.push({icon:"⚠️",name:name,text:kiAus,nk:n.id});continue;}
+    if(kiAus){kopf.push({icon:"alert",name:name,text:kiAus,nk:n.id});continue;}
     melde(leer.length>1?tf("Abrechnung {0} von {1} wird gelesen …",i+1,leer.length):t("All-Home liest die Abrechnung … (20–60 Sek.)"));
     try{
       var ids=DOCS.filter(function(d){return d.nk_id===n.id;}).map(function(d){return d.id;});
       var b=await nkKiLesen(await nkNutzlast(ids)),v=nkAusKi(b.abrechnung,b.modell);
-      if(!nkPos(v).length){kopf.push({icon:"⚠️",name:name,text:t("keine Positionen erkannt"),nk:n.id});continue;}
+      if(!nkPos(v).length){kopf.push({icon:"alert",name:name,text:t("keine Positionen erkannt"),nk:n.id});continue;}
       var u=nkUebernehmen(n,v);
       var r=await sb.from("nk_abrechnungen").update(nkZeile(u.w,nkPos(v),v.heizung,v.ki)).eq("id",n.id).select("id");
       if(r.error)throw r.error;
       if(!r.data||!r.data.length)throw new Error(t("Es wurde nichts gespeichert – fehlende Berechtigung?"));
       n.von=u.w.von;n.bis=u.w.bis;   /* für die Zeitraum-Prüfung der nächsten */
-      kopf.push({icon:"✅",name:tf("Nebenkosten {0}",nkLabel(u.w)),nk:n.id,
+      kopf.push({icon:"check",name:tf("Nebenkosten {0}",nkLabel(u.w)),nk:n.id,
         text:[eur(nkSumme(v)),nkErgebnisText(numOrNull(u.w.ergebnis)),u.notiz].filter(Boolean).join(" · ")});
     }catch(x){
       var f=x&&x.code==="ki_guthaben"?t("KI-Guthaben aufgebraucht"):errMsg(x);
       if(nkKiGesperrt(x))kiAus=f;
-      kopf.push({icon:"⚠️",name:name,text:f,nk:n.id});
+      kopf.push({icon:"alert",name:name,text:f,nk:n.id});
     }
   }
   await ladeDaten();
@@ -11701,7 +11805,7 @@ async function nkLeereFuellen(leer,melde){
 function nkBerichtZeigen(){
   var B=NK_BERICHT;if(!B)return;
   openModal('<h2 class="mhead">'+t("Nebenkosten eingelesen")+'</h2><div class="dlist">'+B.zeilen.map(function(z,i){
-    return '<div class="drow3"><span class="di">'+z.icon+'</span><span class="db"><span class="dn">'+esc(z.name)+'</span>'+
+    return '<div class="drow3"><span class="di">'+sym(z.icon)+'</span><span class="db"><span class="dn">'+esc(z.name)+'</span>'+
       '<span class="dm"><span>'+esc(z.text)+'</span></span></span>'+
       (z.nk?'<a class="lnk" href="#/nebenkosten?id='+esc(z.nk)+'">'+t("öffnen")+'</a>':
         (z.doc?'<button class="lnk" data-a="'+(z.vorschlag?"nk-erfassen":"nk-aus-dok")+'" data-id="'+esc(z.doc)+'" data-i="'+i+'">'+t("erfassen")+'</button>':""))+'</div>';
@@ -11717,11 +11821,11 @@ function nkOhneAbrechnung(){return DOCS.filter(nkSicher);}
 function nkOffenKarte(){
   var l=nkOhneAbrechnung(),leer=nkLeerMitDok(),zahl=l.length+leer.length;if(!zahl)return "";
   return '<div class="sect">'+t("Noch nicht erfasst")+'</div><section class="card"><div class="dlist">'+leer.map(function(n){
-    return '<div class="drow3"><span class="di">🧾</span><span class="db"><span class="dn">'+esc(tf("Nebenkosten {0}",nkLabel(n)))+'</span>'+
+    return '<div class="drow3"><span class="di">'+sym("beleg_haus")+'</span><span class="db"><span class="dn">'+esc(tf("Nebenkosten {0}",nkLabel(n)))+'</span>'+
       '<span class="dm"><span>'+t("noch ohne Positionen")+'</span></span></span>'+
       '<button class="lnk" data-a="nk-lesen" data-id="'+n.id+'">'+t("auslesen")+'</button></div>';
   }).join("")+l.map(function(d){
-    return '<div class="drow3"><span class="di">📄</span><span class="db"><span class="dn">'+esc(docTitel(d))+'</span>'+
+    return '<div class="drow3"><span class="di">'+sym("doc")+'</span><span class="db"><span class="dn">'+esc(docTitel(d))+'</span>'+
       '<span class="dm"><span>'+fmtDate(docDatum(d))+'</span></span></span>'+
       '<button class="lnk" data-a="nk-aus-dok" data-id="'+d.id+'">'+t("erfassen")+'</button></div>';
   }).join("")+'</div>'+
@@ -11796,11 +11900,11 @@ function nkCsv(){
 function nkTermine(){
   var raus=[],neu=nkNeueste(),heute=todayISO();if(!neu)return raus;
   var e=nkFristEinwand(neu);
-  if(e&&e>=heute)raus.push({days:daysUntil(e),level:ampel(daysUntil(e)),icon:"🧾",titel:tf("Nebenkosten {0}",nkLabel(neu)),
+  if(e&&e>=heute)raus.push({days:daysUntil(e),level:ampel(daysUntil(e)),icon:"beleg_haus",titel:tf("Nebenkosten {0}",nkLabel(neu)),
     text:t("Ende der Einwendungsfrist")+" · "+fmtDate(e),href:"#/nebenkosten?id="+neu.id});
   /* nächste Abrechnung: Zeitraum endet 12 Monate nach dem letzten, der Vermieter hat 12 Monate Zeit */
   var naechstesEnde=addMonthsISO(neu.bis,12),spaetestens=addMonthsISO(naechstesEnde,12);
-  if(naechstesEnde<heute)raus.push({days:daysUntil(spaetestens),level:daysUntil(spaetestens)<0?"red":"gray",icon:"🧾",
+  if(naechstesEnde<heute)raus.push({days:daysUntil(spaetestens),level:daysUntil(spaetestens)<0?"red":"gray",icon:"beleg_haus",
     titel:t("Nächste Nebenkostenabrechnung"),text:t("Muss spätestens kommen")+" · "+fmtDate(spaetestens),href:"#/nebenkosten"});
   return raus;
 }
@@ -11844,7 +11948,7 @@ function nkVertragKarte(c){
   if(c.art!=="miete"&&!NK.some(function(n){return n.contract_id===c.id;}))return "";
   var neu=nkNeueste();
   return '<div class="sect">'+t("Nebenkosten")+'</div><section class="card">'+
-    (neu?'<a class="drow3" href="#/nebenkosten?von=vertrag"><span class="di">🧾</span><span class="db"><span class="dn">'+tf("Nebenkosten {0}",nkLabel(neu))+' · '+eur(nkSumme(neu))+'</span>'+
+    (neu?'<a class="drow3" href="#/nebenkosten?von=vertrag"><span class="di">'+sym("beleg_haus")+'</span><span class="db"><span class="dn">'+tf("Nebenkosten {0}",nkLabel(neu))+' · '+eur(nkSumme(neu))+'</span>'+
       '<span class="dm"><span>'+tn(NK.length,"{0} Abrechnung","{0} Abrechnungen")+'</span>'+
       (nkErgebnis(neu)!=null?'<span>'+(nkErgebnis(neu)<0?t("Guthaben")+" "+eur(-nkErgebnis(neu)):t("Nachzahlung")+" "+eur(nkErgebnis(neu)))+'</span>':"")+
       (nkAuffaellig(neu).length?'<span class="pill warnp">'+tn(nkAuffaellig(neu).length,"{0} Auffälligkeit","{0} Auffälligkeiten")+'</span>':"")+'</span></span>'+
@@ -11976,9 +12080,9 @@ function nkmZeile(Z,M,max,zus){
   var l=M.spalten.length-1,anteil=nkmAnteil(Z,M),ist=Z.ebene==="kat",K=ist?Z:null,offen=ist&&NKM.offen[Z.k];
   var wahl=!ist&&NKM.wahl&&NKM.wahl.k===Z.k,an=wahl&&NKM.wahl.keys[Z.key];
   var kopf=ist
-    ?'<button class="nkm-auf" data-a="nkm-kat" data-k="'+Z.k+'" aria-expanded="'+(offen?"true":"false")+'"><span class="nkm-pf">'+(offen?"▾":"▸")+'</span>'+NK_KAT[Z.k].icon+' '+esc(Z.name)+'</button>'
+    ?'<button class="nkm-auf" data-a="nkm-kat" data-k="'+Z.k+'" aria-expanded="'+(offen?"true":"false")+'"><span class="nkm-pf">'+(offen?"▾":"▸")+'</span>'+sym(NK_KAT[Z.k].icon)+' '+esc(Z.name)+'</button>'
     :(wahl?(Z.gruppe?'<button class="nkm-tr" data-a="nkm-trennen" data-r="'+esc(Z.key)+'">'+ic("x",14)+' '+t("Trennen")+'</button>':'<button class="nkm-cb'+(an?" an":"")+'" data-a="nkm-wahl" data-r="'+esc(Z.key)+'" role="checkbox" aria-checked="'+(an?"true":"false")+'" aria-label="'+esc(Z.name)+'"><span class="nkm-box">'+(an?ic("check",14):"")+'</span></button>'):"")+
-      '<span class="nkm-pn">'+(Z.gruppe?"🔗 ":"")+esc(Z.name)+'</span>';
+      '<span class="nkm-pn">'+(Z.gruppe?sym("link")+" ":"")+esc(Z.name)+'</span>';
   var zellen="";
   for(var i=M.o;i<=l;i++){
     var n=M.spalten[i],v=nkmAnzeige(Z.roh[i],n,NKM.wert);
@@ -12078,7 +12182,7 @@ function nkmZelle(key,i){
   var teile=Z.ebene==="pos"?Z.teile[i]:[].concat.apply([],Z.positionen.map(function(P){return P.teile[i];}));
   var vj=r.d!=null?((r.diff>0?"+":"−")+eur0(Math.abs(r.diff))+" ("+prozent(r.d)+")"):(r.neu?t("neu in diesem Jahr"):(r.teil?t("nicht vergleichbar (Teilzeitraum)"):"–"));
   var hw=nkmHinweise(n,Z,M,i);
-  openModal('<h2 class="mhead">'+NK_KAT[Z.k].icon+' '+esc(Z.ebene==="kat"?Z.name:Z.name)+' · '+esc(nkLabel(n))+'</h2>'+
+  openModal('<h2 class="mhead">'+sym(NK_KAT[Z.k].icon)+' '+esc(Z.ebene==="kat"?Z.name:Z.name)+' · '+esc(nkLabel(n))+'</h2>'+
     '<section class="card"><div class="kvl">'+
       kv(t("Betrag"),eur(roh))+
       (!nkVoll(n)?kv(t("Auf 12 Monate"),eur(roh*nkFaktor(n))):"")+
@@ -12105,7 +12209,7 @@ async function nkmGruppenSpeichern(gr,meldung){
       if(r2.error)throw r2.error;
     }
     SETUP=Object.assign({},SETUP||{},{nk_gruppen:wert});
-    render();if(meldung)toast(meldung);
+    render();if(meldung)toastOk(meldung);
   }catch(e){toast(t("Speichern fehlgeschlagen")+": "+errMsg(e),true);}
 }
 /* Alle Quell-Schlüssel der gewählten Zeilen bekommen den Gruppennamen */
@@ -12132,17 +12236,17 @@ async function nkmZusammenfassen(){
   if(!w||!name){toast(t("Bitte einen Namen eingeben."),true);return;}
   var zeilen=Object.keys(w.keys).map(nkmZeileFinden).filter(Boolean);
   NKM.wahl=null;closeModal(true);
-  await nkmGruppenSpeichern(nkmGruppeSetzen(nkGruppenDaten(),zeilen,name),tf("Zusammengefasst als „{0}“",name)+" ✅");
+  await nkmGruppenSpeichern(nkmGruppeSetzen(nkGruppenDaten(),zeilen,name),tf("Zusammengefasst als „{0}“",name));
 }
 async function nkmTrennen(key){
   var Z=nkmZeileFinden(key);if(!Z||!Z.gruppe)return;
   var gr=nkGruppenDaten();Object.keys(Z.quellen).forEach(function(q){delete gr.g[q];});
-  await nkmGruppenSpeichern(gr,t("Getrennt")+" ✅");
+  await nkmGruppenSpeichern(gr,t("Getrennt"));
 }
 async function nkmVorschlagAnnehmen(i){
   var v=NKM.vorschlaege[i];if(!v)return;
   var name=nkmStandardName(v.zeilen);
-  await nkmGruppenSpeichern(nkmGruppeSetzen(nkGruppenDaten(),v.zeilen,name),tf("Zusammengefasst als „{0}“",name)+" ✅");
+  await nkmGruppenSpeichern(nkmGruppeSetzen(nkGruppenDaten(),v.zeilen,name),tf("Zusammengefasst als „{0}“",name));
 }
 async function nkmVorschlagAblehnen(i){
   var v=NKM.vorschlaege[i];if(!v)return;
@@ -12224,7 +12328,7 @@ function freigabeSeiteHtml(){
   if(FG.ergebnis){
     var e=FG.ergebnis;
     return kopf+'<p>'+(e.aktion==="freigeben"
-      ?'✅ <b>'+esc(fgName(e))+'</b> ist freigegeben und kann All-Home und AllTrack jetzt nutzen.'
+      ?sym("check")+' <b>'+esc(fgName(e))+'</b> ist freigegeben und kann All-Home und AllTrack jetzt nutzen.'
       :'Die Registrierung von <b>'+esc(fgName(e))+'</b> ('+esc(e.email||"")+') ist abgelehnt, das Konto gelöscht.')+'</p>'+fuss;
   }
   if(FG.fehler)return kopf+'<p>'+esc(FG.fehler)+'</p><p class="hint">Offene Registrierungen findest du in All-Home unter Mehr › Zentrale.</p>'+fuss;
@@ -12262,7 +12366,7 @@ function regName(z){return [z.vorname,z.nachname].filter(Boolean).join(" ");}
 function regZeile(id){return ((REG&&REG.zeilen)||[]).filter(function(z){return z.user_id===id;})[0]||null;}
 async function regFreigeben(id){
   try{var r=await sbPub.rpc("registrierung_freigeben",{p_user:id});if(r.error)throw r.error;
-    var z=regZeile(id)||ztKonto(id);closeModal(true);await Promise.all([ladeRegistrierungen(),ladeZentrale()]);toast(tf("{0} ist freigegeben ✅",regName(z||{})||(z&&z.email)||""));}
+    var z=regZeile(id)||ztKonto(id);closeModal(true);await Promise.all([ladeRegistrierungen(),ladeZentrale()]);toastOk(tf("{0} ist freigegeben",regName(z||{})||(z&&z.email)||""));}
   catch(e){toast(t("Freigeben fehlgeschlagen")+": "+errMsg(e),true);}
 }
 async function regAblehnen(id){
@@ -12276,7 +12380,7 @@ async function regAblehnen(id){
 async function regPasswort(mail){
   if(!mail||!await rueckfrage({titel:t("Passwort zurücksetzen?"),text:tf("Der Link geht an {0}.",mail),ja:t("Link schicken")}))return;
   try{var r=await sb.auth.resetPasswordForEmail(mail,{redirectTo:location.origin+location.pathname});if(r.error)throw r.error;
-    toast(tf("Link an {0} geschickt ✅",mail));}
+    toastOk(tf("Link an {0} geschickt",mail));}
   catch(e){toast(t("Senden fehlgeschlagen")+": "+loginFehler(e),true);}
 }
 /* Startseite: wartende Registrierungen (E-Mail bestätigt) für die Verwaltungszeile */
@@ -12422,7 +12526,7 @@ async function umzugAusfuehren(plan,zd,melde){
     var pp=plan.personen[pids[i]];
     if(pp.ziel){pmap[pids[i]]=pp.ziel;continue;}
     var pr=await sb.from("persons").insert({household_id:Z,name:pp.name}).select("id").single();
-    if(!pr.error&&pr.data){pmap[pids[i]]=pr.data.id;zeilen.push({icon:"👤",name:pp.name,text:t("im Ziel angelegt")});}
+    if(!pr.error&&pr.data){pmap[pids[i]]=pr.data.id;zeilen.push({icon:"user",name:pp.name,text:t("im Ziel angelegt")});}
   }
   /* 2. Verträge */
   var cOk={};
@@ -12433,14 +12537,14 @@ async function umzugAusfuehren(plan,zd,melde){
         var r1=await sb.from("contracts").update({household_id:Z,person_id:c.person_id?(pmap[c.person_id]||null):null}).eq("id",c.id).select("id");
         if(r1.error)throw r1.error;if(!r1.data||!r1.data.length)throw new Error(t("Es wurde nichts geändert – fehlende Berechtigung?"));
         log.push({typ:"v",id:c.id,person:c.person_id||null});cOk[c.id]=c.id;
-        zeilen.push({icon:"✅",name:c.anbieter||artInfo(c.art).label,text:artInfo(c.art).label+" · "+t("verschoben")});
+        zeilen.push({icon:"check",name:c.anbieter||artInfo(c.art).label,text:artInfo(c.art).label+" · "+t("verschoben")});
       }else{
         var upd=umzugVertragFuellen(c,pv.ziel);
         if(Object.keys(upd).length){var r2=await sb.from("contracts").update(upd).eq("id",pv.ziel.id).select("id");if(r2.error)throw r2.error;}
         cOk[c.id]=pv.ziel.id;
-        zeilen.push({icon:"🔗",name:c.anbieter||artInfo(c.art).label,text:t("mit dem gleichen Vertrag im Ziel zusammengeführt")});
+        zeilen.push({icon:"link",name:c.anbieter||artInfo(c.art).label,text:t("mit dem gleichen Vertrag im Ziel zusammengeführt")});
       }
-    }catch(x){zeilen.push({icon:"⚠️",name:c.anbieter||artInfo(c.art).label,text:umzugFehler(x)});}
+    }catch(x){zeilen.push({icon:"alert",name:c.anbieter||artInfo(c.art).label,text:umzugFehler(x)});}
   }
   /* 3. Nebenkostenabrechnungen */
   var nOk={};
@@ -12452,12 +12556,12 @@ async function umzugAusfuehren(plan,zd,melde){
         var r3=await sb.from("nk_abrechnungen").update({household_id:Z,contract_id:vz}).eq("id",n.id).select("id");
         if(r3.error)throw r3.error;if(!r3.data||!r3.data.length)throw new Error(t("Es wurde nichts geändert – fehlende Berechtigung?"));
         log.push({typ:"n",id:n.id,contract:n.contract_id||null});nOk[n.id]=n.id;
-        zeilen.push({icon:"✅",name:tf("Nebenkosten {0}",nkLabel(n)),text:t("verschoben")});
+        zeilen.push({icon:"check",name:tf("Nebenkosten {0}",nkLabel(n)),text:t("verschoben")});
       }else{
         nOk[n.id]=pn.ziel.id;
-        zeilen.push({icon:"🔗",name:tf("Nebenkosten {0}",nkLabel(n)),text:t("an die vorhandene Abrechnung im Ziel angehängt – Werte unverändert")});
+        zeilen.push({icon:"link",name:tf("Nebenkosten {0}",nkLabel(n)),text:t("an die vorhandene Abrechnung im Ziel angehängt – Werte unverändert")});
       }
-    }catch(x){zeilen.push({icon:"⚠️",name:tf("Nebenkosten {0}",nkLabel(n)),text:umzugFehler(x)});}
+    }catch(x){zeilen.push({icon:"alert",name:tf("Nebenkosten {0}",nkLabel(n)),text:umzugFehler(x)});}
   }
   /* 4. Dokumente: Datei kopieren → umtragen → alte Datei löschen; Zusammenführen: Quell-Kopie entfernen */
   var mitDok=0;
@@ -12474,7 +12578,7 @@ async function umzugAusfuehren(plan,zd,melde){
         if(Object.keys(adopt).length){var r4=await sb.from("documents").update(adopt).eq("id",pd.ziel.id);if(r4.error)throw r4.error;}
         var r5=await sb.from("documents").delete().eq("id",d.id).select("id");if(r5.error)throw r5.error;
         await dateienWeg(pfade);
-        zeilen.push({icon:"🔗",name:docTitel(d),text:t("lag schon im Ziel – zusammengeführt")});
+        zeilen.push({icon:"link",name:docTitel(d),text:t("lag schon im Ziel – zusammengeführt")});
       }else{
         var neu=await umzugDateienKopieren(pfade,Z);
         var r6=await sb.from("documents").update({household_id:Z,storage_path:neu[0],weitere_seiten:neu.slice(1),contract_id:vertrag,nk_id:nk,
@@ -12483,32 +12587,32 @@ async function umzugAusfuehren(plan,zd,melde){
         await dateienWeg(pfade);
         log.push({typ:"d",id:d.id,alt:{storage_path:d.storage_path,weitere_seiten:d.weitere_seiten||[],contract_id:d.contract_id||null,nk_id:d.nk_id||null,person_id:d.person_id||null},neu:neu});
         if(pd.mit)mitDok++;
-        if(!pd.mit)zeilen.push({icon:"✅",name:docTitel(d),text:vertrag?tf("verschoben → {0}",umzugVertragName(vertrag,plan,zd)):t("verschoben · ohne Vertrag")});
+        if(!pd.mit)zeilen.push({icon:"check",name:docTitel(d),text:vertrag?tf("verschoben → {0}",umzugVertragName(vertrag,plan,zd)):t("verschoben · ohne Vertrag")});
       }
     }catch(x){
-      zeilen.push({icon:"⚠️",name:docTitel(d),text:umzugFehler(x)});
+      zeilen.push({icon:"alert",name:docTitel(d),text:umzugFehler(x)});
       /* Bleibt das Dokument zurück, darf es nicht an einem Vertrag/einer Abrechnung im anderen Haushalt hängen */
       var los={};if(d.contract_id&&cOk[d.contract_id])los.contract_id=null;if(d.nk_id&&nOk[d.nk_id])los.nk_id=null;
       if(Object.keys(los).length){try{await sb.from("documents").update(los).eq("id",d.id);}catch(_e){}}
     }
   }
-  if(mitDok)zeilen.push({icon:"📄",name:tn(mitDok,"{0} Dokument","{0} Dokumente"),text:t("mit den Verträgen bzw. Abrechnungen umgezogen")});
+  if(mitDok)zeilen.push({icon:"doc",name:tn(mitDok,"{0} Dokument","{0} Dokumente"),text:t("mit den Verträgen bzw. Abrechnungen umgezogen")});
   /* 5. Zusammengeführte Quell-Verträge/-Abrechnungen entfernen */
   var weg=plan.vertraege.filter(function(p){return p.aktion==="zusammen"&&cOk[p.c.id];}).map(function(p){return p.c.id;});
   if(weg.length){var rw;try{rw=await sb.from("contracts").delete().in("id",weg);}catch(e){rw={error:e};}
-    if(rw&&rw.error)zeilen.push({icon:"⚠️",name:t("Zusammengeführte Verträge"),text:t("Die alten Einträge im bisherigen Haushalt ließen sich nicht löschen – bitte dort von Hand entfernen.")});}
+    if(rw&&rw.error)zeilen.push({icon:"alert",name:t("Zusammengeführte Verträge"),text:t("Die alten Einträge im bisherigen Haushalt ließen sich nicht löschen – bitte dort von Hand entfernen.")});}
   var wegN=plan.nk.filter(function(p){return p.aktion==="zusammen"&&nOk[p.n.id];}).map(function(p){return p.n.id;});
   if(wegN.length){var rwn;try{rwn=await sb.from("nk_abrechnungen").delete().in("id",wegN);}catch(e){rwn={error:e};}
-    if(rwn&&rwn.error)zeilen.push({icon:"⚠️",name:t("Zusammengeführte Abrechnungen"),text:t("Die alten Einträge im bisherigen Haushalt ließen sich nicht löschen – bitte dort von Hand entfernen.")});}
+    if(rwn&&rwn.error)zeilen.push({icon:"alert",name:t("Zusammengeführte Abrechnungen"),text:t("Die alten Einträge im bisherigen Haushalt ließen sich nicht löschen – bitte dort von Hand entfernen.")});}
   /* 6. Vertragsarten im Ziel anhaken, sonst wären die Verträge dort unsichtbar */
   var arten=(zd.setup&&Array.isArray(zd.setup.arten))?zd.setup.arten.slice():[],fehlt=plan.arten.filter(function(a){return a!=="sonstiges"&&arten.indexOf(a)<0;});
   if(fehlt.length){
     var ru;try{ru=await sb.from("household_setup").upsert({household_id:Z,arten:arten.concat(fehlt),eingerichtet:zd.setup?!!zd.setup.eingerichtet:false,updated_at:new Date().toISOString()});}catch(e){ru={error:e};}
     var artNamen=fehlt.map(function(a){return artInfo(a).label;}).join(", ");
-    if(ru&&ru.error)zeilen.push({icon:"⚠️",name:t("Vertragsarten im Ziel nicht angehakt"),text:artNamen+" – "+t("bitte im Ziel unter Mehr › Vertragsarten anhaken, sonst bleiben die Verträge dort unsichtbar.")});
-    else zeilen.push({icon:"🧩",name:t("Vertragsarten im Ziel angehakt"),text:artNamen});
+    if(ru&&ru.error)zeilen.push({icon:"alert",name:t("Vertragsarten im Ziel nicht angehakt"),text:artNamen+" – "+t("bitte im Ziel unter Mehr › Vertragsarten anhaken, sonst bleiben die Verträge dort unsichtbar.")});
+    else zeilen.push({icon:"check",name:t("Vertragsarten im Ziel angehakt"),text:artNamen});
   }
-  plan.hinweise.forEach(function(h){zeilen.push({icon:"ℹ️",name:t("Hinweis"),text:h});});
+  plan.hinweise.forEach(function(h){zeilen.push({icon:"info",name:t("Hinweis"),text:h});});
   return {zeilen:zeilen,log:log,ziel:Z,quelle:Q};
 }
 function umzugVertragName(id,plan,zd){
@@ -12557,15 +12661,15 @@ async function umzugPruefen(){
 function umzugZielName(id){var h=hausById(id);return h?(h.name||t("Haushalt")):"";}
 function umzugBestaetigung(plan,zd){
   var z=umzugZahlen(plan),zeilen=[];
-  if(z.v)zeilen.push(["📑",tn(z.v,"{0} Vertrag","{0} Verträge"),z.vZus?tn(z.vZus,"{0} wird mit dem gleichen Vertrag im Ziel zusammengeführt","{0} werden mit den gleichen Verträgen im Ziel zusammengeführt"):""]);
-  if(z.d)zeilen.push(["📄",tn(z.d,"{0} Dokument","{0} Dokumente"),""]);
-  if(z.med)zeilen.push(["🩺",tn(z.med,"{0} Arztdokument","{0} Arztdokumente"),""]);
-  if(z.n)zeilen.push(["🧾",tn(z.n,"{0} Nebenkostenabrechnung","{0} Nebenkostenabrechnungen"),z.nZus?tn(z.nZus,"{0} kommt an die vorhandene Abrechnung","{0} kommen an vorhandene Abrechnungen"):""]);
-  if(z.dZus)zeilen.push(["🔗",tn(z.dZus,"{0} Datei liegt schon im Ziel","{0} Dateien liegen schon im Ziel"),t("werden zusammengeführt")]);
-  if(z.pNeu)zeilen.push(["👤",tn(z.pNeu,"{0} Person wird im Ziel angelegt","{0} Personen werden im Ziel angelegt"),""]);
+  if(z.v)zeilen.push(["vertrag",tn(z.v,"{0} Vertrag","{0} Verträge"),z.vZus?tn(z.vZus,"{0} wird mit dem gleichen Vertrag im Ziel zusammengeführt","{0} werden mit den gleichen Verträgen im Ziel zusammengeführt"):""]);
+  if(z.d)zeilen.push(["doc",tn(z.d,"{0} Dokument","{0} Dokumente"),""]);
+  if(z.med)zeilen.push(["stethoskop",tn(z.med,"{0} Arztdokument","{0} Arztdokumente"),""]);
+  if(z.n)zeilen.push(["beleg_haus",tn(z.n,"{0} Nebenkostenabrechnung","{0} Nebenkostenabrechnungen"),z.nZus?tn(z.nZus,"{0} kommt an die vorhandene Abrechnung","{0} kommen an vorhandene Abrechnungen"):""]);
+  if(z.dZus)zeilen.push(["link",tn(z.dZus,"{0} Datei liegt schon im Ziel","{0} Dateien liegen schon im Ziel"),t("werden zusammengeführt")]);
+  if(z.pNeu)zeilen.push(["user",tn(z.pNeu,"{0} Person wird im Ziel angelegt","{0} Personen werden im Ziel angelegt"),""]);
   openModal('<h2 class="mhead">'+esc(tf("Nach „{0}“ verschieben?",umzugZielName(zd.id)))+'</h2>'+
     '<div class="dlist">'+zeilen.map(function(r){
-      return '<div class="drow3"><span class="di">'+r[0]+'</span><span class="db"><span class="dn">'+esc(r[1])+'</span>'+(r[2]?'<span class="dm"><span>'+esc(r[2])+'</span></span>':"")+'</span></div>';
+      return '<div class="drow3"><span class="di">'+sym(r[0])+'</span><span class="db"><span class="dn">'+esc(r[1])+'</span>'+(r[2]?'<span class="dm"><span>'+esc(r[2])+'</span></span>':"")+'</span></div>';
     }).join("")+'</div>'+
     (plan.hinweise.length?'<div class="sug warn" style="margin-top:12px"><span class="si">'+ic("alert")+'</span><div class="sb2"><div class="sx">'+plan.hinweise.map(esc).join("<br>")+'</div></div></div>':"")+
     '<div class="factions"><button class="btn full" data-a="uz-los">'+ic("check")+' '+t("Jetzt verschieben")+'</button>'+
@@ -12576,7 +12680,7 @@ async function umzugLos(){
   UMZUG.laeuft=true;var plan=UMZUG.plan,zd=UMZUG.zielDaten,b=null;
   nkArbeit(t("Wird verschoben …"));
   try{b=await umzugAusfuehren(plan,zd,nkArbeitText);}
-  catch(x){b={zeilen:[{icon:"⚠️",name:t("Umzug"),text:errMsg(x)}],log:[],ziel:zd.id,quelle:HH.id};}
+  catch(x){b={zeilen:[{icon:"alert",name:t("Umzug"),text:errMsg(x)}],log:[],ziel:zd.id,quelle:HH.id};}
   finally{UMZUG.laeuft=false;}
   UMZUG.wahl={v:{},d:{},n:{}};UMZUG.plan=null;UMZUG.bericht=b;
   umzugMelden(b);
@@ -12587,7 +12691,7 @@ function umzugBerichtZeigen(){
   var b=UMZUG.bericht;if(!b)return;
   var zurueck=b.log.length&&ichAdmin(b.ziel)&&HH&&HH.id===b.quelle;
   openModal('<h2 class="mhead">'+esc(tf("Nach „{0}“ verschoben",umzugZielName(b.ziel)))+'</h2><div class="dlist">'+b.zeilen.map(function(z){
-    return '<div class="drow3"><span class="di">'+z.icon+'</span><span class="db"><span class="dn">'+esc(z.name)+'</span><span class="dm"><span>'+esc(z.text)+'</span></span></span></div>';
+    return '<div class="drow3"><span class="di">'+sym(z.icon)+'</span><span class="db"><span class="dn">'+esc(z.name)+'</span><span class="dm"><span>'+esc(z.text)+'</span></span></span></div>';
   }).join("")+'</div>'+
   '<div class="factions">'+
     '<button class="btn full" data-a="uz-wechseln" data-id="'+esc(b.ziel)+'">'+ic("house")+' '+esc(tf("Zu „{0}“ wechseln",umzugZielName(b.ziel)))+'</button>'+
@@ -12603,7 +12707,7 @@ async function umzugRueckgaengig(){
   UMZUG.bericht=null;
   try{await ladeDaten();}catch(e){}
   closeModal(true);render();
-  toast(fehler?tn(fehler,"{0} Eintrag konnte nicht zurückgeschoben werden.","{0} Einträge konnten nicht zurückgeschoben werden."):t("Zurückgeschoben ✅"),!!fehler);
+  toast(fehler?tn(fehler,"{0} Eintrag konnte nicht zurückgeschoben werden.","{0} Einträge konnten nicht zurückgeschoben werden."):t("Zurückgeschoben"),!!fehler,null,!fehler);
 }
 /* ---------- Ansicht ---------- */
 function umzugImplizit(kind,id,e){return !UMZUG.wahl[kind][id]&&e[kind].indexOf(id)>=0;}
@@ -12611,7 +12715,7 @@ function umzugZeile(kind,id,icon,name,meta,such,e){
   var an=!!UMZUG.wahl[kind][id],mit=umzugImplizit(kind,id,e);
   return '<div class="drow3 wahl'+(an||mit?" an":"")+(mit?" mit":"")+'" data-such="'+esc(artText(such))+'">'+
     '<button class="wbox" data-a="uz-wahl" data-k="'+kind+'" data-id="'+esc(id)+'" role="checkbox" aria-checked="'+(an||mit)+'" aria-label="'+esc(t("Auswählen"))+'">'+(an||mit?ic("check",16):"")+'</button>'+
-    '<button class="wtxt" data-a="uz-wahl" data-k="'+kind+'" data-id="'+esc(id)+'"><span class="dn">'+icon+' '+esc(name)+'</span>'+
+    '<button class="wtxt" data-a="uz-wahl" data-k="'+kind+'" data-id="'+esc(id)+'"><span class="dn">'+sym(icon)+' '+esc(name)+'</span>'+
       '<span class="dm">'+meta.filter(Boolean).map(function(m){return '<span>'+esc(m)+'</span>';}).join("")+(mit?'<span class="pill">'+t("kommt mit")+'</span>':"")+'</span></button></div>';
 }
 function umzugListe(e){
@@ -12629,7 +12733,7 @@ function umzugListe(e){
   }else{
     nkSortiert().slice().reverse().forEach(function(n){
       var nd=DOCS.filter(function(d){return d.nk_id===n.id;}).length;
-      zeilen.push(umzugZeile("n",n.id,"🧾",tf("Nebenkosten {0}",nkLabel(n)),[fmtDate(n.von)+"–"+fmtDate(n.bis),eur(nkSumme(n)),nd?tn(nd,"{0} Dokument","{0} Dokumente"):""],"nebenkosten "+nkLabel(n),e));
+      zeilen.push(umzugZeile("n",n.id,"beleg_haus",tf("Nebenkosten {0}",nkLabel(n)),[fmtDate(n.von)+"–"+fmtDate(n.bis),eur(nkSumme(n)),nd?tn(nd,"{0} Dokument","{0} Dokumente"):""],"nebenkosten "+nkLabel(n),e));
     });
   }
   return zeilen.length?'<section class="card"><div class="dlist" id="uzliste">'+zeilen.join("")+'</div><p class="hint" id="uzleer" hidden>'+t("Nichts gefunden.")+'</p></section>'
@@ -12854,7 +12958,7 @@ function ztKi(){
 async function ztPlus(){
   if(!await rueckfrage({titel:tf("KI-Budget nur für heute um {0} $ erhöhen?",ZT_PLUS),ja:t("Erhöhen")}))return;
   try{var r=await sbPub.rpc("ki_heute_erhoehen",{p_usd:ZT_PLUS});if(r.error)throw r.error;
-    await ladeZentrale();toast(tf("Heute jetzt {0}",usd(r.data))+" ✅");}
+    await ladeZentrale();toastOk(tf("Heute jetzt {0}",usd(r.data)));}
   catch(e){toast(t("Erhöhen fehlgeschlagen")+": "+errMsg(e),true);}
 }
 async function ztGrenzenSpeichern(){
@@ -12865,7 +12969,7 @@ async function ztGrenzenSpeichern(){
   if(lim==null||lim<1||lim>1000||lim%1){toast("Aufrufe je Person: ganze Zahl von 1 bis 1.000.",true);return;}
   if(monat<tag&&!await rueckfrage({titel:"Das Monatsbudget ist kleiner als das Tagesbudget.",ja:"Trotzdem speichern",nein:"Abbrechen"}))return;
   try{var r=await sbPub.rpc("ki_einstellungen_setzen",{p_tag:tag,p_monat:monat,p_limit:lim});if(r.error)throw r.error;
-    await ladeZentrale();toast("Gespeichert ✅");}
+    await ladeZentrale();toastOk("Gespeichert");}
   catch(e){toast("Speichern fehlgeschlagen: "+errMsg(e),true);}
 }
 
@@ -12941,7 +13045,7 @@ async function zlLauf(){
   try{
     var b=await edgeRuf(EDGE_EXTRACT,{modus:"lernen"});
     await ladeLernen();
-    toast(b.vorschlaege?zlZahl(b.vorschlaege,"Vorschlag","Vorschläge")+" · "+zlUsd(b.kosten_usd)+" ✅":"Kein neues Muster gefunden · "+zlUsd(b.kosten_usd));
+    toast(b.vorschlaege?zlZahl(b.vorschlaege,"Vorschlag","Vorschläge")+" · "+zlUsd(b.kosten_usd):"Kein neues Muster gefunden · "+zlUsd(b.kosten_usd),false,null,!!b.vorschlaege);
   }catch(e){toast("Lernlauf fehlgeschlagen: "+errMsg(e),true);}
 }
 async function zlPruefen(){
@@ -12949,7 +13053,7 @@ async function zlPruefen(){
     var b=await edgeRuf(EDGE_EXTRACT,{modus:"pruefen"});
     await ladeLernen();
     var p=b.pruefung||{};
-    toast("Prüflauf: "+(p.vorher||0)+" → "+(p.nachher||0)+" von "+(p.felder||0)+" Feldern richtig ✅");
+    toastOk("Prüflauf: "+(p.vorher||0)+" → "+(p.nachher||0)+" von "+(p.felder||0)+" Feldern richtig");
   }catch(e){toast("Prüflauf fehlgeschlagen: "+errMsg(e),true);}
 }
 async function zlSetzen(id,status,text){
@@ -12957,7 +13061,7 @@ async function zlSetzen(id,status,text){
   try{
     var r=await sbPub.rpc("ki_regel_setzen",{p_id:id,p_status:status,p_regel:text||null});if(r.error)throw r.error;
     closeModal(true);await ladeLernen();
-    toast(status==="aktiv"?"Regel aktiv ✅":(status==="aus"?"Regel ausgeschaltet":"Regel verworfen"));
+    toast(status==="aktiv"?"Regel aktiv":(status==="aus"?"Regel ausgeschaltet":"Regel verworfen"),false,null,status==="aktiv");
   }catch(e){toast("Speichern fehlgeschlagen: "+errMsg(e),true);}
 }
 function zlBearbeiten(id){
@@ -13012,12 +13116,12 @@ async function ztSperren(id,an){
   var k=ztKonto(id);if(!k)return;
   if(an&&!await rueckfrage({titel:ztName(k)+" sperren?",text:"Das Konto sieht danach keine Daten mehr und kann keine KI nutzen – in All-Home und AllTrack.",ja:"Sperren",nein:"Abbrechen",gefahr:true}))return;
   try{var r=await sbPub.rpc("konto_sperren",{p_user:id,p_sperren:an});if(r.error)throw r.error;
-    closeModal(true);await ladeZentrale();toast(an?"Gesperrt":"Entsperrt ✅");}
+    closeModal(true);await ladeZentrale();toast(an?"Gesperrt":"Entsperrt",false,null,!an);}
   catch(e){toast((an?"Sperren":"Entsperren")+" fehlgeschlagen: "+errMsg(e),true);}
 }
 async function ztLogoRolle(id,an){
   try{var r=await sbPub.rpc("logo_rolle_setzen",{p_user:id,p_an:an});if(r.error)throw r.error;
-    closeModal(true);await ladeZentrale();toast(an?"Logo-Pflege erlaubt ✅":"Logo-Pflege entzogen");}
+    closeModal(true);await ladeZentrale();toast(an?"Logo-Pflege erlaubt":"Logo-Pflege entzogen",false,null,an);}
   catch(e){toast("Ändern fehlgeschlagen: "+errMsg(e),true);}
 }
 
@@ -13313,7 +13417,7 @@ async function nkaLos(q){
     await nkaMerkenAusBot(b.bericht.gedaechtnis_neu,ins.data.id);
     await ladeNkAnalyse();
     closeModal(true);go("#/nkanalyse?id="+ins.data.id);
-    toast(t("Bericht erstellt")+" ✅");
+    toastOk(t("Bericht erstellt"));
   }catch(x){
     closeModal(true);
     if(nkKiGesperrt(x))nkLeseFehler(x,[],null);
@@ -13397,7 +13501,7 @@ function nkaTreiberHtml(T,punkte){
       '<span>'+esc(nkLabel(T.bis))+' <b>'+eur0(T.ende)+'</b></span><span class="nkd '+(diff>0?"hoch":"runter")+'">'+(diff>0?"+":"−")+eur0(Math.abs(diff))+'</span></div>'+
     T.zeilen.slice(0,8).map(function(x){
       var w=Math.max(2,Math.round(Math.abs(x.diff)/max*50)),p=urs[x.k];
-      return '<div class="nkatrz"><div class="nkatrl"><span>'+NK_KAT[x.k].icon+' '+esc(t(NK_KAT[x.k].l))+(x.vergleichbar?"":' <span class="mut">*</span>')+'</span>'+
+      return '<div class="nkatrz"><div class="nkatrl"><span>'+sym(NK_KAT[x.k].icon)+' '+esc(t(NK_KAT[x.k].l))+(x.vergleichbar?"":' <span class="mut">*</span>')+'</span>'+
           '<b class="nkd '+(x.diff>0?"hoch":"runter")+'">'+(x.diff>0?"+":"−")+eur0(Math.abs(x.diff))+'</b></div>'+
         '<div class="nkatrbahn"><i class="'+(x.diff>0?"hoch":"runter")+'" style="'+(x.diff>0?"left:50%":"right:50%")+';width:'+w+'%"></i></div>'+
         (p?'<div class="nkatru">'+esc(p.ursache||"")+nkaBelegHtml(p)+'</div>':"")+'</div>';
@@ -13453,7 +13557,7 @@ function viewNkAnalyse(){
       var s=NKA_SICHER[p.sicherheit]||NKA_SICHER.pruefen;
       return '<section class="card nkapp"><div class="nkappk"><b>'+esc(p.titel||"")+'</b>'+(p.betrag?'<span class="nkappb">'+eur(Number(p.betrag))+'</span>':"")+'</div>'+
         '<div class="nkappm"><span class="pill '+s[0]+'">'+t(s[1])+'</span>'+(p.jahr?'<span class="mut">'+esc(p.jahr)+'</span>':"")+
-          (p.kategorie?'<span class="mut">'+NK_KAT[p.kategorie].icon+' '+esc(t(NK_KAT[p.kategorie].l))+'</span>':"")+'</div>'+
+          (p.kategorie?'<span class="mut">'+sym(NK_KAT[p.kategorie].icon)+' '+esc(t(NK_KAT[p.kategorie].l))+'</span>':"")+'</div>'+
         '<p>'+esc(p.text||"")+'</p>'+nkaBelegHtml(p)+
         (/[0-9A-Za-zÄÖÜäöüА-Яа-яЁё]/.test(p.aktion||"")?'<p class="nkaakt">'+ic("right",14)+' '+esc(p.aktion)+'</p>':"")+'</section>';
     }).join("")+'</div>':'<section class="card"><p class="hint" style="margin:0">'+t("Keine Auffälligkeiten.")+'</p></section>')+
@@ -13549,7 +13653,7 @@ async function nkaFragen(){
 async function nkaMerken(){
   var txt=val("nka_merken").trim().slice(0,300);if(txt.length<2||!HH)return;
   try{var r=await sb.from("nk_gedaechtnis").insert({household_id:HH.id,text:txt,quelle:"nutzer"});if(r.error)throw r.error;
-    await ladeNkAnalyse();toast(t("Gemerkt")+" ✅");}
+    await ladeNkAnalyse();toastOk(t("Gemerkt"));}
   catch(e){toast(t("Speichern fehlgeschlagen")+": "+errMsg(e),true);}
 }
 async function nkaLoeschen(tabelle,id,frage){
@@ -13892,7 +13996,7 @@ async function appSpeichern(blob,name){
   var A=appP("AllHome");
   try{
     var r=await A.dateiSpeichern({name:name,mime:(blob.type||"application/octet-stream").split(";")[0],daten:await blobBase64(blob)});
-    if(r&&r.gespeichert)toast(t("Gespeichert ✅"));
+    if(r&&r.gespeichert)toastOk(t("Gespeichert"));
   }catch(e){toast(appFehler(e),true);}
 }
 async function appWeitergeben(blob,name,art){
@@ -14555,7 +14659,7 @@ async function reviewZuordnen(cid){
     /* Danach der Abgleich: was soll vom Dokument in den Vertrag? */
     REVIEW=DOCS.filter(function(d){return d.id===docId;})[0]||null;REVIEW_WAHL=null;REVIEW_TROTZDEM=false;
     render();window.scrollTo(0,0);
-    toast(ergaenztText(ergR,t("Dokument zugeordnet")));
+    toastOk(ergaenztText(ergR,t("Dokument zugeordnet")));
   }catch(e){toast(t("Zuordnen fehlgeschlagen")+": "+errMsg(e),true);}
 }
 /* gruppe: {docs,ext} – mehrere Dokumente, die zusammen einen neuen Vertrag ergeben */
@@ -14603,7 +14707,7 @@ function sucheLaufen(){
   if(vt.length)html+='<div class="mgrp">'+t("Verträge")+'</div><div class="dlist">'+vt.map(function(c){
     var a=artInfo(c.art||"sonstiges");
     return '<a class="drow3" href="#/vertrag?id='+c.id+'" data-a="modal-close">'+
-      anbieterKachel(c.anbieter,a.icon,"di",18)+'<span class="db"><span class="dn">'+esc(c.anbieter||a.label)+'</span>'+
+      anbieterKachel(c.anbieter,sym(a.icon),"di",18)+'<span class="db"><span class="dn">'+esc(c.anbieter||a.label)+'</span>'+
       '<span class="dm"><span>'+esc(a.label)+'</span></span></span></a>';
   }).join("")+'</div>';
   if(dk.length)html+='<div class="mgrp">'+t("Dokumente")+'</div><div class="dlist">'+dk.map(sucheDokZeile).join("")+'</div>';
@@ -14636,7 +14740,7 @@ async function setupSpeichern(){
   try{
     await speichereSetup(setupWahl.slice(),true);
     setupWahl=null;
-    toast(t("Gespeichert")+" ✅");
+    toastOk(t("Gespeichert"));
     go("#/vertraege");
   }catch(e){
     /* Der Grund bleibt stehen, bis er gelesen wurde – nicht nur als Kurzmeldung. */
