@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-VXHFE41V++3LTtZUWbN3mJti5LrCeuSiYSpAIgbSXwM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-Ko+7N+jTTCkucmb4h8t+0/e4CVr6+SC6JOIVC5ChR74='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -1059,6 +1059,55 @@ textarea#nka_frage{width:100%;resize:vertical}
 .auft,.aufs,.aufmh{-webkit-hyphens:auto;hyphens:auto}
 @media (max-width:359px){.vno{max-width:30%}.vbody .vi{display:none}}
 .spartipp{margin-top:16px}
+/* ================= 1.27.0: Aktionen ordnen ================= */
+/* Meldungsleiste: Knopf mit voller Tippfläche, bei offenem Blatt oben unter der Statusleiste der App */
+#toast.top{top:calc(14px + var(--oben))}
+#toast button{flex:none;min-height:44px;margin:-12px -8px -12px 0;padding:0 8px;color:inherit;font-size:inherit}
+/* Rückfrage über einem offenen Blatt */
+#rueckfrage .scrim{z-index:84}
+#rueckfrage .sheet{z-index:85}
+.rftext{color:var(--muted);margin:-4px 0 14px}
+.rftext p{margin:0 0 8px}
+.rftext ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.rfkn{flex-direction:column;margin-top:6px}
+.btn.rot{background:var(--neg);color:var(--surface);box-shadow:none}
+/* Kopf: Zurück links, Stift und ⋯ rechts */
+.kleiste{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin:-6px 0 2px}
+.kkn{display:flex;gap:8px;flex:none}
+.kknopf{background:var(--surface);border:1px solid var(--line);color:var(--text)}
+/* ⋯-Menü */
+.menue{display:grid;gap:2px;margin:0 -6px}
+.mtrenn{height:1px;background:var(--line);margin:6px 12px}
+.opt.rot{color:var(--neg)}
+.opt svg{flex:none}
+/* Dokument hinzufügen: zwei Wege */
+.wege{display:grid;gap:10px}
+.weg{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 14px;border-radius:var(--r-lg);background:var(--surface-2);text-align:left;font-size:var(--fs4);font-weight:var(--fw-title);color:var(--text)}
+.wegi{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--surface)}
+/* Dokument-Blatt: Vorschau, ein Hauptknopf, Symbolleiste, Löschen abgesetzt */
+.dkopf{display:flex;gap:14px;align-items:flex-start;margin:0 0 14px}
+.dvor{position:relative;width:84px;height:112px;flex:none;border-radius:10px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--sh-1);overflow:hidden;padding:0}
+.dvor img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.dvph{position:absolute;inset:12px 10px;display:grid;gap:6px;align-content:start}
+.dvph i{height:4px;border-radius:3px;background:var(--line)}
+.dvph i:first-child{height:6px;width:60%;background:var(--line-2)}
+.dvph i:nth-child(3){width:80%}
+.dvph i:nth-child(4){margin-top:8px}
+.dvph i:nth-child(5){width:70%}
+.dvtyp{position:absolute;left:9px;bottom:8px;font-size:var(--fs1);font-weight:var(--fw-strong);color:var(--neg);letter-spacing:.04em}
+.dkt{min-width:0;flex:1}
+.dkt .mhead{margin:2px 0 4px}
+.dkm{color:var(--muted);font-size:var(--fs3);overflow-wrap:anywhere}
+/* Symbolleiste: eine Reihe gleich breiter Knöpfe; passen lange Wörter (Russisch, 320 px) nicht, bricht sie mittig um */
+.dleiste{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 6px;margin:16px 0 10px}
+.dlk{flex:1 1 0;max-width:96px;display:grid;justify-items:center;align-content:start;gap:6px;min-height:44px;padding:0;font-size:var(--fs1);font-weight:var(--fw-meta);color:var(--text);text-align:center}
+.dlki{width:48px;height:48px;border-radius:16px;background:var(--surface-2);display:grid;place-items:center}
+.dlk:hover .dlki{background:var(--surface-3)}
+.dfuss{display:flex;justify-content:center;border-top:1px solid var(--line);margin:16px 0 0;padding-top:8px}
+.dfuss .opt{width:auto;justify-content:center}
+/* Vertrag: ein Knopf für Dokumente · Arztdokument: Öffnen mit Symbolleiste */
+.dhinzu{margin-top:12px}
+.medoeff{margin-top:14px}
 </style>
 </head>
 <body>
@@ -1077,7 +1126,7 @@ textarea#nka_frage{width:100%;resize:vertical}
    Backend: Supabase-Schema "butler" (Haushalte aus public wiederverwendet).
    ====================================================================== */
 
-var APP_VERSION="1.26.0";
+var APP_VERSION="1.27.0";
 
 /* ---------- Anbindung ---------- */
 var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
@@ -1147,7 +1196,6 @@ var curLang="de";
 var T={ru:{
 
 /* ---- 1.17.2 ---- */
-  "Abgelegt am":"Добавлено",
 
 /* ---- 1.17.1 ---- */
   "Der Vertrag ist gespeichert, das Dokument ließ sich aber nicht verknüpfen.":"Договор сохранён, но документ не удалось привязать.",
@@ -1597,10 +1645,8 @@ var T={ru:{
   "Neue Konten sehen nichts, bis du sie freigibst. Sobald jemand seine E-Mail-Adresse bestätigt hat, bekommst du eine Mail mit Freigeben und Ablehnen.":"Новые аккаунты ничего не видят, пока вы их не подтвердите. Как только кто-то подтвердит свой e-mail, вы получите письмо с кнопками «Подтвердить» и «Отклонить».",
   "{0} ist freigegeben ✅":"{0}: аккаунт подтверждён ✅",
   "Freigeben fehlgeschlagen":"Не удалось подтвердить",
-  "Registrierung von {0} ablehnen? Das Konto wird gelöscht.":"Отклонить регистрацию {0}? Аккаунт будет удалён.",
   "Registrierung abgelehnt, Konto gelöscht":"Регистрация отклонена, аккаунт удалён",
   "Ablehnen fehlgeschlagen":"Не удалось отклонить",
-  "Link zum Zurücksetzen des Passworts an {0} schicken?":"Отправить ссылку для сброса пароля на {0}?",
   "Link an {0} geschickt ✅":"Ссылка отправлена на {0} ✅",
   "Senden fehlgeschlagen":"Не удалось отправить",
   "{0} Registrierung wartet auf Freigabe":"{0} регистрация ожидает подтверждения",
@@ -1912,10 +1958,8 @@ var T={ru:{
   "Monatliche Verbrauchsinfo erhalten?":"Ежемесячная информация о потреблении получена?",
   "Zähler fernablesbar?":"Счётчики считываются дистанционно?",
   "Bitte den Abrechnungszeitraum angeben (bis nach von).":"Укажите расчётный период (окончание после начала).",
-  "Für {0} gibt es schon eine Abrechnung. Als Korrektur übernehmen? Die bisherigen Werte werden ersetzt, ihre Dokumente bleiben erhalten.":"Для {0} расчёт уже есть. Принять как исправление? Прежние значения будут заменены, документы сохранятся.",
   "Zwei Abrechnungen mit demselben Zeitraum – bitte zuerst die andere löschen.":"Два расчёта с одинаковым периодом — сначала удалите другой.",
   "Es wurde nichts gespeichert – fehlende Berechtigung?":"Ничего не сохранено — нет прав?",
-  "Abrechnung {0} löschen? Die Dokumente bleiben erhalten.":"Удалить расчёт {0}? Документы сохранятся.",
   "Es wurde nichts gelöscht – fehlende Berechtigung?":"Ничего не удалено — нет прав?",
   "Abrechnung gelöscht":"Расчёт удалён",
   "Dateien werden abgelegt …":"Файлы сохраняются …",
@@ -2098,8 +2142,6 @@ var T={ru:{
   "{0} Seiten angefügt":"Добавлено страниц: {0}",
   "{0} Seite angehängt":"Добавлено страниц: {0}",
   "{0} Seiten angehängt":"Добавлено страниц: {0}",
-  "Scan verwerfen? Die Seite geht verloren.":"Удалить скан? Страница пропадёт.",
-  "Scan verwerfen? {0} Seiten gehen verloren.":"Удалить скан? Пропадёт страниц: {0}.",
   "Auto":"Авто",
   "Original":"Оригинал",
   "Graustufen":"Оттенки серого",
@@ -2200,8 +2242,6 @@ var T={ru:{
   "Alle auswählen":"Выбрать все",
   "{0} ausgewähltes löschen":"Удалить выбранные ({0})",
   "{0} ausgewählte löschen":"Удалить выбранные ({0})",
-  "{0} Dokument endgültig löschen? Die Datei wird mit gelöscht.":"Окончательно удалить документов: {0}? Файл тоже будет удалён.",
-  "{0} Dokumente endgültig löschen? Die Dateien werden mit gelöscht.":"Окончательно удалить документов: {0}? Файлы тоже будут удалены.",
 
 
 /* ---- 1.3.1: Ablage ---- */
@@ -2333,9 +2373,7 @@ var T={ru:{
   "Aus dem Haus entfernen":"Удалить из дома",
   "Ist jetzt Admin":"Теперь администратор",
   "Admin-Rechte entzogen":"Права администратора отозваны",
-  "{0} aus dem Haus entfernen? Die Person sieht danach nichts mehr davon.":"Удалить {0} из дома? После этого человек ничего из него не увидит.",
   "Entfernt":"Удалено",
-  "„{0}“ verlassen? Du siehst danach nichts mehr aus diesem Haus.":"Покинуть «{0}»? После этого вы ничего из этого дома не увидите.",
   "Haus verlassen":"Дом покинут",
   "Endgültig – nicht rückgängig zu machen":"Окончательно — отменить нельзя",
   "Löscht für alle {0} Mitglieder: Verträge, Dokumente, Gesundheit und die AllTrack-Zählerstände dieses Hauses.":"Удаляет для всех участников ({0}): договоры, документы, раздел здоровья и показания счётчиков AllTrack этого дома.",
@@ -2486,14 +2524,11 @@ var T={ru:{
   "Der Vertragsbeginn liegt weit in der Zukunft ({0}).":"Начало договора далеко в будущем ({0}).",
   "Monatliche Kosten von {0} sind ungewöhnlich hoch – Tippfehler?":"Ежемесячные расходы {0} необычно высоки — опечатка?",
   "Für „{0}“ gibt es schon einen aktiven Vertrag. Doppelt versichert?":"Для «{0}» уже есть действующий договор. Двойное страхование?",
-  "All-Home ist stutzig:":"All-Home насторожился:",
-  "Trotzdem speichern?":"Всё равно сохранить?",
   "Gespeichert":"Сохранено",
   "Speichern fehlgeschlagen":"Не удалось сохранить",
   "Als gekündigt markiert ✂️":"Отмечен как расторгнутый ✂️",
   "Wieder aktiv ✅":"Снова активен ✅",
   "Änderung fehlgeschlagen":"Не удалось изменить",
-  "Vertrag „{0}“ wirklich löschen? Zugeordnete Dokumente bleiben im Archiv.":"Удалить договор «{0}»? Привязанные документы останутся в архиве.",
   "Vertrag gelöscht ✅":"Договор удалён ✅",
   "Löschen fehlgeschlagen":"Не удалось удалить",
   "Für diesen Vertrag ist keine Frist berechenbar.":"Для этого договора срок рассчитать невозможно.",
@@ -2576,13 +2611,11 @@ var T={ru:{
   "gespeichert – Analyse später":"сохранено — анализ позже",
   "Jetzt auslesen und dem passenden Vertrag zuordnen?":"Считать сейчас и привязать к подходящему договору?",
   "Art":"Вид",
-  "Dokumentdatum":"Дата документа",
   "nicht zugeordnet":"не привязано",
   "Betrag":"Сумма",
   "Öffnen":"Открыть",
   "Zuordnen":"Привязать",
   "Konnte Dokument nicht öffnen":"Не удалось открыть документ",
-  "Dokument „{0}“ endgültig löschen?":"Удалить документ «{0}» безвозвратно?",
   "Dokument gelöscht ✅":"Документ удалён ✅",
   "Lege zuerst einen Vertrag an.":"Сначала создайте договор.",
   "Dokument zuordnen":"Привязать документ",
@@ -2653,7 +2686,6 @@ var T={ru:{
   "Name":"Имя",
   "Person „{0}“ angelegt ✅":"Человек «{0}» создан ✅",
   "Anlegen fehlgeschlagen":"Не удалось создать",
-  "Person „{0}“ löschen?":"Удалить человека «{0}»?",
   "{0} Dokumente verlieren die Zuordnung.":"Документов потеряют привязку: {0}.",
   "Person gelöscht ✅":"Человек удалён ✅",
   "Keine Arztkosten mit Betrag erfasst.":"Медицинские расходы с суммой не найдены.",
@@ -2858,7 +2890,49 @@ var T={ru:{
   "Sonderkündigungsrecht, auch aus AllTrack.":"Право досрочного расторжения, в том числе из AllTrack.",
   "Leere Arten, fehlende Unterlagen und Laufzeiten.":"Пустые виды, недостающие документы и сроки.",
   "Spar-Tipps":"Советы по экономии",
-  "Größter Posten unter Haushaltskosten.":"Самая крупная статья в расходах хозяйства."
+  "Größter Posten unter Haushaltskosten.":"Самая крупная статья в расходах хозяйства.",
+  /* 1.27.0 Aktionen ordnen */
+  "Rückgängig gemacht":"Отменено",
+  "Weitere Aktionen":"Другие действия",
+  "Vertrag löschen":"Удалить договор",
+  "„{0}“ löschen?":"Удалить «{0}»?",
+  "Zugeordnete Dokumente bleiben im Archiv.":"Привязанные документы останутся в архиве.",
+  "Die Datei wird endgültig gelöscht.":"Файл будет удалён безвозвратно.",
+  "Die Dateien werden endgültig gelöscht.":"Файлы будут удалены безвозвратно.",
+  "Dokument löschen":"Удалить документ",
+  "{0} Dokument löschen?":"Удалить документов: {0}?",
+  "{0} Dokumente löschen?":"Удалить документов: {0}?",
+  "Person löschen":"Удалить человека",
+  "{0} aus dem Haus entfernen?":"Удалить {0} из дома?",
+  "Die Person sieht danach nichts mehr davon.":"После этого человек ничего из него не увидит.",
+  "Entfernen":"Удалить",
+  "„{0}“ verlassen?":"Покинуть «{0}»?",
+  "Du siehst danach nichts mehr aus diesem Haus.":"После этого вы ничего из этого дома не увидите.",
+  "Logo löschen":"Удалить логотип",
+  "Scan verwerfen?":"Удалить скан?",
+  "Scan verwerfen":"Удалить скан",
+  "Die Seite geht verloren.":"Страница пропадёт.",
+  "{0} Seiten gehen verloren.":"Пропадёт страниц: {0}.",
+  "Weiter scannen":"Сканировать дальше",
+  "Als Korrektur übernehmen?":"Принять как исправление?",
+  "Für {0} gibt es schon eine Abrechnung. Die bisherigen Werte werden ersetzt, ihre Dokumente bleiben erhalten.":"Для {0} расчёт уже есть. Прежние значения будут заменены, его документы сохранятся.",
+  "Als Korrektur übernehmen":"Принять как исправление",
+  "Abrechnung {0} löschen?":"Удалить расчёт {0}?",
+  "Die Dokumente bleiben erhalten.":"Документы сохранятся.",
+  "Registrierung von {0} ablehnen?":"Отклонить регистрацию {0}?",
+  "Das Konto wird gelöscht.":"Аккаунт будет удалён.",
+  "Passwort zurücksetzen?":"Сбросить пароль?",
+  "Der Link geht an {0}.":"Ссылка придёт на {0}.",
+  "Link schicken":"Отправить ссылку",
+  "Erhöhen":"Увеличить",
+  "All-Home ist stutzig":"All-Home насторожился",
+  "Trotzdem speichern":"Всё равно сохранить",
+  "Laden":"Скачать",
+  "Für den Haushalt ausgeblendet":"Скрыто для всего хозяйства",
+  "Ausgeblendet":"Скрыто",
+  "Die Datei ist bereit.":"Файл готов.",
+  "Teilen fehlgeschlagen":"Не удалось поделиться",
+  "Teilen geht hier nicht – die Datei wurde heruntergeladen.":"Здесь нельзя поделиться — файл скачан."
 }};
 
 function t(s){
@@ -3117,13 +3191,30 @@ function monatskosten(c){
   return Number(c.kosten)/m;
 }
 
-/* ---- Meldungen ---- */
-var toastTimer;
-function toast(msg,err){
+/* ---- Meldungen ----
+   Bis 1.26.0 setzte toast() die Klasse „show“, das Aussehen kennt aber nur „on“: Die Leiste war seit 1.0.0 unsichtbar.
+   Mit Aktion (z. B. „Rückgängig“) und bei Fehlern bleibt sie 6 Sekunden stehen. Bei offenem Blatt erscheint sie oben. */
+var toastTimer,TOAST_AKTION=null;
+function toast(msg,err,aktion){
   var el=$("#toast");if(!el)return;
-  el.textContent=msg;el.className=err?"show err":"show";
-  clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.className="";},3600);
+  TOAST_AKTION=(aktion&&typeof aktion.fn==="function")?aktion:null;
+  el.textContent="";
+  var tx=document.createElement("span");tx.textContent=String(msg==null?"":msg);el.appendChild(tx);
+  if(TOAST_AKTION){
+    var k=document.createElement("button");
+    k.type="button";k.setAttribute("data-a","toast-aktion");k.textContent=TOAST_AKTION.label||t("Rückgängig");
+    el.appendChild(k);
+  }
+  var oben=document.body.classList.contains("modal-open")||document.body.classList.contains("rf-open");
+  el.className="on"+(err?" err":"")+(oben?" top":"");
+  clearTimeout(toastTimer);toastTimer=setTimeout(toastWeg,(TOAST_AKTION||err)?6000:3600);
 }
+function toastWeg(){
+  clearTimeout(toastTimer);TOAST_AKTION=null;
+  var el=$("#toast");if(el)el.className="";
+}
+/* Umkehrbares fragt nicht vorher, sondern bietet 6 Sekunden „Rückgängig“ an */
+function toastRueck(msg,fn){toast(msg,false,{label:t("Rückgängig"),fn:fn});}
 /* ================= Katalog der Vertragsarten =================
    53 Arten in 7 Gruppen. Ein Haushalt hakt an, was er hat (butler.household_setup.arten);
    nur Angehaktes erscheint irgendwo in der Oberfläche.
@@ -3461,7 +3552,7 @@ function go(hash){if(location.hash===hash)render();else location.hash=hash;}
 /* Weg merken: führt der Wechsel auf die Seite zurück, von der man kam, steht sie wieder an derselben Stelle */
 var WEG_STAPEL=[],WEG_HOEHE={};
 window.addEventListener("hashchange",function(ev){
-  closeModal(true);
+  rueckfrageZu(false);closeModal(true);
   var alt="",neu=location.hash||"",y=0;
   try{alt=new URL(ev.oldURL).hash||"";}catch(e){}
   WEG_HOEHE[alt]=window.scrollY||0;
@@ -3529,6 +3620,56 @@ function closeModal(still){
   document.body.classList.remove("modal-open");
   if(!still)render();
 }
+
+/* ================= Rückfrage (1.27.0) =================
+   Eigenes Blatt statt Browser-Fenster: klar benannte Aktion, „Abbrechen“ hat den Fokus.
+   Liegt über einem offenen Blatt, das darunter stehen bleibt. Gibt ein Promise mit true/false zurück.
+   o = {titel, text, liste:[…], ja, nein, gefahr} */
+var RUECKFRAGE=null;   /* {ok, vorher} – offene Rückfrage */
+function rueckfrage(o){
+  o=o||{};
+  if(RUECKFRAGE)rueckfrageZu(false);
+  var w=$("#rueckfrage");
+  if(!w){w=document.createElement("div");w.id="rueckfrage";w.hidden=true;document.body.appendChild(w);}
+  var mitText=!!(o.text||(o.liste&&o.liste.length));
+  return new Promise(function(ok){
+    RUECKFRAGE={ok:ok,vorher:document.activeElement};
+    w.innerHTML='<div class="scrim" data-a="rf-nein"></div>'+
+      '<div class="sheet rfbox" role="alertdialog" aria-modal="true" aria-labelledby="rfT"'+(mitText?' aria-describedby="rfX"':"")+'>'+
+        '<div class="grab"></div>'+
+        '<h2 class="mhead" id="rfT">'+esc(o.titel||"")+'</h2>'+
+        (mitText?'<div class="rftext" id="rfX">'+(o.text?'<p>'+esc(o.text)+'</p>':"")+
+          (o.liste&&o.liste.length?'<ul>'+o.liste.map(function(z){return '<li>'+esc(z)+'</li>';}).join("")+'</ul>':"")+'</div>':"")+
+        '<div class="factions rfkn">'+
+          '<button class="btn full'+(o.gefahr?" rot":"")+'" type="button" data-a="rf-ja">'+esc(o.ja||t("Weiter"))+'</button>'+
+          '<button class="btn ghost full" type="button" data-a="rf-nein">'+esc(o.nein||t("Abbrechen"))+'</button>'+
+        '</div>'+
+      '</div>';
+    w.hidden=false;document.body.classList.add("rf-open");
+    var box=w.querySelector(".rfbox"),scrim=w.querySelector(".scrim");
+    void box.offsetWidth;   /* Ausgangslage festschreiben, damit der Übergang läuft */
+    box.classList.add("on");scrim.classList.add("on");
+    var nein=w.querySelector('.rfkn [data-a="rf-nein"]');if(nein)nein.focus({preventScroll:true});
+  });
+}
+function rueckfrageZu(ja){
+  var f=RUECKFRAGE;if(!f)return;
+  RUECKFRAGE=null;
+  var w=$("#rueckfrage");if(w){w.hidden=true;w.innerHTML="";}
+  document.body.classList.remove("rf-open");
+  try{if(f.vorher&&f.vorher.focus&&document.body.contains(f.vorher))f.vorher.focus({preventScroll:true});}catch(e){}
+  f.ok(!!ja);
+}
+/* Tastatur: Esc bricht ab, Tab bleibt in der Rückfrage */
+document.addEventListener("keydown",function(ev){
+  if(!RUECKFRAGE)return;
+  if(ev.key==="Escape"){ev.preventDefault();rueckfrageZu(false);return;}
+  if(ev.key==="Tab"){
+    var kn=Array.prototype.slice.call(document.querySelectorAll("#rueckfrage .rfkn .btn"));if(!kn.length)return;
+    var i=kn.indexOf(document.activeElement);ev.preventDefault();
+    kn[(i+(ev.shiftKey?-1:1)+kn.length)%kn.length].focus();
+  }
+});
 
 /* ================= Zeichnen ================= */
 function render(){
@@ -4609,7 +4750,7 @@ function viewVertrag(id){
   }).join("");
   var doks=DOCS.filter(function(d){return d.contract_id===c.id;});
   var plan=ergaenzungPlan(c,doks.map(function(d){return d.id;}));
-  return zurueck("#/vertraege",t("Verträge"))+
+  return kopfLeiste(zurueck("#/vertraege",t("Verträge")),kopfKnopf("v-edit",c.id,"pencil",t("Bearbeiten"))+kopfKnopf("v-menue",c.id,"more",t("Weitere Aktionen"),true))+
     '<div class="top vkopf" style="margin-bottom:12px"><div class="vk">'+anbieterKachel(c.anbieter,a.icon,"hhi",28)+'<div style="min-width:0">'+
       '<div class="greet">'+esc(a.label)+'</div>'+
       '<div class="hh">'+esc(c.anbieter||a.label)+'</div>'+
@@ -4656,18 +4797,52 @@ function viewVertrag(id){
     /* Dokumente */
     '<div class="sect">'+t("Dokumente")+'</div>'+
     '<section class="card">'+dokListe(c)+
-      '<div class="factions" style="margin-top:12px"><button class="btn" data-a="scan" data-vertrag="'+c.id+'">'+ic("camera")+' '+t("Scannen")+'</button>'+
-        '<button class="btn ghost" data-a="datei-waehlen" data-vertrag="'+c.id+'">'+ic("folder")+' '+t("Datei auswählen")+'</button></div>'+
-    '</section>'+
-    /* Aktionen */
-    '<div class="factions" style="margin-top:20px">'+
-      '<button class="btn" data-a="v-edit" data-id="'+c.id+'">'+ic("pencil")+' '+t("Bearbeiten")+'</button>'+
-      (c.status==="aktiv"
-        ?'<button class="btn ghost" data-a="v-kuendigen" data-id="'+c.id+'">'+ic("schere")+' '+t("Als gekündigt markieren")+'</button>'
-        :'<button class="btn ghost" data-a="v-aktiv" data-id="'+c.id+'">'+ic("rueck")+' '+t("Wieder als aktiv markieren")+'</button>')+
-      (HOUSEHOLDS.length>1&&HH&&ichAdmin(HH.id)?'<button class="btn ghost" data-a="uz-vertrag" data-id="'+c.id+'">'+ic("house")+' '+t("In anderen Haushalt")+'</button>':"")+
-      '<button class="btn ghost danger" data-a="v-del" data-id="'+c.id+'">'+ic("trash")+' '+t("Löschen")+'</button>'+
-    '</div>';
+      '<button class="btn line full dhinzu" type="button" data-a="dok-hinzu" data-vertrag="'+c.id+'">'+ic("plus")+' '+t("Dokument hinzufügen")+'</button>'+
+    '</section>';
+}
+
+/* ================= Kopf mit Stift und ⋯ (1.27.0) =================
+   Eine Hauptaktion je Ansicht. Bearbeiten ist der Stift oben rechts, Seltenes steht im ⋯-Menü,
+   Löschen zuletzt, rot und abgesetzt. */
+function kopfLeiste(links,knoepfe){return '<div class="kleiste">'+links+'<div class="kkn">'+knoepfe+'</div></div>';}
+function kopfKnopf(a,id,icon,label,menue){
+  return '<button class="ibtn kknopf" type="button" data-a="'+a+'" data-id="'+esc(id)+'" aria-label="'+esc(label)+'" title="'+esc(label)+'"'+
+    (menue?' aria-haspopup="dialog"':"")+'>'+ic(icon)+'</button>';
+}
+function menueOpt(a,id,icon,label,rot){
+  return '<button class="opt'+(rot?" rot":"")+'" type="button" data-a="'+a+'" data-id="'+esc(id)+'">'+ic(icon)+' '+esc(label)+'</button>';
+}
+function menueZeigen(titel,optionen,gefaehrlich){
+  openModal('<h2 class="mhead">'+esc(titel)+'</h2>'+
+    '<div class="menue">'+optionen+(gefaehrlich?'<div class="mtrenn" role="separator"></div>'+gefaehrlich:"")+'</div>'+
+    '<div class="factions"><button class="btn ghost full" type="button" data-a="modal-close">'+t("Schließen")+'</button></div>');
+}
+function vertragMenue(id){
+  var c=vertragById(id);if(!c)return;
+  menueZeigen(c.anbieter||artInfo(c.art).label,
+    menueOpt("v-edit",c.id,"pencil",t("Bearbeiten"))+
+    (c.status==="aktiv"?menueOpt("v-kuendigen",c.id,"schere",t("Als gekündigt markieren"))
+                       :menueOpt("v-aktiv",c.id,"rueck",t("Wieder als aktiv markieren")))+
+    (HOUSEHOLDS.length>1&&HH&&ichAdmin(HH.id)?menueOpt("uz-vertrag",c.id,"house",t("In anderen Haushalt verschieben")):""),
+    menueOpt("v-del",c.id,"trash",t("Löschen"),true));
+}
+function medMenue(id){
+  var d=DOCS.filter(function(x){return x.id===id;})[0];if(!d)return;
+  menueZeigen(aiVal(d,"titel")||d.arzt||medTypInfo(d.med_typ).label,
+    menueOpt("med-edit",d.id,"pencil",t("Bearbeiten"))+
+    menueOpt("med-tovertrag",d.id,"rueck",t("Kein Arztdokument")),
+    menueOpt("d-del",d.id,"trash",t("Löschen"),true));
+}
+/* Ein Knopf „Dokument hinzufügen“, die Wahl folgt im Blatt */
+function dokHinzuBlatt(cid){
+  var c=vertragById(cid);if(!c)return;
+  openModal('<h2 class="mhead">'+t("Dokument hinzufügen")+'</h2>'+
+    '<p class="hint" style="margin:0 0 12px">'+esc(c.anbieter||artInfo(c.art).label)+'</p>'+
+    '<div class="wege">'+
+      '<button class="weg" type="button" data-a="scan" data-vertrag="'+esc(c.id)+'"><span class="wegi">'+ic("camera",22)+'</span><b>'+t("Scannen")+'</b></button>'+
+      '<button class="weg" type="button" data-a="datei-waehlen" data-vertrag="'+esc(c.id)+'"><span class="wegi">'+ic("folder",22)+'</span><b>'+t("Datei auswählen")+'</b></button>'+
+    '</div>'+
+    '<div class="factions"><button class="btn ghost full" type="button" data-a="modal-close">'+t("Schließen")+'</button></div>');
 }
 
 /* ================= Vertragsformular ================= */
@@ -4900,7 +5075,7 @@ async function speichereVertrag(){
   if(!FORM.id&&a.einzig&&vertraegeDerArt(a.key).some(function(c){return vertragPhase(c)==="laufend";}))
     warn.push(tf("Für „{0}“ gibt es schon einen aktiven Vertrag. Doppelt versichert?",a.label));
   warn=warn.concat(fahrzeugWarnungen(det));
-  if(warn.length&&!confirm("🏠 "+t("All-Home ist stutzig:")+"\n\n• "+warn.join("\n• ")+"\n\n"+t("Trotzdem speichern?")))return;
+  if(warn.length&&!await rueckfrage({titel:t("All-Home ist stutzig"),liste:warn,ja:t("Trotzdem speichern"),nein:t("Zurück")}))return;
   try{
     if(FORM.id){
       var r=await sb.from("contracts").update(spalten).eq("id",FORM.id).select("id");
@@ -4952,17 +5127,35 @@ function kuendigenBlatt(id){
     '</div>');
 }
 async function setzeStatus(id,status,zum){
+  var c=vertragById(id);
+  var vorher=c?{status:c.status,zum:c.gekuendigt_zum||null,am:c.gekuendigt_am||null}:null;
   zum=(status==="gekuendigt")?(zum||null):null;
   try{
-    var r=await sb.from("contracts").update({status:status,gekuendigt_zum:zum}).eq("id",id);
+    var r=await sb.from("contracts").update({status:status,gekuendigt_zum:zum}).eq("id",id).select("id");
     if(r.error)throw r.error;
+    if(!r.data||!r.data.length)throw new Error(t("Nichts gespeichert – fehlende Berechtigung oder der Vertrag ist weg."));
     await ladeDaten();render();
-    toast(status==="gekuendigt"?t("Als gekündigt markiert ✂️"):t("Wieder aktiv ✅"));
+    var msg=status==="gekuendigt"?t("Als gekündigt markiert ✂️"):t("Wieder aktiv ✅");
+    if(vorher&&vorher.status!==status)toastRueck(msg,function(){return statusZurueck(id,vorher);});
+    else toast(msg);
+  }catch(e){toast(t("Änderung fehlgeschlagen")+": "+errMsg(e),true);}
+}
+/* Rückgängig: genau der alte Stand, auch Kündigungstermin und -datum (der Trigger übernimmt ein früheres Datum) */
+async function statusZurueck(id,v){
+  try{
+    var neu={status:v.status,gekuendigt_zum:v.zum};
+    if(v.status==="gekuendigt"&&v.am)neu.gekuendigt_am=v.am;
+    var r=await sb.from("contracts").update(neu).eq("id",id).select("id");
+    if(r.error)throw r.error;
+    if(!r.data||!r.data.length)throw new Error(t("Nichts gespeichert – fehlende Berechtigung oder der Vertrag ist weg."));
+    await ladeDaten();render();
+    toast(t("Rückgängig gemacht"));
   }catch(e){toast(t("Änderung fehlgeschlagen")+": "+errMsg(e),true);}
 }
 async function loescheVertrag(id){
   var c=vertragById(id);if(!c)return;
-  if(!confirm(tf("Vertrag „{0}“ wirklich löschen? Zugeordnete Dokumente bleiben im Archiv.",c.anbieter||artInfo(c.art).label)))return;
+  if(!await rueckfrage({titel:tf("„{0}“ löschen?",c.anbieter||artInfo(c.art).label),text:t("Zugeordnete Dokumente bleiben im Archiv."),ja:t("Vertrag löschen"),gefahr:true}))return;
+  closeModal(true);
   try{
     var r=await sb.from("contracts").delete().eq("id",id).select("id");
     if(r.error)throw r.error;
@@ -5800,6 +5993,9 @@ function importBericht(){
 }
 
 /* ================= Dokument ansehen ================= */
+/* ================= Dokument-Blatt (1.27.0) =================
+   Oben Vorschau und Name, „Öffnen“ als einziger großer Knopf, darunter eine Symbolleiste,
+   Löschen abgesetzt am Ende. */
 async function dokumentOeffnen(id){
   var d=DOCS.filter(function(x){return x.id===id;})[0];
   if(!d)return;
@@ -5809,7 +6005,15 @@ async function dokumentOeffnen(id){
   var ext=d.extracted||{},ty=dtInfo(d.doc_type);
   var c=d.contract_id?vertragById(d.contract_id):null;
   var wichtig=aiExt(d,"wichtig"),hinweise=aiExt(d,"hinweise");
-  openModal('<h2 class="mhead">'+ty.icon+' '+esc(docTitel(d))+'</h2>'+
+  var n=dokSeiten(d);
+  var meta=[ty.label,fmtDate(d.doc_date||tsTag(d.created_at)),n>1?tn(n,"{0} Seite","{0} Seiten"):""].filter(Boolean).join(" · ");
+  openModal('<div class="dkopf">'+vorschauHtml(d)+
+      '<div class="dkt"><h2 class="mhead">'+esc(docTitel(d))+'</h2>'+
+        '<div class="dkm">'+escPunkt(meta)+'</div>'+
+        '<div class="dkm">'+(c?esc(c.anbieter||artInfo(c.art).label):t("nicht zugeordnet"))+'</div>'+
+      '</div></div>'+
+    '<button class="btn full lg" type="button" data-a="d-view" data-id="'+esc(d.id)+'">'+ic("doc")+' '+t("Öffnen")+'</button>'+
+    dokLeiste(d,{zuordnen:!c,neuLesen:!!(d.extracted&&!d.nk_id)})+
     (kiFehlt(d)&&!d.ohne_ki?'<div class="sug bad"><span class="si">'+ic("alert")+'</span><div class="sb2">'+
       '<div class="st">'+t("Noch nicht ausgelesen")+'</div><div class="sx">'+t("Die KI war beim Hochladen nicht verfügbar.")+'</div>'+
       '<div class="sa"><button class="btn" data-a="d-reanalyze" data-id="'+d.id+'">'+ic("sparkles")+' '+t("Jetzt lesen")+'</button></div>'+
@@ -5823,25 +6027,104 @@ async function dokumentOeffnen(id){
     (hinweise?'<div class="sug info"><span class="si">'+ic("info")+'</span><div class="sb2"><div class="sx">'+esc(hinweise)+'</div></div></div>':"")+
     rueckseiteHtml(d,"d-rueckseite")+
     '<div class="kvl">'+
-      kv(t("Art"),ty.icon+" "+ty.label)+
-      (d.doc_date?kv(t("Dokumentdatum"),fmtDate(d.doc_date)):kv(t("Abgelegt am"),fmtDate(tsTag(d.created_at))))+
-      kv(t("Vertrag"),c?esc(c.anbieter||artInfo(c.art).label):'<span class="mut">'+t("nicht zugeordnet")+'</span>')+
       (d.person_id&&personById(d.person_id)?kv(t("Person"),esc(personName(d.person_id))):"")+
       (ext.betrag!=null?kv(t("Betrag"),eur(ext.betrag)):"")+
       (ext.kundennummer?kv(t("Kundennummer"),esc(ext.kundennummer)):"")+
       (ext.vertragsnummer?kv(t("Vertragsnummer"),esc(ext.vertragsnummer)):"")+
       kv(t("Datei"),esc(d.filename||"–"))+
-      (d.seiten>1?kv(t("Seiten"),String(d.seiten)):"")+
     '</div>'+
-    '<div class="factions">'+
-      '<button class="btn" data-a="d-view" data-id="'+d.id+'">'+ic("doc")+' '+t("Öffnen")+'</button>'+
-      (d.storage_path?'<button class="btn ghost" data-a="d-laden" data-id="'+d.id+'">'+ic("download")+' '+t("Herunterladen")+'</button>':"")+
-      '<button class="btn ghost" data-a="d-seiten" data-id="'+d.id+'">'+ic("plus")+' '+t("Seiten hinzufügen")+'</button>'+
-      (c?"":'<button class="btn ghost" data-a="d-link" data-id="'+d.id+'">'+ic("link")+' '+t("Zuordnen")+'</button>')+
-      (d.extracted&&!d.nk_id?'<button class="btn ghost" data-a="d-reanalyze" data-id="'+d.id+'">'+ic("sparkles")+' '+t("Neu lesen")+'</button>':"")+
-      '<button class="btn ghost danger" data-a="d-del" data-id="'+d.id+'">'+ic("trash")+' '+t("Löschen")+'</button>'+
-      '<button class="btn ghost" data-a="modal-close">'+t("Schließen")+'</button>'+
-    '</div>');
+    '<div class="dfuss"><button class="opt rot" type="button" data-a="d-del" data-id="'+esc(d.id)+'">'+ic("trash")+' '+t("Löschen")+'</button></div>'+
+    '<div class="factions"><button class="btn ghost full" type="button" data-a="modal-close">'+t("Schließen")+'</button></div>');
+  vorschauLaden(d);
+}
+/* Seitenzahl: aus dem Auslesen oder aus mehreren Bildseiten */
+function dokSeiten(d){
+  var bilder=[d.storage_path].concat(d.weitere_seiten||[]).filter(Boolean).length;
+  return Math.max(Number(d.seiten)||0,bilder>1?bilder:0);
+}
+/* Symbolleiste im Dokument-Blatt und beim Arztdokument */
+function dokLeiste(d,o){
+  o=o||{};var k=[];
+  if(d.storage_path)k.push(["d-laden","download",t("Laden"),t("Herunterladen")]);
+  if(d.storage_path&&dateiTeilenMoeglich())k.push(["d-teilen","share",t("Teilen"),""]);
+  k.push(["d-seiten","plus",t("Seiten"),t("Seiten hinzufügen")]);
+  if(o.zuordnen)k.push(["d-link","link",t("Zuordnen"),""]);
+  if(o.neuLesen)k.push(["d-reanalyze","sparkles",t("Neu lesen"),""]);
+  return '<div class="dleiste">'+k.map(function(x){
+    return '<button class="dlk" type="button" data-a="'+x[0]+'" data-id="'+esc(d.id)+'"'+(x[3]?' aria-label="'+esc(x[3])+'"':"")+'>'+
+      '<span class="dlki">'+ic(x[1],20)+'</span><span class="dlkt">'+esc(x[2])+'</span></button>';
+  }).join("")+'</div>';
+}
+/* Teilen gibt es in der App (Androids Teilen-Blatt) und in Browsern, die Dateien teilen können */
+var DATEI_TEILEN_OK=null;
+function dateiTeilenMoeglich(){
+  if(istApp()){var A=appP("AllHome");return !!(A&&A.dateiWeitergeben);}
+  if(DATEI_TEILEN_OK===null){
+    try{DATEI_TEILEN_OK=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File(["x"],"x.pdf",{type:"application/pdf"})]}));}
+    catch(e){DATEI_TEILEN_OK=false;}
+  }
+  return DATEI_TEILEN_OK;
+}
+/* ---- Vorschau ----
+   Bilder verkleinert, PDFs in der App über Androids PDF-Renderer (Seite 1), im Browser ein Platzhalter.
+   Je Sitzung zwischengespeichert, höchstens 40 Vorschauen. */
+var DVOR={},DVOR_REIHE=[];
+function vorschauHtml(d){
+  var v=DVOR[d.id];
+  return '<button class="dvor" type="button" data-a="d-view" data-id="'+esc(d.id)+'" tabindex="-1" aria-hidden="true">'+
+    (v?'<img src="'+esc(v)+'" alt="">'
+      :'<span class="dvph"><i></i><i></i><i></i><i></i><i></i></span>'+(istPdfDok(d)?'<span class="dvtyp">PDF</span>':""))+
+  '</button>';
+}
+function vorschauOffen(id){
+  return Array.prototype.some.call(document.querySelectorAll("#modalBox .dvor"),function(e){return e.getAttribute("data-id")===id;});
+}
+function vorschauSetzen(id,url){
+  if(DVOR[id]&&DVOR[id]!==url){try{URL.revokeObjectURL(DVOR[id]);}catch(e){}}
+  DVOR[id]=url;
+  DVOR_REIHE=DVOR_REIHE.filter(function(x){return x!==id;});DVOR_REIHE.push(id);
+  while(DVOR_REIHE.length>40){
+    var weg=DVOR_REIHE.shift();
+    if(DVOR[weg]){try{URL.revokeObjectURL(DVOR[weg]);}catch(e){}}
+    delete DVOR[weg];
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#modalBox .dvor"),function(e){
+    if(e.getAttribute("data-id")===id)e.innerHTML='<img src="'+esc(url)+'" alt="">';
+  });
+}
+async function vorschauLaden(d){
+  if(!d||!d.storage_path||DVOR[d.id])return;
+  try{
+    if(istPdfDok(d)){
+      var A=appP("AllHome");
+      if(!istApp()||!A||!A.pdfOeffnen||!A.pdfSeite||!A.pdfSchliessen||APP_ANSICHT)return;
+      var dl=await sb.storage.from(BUCKET).download(d.storage_path);
+      if(dl.error||!dl.data||!vorschauOffen(d.id))return;
+      var daten=await blobBase64(dl.data);
+      /* Der Renderer hat nur einen Platz: Hat die Ansicht ihn inzwischen, nichts mehr anfassen */
+      if(APP_ANSICHT||!vorschauOffen(d.id))return;
+      await A.pdfOeffnen({daten:daten});
+      if(APP_ANSICHT)return;
+      var s=await A.pdfSeite({i:0,breite:240});
+      if(APP_ANSICHT)return;
+      try{await A.pdfSchliessen();}catch(e){}
+      if(s&&s.daten)vorschauSetzen(d.id,URL.createObjectURL(base64Blob(s.daten,"image/jpeg")));
+      return;
+    }
+    if(!/^image\/(jpe?g|png|webp)$/i.test(d.mime_type||"")&&!/\.(jpe?g|png|webp)$/i.test(d.storage_path))return;
+    var dl2=await sb.storage.from(BUCKET).download(d.storage_path);
+    if(dl2.error||!dl2.data||!vorschauOffen(d.id))return;
+    var klein=await bildVerkleinern(dl2.data,240);
+    if(klein)vorschauSetzen(d.id,URL.createObjectURL(klein));
+  }catch(e){/* ohne Vorschau bleibt der Platzhalter */}
+}
+async function bildVerkleinern(blob,breite){
+  var bmp=await createImageBitmap(blob);
+  var f=Math.min(1,breite/bmp.width),c=document.createElement("canvas");
+  c.width=Math.max(1,Math.round(bmp.width*f));c.height=Math.max(1,Math.round(bmp.height*f));
+  var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);
+  if(bmp.close)bmp.close();
+  return await new Promise(function(ok){c.toBlob(ok,"image/jpeg",0.85);});
 }
 async function dokumentAnzeigen(id){
   var d=DOCS.filter(function(x){return x.id===id;})[0];if(!d)return;
@@ -5870,16 +6153,39 @@ function ladeMime(d,blob){
   if(istPdfDok(d))return "application/pdf";
   return String(d.mime_type||m||"application/octet-stream").toLowerCase();
 }
+/* Die Datei eines Dokuments: eine Datei so, wie sie abgelegt ist; mehrere Bildseiten als ein PDF */
+async function dokDatei(d){
+  var pfade=[d.storage_path].concat(d.weitere_seiten||[]).filter(Boolean);
+  if(pfade.length>1)return {blob:await seitenAlsPdf(pfade),name:ladeName(d,"application/pdf"),mime:"application/pdf"};
+  var dl=await sb.storage.from(BUCKET).download(d.storage_path);
+  if(dl.error||!dl.data)throw new Error(t("Datei konnte nicht geladen werden."));
+  var mime=ladeMime(d,dl.data);
+  return {blob:dl.data.type===mime?dl.data:new Blob([dl.data],{type:mime}),name:ladeName(d,mime),mime:mime};
+}
 async function dokumentHerunterladen(id){
   var d=DOCS.filter(function(x){return x.id===id;})[0];if(!d||!d.storage_path)return;
-  var pfade=[d.storage_path].concat(d.weitere_seiten||[]).filter(Boolean);
+  try{var x=await dokDatei(d);lade(x.blob,x.name);}
+  catch(e){toast(t("Herunterladen fehlgeschlagen")+": "+errMsg(e),true);}
+}
+/* Teilen (1.27.0): in der App über Androids Teilen-Blatt, im Browser über das des Browsers.
+   Verfällt die Erlaubnis des Tipps während des Ladens (Safari), bietet die Meldung „Teilen“ als neuen Tipp an. */
+async function dokumentTeilen(id){
+  var d=DOCS.filter(function(x){return x.id===id;})[0];if(!d||!d.storage_path)return;
   try{
-    if(pfade.length>1){lade(await seitenAlsPdf(pfade),ladeName(d,"application/pdf"));return;}
-    var dl=await sb.storage.from(BUCKET).download(d.storage_path);
-    if(dl.error||!dl.data)throw new Error(t("Datei konnte nicht geladen werden."));
-    var mime=ladeMime(d,dl.data);
-    lade(dl.data.type===mime?dl.data:new Blob([dl.data],{type:mime}),ladeName(d,mime));
-  }catch(e){toast(t("Herunterladen fehlgeschlagen")+": "+errMsg(e),true);}
+    var x=await dokDatei(d);
+    if(istApp()){await appWeitergeben(x.blob,x.name,"teilen");return;}
+    var f=new File([x.blob],x.name,{type:x.mime});
+    if(!(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]}))){
+      lade(x.blob,x.name);toast(t("Teilen geht hier nicht – die Datei wurde heruntergeladen."));return;
+    }
+    var teile=function(){return navigator.share({files:[f],title:docTitel(d)});};
+    try{await teile();}
+    catch(e){
+      if(e&&e.name==="AbortError")return;
+      if(e&&e.name==="NotAllowedError"){toast(t("Die Datei ist bereit."),false,{label:t("Teilen"),fn:function(){teile().catch(function(){});}});return;}
+      throw e;
+    }
+  }catch(e){toast(t("Teilen fehlgeschlagen")+": "+errMsg(e),true);}
 }
 /* Bildseiten in Ablagereihenfolge zu einem PDF; A4 und Ausweisformat behalten ihr Maß,
    alles andere wird auf höchstens A4-Höhe verkleinert */
@@ -5942,7 +6248,7 @@ function pfadeNurHier(pfade,ids){
 }
 async function dokumentLoeschen(id){
   var d=DOCS.filter(function(x){return x.id===id;})[0];if(!d)return;
-  if(!confirm(tf("Dokument „{0}“ endgültig löschen?",d.filename||"?")))return;
+  if(!await rueckfrage({titel:tf("„{0}“ löschen?",docTitel(d)),text:t("Die Datei wird endgültig gelöscht."),ja:t("Dokument löschen"),gefahr:true}))return;
   try{
     /* erst die Datei, nur bei Erfolg der Eintrag – sonst bliebe die Datei unbemerkt liegen */
     var eigene=pfadeNurHier([d.storage_path].concat(d.weitere_seiten||[]),[d.id]);
@@ -6100,8 +6406,8 @@ function ablageAlle(){
 }
 async function dokumenteAuswahlLoeschen(){
   var liste=ablageAuswahl();if(!liste.length)return;
-  var namen=liste.slice(0,6).map(function(d){return "• "+docTitel(d);}).join("\n")+(liste.length>6?"\n…":"");
-  if(!confirm(tn(liste.length,"{0} Dokument endgültig löschen? Die Datei wird mit gelöscht.","{0} Dokumente endgültig löschen? Die Dateien werden mit gelöscht.")+"\n\n"+namen))return;
+  var namen=liste.slice(0,6).map(function(d){return docTitel(d);});if(liste.length>6)namen.push("…");
+  if(!await rueckfrage({titel:tn(liste.length,"{0} Dokument löschen?","{0} Dokumente löschen?"),text:tn(liste.length,"Die Datei wird endgültig gelöscht.","Die Dateien werden endgültig gelöscht."),liste:namen,ja:tn(liste.length,"{0} Dokument löschen","{0} Dokumente löschen"),gefahr:true}))return;
   var knopf=document.querySelector('[data-a="d-del-wahl"]');if(knopf){knopf.disabled=true;knopf.textContent=t("Wird gelöscht …");}
   try{
     /* erst die Dateien, nur bei Erfolg die Einträge */
@@ -6595,7 +6901,7 @@ function medDetail(d){
   uebersetzeDok(d.id).then(function(ok){if(ok)render();});
   var fa=fachInfo(d.fachrichtung||"sonstiges"),mt=medTypInfo(d.med_typ);
   var rc=medRecherche(d);
-  return zurueck("#/gesundheit",t("Gesundheit"))+
+  return kopfLeiste(zurueck("#/gesundheit",t("Gesundheit")),kopfKnopf("med-edit",d.id,"pencil",t("Bearbeiten"))+kopfKnopf("med-menue",d.id,"more",t("Weitere Aktionen"),true))+
     '<div class="top" style="margin-bottom:12px"><div>'+
       '<div class="greet">'+fa.icon+' '+esc(fa.label)+' · '+mt.label+'</div>'+
       '<div class="hh">'+esc(aiVal(d,"titel")||d.arzt||mt.label)+'</div>'+
@@ -6609,14 +6915,8 @@ function medDetail(d){
     '</div>'+
     (aiVal(d,"zusammenfassung")?'<p style="margin-top:12px">'+esc(aiVal(d,"zusammenfassung"))+'</p>':"")+
     '</section>'+
+    '<div class="medoeff"><button class="btn full lg" type="button" data-a="d-view" data-id="'+esc(d.id)+'">'+ic("doc")+' '+t("Öffnen")+'</button>'+dokLeiste(d)+'</div>'+
     medStrukturKarte(d)+
-    '<div class="factions" style="margin-top:14px">'+
-      '<button class="btn ghost" data-a="d-view" data-id="'+d.id+'">'+ic("doc")+' '+t("Öffnen")+'</button>'+
-      (d.storage_path?'<button class="btn ghost" data-a="d-laden" data-id="'+d.id+'">'+ic("download")+' '+t("Herunterladen")+'</button>':"")+
-      '<button class="btn ghost" data-a="d-seiten" data-id="'+d.id+'">'+ic("plus")+' '+t("Seiten hinzufügen")+'</button>'+
-      '<button class="btn ghost" data-a="med-edit" data-id="'+d.id+'">'+ic("pencil")+' '+t("Bearbeiten")+'</button>'+
-      '<button class="btn ghost danger" data-a="d-del" data-id="'+d.id+'">'+ic("trash")+' '+t("Löschen")+'</button>'+
-    '</div>'+
     /* Erklärung */
     (rc?medErklaerungKarte(d,rc)
        :'<div class="sect">'+t("Verständlich erklären")+'</div>'+
@@ -6624,7 +6924,7 @@ function medDetail(d){
         (d.med_typ==="rechnung"
           ?t("All-Home recherchiert die Abrechnungsziffern im Internet und erklärt in Alltagssprache, wofür du bezahlst.")
           :t("All-Home recherchiert Fachbegriffe und Werte im Internet und erklärt sie in Alltagssprache."))+'</p>'+
-        '<button class="btn full" data-a="med-explain" data-id="'+d.id+'">'+ic("search")+' '+
+        '<button class="btn line full" data-a="med-explain" data-id="'+d.id+'">'+ic("search")+' '+
           (d.med_typ==="rechnung"?t("Rechnung erklären lassen"):t("Dokument erklären lassen"))+'</button></section>');
 }
 function medRecherche(d){
@@ -7041,7 +7341,8 @@ async function personAnlegen(name,docId){
 async function personLoeschen(id){
   var p=personById(id);if(!p)return;
   var n=DOCS.filter(function(d){return d.person_id===id;}).length,nv=CONTRACTS.filter(function(c){return c.person_id===id;}).length;
-  if(!confirm(tf("Person „{0}“ löschen?",p.name)+(nv?" "+tn(nv,"{0} Vertrag verliert die Zuordnung.","{0} Verträge verlieren die Zuordnung."):"")+(n?" "+tn(n,"{0} Dokument verliert die Zuordnung.","{0} Dokumente verlieren die Zuordnung."):"")))return;
+  var folgen=(nv?tn(nv,"{0} Vertrag verliert die Zuordnung.","{0} Verträge verlieren die Zuordnung."):"")+(nv&&n?" ":"")+(n?tn(n,"{0} Dokument verliert die Zuordnung.","{0} Dokumente verlieren die Zuordnung."):"");
+  if(!await rueckfrage({titel:tf("„{0}“ löschen?",p.name),text:folgen,ja:t("Person löschen"),gefahr:true}))return;
   try{
     var r=await sb.from("persons").delete().eq("id",id);
     if(r.error)throw r.error;
@@ -7128,7 +7429,11 @@ async function wegSpeichern(liste,still){
   try{var r=await sb.from("user_settings").upsert({user_id:me.id,lang:curLang,ausgeblendet:WEG,updated_at:new Date().toISOString()});if(r&&r.error)throw r.error;}
   catch(e){if(!still)toast(t("Nur auf diesem Gerät ausgeblendet.")+" "+errMsg(e),true);}
 }
-function wegklicken(key){var s=weggeklickt().slice();if(s.indexOf(key)<0)s.push(key);return wegSpeichern(s);}
+function wegklicken(key){
+  var s=weggeklickt().slice();if(s.indexOf(key)<0)s.push(key);
+  toastRueck(t("Ausgeblendet"),function(){return einblenden(function(k){return k===key;});});
+  return wegSpeichern(s);
+}
 function einblenden(passt){return wegSpeichern(weggeklickt().filter(function(k){return !passt(k);}));}
 /* Nach dem Laden der Einstellungen: lokal Weggeklicktes (auch von früher) in die Datenbank übernehmen */
 function wegAbgleichen(){
@@ -7156,7 +7461,7 @@ function preisFrist(d){
    Erledigt gilt für den ganzen Haushalt (butler.erledigt, mit Name), Später nur für mich (user_settings.spaeter).
    Fristen kommen spätestens 7 Tage vorher zurück; danach gibt es kein Später mehr.
    Lücken sammelt die Karte „Haushalt vervollständigen“, Spar-Tipps stehen unter Haushaltskosten und am Vertrag. */
-var ERLEDIGT=[];
+var ERLEDIGT=[],ERLEDIGT_STAND=0;   /* zählt lokale Änderungen – ältere Ladeantworten werden verworfen */
 function erledigtZeile(key){for(var i=0;i<ERLEDIGT.length;i++)if(ERLEDIGT[i].schluessel===key)return ERLEDIGT[i];return null;}
 function istErledigt(keys){return (Array.isArray(keys)?keys:[keys]).some(function(k){return !!erledigtZeile(k);});}
 /* Erinnerungen: die Einwendungsfrist hängt am zusammengefassten Nebenkosten-Eintrag */
@@ -7169,9 +7474,10 @@ function spaeterBis(key){
   return (typeof d==="string"&&istIsoDatum(d)&&d>todayISO())?d:null;
 }
 async function ladeErledigt(hh){
+  var stand=++ERLEDIGT_STAND;
   try{
     var r=await sb.from("erledigt").select("*").eq("household_id",hh).order("erledigt_am",{ascending:false}).limit(1000);
-    if(!r||r.error||!HH||HH.id!==hh)return;
+    if(!r||r.error||!HH||HH.id!==hh||stand!==ERLEDIGT_STAND)return;
     ERLEDIGT=r.data||[];
     if(["start","erledigen","vorschlaege"].indexOf(route().name)>=0)render();
   }catch(e){}
@@ -7318,11 +7624,11 @@ async function erledigtSetzen(key){
   var hh=HH.id,titel=String(x.titel||"").slice(0,300);
   var neu={id:"lokal:"+key,household_id:hh,schluessel:key,art:"erledigt",titel:titel,user_id:me?me.id:null,user_name:null,erledigt_am:new Date().toISOString()};
   closeModal(true);
-  ERLEDIGT=[neu].concat(ERLEDIGT);render();
+  ERLEDIGT_STAND++;ERLEDIGT=[neu].concat(ERLEDIGT);render();
   try{
     var r=await sb.from("erledigt").upsert({household_id:hh,schluessel:key,art:"erledigt",titel:titel},{onConflict:"household_id,schluessel",ignoreDuplicates:true});
     if(r&&r.error)throw r.error;
-    toast(t("Erledigt")+" ✅");
+    toastRueck(t("Erledigt")+" ✅",function(){return erledigtZurueck(key);});
     ladeErledigt(hh);
   }catch(e){
     ERLEDIGT=ERLEDIGT.filter(function(z){return z!==neu;});render();
@@ -7330,10 +7636,11 @@ async function erledigtSetzen(key){
   }
 }
 /* Später: je Person, abgelaufene Einträge fliegen beim Speichern raus */
-async function spaeterSetzen(key,bis){
+async function spaeterSetzen(key,bis,rueck){
   if(!me)return;
   var heute=todayISO(),vorher=PREFS.spaeter,s={};
   var alt=(vorher&&typeof vorher==="object"&&!Array.isArray(vorher))?vorher:{};
+  var altBis=(typeof alt[key]==="string"&&istIsoDatum(alt[key])&&alt[key]>heute)?alt[key]:null;
   Object.keys(alt).filter(function(k){return typeof alt[k]==="string"&&istIsoDatum(alt[k])&&alt[k]>heute;})
     .sort(function(a,b){return alt[a]<alt[b]?1:-1;}).slice(0,300).forEach(function(k){s[k]=alt[k];});
   if(bis&&istIsoDatum(bis)&&bis>heute)s[key]=bis;else delete s[key];
@@ -7342,14 +7649,15 @@ async function spaeterSetzen(key,bis){
   try{
     var r=await sb.from("user_settings").upsert({user_id:me.id,lang:curLang,spaeter:s,updated_at:new Date().toISOString()});
     if(r&&r.error)throw r.error;
-    toast(bis?tf("Kommt am {0} wieder",fmtDate(bis)):t("Wieder offen"));
+    var msg=bis?tf("Kommt am {0} wieder",fmtDate(bis)):t("Wieder offen");
+    if(rueck)toast(msg);else toastRueck(msg,function(){return spaeterSetzen(key,altBis,true);});
   }catch(e){PREFS.spaeter=vorher;render();toast(t("Speichern fehlgeschlagen")+": "+errMsg(e),true);}
 }
 /* Wieder öffnen: die Zeile löschen; „Brauche ich nicht“ bei einer leeren Art hakt sie wieder an */
 async function erledigtZurueck(key){
   var z=erledigtZeile(key);if(!z||!HH)return;
   var hh=HH.id,vorher=ERLEDIGT;
-  ERLEDIGT=ERLEDIGT.filter(function(x){return x.schluessel!==key;});render();
+  ERLEDIGT_STAND++;ERLEDIGT=ERLEDIGT.filter(function(x){return x.schluessel!==key;});render();
   try{
     var r=await sb.from("erledigt").delete().eq("household_id",hh).eq("schluessel",key);
     if(r&&r.error)throw r.error;
@@ -7431,12 +7739,13 @@ async function nichtNoetig(key){
   var g=luecken().liste.filter(function(x){return x.key===key;})[0];if(!g||!HH)return;
   var hh=HH.id,titel=String(g.titel||"").slice(0,300);
   var neu={id:"lokal:"+key,household_id:hh,schluessel:key,art:"nicht_noetig",titel:titel,user_id:me?me.id:null,user_name:null,erledigt_am:new Date().toISOString()};
-  ERLEDIGT=[neu].concat(ERLEDIGT);render();
+  ERLEDIGT_STAND++;ERLEDIGT=[neu].concat(ERLEDIGT);render();
   try{
     var r=await sb.from("erledigt").upsert({household_id:hh,schluessel:key,art:"nicht_noetig",titel:titel},{onConflict:"household_id,schluessel",ignoreDuplicates:true});
     if(r&&r.error)throw r.error;
     var m=/^art:([a-z0-9_]+):leer$/.exec(key);
     if(m&&artAktiv(m[1])){await speichereSetup(aktiveArten().filter(function(k){return k!==m[1];}),true);render();}
+    toastRueck(t("Für den Haushalt ausgeblendet"),function(){return erledigtZurueck(key);});
     ladeErledigt(hh);
   }catch(e){
     ERLEDIGT=ERLEDIGT.filter(function(z){return z!==neu;});render();
@@ -7830,7 +8139,7 @@ async function mitgliedAdmin(hid,uid,wert){
 }
 async function mitgliedEntfernen(hid,uid){
   var m=(MITGL[hid]||[]).filter(function(x){return x.user_id===uid;})[0];
-  if(!confirm(tf("{0} aus dem Haus entfernen? Die Person sieht danach nichts mehr davon.",m?m.email:"")))return;
+  if(!await rueckfrage({titel:tf("{0} aus dem Haus entfernen?",m?m.email:""),text:t("Die Person sieht danach nichts mehr davon."),ja:t("Entfernen"),gefahr:true}))return;
   if(hhBusy)return;hhBusy=true;
   try{
     var r=await sbPub.rpc("remove_household_member",{p_household_id:hid,p_user_id:uid});
@@ -7846,7 +8155,7 @@ async function hausVerlassen(hid){
   var h=hausById(hid);if(!h)return;
   /* vorab erklären statt in die Sperre laufen */
   if(ichAdmin(hid)&&adminZahl(hid)<=1&&mitgliederZahl(hid)>1){toast(hausFehler("last_admin"),true);return;}
-  if(!confirm(tf("„{0}“ verlassen? Du siehst danach nichts mehr aus diesem Haus.",h.name||"")))return;
+  if(!await rueckfrage({titel:tf("„{0}“ verlassen?",h.name||""),text:t("Du siehst danach nichts mehr aus diesem Haus."),ja:t("Haus verlassen"),gefahr:true}))return;
   if(hhBusy)return;hhBusy=true;
   try{
     var r=await sbPub.rpc("leave_household",{p_household_id:hid});
@@ -8260,7 +8569,7 @@ async function logoSpeichern(){
 }
 async function logoLoeschen(id){
   var e=LOGO_REG.filter(function(x){return x.id===id;})[0];if(!e)return;
-  if(!confirm(tf("Logo „{0}“ löschen?",e.name)))return;
+  if(!await rueckfrage({titel:tf("Logo „{0}“ löschen?",e.name),ja:t("Logo löschen"),gefahr:true}))return;
   try{
     var r=await sb.from("anbieter_logos").delete().eq("id",id);
     if(r.error)throw r.error;
@@ -10233,8 +10542,10 @@ function scanKlick(ev){
   var a=b.getAttribute("data-s"),s=SCAN.seiten[SCAN.akt];
   if(b.closest("#scLeiste")&&$("#scLeiste").__ziehen&&Date.now()-$("#scLeiste").__ziehen<400)return;  /* Ende eines Ziehens ist kein Tipp */
   if(a==="zu"){
-    if(SCAN.seiten.length&&!confirm(tn(SCAN.seiten.length,"Scan verwerfen? Die Seite geht verloren.","Scan verwerfen? {0} Seiten gehen verloren.")))return;
-    entwurfLoeschen();scannerAus();scanZurueck();return;
+    if(!SCAN.seiten.length){entwurfLoeschen();scannerAus();scanZurueck();return;}
+    rueckfrage({titel:t("Scan verwerfen?"),text:tn(SCAN.seiten.length,"Die Seite geht verloren.","{0} Seiten gehen verloren."),ja:t("Scan verwerfen"),nein:t("Weiter scannen"),gefahr:true})
+      .then(function(ja){if(ja&&SCAN){entwurfLoeschen();scannerAus();scanZurueck();}});
+    return;
   }
   if(a==="ausloesen"){ausloesen(false);return;}
   if(a==="auto"){SCAN.auto=!SCAN.auto;SCAN.stabil=null;autoZeichnen();tippSetzen();return;}
@@ -10900,7 +11211,7 @@ async function nkSpeichern(){
   var ziel=F.id,gleich=NK.filter(function(x){return x.von===w.von&&x.bis===w.bis&&x.id!==F.id;})[0];
   if(gleich){
     if(F.id){toast(t("Zwei Abrechnungen mit demselben Zeitraum – bitte zuerst die andere löschen."),true);return;}
-    if(!confirm(tf("Für {0} gibt es schon eine Abrechnung. Als Korrektur übernehmen? Die bisherigen Werte werden ersetzt, ihre Dokumente bleiben erhalten.",nkLabel(gleich))))return;
+    if(!await rueckfrage({titel:t("Als Korrektur übernehmen?"),text:tf("Für {0} gibt es schon eine Abrechnung. Die bisherigen Werte werden ersetzt, ihre Dokumente bleiben erhalten.",nkLabel(gleich)),ja:t("Als Korrektur übernehmen")}))return;
     ziel=gleich.id;reihe.erledigt=false;
   }
   NK_BUSY=true;
@@ -10921,7 +11232,7 @@ async function nkSpeichern(){
 }
 async function nkLoeschen(id){
   var n=nkById(id);if(!n)return;
-  if(!confirm(tf("Abrechnung {0} löschen? Die Dokumente bleiben erhalten.",nkLabel(n))))return;
+  if(!await rueckfrage({titel:tf("Abrechnung {0} löschen?",nkLabel(n)),text:t("Die Dokumente bleiben erhalten."),ja:t("Abrechnung löschen"),gefahr:true}))return;
   try{
     var r=await sb.from("nk_abrechnungen").delete().eq("id",id).select("id");
     if(r.error)throw r.error;
@@ -11824,7 +12135,7 @@ function freigabeSeiteHtml(){
 }
 async function freigabeEntscheiden(aktion){
   if(!FG||!FG.daten)return;
-  if(aktion==="ablehnen"&&!confirm("Registrierung von "+fgName(FG.daten)+" ablehnen? Das Konto wird gelöscht."))return;
+  if(aktion==="ablehnen"&&!await rueckfrage({titel:"Registrierung von "+fgName(FG.daten)+" ablehnen?",text:"Das Konto wird gelöscht.",ja:"Ablehnen",nein:"Abbrechen",gefahr:true}))return;
   try{
     var b=await freigabeRuf({modus:"entscheiden",token:FG.token,aktion:aktion});
     FG.ergebnis=b.ergebnis;REG=null;render();
@@ -11850,14 +12161,14 @@ async function regFreigeben(id){
 }
 async function regAblehnen(id){
   var z=regZeile(id)||ztKonto(id);if(!z)return;
-  if(!confirm(tf("Registrierung von {0} ablehnen? Das Konto wird gelöscht.",regName(z)||z.email)))return;
+  if(!await rueckfrage({titel:tf("Registrierung von {0} ablehnen?",regName(z)||z.email),text:t("Das Konto wird gelöscht."),ja:t("Ablehnen"),gefahr:true}))return;
   try{var r=await sbPub.rpc("registrierung_ablehnen",{p_user:id});if(r.error)throw r.error;
     closeModal(true);await Promise.all([ladeRegistrierungen(),ladeZentrale()]);toast(t("Registrierung abgelehnt, Konto gelöscht"));}
   catch(e){toast(t("Ablehnen fehlgeschlagen")+": "+errMsg(e),true);}
 }
 /* Passwort vergessen für jemanden: der Link geht an die hinterlegte Adresse – keine Tippfehler möglich */
 async function regPasswort(mail){
-  if(!mail||!confirm(tf("Link zum Zurücksetzen des Passworts an {0} schicken?",mail)))return;
+  if(!mail||!await rueckfrage({titel:t("Passwort zurücksetzen?"),text:tf("Der Link geht an {0}.",mail),ja:t("Link schicken")}))return;
   try{var r=await sb.auth.resetPasswordForEmail(mail,{redirectTo:location.origin+location.pathname});if(r.error)throw r.error;
     toast(tf("Link an {0} geschickt ✅",mail));}
   catch(e){toast(t("Senden fehlgeschlagen")+": "+loginFehler(e),true);}
@@ -12432,7 +12743,7 @@ function ztKi(){
     (abgew.length?'<div class="sect">Abgewiesene Aufrufe</div><section class="card"><div class="dlist">'+abgew.slice(0,30).map(ztEreignisZeile).join("")+'</div></section>':"");
 }
 async function ztPlus(){
-  if(!confirm(tf("KI-Budget nur für heute um {0} $ erhöhen?",ZT_PLUS)))return;
+  if(!await rueckfrage({titel:tf("KI-Budget nur für heute um {0} $ erhöhen?",ZT_PLUS),ja:t("Erhöhen")}))return;
   try{var r=await sbPub.rpc("ki_heute_erhoehen",{p_usd:ZT_PLUS});if(r.error)throw r.error;
     await ladeZentrale();toast(tf("Heute jetzt {0}",usd(r.data))+" ✅");}
   catch(e){toast(t("Erhöhen fehlgeschlagen")+": "+errMsg(e),true);}
@@ -12443,7 +12754,7 @@ async function ztGrenzenSpeichern(){
   if(tag==null||tag<0||tag>500){toast("Tagesbudget: 0 bis 500 $.",true);return;}
   if(monat==null||monat<0||monat>5000){toast("Monatsbudget: 0 bis 5.000 $.",true);return;}
   if(lim==null||lim<1||lim>1000||lim%1){toast("Aufrufe je Person: ganze Zahl von 1 bis 1.000.",true);return;}
-  if(monat<tag&&!confirm("Das Monatsbudget ist kleiner als das Tagesbudget. Trotzdem speichern?"))return;
+  if(monat<tag&&!await rueckfrage({titel:"Das Monatsbudget ist kleiner als das Tagesbudget.",ja:"Trotzdem speichern",nein:"Abbrechen"}))return;
   try{var r=await sbPub.rpc("ki_einstellungen_setzen",{p_tag:tag,p_monat:monat,p_limit:lim});if(r.error)throw r.error;
     await ladeZentrale();toast("Gespeichert ✅");}
   catch(e){toast("Speichern fehlgeschlagen: "+errMsg(e),true);}
@@ -12533,7 +12844,7 @@ async function zlPruefen(){
   }catch(e){toast("Prüflauf fehlgeschlagen: "+errMsg(e),true);}
 }
 async function zlSetzen(id,status,text){
-  if(status==="verworfen"&&!confirm("Regel endgültig verwerfen?"))return;
+  if(status==="verworfen"&&!await rueckfrage({titel:"Regel endgültig verwerfen?",ja:"Verwerfen",nein:"Abbrechen",gefahr:true}))return;
   try{
     var r=await sbPub.rpc("ki_regel_setzen",{p_id:id,p_status:status,p_regel:text||null});if(r.error)throw r.error;
     closeModal(true);await ladeLernen();
@@ -12590,7 +12901,7 @@ function ztKontoBlatt(id){
 }
 async function ztSperren(id,an){
   var k=ztKonto(id);if(!k)return;
-  if(an&&!confirm(ztName(k)+" sperren? Das Konto sieht danach keine Daten mehr und kann keine KI nutzen – in All-Home und AllTrack."))return;
+  if(an&&!await rueckfrage({titel:ztName(k)+" sperren?",text:"Das Konto sieht danach keine Daten mehr und kann keine KI nutzen – in All-Home und AllTrack.",ja:"Sperren",nein:"Abbrechen",gefahr:true}))return;
   try{var r=await sbPub.rpc("konto_sperren",{p_user:id,p_sperren:an});if(r.error)throw r.error;
     closeModal(true);await ladeZentrale();toast(an?"Gesperrt":"Entsperrt ✅");}
   catch(e){toast((an?"Sperren":"Entsperren")+" fehlgeschlagen: "+errMsg(e),true);}
@@ -13142,7 +13453,7 @@ async function nkaMerken(){
   catch(e){toast(t("Speichern fehlgeschlagen")+": "+errMsg(e),true);}
 }
 async function nkaLoeschen(tabelle,id,frage){
-  if(!confirm(frage))return;
+  if(!await rueckfrage({titel:frage,ja:t("Löschen"),gefahr:true}))return;
   try{var r=await sb.from(tabelle).delete().eq("id",id).select("id");if(r.error)throw r.error;
     if(!r.data||!r.data.length)throw new Error(t("Es wurde nichts gelöscht – fehlende Berechtigung?"));
     await ladeNkAnalyse();
@@ -13252,6 +13563,7 @@ function systemLeisten(){
 
 /* ---- Zurück-Taste: erst Ansicht/Blatt/Scanner schließen, dann eine Seite zurück, am Start minimieren ---- */
 function appZurueck(){
+  if(RUECKFRAGE){rueckfrageZu(false);return;}
   if(APP_ANSICHT){ansichtZu();return;}
   var m=$("#modal");if(m&&!m.hidden){closeModal();return;}
   if(SCAN){scanZurueck();return;}
@@ -13786,6 +14098,9 @@ document.addEventListener("click",function(ev){
   if(a==="theme-set"){themeSetzen(b.dataset.d);render();return;}
   if(a==="lang"){laeuft(b,setzeSprache(b.dataset.l));return;}
   if(a==="modal-close"){closeModal();return;}
+  if(a==="rf-ja"){rueckfrageZu(true);return;}
+  if(a==="rf-nein"){rueckfrageZu(false);return;}
+  if(a==="toast-aktion"){var ta=TOAST_AKTION;toastWeg();if(ta)ta.fn();return;}
   if(a==="logout"){laeuft(b,doLogout());return;}
   if(a==="suche"){laeuft(b,sucheOeffnen());return;}
   if(a==="noop"){return;}
@@ -13878,13 +14193,15 @@ document.addEventListener("click",function(ev){
   if(a==="v-kuendigen"){laeuft(b,kuendigenBlatt(id));return;}
   if(a==="v-abloesen"){laeuft(b,vertragAbloesen(id,b.dataset.k));return;}
   if(a==="v-kuend-ok"){var zum=val("k_zum");closeModal(true);setzeStatus(id,"gekuendigt",zum);return;}
-  if(a==="v-aktiv"){laeuft(b,setzeStatus(id,"aktiv"));return;}
+  if(a==="v-aktiv"){closeModal(true);laeuft(b,setzeStatus(id,"aktiv"));return;}
+  if(a==="v-menue"){vertragMenue(id);return;}
+  if(a==="dok-hinzu"){dokHinzuBlatt(b.dataset.vertrag);return;}
   if(a==="ics"){laeuft(b,icsExport(id));return;}
 
   /* --- Scannen und Hochladen --- */
   if(a==="scan"){closeModal(true);scanStart({vertrag:b.dataset.vertrag||null,art:b.dataset.art||null,med:b.dataset.med||null,person:b.dataset.person||null,doc:b.dataset.doc||null,nk:b.dataset.nk||null});return;}
   if(a==="pick-file"){var fp=$("#fPick");if(fp)fp.click();return;}
-  if(a==="datei-waehlen"){dateiWaehlen({vertrag:b.dataset.vertrag||null,art:null});return;}
+  if(a==="datei-waehlen"){closeModal(true);dateiWaehlen({vertrag:b.dataset.vertrag||null,art:null});return;}
   if(a==="leer-auf"){var lk=b.dataset.k;LEER_AUF[lk]=!LEER_AUF[lk];render();var lb=document.querySelector('[data-a="leer-auf"][data-k="'+lk+'"]');if(lb)lb.focus({preventScroll:true});return;}
   if(a==="imp-mehr"){IMPORT.ergebnisse=[];REVIEW=null;render();return;}
   if(a==="imp-fertig"){IMPORT.ergebnisse=[];REVIEW=null;go("#/vertraege");return;}
@@ -13910,6 +14227,7 @@ document.addEventListener("click",function(ev){
   if(a==="d-open"){laeuft(b,dokumentOeffnen(id));return;}
   if(a==="d-view"){laeuft(b,dokumentAnzeigen(id));return;}
   if(a==="d-laden"){laeuft(b,dokumentHerunterladen(id));return;}
+  if(a==="d-teilen"){laeuft(b,dokumentTeilen(id));return;}
   if(a==="at-doc"){laeuft(b,atDokAnzeigen(id));return;}
   if(a==="d-del"){laeuft(b,dokumentLoeschen(id));return;}
   if(a==="d-del-wahl"){laeuft(b,dokumenteAuswahlLoeschen());return;}
@@ -13931,6 +14249,7 @@ document.addEventListener("click",function(ev){
   if(a==="med-ansicht"){medFilter.ansicht=b.dataset.k||"zeit";render();return;}
   if(a==="med-nachholen"){laeuft(b,medNachholen(id?[id]:null));return;}
   if(a==="med-edit"){laeuft(b,medFormular(id));return;}
+  if(a==="med-menue"){medMenue(id);return;}
   if(a==="med-explain"){laeuft(b,medErklaeren(id));return;}
   if(a==="med-tovertrag"){laeuft(b,medZuVertrag(id));return;}
   if(a==="med-csv"){laeuft(b,medCsv());return;}

@@ -31,6 +31,14 @@ Kamera-App oder Fotos aus der Galerie. Langer Druck aufs App-Symbol (Android, PC
 Laufzeit, Kündigungsfrist, Kosten und Nummern aus und schlägt die Zuordnung vor.
 Gespeichert wird erst, wenn du bestätigst. Alle Dokumente zusammen, auch die aus Gesundheit, findest du unter
 **Mehr › Dokumente**: neueste zuerst, mit Suche, dem Filter „Ohne Vertrag“ und einer Auswahl zum gezielten Löschen.
+Ein Tipp auf ein Dokument öffnet ein Blatt mit Vorschau (Fotos überall, PDF-Seiten in der App), „Öffnen“ als
+großem Knopf und der Leiste Laden · Teilen · Seiten · Zuordnen · Neu lesen. Am Vertrag führt ein Knopf
+„Dokument hinzufügen“ zu Scannen oder Datei auswählen.
+
+**Aufgeräumte Aktionen.** Vertrag und Arztdokument haben oben rechts einen Stift (Bearbeiten) und ⋯ für
+Seltenes. Löschen steht dort zuletzt, rot und abgesetzt. Vor dem Löschen fragt ein eigenes Blatt nach und nennt,
+was verloren geht. Umkehrbares fragt nicht vorher, sondern bietet 6 Sekunden „Rückgängig“: als gekündigt oder
+wieder aktiv markieren, Erledigt, Später, „Brauche ich nicht“ und ausgeblendete Hinweise.
 
 **Start: Zu erledigen.** Oben stehen die Kosten pro Monat (mit dem Jahr) und die Fristen der nächsten 60 Tage.
 Darunter höchstens fünf Einträge, das Dringendste zuerst, jedes Ereignis nur einmal:
