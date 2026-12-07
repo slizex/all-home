@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-JmBLhjxMJH5JnJR/Ad54fgfE9HOibM1NohvkVcsOmCI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-PzCyI7sXKmDqwWxItJIxGdxBkbAmjmpcBh02FBRBVxc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -505,10 +505,7 @@ html.dark .logo{box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}/* Vertragskopf:
 .kiw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 8px}
 .kib{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--surface);text-align:center;min-width:0}
 .kib b{font-weight:var(--fw-title);font-size:var(--fs3)}
-.kib small{color:var(--muted);font-weight:var(--fw-meta);font-size:var(--fs1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.kib i{font-style:normal;color:var(--muted);font-weight:var(--fw-title);font-size:var(--fs1);letter-spacing:.06em}
 .kib.on{border-color:var(--ink);background:var(--surface-2)}
-.kib.on i{color:var(--text)}
 .hint.kih{display:flex;align-items:center;gap:6px;margin:0 2px 14px}/* ================= All-Home: Logo-Verwaltung ================= */
 
 
@@ -1001,12 +998,9 @@ html.dark{--nk1:#ffb23e;--nk2:#4cc3f5;--nk3:#a58bff;--nk4:#45d28f;--nk5:#ff7d70;
 .nkaquellen a{display:inline-flex;align-items:center;gap:4px;min-height:32px}
 .nkafm{font-size:var(--fs1);margin-top:8px}
 .nkarech{display:flex;align-items:center;gap:8px;margin:10px 0 2px;font-weight:var(--fw-meta);min-height:40px}
-.nkapreis{font-weight:var(--fw-meta);opacity:.8;margin-left:4px}
 .nkamerk{display:flex;gap:8px;margin-top:12px}.nkamerk .inp{flex:1;min-width:0}
 .nkagt{white-space:normal}
 .nkaknoepfe{display:grid;gap:10px;margin-top:14px}
-.btn.nkawahl{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}
-.btn.nkawahl>span:last-child{font-weight:var(--fw-meta);opacity:.85;white-space:nowrap}
 .drow3.on{background:var(--surface-2)}
 textarea#nka_frage{width:100%;resize:vertical}
 .nkakarte p{line-height:1.5}
@@ -1080,7 +1074,7 @@ textarea#nka_frage{width:100%;resize:vertical}
 .mtrenn{height:1px;background:var(--line);margin:6px 12px}
 .opt.rot{color:var(--neg)}
 .opt svg{flex:none}
-/* Dokument hinzufügen: zwei Wege */
+/* Wege: Neu hinzufügen, Dokument hinzufügen, Neu lesen */
 .wege{display:grid;gap:10px}
 .weg{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 14px;border-radius:var(--r-lg);background:var(--surface-2);text-align:left;font-size:var(--fs4);font-weight:var(--fw-title);color:var(--text)}
 .wegi{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--surface)}
@@ -1135,6 +1129,23 @@ textarea#nka_frage{width:100%;resize:vertical}
   .vfrist>.vleer,.vang>.sect:first-child{margin-top:0}
 }
 .hhum{margin-top:var(--gap)}
+/* Neu-Fluss (1.29.0): Wege mit Unterzeile, Scannen dunkel, darunter die Zeile „Genauigkeit“ */
+.wegt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.wegt small{font-size:var(--fs2);font-weight:var(--fw-meta);color:var(--muted)}
+.weg1{background:var(--ink);color:var(--ink-fg)}
+.weg1 .wegi{background:color-mix(in srgb,var(--ink-fg) 14%,transparent)}
+.weg1 .wegt small{color:color-mix(in srgb,var(--ink-fg) 80%,var(--ink))}
+.kizeile{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:10px 0 0;padding:8px 12px;border-radius:var(--r);font-size:var(--fs3);color:var(--muted);text-align:left}
+.kizeile:hover{background:var(--surface-2)}
+.kizeile>span{flex:1;min-width:0}
+.kizeile b{color:var(--text);font-weight:var(--fw-title)}
+.kizeile>svg{flex:none}
+.kizeile>svg:last-child{transition:transform .15s}
+.kizeile[aria-expanded="true"]>svg:last-child{transform:rotate(90deg)}
+.nwege .kiw{margin:6px 0 8px}
+.nwege .hint.kih{margin:0 4px}
+.nkaknoepfe .kil{margin:0 0 -4px 4px}
+.sug.nziel{align-items:center}
 </style>
 </head>
 <body>
@@ -1153,7 +1164,7 @@ textarea#nka_frage{width:100%;resize:vertical}
    Backend: Supabase-Schema "butler" (Haushalte aus public wiederverwendet).
    ====================================================================== */
 
-var APP_VERSION="1.28.0";
+var APP_VERSION="1.29.0";
 
 /* ---------- Anbindung ---------- */
 var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
@@ -1358,8 +1369,6 @@ var T={ru:{
   "Einmal abschreiben":"Распознать текст один раз",
   "Gedächtnis":"Память",
   "Das KI-Budget reicht heute nicht mehr":"Бюджета ИИ на сегодня не хватает",
-  "Noch frei: {0}":"Осталось: {0}",
-  "Geschätzt – der echte Preis steht danach unter dem Bericht.":"Оценка – точная цена будет указана под отчётом.",
   "Datei zu groß zum Abschreiben.":"Файл слишком большой для распознавания текста.",
   "Dokument {0} von {1} wird abgeschrieben …":"Распознаётся документ {0} из {1} …",
   "Die KI analysiert alle Jahre … (30–120 Sek.)":"ИИ анализирует все годы … (30–120 сек.)",
@@ -2294,7 +2303,6 @@ var T={ru:{
 /* ---- 1.2: Fahrzeuge, KI-Stufen, Logo-Verwaltung ---- */
   "Weitere":"Прочие",
   "KI":"ИИ",
-  "KI-Stufe":"Уровень ИИ",
   "Verwaltung":"Администрирование",
   "Anbieter-Logos":"Логотипы поставщиков",
   "Bitte wählen …":"Выберите …",
@@ -2303,8 +2311,7 @@ var T={ru:{
   "Die FIN hat normalerweise 17 Zeichen (ohne I, O, Q).":"VIN (FIN) обычно состоит из 17 знаков (без I, O, Q).",
   "Die HSN (zu 2.1) besteht aus 4 Ziffern.":"Код производителя (HSN, поле 2.1) состоит из 4 цифр.",
   "Die TSN (zu 2.2) besteht aus Buchstaben und Ziffern – für die Versicherung zählen die ersten 3.":"Код типа (TSN, поле 2.2) состоит из букв и цифр — для страховки важны первые 3.",
-  "KI-Stufe konnte nicht dauerhaft gespeichert werden.":"Не удалось сохранить уровень ИИ.",
-  "Gilt fürs Einlesen, für Arzt-Erklärungen und die Markt-Recherche.":"Действует для распознавания документов, пояснений к счетам врачей и анализа рынка.",
+  "Auch für Arzt-Erklärungen und Recherche.":"Также для пояснений к счетам врачей и анализа рынка.",
   "Nur für App-Admins.":"Только для администраторов приложения.",
   "Ohne Logo":"Без логотипа",
   "Logo hinzufügen":"Добавить логотип",
@@ -2338,7 +2345,6 @@ var T={ru:{
   "Maximal":"Максимум",
   "Klare Fotos und einfache Belege":"Чёткие фото и простые документы",
   "Mehrseitige Verträge, schwierige Fotos":"Многостраничные договоры, сложные фото",
-  "Stärkstes Modell für knifflige Dokumente":"Самая мощная модель для сложных документов",
   "HSN (zu 2.1)":"Код производителя (HSN, поле 2.1)",
   "TSN (zu 2.2)":"Код типа (TSN, поле 2.2)",
   "Fahrzeugschein":"Свидетельство о регистрации ТС (Fahrzeugschein)",
@@ -2480,7 +2486,7 @@ var T={ru:{
   "Angemeldet als {0}":"Вы вошли как {0}",
   "Abmelden":"Выйти",
   "Wird in AllTrack geführt":"Ведётся в AllTrack",
-  "Tarife, Ablesungen und Jahresabrechnung liegen dort. All-Home zeigt den aktuellen Stand nur an.":"Тарифы, показания и годовой расчёт находятся там. All-Home только показывает текущее состояние.",
+  "Tarife, Ablesungen und Jahresabrechnung liegen dort.":"Тарифы, показания и годовой расчёт находятся там.",
   "In AllTrack öffnen":"Открыть в AllTrack",
   "Anbieter":"Поставщик",
   "Abschlag":"Ежемесячный платёж",
@@ -2565,16 +2571,10 @@ var T={ru:{
   "Dokument prüfen":"Проверьте документ",
   "Eingelesen":"Считано",
   "Wird {0} zugeordnet":"Будет привязано к {0}",
-  "Das neue Dokument hängt sich direkt an diesen Vertrag.":"Новый документ сразу привяжется к этому договору.",
-  "Was dabei herauskommt, landet in dieser Art.":"Результат попадёт в этот вид.",
-  "Hochladen – All-Home liest aus und sortiert ein.":"Загрузите — All-Home прочитает и разложит.",
   "Brief fotografieren":"Сфотографировать письмо",
   "Die Kamera öffnet sich direkt":"Камера откроется сразу",
   "Dateien auswählen":"Выбрать файлы",
   "PDF oder Fotos · mehrere möglich":"PDF или фото · можно несколько",
-  "Verschlüsselt und privat – nur dein Haushalt sieht die Dokumente.":"Зашифровано и приватно — документы видит только ваше хозяйство.",
-  "Oder von Hand":"Или вручную",
-  "Vertrag ohne Dokument anlegen – Angaben selbst eintragen.":"Создать договор без документа — внести данные самостоятельно.",
   "Vertrag eintragen":"Внести договор",
   "Bild konnte nicht verarbeitet werden.":"Не удалось обработать изображение.",
   "Bildformat wird nicht unterstützt. Bitte JPG, PNG oder PDF.":"Формат изображения не поддерживается. Используйте JPG, PNG или PDF.",
@@ -2958,7 +2958,16 @@ var T={ru:{
   "Teilen fehlgeschlagen":"Не удалось поделиться",
   "Teilen geht hier nicht – die Datei wurde heruntergeladen.":"Здесь нельзя поделиться — файл скачан.",
   /* 1.28.0 Navigation */
-  "Vertragsarten":"Виды договоров"
+  "Vertragsarten":"Виды договоров",
+  /* 1.29.0 Neu-Fluss */
+  "Genauigkeit":"Точность",
+  "Genauigkeit: {0}":"Точность: {0}",
+  "nur diesmal":"только в этот раз",
+  "Vertrag ohne Dokument":"Договор без документа",
+  "Genauer lesen":"Прочитать точнее",
+  "Noch einmal lesen":"Прочитать ещё раз",
+  "Für knifflige Dokumente, dauert länger":"Для сложных документов, дольше",
+  "Genauigkeit konnte nicht dauerhaft gespeichert werden.":"Не удалось сохранить точность."
 }};
 
 function t(s){
@@ -3615,14 +3624,14 @@ function seitenLeiste(){
 function shell(content,cur,noNav,seite){
   seite=seite||cur;
   var side='<nav class="side" aria-label="'+t("Hauptnavigation")+'"><div class="brand"><img class="logo" src="icon.svg?v=2" alt="">All-Home</div>'+
-    '<a class="sb sb-add" href="#/neu"'+(seite==="neu"?' aria-current="page"':"")+'>'+ic("plus")+' '+t("Neu hinzufügen")+'</a>'+
+    '<a class="sb sb-add" href="#/neu" data-a="neu-blatt" aria-haspopup="dialog"'+(seite==="neu"?' aria-current="page"':"")+'>'+ic("plus")+' '+t("Neu hinzufügen")+'</a>'+
     seitenLeiste().map(function(n){
       return '<a class="sb'+(n[3]?" sub":"")+(n[4]?" sbab":"")+'" href="#/'+n[0]+'"'+(seite===n[0]?' aria-current="page"':"")+'>'+ic(n[1])+'<span>'+t(n[2])+'</span></a>';
     }).join("")+
   '</nav>';
   var bottom='<nav class="bnav" aria-label="'+t("Hauptnavigation")+'">'+NAV.map(function(n){
     var on=cur===n[0]?' aria-current="page"':"";
-    if(n[0]==="neu")return '<a class="nb nb-add" href="#/neu"'+on+'><span class="fab">'+ic("plus",26)+'</span><span class="lbl">'+t("Neu")+'</span></a>';
+    if(n[0]==="neu")return '<a class="nb nb-add" href="#/neu" data-a="neu-blatt" aria-haspopup="dialog"'+on+'><span class="fab">'+ic("plus",26)+'</span><span class="lbl">'+t("Neu")+'</span></a>';
     return '<a class="nb" href="#/'+n[0]+'"'+on+'><span class="nbi">'+ic(n[1],22)+'</span>'+t(n[2])+'</a>';
   }).join("")+'</nav>';
   return '<div class="shell">'+side+'<main class="main" id="main">'+content+'</main></div>'+(noNav?"":bottom);
@@ -4567,7 +4576,7 @@ function viewMehr(){
     '<section class="card">'+
       mehrZeile("#/einrichten","tool",t("Vertragsarten"),tf("{0} von {1} angehakt",aktiveArten().length,Object.keys(ARTEN).length-1))+
       mehrZeile("alltrack-blatt","link",t("AllTrack-Verbindung"),esc(alltrackStatus()))+
-      mehrZeile("ki-blatt","sparkles",t("KI-Stufe"),t(KI_STUFEN[kiStufe()].name)+' · '+esc(KI_STUFEN[kiStufe()].model))+
+      mehrZeile("ki-blatt","sparkles",t("KI"),esc(tf("Genauigkeit: {0}",t(KI_STUFEN[kiStufe()].name))))+
       mehrZeile("sprache-blatt","globe",t("Sprache"),esc(LANGS[curLang].label))+
       mehrZeile("darst-blatt",th[0],t("Darstellung"),t(th[1]))+
     '</section>'+
@@ -4655,7 +4664,7 @@ function viewArt(k){
       '<section class="card">'+
         '<div class="sug info"><span class="si">'+ic("link")+'</span><div class="sb2">'+
           '<div class="st">'+t("Wird in AllTrack geführt")+'</div>'+
-          '<div class="sx">'+t("Tarife, Ablesungen und Jahresabrechnung liegen dort. All-Home zeigt den aktuellen Stand nur an.")+'</div>'+
+          '<div class="sx">'+t("Tarife, Ablesungen und Jahresabrechnung liegen dort.")+'</div>'+
           '<div class="sa"><a class="btn" href="'+ALLTRACK_URL+'" data-a="alltrack-oeffnen">'+ic("link")+' '+t("In AllTrack öffnen")+'</a></div>'+
         '</div></div>'+
         (e?'<div class="kvl">'+
@@ -4875,16 +4884,72 @@ function medMenue(id){
     menueOpt("med-tovertrag",d.id,"rueck",t("Kein Arztdokument")),
     menueOpt("d-del",d.id,"trash",t("Löschen"),true));
 }
-/* Ein Knopf „Dokument hinzufügen“, die Wahl folgt im Blatt */
+/* ================= Neu-Fluss (1.29.0) =================
+   ＋ öffnet ein Blatt mit drei Wegen: Scannen (hervorgehoben) · Datei auswählen · Von Hand eintragen.
+   Dieselben Wege stehen auf #/neu und – ohne „Von Hand“ – unter „Dokument hinzufügen“ am Vertrag.
+   Die Genauigkeit gilt je Person (Mehr › Einstellungen › KI). Die Zeile „Genauigkeit: … ›“ ändert sie nur für
+   diesen Vorgang: Die Wahl steht als data-stufe an den Weg-Knöpfen und ist mit dem Schließen vergessen. */
+function neuBlatt(){
+  openModal('<h2 class="mhead">'+t("Neu hinzufügen")+'</h2>'+neuWege({hand:true})+
+    '<div class="factions"><button class="btn ghost full" type="button" data-a="modal-close">'+t("Schließen")+'</button></div>');
+}
+/* Ein Knopf „Dokument hinzufügen“ am Vertrag, die Wahl folgt im Blatt */
 function dokHinzuBlatt(cid){
   var c=vertragById(cid);if(!c)return;
   openModal('<h2 class="mhead">'+t("Dokument hinzufügen")+'</h2>'+
     '<p class="hint" style="margin:0 0 12px">'+esc(c.anbieter||artInfo(c.art).label)+'</p>'+
-    '<div class="wege">'+
-      '<button class="weg" type="button" data-a="scan" data-vertrag="'+esc(c.id)+'"><span class="wegi">'+ic("camera",22)+'</span><b>'+t("Scannen")+'</b></button>'+
-      '<button class="weg" type="button" data-a="datei-waehlen" data-vertrag="'+esc(c.id)+'"><span class="wegi">'+ic("folder",22)+'</span><b>'+t("Datei auswählen")+'</b></button>'+
-    '</div>'+
+    neuWege({vertrag:c.id})+
     '<div class="factions"><button class="btn ghost full" type="button" data-a="modal-close">'+t("Schließen")+'</button></div>');
+}
+/* z: {vertrag, art, hand, stufe} · offen: die drei Stufen stehen zur Wahl */
+function neuWege(z,offen){
+  z=z||{};
+  var std=kiStufe(),st=KI_STUFEN[z.stufe]?z.stufe:std,anders=st!==std;
+  var ziel=(z.vertrag?' data-vertrag="'+esc(z.vertrag)+'"':"")+(z.art?' data-art="'+esc(z.art)+'"':"");
+  var mit=ziel+(anders?' data-stufe="'+st+'"':"");
+  function weg(a,extra,haupt,icon,titel,sub){
+    return '<button class="weg'+(haupt?" weg1":"")+'" type="button" data-a="'+a+'"'+extra+'><span class="wegi">'+ic(icon,22)+'</span>'+
+      '<span class="wegt"><b>'+esc(titel)+'</b><small>'+esc(sub)+'</small></span></button>';
+  }
+  return '<div class="nwege"'+ziel+(z.hand?' data-hand="1"':"")+' data-stufe="'+st+'">'+
+    '<div class="wege">'+
+      weg("scan",mit,true,"camera",t("Scannen"),t("Mehrere Seiten · PDF oder JPG"))+
+      weg("datei-waehlen",mit,false,"folder",t("Datei auswählen"),t("PDF oder Fotos · mehrere möglich"))+
+      (z.hand?weg("v-neu",' data-k="'+esc(z.art||"")+'"',false,"pencil",t("Von Hand eintragen"),t("Vertrag ohne Dokument")):"")+
+    '</div>'+
+    '<button class="kizeile" type="button" data-a="ki-einmal" aria-expanded="'+(offen?"true":"false")+'">'+ic("sparkles",16)+
+      '<span>'+esc(t("Genauigkeit"))+': <b>'+esc(t(KI_STUFEN[st].name))+'</b>'+(anders?' · '+esc(t("nur diesmal")):"")+'</span>'+ic("right",16)+'</button>'+
+    (offen?'<div class="kiw" role="radiogroup" aria-label="'+esc(t("Genauigkeit"))+'">'+Object.keys(KI_STUFEN).map(function(k){
+        var on=k===st;
+        return '<button class="kib'+(on?" on":"")+'" type="button" role="radio" aria-checked="'+on+'" data-a="ki-einmal-set" data-v="'+k+'"><b>'+esc(t(KI_STUFEN[k].name))+'</b></button>';
+      }).join("")+'</div><p class="hint kih">'+esc(t(KI_STUFEN[st].sub))+'</p>':"")+
+  '</div>';
+}
+/* Genauigkeit auf- und zuklappen bzw. für diesmal wählen: nur der Wege-Block wird neu gezeichnet */
+function neuWegeNeu(b,stufe,offen){
+  var box=b.closest(".nwege");if(!box)return;
+  var z={vertrag:box.dataset.vertrag||null,art:box.dataset.art||null,hand:box.dataset.hand==="1",stufe:stufe||box.dataset.stufe||null};
+  var huelle=document.createElement("div");huelle.innerHTML=neuWege(z,offen);
+  var neu=huelle.firstChild;box.replaceWith(neu);
+  var f=neu.querySelector(offen?".kib.on":".kizeile");
+  if(f){try{f.focus({preventScroll:true});}catch(e){}}
+}
+/* Welche Stufe ein Vorgang nutzt: die Wahl für diesmal, sonst der Standard der Person */
+function kiStufeVon(z){var v=z&&z.stufe;return KI_STUFEN[v]?v:kiStufe();}
+/* „Neu lesen“ (1.29.0): eine Stufe genauer als der Standard oder noch einmal mit dem Standard.
+   Steht der Standard schon auf „Maximal“, liest der Knopf gleich. */
+function neuLesenBlatt(id,b){
+  var d=DOCS.filter(function(x){return x.id===id;})[0];if(!d)return;
+  var std=kiStufe(),k=Object.keys(KI_STUFEN),hoeher=k[k.indexOf(std)+1];
+  if(!hoeher){laeuft(b,analyseNachholen(id,std,b));return;}
+  function weg(v,haupt,icon,titel){
+    return '<button class="weg'+(haupt?" weg1":"")+'" type="button" data-a="d-relesen" data-id="'+esc(d.id)+'" data-v="'+v+'"><span class="wegi">'+ic(icon,22)+'</span>'+
+      '<span class="wegt"><b>'+esc(titel)+'</b><small>'+esc(tf("Genauigkeit: {0}",t(KI_STUFEN[v].name)))+'</small></span></button>';
+  }
+  openModal('<h2 class="mhead">'+t("Neu lesen")+'</h2>'+
+    '<p class="hint" style="margin:0 0 12px">'+esc(docTitel(d))+'</p>'+
+    '<div class="wege">'+weg(hoeher,true,"sparkles",t("Genauer lesen"))+weg(std,false,"refresh",t("Noch einmal lesen"))+'</div>'+
+    '<div class="factions"><button class="btn ghost full" type="button" data-a="d-open" data-id="'+esc(d.id)+'">'+t("Abbrechen")+'</button></div>');
 }
 
 /* ================= Vertragsformular ================= */
@@ -5324,30 +5389,16 @@ function viewNeu(){
   var zielArt=p.art?artInfo(p.art):null;
   if(REVIEW)return topBar()+seitenTitel(t("Dokument prüfen"))+reviewKarte();
   if(IMPORT.ergebnisse.length&&!IMPORT.laeuft)return topBar()+seitenTitel(t("Eingelesen"))+importBericht();
+  /* 1.29.0: dieselben Wege wie im Blatt hinter ＋; das Ziel (Vertrag oder Art) kommt aus der Adresse */
+  var zv=zielVertrag?zielVertrag.id:null,za=p.art&&ARTEN[p.art]?p.art:null;
   return topBar()+seitenTitel(t("Neu hinzufügen"))+
-    (zielVertrag?'<div class="sug info"><span class="si">'+ic("link")+'</span><div class="sb2">'+
-      '<div class="st">'+tf("Wird {0} zugeordnet",esc(zielVertrag.anbieter||""))+'</div>'+
-      '<div class="sx">'+t("Das neue Dokument hängt sich direkt an diesen Vertrag.")+'</div></div></div>':"")+
-    (zielArt&&!zielVertrag?'<div class="sug info"><span class="si">'+zielArt.icon+'</span><div class="sb2">'+
-      '<div class="st">'+esc(zielArt.label)+'</div>'+
-      '<div class="sx">'+t("Was dabei herauskommt, landet in dieser Art.")+'</div></div></div>':"")+
+    (zielVertrag?'<div class="sug info nziel"><span class="si">'+ic("link")+'</span><div class="sb2">'+
+      '<div class="st">'+tf("Wird {0} zugeordnet",esc(zielVertrag.anbieter||artInfo(zielVertrag.art).label))+'</div></div></div>':"")+
+    (zielArt&&!zielVertrag?'<div class="sug info nziel"><span class="si">'+zielArt.icon+'</span><div class="sb2">'+
+      '<div class="st">'+esc(zielArt.label)+'</div></div></div>':"")+
     '<section class="card">'+
-      '<p class="hint" style="margin:0 0 14px">'+t("Hochladen – All-Home liest aus und sortiert ein.")+'</p>'+
-      kiStufenWahl()+
-      '<div class="tiles">'+
-        '<button class="tile" data-a="scan" data-vertrag="'+esc(p.vertrag||"")+'" data-art="'+esc(p.art||"")+'"><span class="hd">'+ic("camera",22)+'<span class="nm">'+t("Scannen")+'</span></span>'+
-          '<span class="mt" style="display:block;margin-top:6px">'+t("Mehrere Seiten · PDF oder JPG")+'</span></button>'+
-        '<button class="tile" data-a="pick-file"><span class="hd">'+ic("folder",22)+'<span class="nm">'+t("Datei auswählen")+'</span></span>'+
-          '<span class="mt" style="display:block;margin-top:6px">'+t("PDF oder Fotos · mehrere möglich")+'</span></button>'+
-      '</div>'+
-      '<input type="file" id="fPick" accept="application/pdf,image/*" multiple hidden>'+
+      neuWege({vertrag:zv,art:za,hand:!zv})+
       '<div id="aiWork" class="abrbusy"'+(IMPORT.laeuft&&ARBEIT_TXT?"":" hidden")+'><span class="spin"></span><span id="aiMsg">'+esc(IMPORT.laeuft?ARBEIT_TXT:"")+'</span></div>'+
-      '<p class="hint" style="margin-top:14px">🔒 '+t("Verschlüsselt und privat – nur dein Haushalt sieht die Dokumente.")+'</p>'+
-    '</section>'+
-    '<div class="sect">'+t("Oder von Hand")+'</div>'+
-    '<section class="card">'+
-      '<p class="hint" style="margin:0 0 12px">'+t("Vertrag ohne Dokument anlegen – Angaben selbst eintragen.")+'</p>'+
-      '<button class="btn ghost full" data-a="v-neu" data-k="'+esc(p.art||"")+'">'+ic("pencil")+' '+t("Vertrag eintragen")+'</button>'+
     '</section>';
 }
 /* Der Text bleibt gemerkt: wer die Datei außerhalb der Neu-Seite wählt, sieht die Anzeige, sobald die Seite steht (1.24.0) */
@@ -5491,7 +5542,7 @@ async function einesVerarbeiten(file,ziel){
   if(ziel&&ziel.art&&ARTEN[ziel.art])ZIEL_ART_DOK[reihe.id]=ziel.art;
   /* KI-Auslesung */
   try{
-    var antwort=await edgeRuf(EDGE_EXTRACT,{fileBase64:bytesBase64(bytes),mimeType:mime,model:kiStufe(),lang:curLang});
+    var antwort=await edgeRuf(EDGE_EXTRACT,{fileBase64:bytesBase64(bytes),mimeType:mime,model:kiStufeVon(ziel),lang:curLang});
     ext=antwort.dokument||null;
   }catch(e){
     if(e&&e.code==="ki_guthaben"){
@@ -6091,7 +6142,7 @@ function dokLeiste(d,o){
   if(d.storage_path&&dateiTeilenMoeglich())k.push(["d-teilen","share",t("Teilen"),""]);
   k.push(["d-seiten","plus",t("Seiten"),t("Seiten hinzufügen")]);
   if(o.zuordnen)k.push(["d-link","link",t("Zuordnen"),""]);
-  if(o.neuLesen)k.push(["d-reanalyze","sparkles",t("Neu lesen"),""]);
+  if(o.neuLesen)k.push(["d-neu-lesen","sparkles",t("Neu lesen"),""]);
   return '<div class="dleiste">'+k.map(function(x){
     return '<button class="dlk" type="button" data-a="'+x[0]+'" data-id="'+esc(d.id)+'"'+(x[3]?' aria-label="'+esc(x[3])+'"':"")+'>'+
       '<span class="dlki">'+ic(x[1],20)+'</span><span class="dlkt">'+esc(x[2])+'</span></button>';
@@ -6555,13 +6606,14 @@ async function analyseAlleNachholen(){
 }
 /* Auslesen nachholen oder neu auslesen – danach prüfen und abgleichen */
 var NACHHOLEN=false;
-async function analyseNachholen(id){
+/* stufe: Genauigkeit für diesmal („Neu lesen“, 1.29.0) · knopfEl: der gedrückte Knopf zeigt „All-Home liest …“ */
+async function analyseNachholen(id,stufe,knopfEl){
   var d=DOCS.filter(function(x){return x.id===id;})[0];if(!d||NACHHOLEN)return;
   NACHHOLEN=true;
-  var knopf=document.querySelector('[data-a="d-reanalyze"]'),knopfVorher=knopf?knopf.innerHTML:"";if(knopf){knopf.disabled=true;knopf.textContent=t("All-Home liest …");}
+  var knopf=knopfEl||document.querySelector('[data-a="d-reanalyze"]'),knopfVorher=knopf?knopf.innerHTML:"";if(knopf){knopf.disabled=true;knopf.textContent=t("All-Home liest …");}
   try{
     var quelle=await dokQuelle(d);
-    var erg=await kiAuslesen(d,quelle,istMed(d));
+    var erg=await kiAuslesen(d,quelle,istMed(d),false,stufe);
     if(erg!=="ok")return;
     /* Volltext gibt es für Scans */
     if(d.seiten){if(quelle.bilder)volltextHolen(d.id,quelle.bilder,"");else volltextAusPdf(d.id,quelle.pdf);}
@@ -8388,11 +8440,12 @@ function fahrzeugWarnungen(det){
 /* ================= KI-Stufen =================
    Wie in AllTrack: Schnell · Gründlich · Maximal. Das Modell ordnet die Edge
    Function fest zu (butler-extract, -med-explain, -research), hier wird nur die
-   Stufe gewählt. Gilt je Person, Standard „Gründlich“. */
+   Stufe gewählt. Gilt je Person, Standard „Gründlich“. In der App heißt sie
+   „Genauigkeit“ (1.29.0); Modellnamen und Kosten zeigt nur die Verwaltung (KI-Kosten). */
 var KI_STUFEN={
-  basic:   {name:"Schnell",  model:"Claude Haiku 5.5",  sub:"Klare Fotos und einfache Belege",            kosten:"€"},
-  advanced:{name:"Gründlich",model:"Claude Sonnet 5.5", sub:"Mehrseitige Verträge, schwierige Fotos",     kosten:"€€"},
-  max:     {name:"Maximal",  model:"Claude Opus 5.5",   sub:"Stärkstes Modell für knifflige Dokumente",    kosten:"€€€"}
+  basic:   {name:"Schnell",  model:"Claude Haiku 5.5",  sub:"Klare Fotos und einfache Belege"},
+  advanced:{name:"Gründlich",model:"Claude Sonnet 5.5", sub:"Mehrseitige Verträge, schwierige Fotos"},
+  max:     {name:"Maximal",  model:"Claude Opus 5.5",   sub:"Für knifflige Dokumente, dauert länger"}
 };
 function kiStufe(){
   var v=PREFS&&PREFS.ai_level;
@@ -8408,33 +8461,25 @@ async function setzeKiStufe(v){
   try{
     var r=await sb.from("user_settings").upsert({user_id:me.id,ai_level:v,updated_at:new Date().toISOString()});
     if(r&&r.error)throw r.error;
-  }catch(e){toast(t("KI-Stufe konnte nicht dauerhaft gespeichert werden.")+" "+errMsg(e),true);}
+  }catch(e){toast(t("Genauigkeit konnte nicht dauerhaft gespeichert werden.")+" "+errMsg(e),true);}
 }
-/* Auswahl direkt beim Einlesen: drei Knöpfe nebeneinander */
-function kiStufenWahl(){
-  var akt=kiStufe();
-  return '<div class="kil">'+t("KI-Stufe")+'</div>'+
-    '<div class="kiw" role="radiogroup" aria-label="'+esc(t("KI-Stufe"))+'">'+
-    Object.keys(KI_STUFEN).map(function(k){
-      var s=KI_STUFEN[k],on=k===akt;
-      return '<button class="kib'+(on?" on":"")+'" role="radio" aria-checked="'+on+'" data-a="ki-set" data-v="'+k+'">'+
-        '<b>'+t(s.name)+'</b><small>'+esc(s.model.replace("Claude ",""))+'</small><i>'+s.kosten+'</i></button>';
-    }).join("")+'</div>'+
-    '<p class="hint kih">'+ic("sparkles",14)+' '+t(KI_STUFEN[akt].sub)+'</p>';
-}
-/* Blatt aus „Mehr“ */
+/* Blatt aus „Mehr › Einstellungen › KI“: der Standard der Person, ohne Modellnamen */
 function kiStufeBlatt(){
   var akt=kiStufe();
-  openModal('<h2 class="mhead">'+t("KI-Stufe")+'</h2>'+
+  openModal('<h2 class="mhead">'+t("Genauigkeit")+'</h2>'+
     '<div class="mlist">'+Object.keys(KI_STUFEN).map(function(k){
       var s=KI_STUFEN[k];
       return '<button class="setupcat'+(k===akt?" on":"")+'" data-a="ki-set" data-v="'+k+'">'+ic("sparkles")+
-        '<span style="min-width:0;flex:1"><span class="hhw">'+t(s.name)+' · '+esc(s.model)+'</span>'+
-        '<span class="hhwa">'+t(s.sub)+' · '+s.kosten+'</span></span>'+
+        '<span style="min-width:0;flex:1"><span class="hhw">'+esc(t(s.name))+'</span>'+
+        '<span class="hhwa">'+esc(t(s.sub))+'</span></span>'+
         '<span class="ck">'+ic("check",18)+'</span></button>';
     }).join("")+'</div>'+
-    '<p class="hint" style="margin:12px 4px 0">'+t("Gilt fürs Einlesen, für Arzt-Erklärungen und die Markt-Recherche.")+'</p>'+
+    '<p class="hint" style="margin:12px 4px 0">'+t("Auch für Arzt-Erklärungen und Recherche.")+'</p>'+
     '<div class="factions"><button class="btn ghost full" data-a="modal-close">'+t("Schließen")+'</button></div>');
+}
+/* Verwaltung › KI-Kosten: welche Stufe welches Modell nutzt */
+function kiStufenLegende(){
+  return tf("Genauigkeit: {0}",Object.keys(KI_STUFEN).map(function(k){return t(KI_STUFEN[k].name)+" = "+KI_STUFEN[k].model.replace("Claude ","");}).join(" · "));
 }
 
 /* ================= Logo-Verzeichnis =================
@@ -8705,7 +8750,8 @@ function viewKiKosten(){
               '<span class="kibetrag">'+kiEur(r.cost_usd)+'</span></div>';
           }).join("")+'</div></section>'
       :'<section class="card"><div class="empty"><div class="ei">'+ic("sparkles",28)+'</div><h3>'+t("Noch keine KI-Auswertungen")+'</h3></div></section>')+
-    '<p class="hint" style="text-align:center;margin-top:14px">'+tf("Umgerechnet aus US-Dollar (1 $ ≈ {0} €).",String(USD_EUR).replace(".",","))+'</p>';
+    '<p class="hint" style="text-align:center;margin-top:14px">'+tf("Umgerechnet aus US-Dollar (1 $ ≈ {0} €).",String(USD_EUR).replace(".",","))+'</p>'+
+    '<p class="hint" style="text-align:center;margin-top:4px">'+esc(kiStufenLegende())+'</p>';
 }
 
 /* ================= Scanner: Bildkern =================
@@ -9424,18 +9470,18 @@ var SCAN_FILTER=[["auto","Auto"],["original","Original"],["grau","Graustufen"],[
 /* ---- Einstieg: Knöpfe setzen die Adresse, das Zeichnen öffnet die Ebene ---- */
 function scanStart(z){
   var q=[];
-  ["vertrag","art","med","person","doc","nk"].forEach(function(k){if(z&&z[k])q.push(k+"="+encodeURIComponent(z[k]));});
+  ["vertrag","art","med","person","doc","nk","stufe"].forEach(function(k){if(z&&z[k])q.push(k+"="+encodeURIComponent(z[k]));});
   SCAN_INAPP=true;
   location.hash="#/scan"+(q.length?"?"+q.join("&"):"");
 }
 function scanZiel(p){
-  var z={vertrag:p.vertrag||null,art:p.art||null,med:p.med==="1",person:p.person||null,doc:p.doc||null,nk:p.nk||null};
+  var z={vertrag:p.vertrag||null,art:p.art||null,med:p.med==="1",person:p.person||null,doc:p.doc||null,nk:p.nk||null,stufe:KI_STUFEN[p.stufe]?p.stufe:null};
   if(z.vertrag&&!vertragById(z.vertrag))z.vertrag=null;
   if(z.nk&&z.nk!=="neu"&&!nkById(z.nk))z.nk="neu";
   if(z.doc&&!DOCS.some(function(d){return d.id===z.doc;}))z.doc=null;
   return z;
 }
-function zielSchluessel(z){return [z.vertrag,z.art,z.med?1:0,z.person,z.doc,z.nk].join("|");}
+function zielSchluessel(z){return [z.vertrag,z.art,z.med?1:0,z.person,z.doc,z.nk,z.stufe].join("|");}
 /* Vorgabe für die KI: Ausweise erst einmal nicht */
 function scanKiVorgabe(z){
   var c=z.vertrag?vertragById(z.vertrag):null,art=(c&&c.art)||z.art;
@@ -10252,7 +10298,7 @@ async function seitenFertig(mitKi){
     var b=await leinwandBlob(c,"image/jpeg",s.filter==="original"?0.86:0.8);
     var ki=null;
     if(mitKi&&i<SCAN_KI_SEITEN){
-      var f=Math.min(1,(kiStufe()==="basic"?1568:2000)/Math.max(c.width,c.height)),k=document.createElement("canvas");
+      var f=Math.min(1,(kiStufeVon(SCAN.ziel)==="basic"?1568:2000)/Math.max(c.width,c.height)),k=document.createElement("canvas");
       k.width=Math.round(c.width*f);k.height=Math.round(c.height*f);
       var kx=k.getContext("2d");kx.imageSmoothingQuality="high";kx.drawImage(c,0,0,k.width,k.height);
       ki=new Uint8Array(await (await leinwandBlob(k,"image/jpeg",0.8)).arrayBuffer());
@@ -10325,7 +10371,7 @@ async function scanSpeichern(){
     }
     if(opt.ki){
       arbeitText(t("All-Home liest das Dokument … (10–30 Sek.)"));
-      var ergebnis=await kiAuslesen(dok,{bilder:kiBilder},ziel.med);
+      var ergebnis=await kiAuslesen(dok,{bilder:kiBilder},ziel.med,false,ziel.stufe);
       if(ergebnis==="ok")volltextHolen(dok.id,seiten.map(function(x){return x.jpeg;}),"",1);
     }
     await ladeDaten();
@@ -10345,10 +10391,11 @@ async function scanSpeichern(){
 async function dateienWeg(pfade){if(pfade&&pfade.length){try{await sb.storage.from(BUCKET).remove(pfade);}catch(e){}}}
 function bilderFuerKi(bilder){return bilder.map(function(b){return {data:bytesBase64(b),mime:"image/jpeg"};});}
 /* KI-Auslesung für ein gespeichertes Dokument. quelle: {bilder:[Uint8Array]} oder {pdf:Uint8Array}.
+   stufe: Genauigkeit für diesmal (1.29.0), sonst der Standard der Person.
    Liefert "ok", "guthaben" oder "fehler" – das Dokument ist in jedem Fall gespeichert. */
-async function kiAuslesen(dok,quelle,med,still){
+async function kiAuslesen(dok,quelle,med,still,stufe){
   try{
-    var body={model:kiStufe(),lang:curLang};
+    var body={model:kiStufeVon({stufe:stufe}),lang:curLang};
     if(quelle.pdf){body.fileBase64=bytesBase64(quelle.pdf);body.mimeType="application/pdf";}
     else{body.bilder=bilderFuerKi(quelle.bilder.slice(0,SCAN_KI_SEITEN));body.mimeType="image/jpeg";}
     var antwort=await edgeRuf(EDGE_EXTRACT,body),ext=antwort.dokument||null;
@@ -10659,7 +10706,7 @@ function scanKlick(ev){
     SCAN.seiten=e2.seiten.map(function(p){return Object.assign({},p);});
     if(e2.format)SCAN.format=e2.format;
     /* Der Entwurf behält sein Ziel, wenn es das noch gibt */
-    if(e2.ziel){var z=scanZiel({vertrag:e2.ziel.vertrag,art:e2.ziel.art,med:e2.ziel.med?"1":"",person:e2.ziel.person,doc:e2.ziel.doc,nk:e2.ziel.nk});
+    if(e2.ziel){var z=scanZiel({vertrag:e2.ziel.vertrag,art:e2.ziel.art,med:e2.ziel.med?"1":"",person:e2.ziel.person,doc:e2.ziel.doc,nk:e2.ziel.nk,stufe:SCAN.ziel.stufe||e2.ziel.stufe});
       SCAN.ziel=z;SCAN.ki=scanKiVorgabe(z);if(anfuegenDok())SCAN.ki=false;}
     SCAN.akt=0;scanModus("seiten");return;
   }
@@ -13038,9 +13085,10 @@ function ztMehrEintrag(){
    Gespeichert in butler.nk_berichte / nk_fragen / nk_gedaechtnis (alle Mitglieder lesen, Admins oder Urheber löschen). */
 var EDGE_NKA="butler-nk-analyse";
 var NKA=null;   /* {hh, berichte, fragen, gedaechtnis, texte, fehlend, laedt, fehler, am, laeuft, recherche, uebersetzt} */
-/* ausTok: gemessen mit fiktiven Testdaten (Opus mittlere Denktiefe ≈ 8.200, Sonnet ≈ 6.800 inkl. Denken); recherche: Zuschlag je Rückfrage */
-var NKA_PREIS={gruendlich:{name:"Maximal",modell:"Opus 5.5",ein:4,aus:20,ausTok:8500,recherche:0.15},
-               schnell:{name:"Gründlich",modell:"Sonnet 5.5",ein:2,aus:10,ausTok:7000,recherche:0.05}};
+/* $ je Million Tokens – nur noch für die Budget-Prüfung vor dem Start, angezeigt wird kein Preis (1.29.0).
+   ausTok: gemessen mit fiktiven Testdaten (Opus mittlere Denktiefe ≈ 8.200, Sonnet ≈ 6.800 inkl. Denken) */
+var NKA_PREIS={gruendlich:{name:"Maximal",ein:4,aus:20,ausTok:8500},
+               schnell:{name:"Gründlich",ein:2,aus:10,ausTok:7000}};
 var NKA_ABSCHREIBEN_USD=0.006;   /* je Dokument: Haiku 5.5 seit 30.10.2026 (Haiku 4.5 lag bei 0,045 $ laut ai_calls; 5.5 kostet ein Zehntel, ~30 % mehr Tokens) */
 var NKA_PROMPT_ZEICHEN=9500;     /* fester Teil der Anfrage (Rechtsstand, Aufgabe) */
 var NKA_START=null;              /* offenes Startblatt: {schaetzung, rest} */
@@ -13156,12 +13204,6 @@ function nkaSchaetzung(q,zeichen,fehlend){
   var P=NKA_PREIS[q],ein=zeichen/3.2+(fehlend||0)*2500,usd=(ein*P.ein+P.ausTok*P.aus)/1e6;
   return {usd:usd,von:usd*0.75,bis:usd*1.4,abschreiben:(fehlend||0)*NKA_ABSCHREIBEN_USD};
 }
-function nkaFrageSchaetzung(q,zeichen,frisch,recherche){
-  var P=NKA_PREIS[q],ein=zeichen/3.2,usd=(ein*(frisch?0.1:1.25)*P.ein+1800*P.aus)/1e6+(recherche?P.recherche:0);
-  return {usd:usd,von:usd*0.7,bis:usd*1.5};
-}
-function nkaEur(usd){return kiEur(usd).replace("≈ ","");}
-function nkaSpanne(s){return "≈ "+nkaEur(s.von)+" – "+nkaEur(s.bis);}
 
 /* ---------- Karte auf der Nebenkosten-Seite (ersetzt die alte KI-Einschätzung) ---------- */
 var NKA_AMPEL={gruen:["pos","Unauffällig"],gelb:["warnp","Prüfen"],rot:["bad","Handeln"]};
@@ -13180,7 +13222,7 @@ function nkaKarte(){
     '<div class="factions" style="margin-top:12px"><a class="btn'+(veraltet?" ghost":"")+'" href="#/nkanalyse?id='+b.id+'">'+t("Bericht öffnen")+'</a></div></section>';
 }
 
-/* ---------- Startblatt: Preis vorab, Modell wählen ---------- */
+/* ---------- Startblatt: Genauigkeit wählen; Preise und Modelle nur in der Verwaltung (1.29.0) ---------- */
 async function nkaStartBlatt(){
   if(!HH||(NKA&&NKA.laeuft))return;
   if(!nkMitWerten(nkSortiert()).length){toast(t("Noch keine Abrechnung mit Werten."),true);return;}
@@ -13200,19 +13242,17 @@ function nkaStartZeichnen(){
   var alle=nkMitWerten(nkSortiert()),f=NKA.fehlend.length,txt=NKA.texte.length;
   function knopf(q,s,prim){
     var summe=s.bis+s.abschreiben,zuwenig=S.rest!=null&&summe>S.rest;
-    return '<button class="btn'+(prim?"":" ghost")+' full nkawahl" data-a="nka-los" data-k="'+q+'"'+(zuwenig?" disabled":"")+'>'+
-      '<span><b>'+t(NKA_PREIS[q].name)+'</b> · '+NKA_PREIS[q].modell+'</span><span>'+nkaSpanne(s)+'</span></button>';
+    return '<button class="btn'+(prim?"":" ghost")+' full" data-a="nka-los" data-k="'+q+'"'+(zuwenig?" disabled":"")+'>'+esc(t(NKA_PREIS[q].name))+'</button>';
   }
   var knapp=S.rest!=null&&S.s.bis+S.s.abschreiben>S.rest;
   openModal('<h2 class="mhead">'+ic("sparkles")+' '+t("Nebenkosten-Analyse")+'</h2>'+
     '<div class="kvl">'+kv(t("Abrechnungen"),esc(alle.length+" · "+nkLabel(alle[0])+(alle.length>1?" – "+nkLabel(alle[alle.length-1]):"")))+
       kv(t("Dokumente mit Text"),String(txt))+
-      (f?kv(t("Einmal abschreiben"),tn(f,"{0} Dokument","{0} Dokumente")+" · ≈ "+nkaEur(f*NKA_ABSCHREIBEN_USD)):"")+
+      (f?kv(t("Einmal abschreiben"),tn(f,"{0} Dokument","{0} Dokumente")):"")+
       kv(t("Gedächtnis"),tn(NKA.gedaechtnis.length,"{0} Eintrag","{0} Einträge"))+'</div>'+
     (knapp?'<div class="sug bad" style="margin:12px 0 0"><span class="si">'+ic("alert")+'</span><div class="sb2"><div class="st">'+t("Das KI-Budget reicht heute nicht mehr")+'</div>'+
-      '<div class="sx">'+tf("Noch frei: {0}",usd(S.rest))+'</div>'+(IST_SUPERADMIN?'<div class="sa"><button class="btn sm" data-a="zt-plus">'+tf("Nur heute +{0} $",ZT_PLUS)+'</button></div>':"")+'</div></div>':"")+
-    '<div class="nkaknoepfe">'+knopf("gruendlich",S.g,true)+knopf("schnell",S.s,false)+'</div>'+
-    '<p class="hint" style="margin:10px 0 0">'+t("Geschätzt – der echte Preis steht danach unter dem Bericht.")+'</p>'+
+      (IST_SUPERADMIN?'<div class="sa"><button class="btn sm" data-a="zt-plus">'+tf("Nur heute +{0} $",ZT_PLUS)+'</button></div>':"")+'</div></div>':"")+
+    '<div class="nkaknoepfe"><div class="kil">'+t("Genauigkeit")+'</div>'+knopf("gruendlich",S.g,true)+knopf("schnell",S.s,false)+'</div>'+
     '<div class="factions"><button class="btn ghost full" data-a="modal-close">'+t("Abbrechen")+'</button></div>');
 }
 
@@ -13273,7 +13313,7 @@ async function nkaLos(q){
     await nkaMerkenAusBot(b.bericht.gedaechtnis_neu,ins.data.id);
     await ladeNkAnalyse();
     closeModal(true);go("#/nkanalyse?id="+ins.data.id);
-    toast(t("Bericht erstellt")+" ✅"+(b.kosten_usd?" · "+kiEur(b.kosten_usd):""));
+    toast(t("Bericht erstellt")+" ✅");
   }catch(x){
     closeModal(true);
     if(nkKiGesperrt(x))nkLeseFehler(x,[],null);
@@ -13429,14 +13469,12 @@ function viewNkAnalyse(){
         (x.frist?' <b class="nkafrist">'+t("bis")+' '+fmtDate(x.frist)+'</b>':"")+'</span></div>';
     }).join("")+'</div></section>':"")+
     (b.hinweise?'<p class="hint" style="margin-top:12px">'+esc(b.hinweise)+'</p>':"")+
-    '<p class="hint nkafuss">'+esc([B.modell||"",B.kosten_usd!=null?kiEur(B.kosten_usd):"",B.user_email||""].filter(Boolean).join(" · "))+'</p>'+
+    '<p class="hint nkafuss">'+esc([t(NKA_PREIS[B.qualitaet==="schnell"?"schnell":"gruendlich"].name),B.user_email||""].filter(Boolean).join(" · "))+'</p>'+
     nkaFragenHtml(B)+nkaGedaechtnisHtml()+nkaAeltereHtml(B);
 }
 /* Rückfragen zum Bericht */
 function nkaFragenHtml(B){
-  var l=NKA.fragen.filter(function(f){return f.bericht_id===B.id;}),letzte=l[l.length-1];
-  var frisch=letzte&&Date.now()-Date.parse(letzte.created_at)<4.5*60000;
-  var q=B.qualitaet==="schnell"?"schnell":"gruendlich",s=nkaFrageSchaetzung(q,nkaZeichen(),frisch,NKA.recherche);
+  var l=NKA.fragen.filter(function(f){return f.bericht_id===B.id;});
   return '<div class="sect">'+t("Rückfragen")+'</div>'+
     (l.length?'<div class="nkafragen">'+l.map(function(f){
       var a=f.antwort||{},darf=ichAdmin(HH.id)||(me&&f.user_id===me.id);
@@ -13445,12 +13483,12 @@ function nkaFragenHtml(B){
         '<div class="nkaant">'+nkaAbsatz(a.text||"")+'</div>'+
         ((a.belege||[]).length?'<div class="nkabelege">'+a.belege.map(function(x){return '<span class="nkabeleg ok" translate="no">„'+esc(x.zitat)+'“ <span class="mut">– '+esc(x.dokument||"")+'</span></span>';}).join("")+'</div>':"")+
         (nkaQuellen(a).length?'<div class="nkaquellen">'+nkaQuellen(a).map(function(x){return '<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+ic("link",12)+' '+esc(x.titel)+'</a>';}).join("")+'</div>':"")+
-        '<div class="mut nkafm">'+esc([datumZeit(f.created_at),f.user_email||"",f.recherche?t("mit Recherche"):"",f.kosten_usd!=null?kiEur(f.kosten_usd):""].filter(Boolean).join(" · "))+'</div></section>';
+        '<div class="mut nkafm">'+esc([datumZeit(f.created_at),f.user_email||"",f.recherche?t("mit Recherche"):""].filter(Boolean).join(" · "))+'</div></section>';
     }).join("")+'</div>':"")+
     '<section class="card"><form id="nkaFrage" novalidate>'+
       '<textarea class="inp" id="nka_frage" rows="3" maxlength="2000" placeholder="'+esc(t("z. B. Warum ist die Heizung so gestiegen? · Schreib mir einen Widerspruch"))+'" aria-label="'+esc(t("Rückfrage"))+'"></textarea>'+
       '<label class="chk nkarech"><input type="checkbox" id="nka_recherche"'+(NKA.recherche?" checked":"")+'> '+t("mit Internet-Recherche")+'</label>'+
-      '<div class="factions"><button class="btn" type="submit">'+ic("sparkles")+' '+t("Fragen")+' <span class="nkapreis">'+nkaSpanne(s)+'</span></button></div>'+
+      '<div class="factions"><button class="btn" type="submit">'+ic("sparkles")+' '+t("Fragen")+'</button></div>'+
     '</form></section>';
 }
 /* Antworttext: Absätze und Aufzählungen, sonst nur Text */
@@ -13482,7 +13520,7 @@ function nkaAeltereHtml(B){
   return '<div class="sect">'+t("Alle Berichte")+'</div><section class="card"><div class="dlist">'+l.map(function(x){
     var am=NKA_AMPEL[(x.bericht||{}).ampel]||NKA_AMPEL.gelb,darf=ichAdmin(HH.id)||(me&&x.user_id===me.id);
     return '<div class="drow3'+(x.id===B.id?" on":"")+'"><a class="db" href="#/nkanalyse?id='+x.id+'"><span class="dn">'+datumZeit(x.created_at)+' <span class="pill '+am[0]+'">'+t(am[1])+'</span></span>'+
-      '<span class="dm"><span>'+esc(t(NKA_PREIS[x.qualitaet==="schnell"?"schnell":"gruendlich"].name))+'</span>'+(x.kosten_usd!=null?'<span>'+kiEur(x.kosten_usd)+'</span>':"")+'</span></a>'+
+      '<span class="dm"><span>'+esc(t(NKA_PREIS[x.qualitaet==="schnell"?"schnell":"gruendlich"].name))+'</span></span></a>'+
       (darf?'<button class="ibtn" data-a="nka-del" data-id="'+x.id+'" aria-label="'+esc(t("Bericht löschen"))+'">'+ic("trash",16)+'</button>':"")+'</div>';
   }).join("")+'</div></section>';
 }
@@ -14160,6 +14198,8 @@ document.addEventListener("click",function(ev){
   if(a==="theme-set"){closeModal(true);themeSetzen(b.dataset.d);render();return;}
   if(a==="lang"){closeModal(true);laeuft(b,setzeSprache(b.dataset.l));return;}
   if(a==="modal-close"){closeModal();return;}
+  /* ＋ in Leiste und Seitenleiste: Blatt statt Seite (1.29.0); #/neu bleibt für neue Tabs und Verweise */
+  if(a==="neu-blatt"){ev.preventDefault();neuBlatt();return;}
   if(a==="rf-ja"){rueckfrageZu(true);return;}
   if(a==="rf-nein"){rueckfrageZu(false);return;}
   if(a==="toast-aktion"){var ta=TOAST_AKTION;toastWeg();if(ta)ta.fn();return;}
@@ -14218,6 +14258,8 @@ document.addEventListener("click",function(ev){
   if(a==="hh-pick"){laeuft(b,haushaltSetzen(b.dataset.id));return;}
   if(a==="ki-set"){laeuft(b,setzeKiStufe(b.dataset.v));return;}
   if(a==="ki-blatt"){laeuft(b,kiStufeBlatt());return;}
+  if(a==="ki-einmal"){neuWegeNeu(b,null,b.getAttribute("aria-expanded")!=="true");return;}
+  if(a==="ki-einmal-set"){neuWegeNeu(b,b.dataset.v,false);return;}
   if(a==="sprache-blatt"){spracheBlatt();return;}
   if(a==="darst-blatt"){darstellungBlatt();return;}
   if(a==="alltrack-blatt"){laeuft(b,alltrackBlatt());return;}
@@ -14263,9 +14305,8 @@ document.addEventListener("click",function(ev){
   if(a==="ics"){laeuft(b,icsExport(id));return;}
 
   /* --- Scannen und Hochladen --- */
-  if(a==="scan"){closeModal(true);scanStart({vertrag:b.dataset.vertrag||null,art:b.dataset.art||null,med:b.dataset.med||null,person:b.dataset.person||null,doc:b.dataset.doc||null,nk:b.dataset.nk||null});return;}
-  if(a==="pick-file"){var fp=$("#fPick");if(fp)fp.click();return;}
-  if(a==="datei-waehlen"){closeModal(true);dateiWaehlen({vertrag:b.dataset.vertrag||null,art:null});return;}
+  if(a==="scan"){closeModal(true);scanStart({vertrag:b.dataset.vertrag||null,art:b.dataset.art||null,med:b.dataset.med||null,person:b.dataset.person||null,doc:b.dataset.doc||null,nk:b.dataset.nk||null,stufe:b.dataset.stufe||null});return;}
+  if(a==="datei-waehlen"){closeModal(true);dateiWaehlen({vertrag:b.dataset.vertrag||null,art:b.dataset.art||null,stufe:b.dataset.stufe||null});return;}
   if(a==="leer-auf"){var lk=b.dataset.k;LEER_AUF[lk]=!LEER_AUF[lk];render();var lb=document.querySelector('[data-a="leer-auf"][data-k="'+lk+'"]');if(lb)lb.focus({preventScroll:true});return;}
   if(a==="imp-mehr"){IMPORT.ergebnisse=[];REVIEW=null;render();return;}
   if(a==="imp-fertig"){IMPORT.ergebnisse=[];REVIEW=null;go("#/vertraege");return;}
@@ -14301,6 +14342,8 @@ document.addEventListener("click",function(ev){
   if(a==="d-link-neu"){dokumentNeuerEintrag(id,b.dataset.k);return;}
   if(a==="d-link-pick"){laeuft(b,dokumentVerknuepfen(id,b.dataset.cid));return;}
   if(a==="d-reanalyze"){laeuft(b,analyseNachholen(id));return;}
+  if(a==="d-neu-lesen"){neuLesenBlatt(id,b);return;}
+  if(a==="d-relesen"){laeuft(b,analyseNachholen(id,b.dataset.v,b));return;}
   if(a==="d-alle-nachholen"){laeuft(b,analyseAlleNachholen());return;}
   if(a==="d-seiten"){laeuft(b,seitenHinzufuegen(id));return;}
   if(a==="d-pdf-an"){var pa=$("#pdfAn");if(pa)pa.click();return;}
@@ -14425,18 +14468,15 @@ document.addEventListener("input",function(ev){
 });
 document.addEventListener("change",function(ev){
   var el=ev.target;if(!el)return;
-  if(ev.target&&ev.target.id==="nka_recherche"&&NKA){NKA.recherche=ev.target.checked;var nkaB=NKA.berichte&&(NKA.berichte.filter(function(x){return x.id===route().params.id;})[0]||NKA.berichte[0]);var nkaP=document.querySelector(".nkapreis");if(nkaP&&nkaB){var nkaL=NKA.fragen.filter(function(f){return f.bericht_id===nkaB.id;}).pop();nkaP.textContent=nkaSpanne(nkaFrageSchaetzung(nkaB.qualitaet==="schnell"?"schnell":"gruendlich",nkaZeichen(),nkaL&&Date.now()-Date.parse(nkaL.created_at)<4.5*60000,NKA.recherche));}return;}
+  if(ev.target&&ev.target.id==="nka_recherche"&&NKA){NKA.recherche=ev.target.checked;return;}
   if(el.id==="nkDatei"){var nkFs=Array.prototype.slice.call(el.files||[]),nkZ=NK_DATEI_ZIEL;NK_DATEI_ZIEL=null;el.value="";if(nkFs.length)nkDateienHochladen(nkFs,nkZ);return;}
   if(el.id==="pdfAn"){var pf=el.files&&el.files[0];el.value="";if(pf)pdfAnhaengen(el.dataset.id,pf);return;}
   if(el.id==="fWahl"){
     var fw=Array.prototype.slice.call(el.files||[]),zw=DATEI_ZIEL||{};DATEI_ZIEL=null;el.value="";
-    if(fw.length){go("#/neu"+(zw.vertrag?"?vertrag="+encodeURIComponent(zw.vertrag):""));dateienVerarbeiten(fw,zw);}
+    /* Vertrag bzw. Art bleiben in der Adresse sichtbar, die Genauigkeit für diesmal reist im Ziel mit (1.29.0) */
+    var qw=[];if(zw.vertrag)qw.push("vertrag="+encodeURIComponent(zw.vertrag));if(zw.art)qw.push("art="+encodeURIComponent(zw.art));
+    if(fw.length){go("#/neu"+(qw.length?"?"+qw.join("&"):""));dateienVerarbeiten(fw,zw);}
     return;
-  }
-  if(el.id==="fPick"){
-    var p=route().params;
-    dateienVerarbeiten(el.files,{vertrag:p.vertrag||null,art:p.art||null});
-    el.value="";return;
   }
   if(el.id==="f_art"){el.classList.remove("bad");if(el.value)artWechseln(el.value);return;}
   if(el.id==="l_file"){logoDatei(el.files&&el.files[0]);el.value="";return;}

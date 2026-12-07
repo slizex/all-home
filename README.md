@@ -27,14 +27,15 @@ Umlaute und ß auch umschrieben. Ausweise legt der Scanner standardmäßig
 ohne KI ab. Ein angefangener Scan bleibt als Entwurf nur auf dem Gerät. Ohne Kamerafreigabe geht es über die
 Kamera-App oder Fotos aus der Galerie. Langer Druck aufs App-Symbol (Android, PC): „Scannen“.
 
-**Dokumente gehören zum Vertrag.** PDF oder Foto hochladen, die KI liest Anbieter,
+**Dokumente gehören zum Vertrag.** ＋ öffnet ein Blatt mit drei Wegen: Scannen · Datei auswählen · Von Hand
+eintragen. PDF oder Foto hochladen, die KI liest Anbieter,
 Laufzeit, Kündigungsfrist, Kosten und Nummern aus und schlägt die Zuordnung vor.
 Gespeichert wird erst, wenn du bestätigst. Alle Dokumente zusammen findest du unter **Dokumente** in der Leiste:
 neueste zuerst, mit Suche, den Reitern Alle · Verträge · Gesundheit · Nebenkosten · Ohne Vertrag und einer Auswahl
 zum gezielten Löschen. Gesundheit und Nebenkosten öffnen ihren ganzen Bereich.
 Ein Tipp auf ein Dokument öffnet ein Blatt mit Vorschau (Fotos überall, PDF-Seiten in der App), „Öffnen“ als
-großem Knopf und der Leiste Laden · Teilen · Seiten · Zuordnen · Neu lesen. Am Vertrag führt ein Knopf
-„Dokument hinzufügen“ zu Scannen oder Datei auswählen.
+großem Knopf und der Leiste Laden · Teilen · Seiten · Zuordnen · Neu lesen („Genauer lesen“ eine Stufe über
+dem Standard oder noch einmal). Am Vertrag führt ein Knopf „Dokument hinzufügen“ zu Scannen oder Datei auswählen.
 
 **Aufgeräumte Aktionen.** Vertrag und Arztdokument haben oben rechts einen Stift (Bearbeiten) und ⋯ für
 Seltenes. Löschen steht dort zuletzt, rot und abgesetzt. Vor dem Löschen fragt ein eigenes Blatt nach und nennt,
@@ -42,7 +43,7 @@ was verloren geht. Umkehrbares fragt nicht vorher, sondern bietet 6 Sekunden „
 wieder aktiv markieren, Erledigt, Später, „Brauche ich nicht“ und ausgeblendete Hinweise.
 
 **Navigation.** Unten fünf Plätze: Start · Verträge · ＋ · Dokumente · Mehr. Mehr ist nach Haushalt (Häuser &
-Mitglieder, Personen), Einstellungen (Vertragsarten, AllTrack-Verbindung, KI-Stufe, Sprache, Darstellung), App,
+Mitglieder, Personen), Einstellungen (Vertragsarten, AllTrack-Verbindung, KI, Sprache, Darstellung), App,
 Verwaltung (nur für Admins) und Konto geordnet. In ein anderes Haus verschieben geht über Häuser & Mitglieder, am
 Vertrag über ⋯ und in Dokumente über die Auswahl. Am Rechner steht links eine Seitenleiste mit „Neu hinzufügen“
 ganz oben, Gesundheit und Nebenkosten eingerückt unter Dokumente. Start und Vertrag sind dort zweispaltig: links
@@ -86,7 +87,7 @@ des Mieterbunds, eine Tabelle Kategorie × Jahr und die Kostentreiber. Geprüft 
 - **Vergleich:** Vergleich mit dem Vorjahr und Vorschlag für die Vorauszahlung
 - **Steuer:** § 35a EStG mit CSV-Ausgabe
 
-Eine KI-Einschätzung über alle Jahre gibt es auf Knopfdruck.
+Eine KI-Einschätzung über alle Jahre gibt es auf Knopfdruck (Genauigkeit Maximal oder Gründlich).
 Die Vorauszahlung zählt zu den Haushaltskosten. Offene Nachzahlung, Auffälligkeiten und die Frist für Einwände
 stehen als ein Eintrag unter „Zu erledigen“.
 
@@ -106,9 +107,11 @@ Website holen (Edge Function `allhome-logo`) oder als Bild hochladen (Bucket `an
 Kennzeichen (als Schild), Marke und Modell direkt am Vertrag. FIN und Schlüsselnummern (HSN/TSN)
 aus dem Fahrzeugschein werden mit ausgelesen.
 
-**Drei KI-Stufen wie in AllTrack:** Schnell (Haiku 4.5) · Gründlich (Sonnet 5.5) · Maximal (Opus 5.5),
-wählbar direkt beim Einlesen und unter Mehr. **Admins** sehen unter Mehr › KI-Kosten, wann wer welche
-Auswertung gemacht hat und was sie gekostet hat (gemeinsames Protokoll mit AllTrack).
+**Genauigkeit statt Modellwahl.** Die KI arbeitet in drei Stufen wie in AllTrack: Schnell (Haiku 5.5) ·
+Gründlich (Sonnet 5.5) · Maximal (Opus 5.5). Jede Person stellt ihren Standard unter Mehr › Einstellungen › KI
+ein (vorgegeben: Gründlich). Beim Hochladen ändert die Zeile „Genauigkeit“ ihn nur für diesmal. Modellnamen und
+Kosten stehen nur in der Verwaltung: **Admins** sehen unter Mehr › KI-Kosten, wann wer welche Auswertung gemacht
+hat, was sie gekostet hat und welche Stufe welches Modell nutzt (gemeinsames Protokoll mit AllTrack).
 
 **Felder, die zur Art passen.** Jede der 53 Arten hat ein Profil: Ausweise und Fahrzeuge zeigen keine
 Kosten oder Kündigungsfristen, Rundfunk und Steuern keine Laufzeit, Versicherungen heißen „Versicherer“
