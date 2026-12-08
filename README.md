@@ -5,8 +5,9 @@ Alle Verträge, Dokumente und Fristen deines Haushalts an einem Ort — eine sch
 
 ## Was All-Home macht
 
-**Dein Haushalt als Checkliste.** Du hakst einmal ab, welche Vertragsarten es bei dir gibt
-(53 Arten in 7 Gruppen — von Strom über KFZ-Versicherung bis Rundfunkbeitrag). Jede
+**Dein Haushalt als Checkliste.** Beim ersten Start stellt All-Home drei kurze Fragen (Miete oder Eigentum,
+Auto, Verein oder Fitnessstudio) und schlägt daraus deine Vertragsarten vor. „Selbst auswählen“ öffnet die ganze
+Liste mit dieser Vorauswahl (53 Arten in 7 Gruppen — von Strom über KFZ-Versicherung bis Rundfunkbeitrag). Jede
 angehakte Art ist danach ein Platz: gefüllt oder sichtbar leer. Nicht Angehaktes
 erscheint nirgends.
 
@@ -45,6 +46,10 @@ wieder aktiv markieren, Erledigt, Später, „Brauche ich nicht“ und ausgeblen
 **Eine Bildsprache.** Jede Vertragsart, jeder Dokumenttyp, jede Fachrichtung und jede Nebenkostenart hat ein
 eigenes Linien-Symbol in einer ruhigen, neutralen Kachel. Farbe zeigt nur einen Status (Frist, Warnung) oder das
 Logo eines Anbieters. Erfolgsmeldungen tragen ein Häkchen; Emoji stehen nur noch dort, wo du sie selbst schreibst.
+
+**Suche.** Die Lupe oben öffnet eine eigene Seite. Treffer stehen getrennt nach Verträgen, Dokumenten,
+Gesundheit und Personen, ab drei Zeichen auch aus dem Text der Dokumente. Zurück führt wieder zu den Treffern,
+ohne neu zu tippen. Die letzten sechs Suchen stehen unter „Zuletzt gesucht“ (nur auf diesem Gerät, löschbar).
 
 **Navigation.** Unten fünf Plätze: Start · Verträge · ＋ · Dokumente · Mehr. Mehr ist nach Haushalt (Häuser &
 Mitglieder, Personen), Einstellungen (Vertragsarten, AllTrack-Verbindung, KI, Sprache, Darstellung), App,
@@ -93,7 +98,8 @@ des Mieterbunds, eine Tabelle Kategorie × Jahr und die Kostentreiber. Geprüft 
 
 Eine KI-Einschätzung über alle Jahre gibt es auf Knopfdruck (Genauigkeit Maximal oder Gründlich).
 Die Vorauszahlung zählt zu den Haushaltskosten. Offene Nachzahlung, Auffälligkeiten und die Frist für Einwände
-stehen als ein Eintrag unter „Zu erledigen“.
+stehen als ein Eintrag unter „Zu erledigen“. Übersicht und Abrechnung haben oben eine Sprungleiste zu ihren
+Abschnitten. Jede Auffälligkeit zeigt Titel und Betrag, die Begründung steht unter „Warum?“.
 
 **Mehrere Häuser, mehrere Menschen.** Ein Konto kann mehrere Häuser mit Adresse führen
 (Wohnung, Ferienhaus, Elternhaus) und oben per Tipp auf den Namen wechseln. Mitglieder
@@ -120,6 +126,9 @@ hat, was sie gekostet hat und welche Stufe welches Modell nutzt (gemeinsames Pro
 **Felder, die zur Art passen.** Jede der 53 Arten hat ein Profil: Ausweise und Fahrzeuge zeigen keine
 Kosten oder Kündigungsfristen, Rundfunk und Steuern keine Laufzeit, Versicherungen heißen „Versicherer“
 und „Beitrag“. Pflichtangaben sind dezent mit * markiert, übliche Fristen stehen als Platzhalter im Feld.
+Eintragen und Bearbeiten geschieht auf einer eigenen Seite in Abschnitten (Vertrag · Kosten · Laufzeit &
+Kündigung · Zusätzliche Angaben · Notizen), Speichern und Abbrechen stehen unten fest. Wer zwischendurch eine
+andere Seite öffnet, findet das Eingetippte beim Zurückgehen wieder.
 
 **Zweisprachig** Deutsch/Russisch, umschaltbar pro Benutzer. Deutsche Fachbegriffe
 stehen in Klammern hinter der Übersetzung, damit man sie auf dem Papier wiedererkennt.
