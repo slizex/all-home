@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-07FZIpocKMpxywtlBA7zhR3YoSE8WZPsFBX7qo2loEM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-7pz6Wi8JmMknOIGTZMewfa5avIIP1sjJSJEQXeCEQ/I='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -31,6 +31,9 @@ if(window.top!==window.self){try{window.top.location.replace(window.location.hre
 <style>
 /* ================= Farben & Maße ================= */
 
+/* ==== Gemeinsame Design-Variablen All-Home + AllTrack (ab All-Home 1.32.0 · AllTrack 7.11.0) ====
+   In beiden Apps zeichengleich: Farben, Rundungen, Schatten, Schrift, Knöpfe. Neue Werte nur hier und in beiden
+   Apps zugleich. Abgleich: DokumentenButler/werkzeug/design-abgleich.js */
 :root{
   --bg:#f7f4ef;--surface:#ffffff;--surface-2:#f2eee7;--surface-3:#e9e3d9;
   --line:#e7e0d5;--line-2:#d9d0c2;
@@ -43,9 +46,11 @@ if(window.top!==window.self){try{window.top.location.replace(window.location.hre
   --sh-2:0 1px 2px rgba(35,31,26,.04),0 10px 28px -14px rgba(35,31,26,.22);
   --sh-3:0 18px 50px -18px rgba(35,31,26,.38);
   --nav-h:74px;--side-w:248px;
-  /* Schrift (1.25.0): 7 Größen, 5 Stärken – neue Werte nur über diese Variablen */
+  /* Schrift: 7 Größen (12 · 13,5 · 15 · 16 · 18 · 22 · 28 px) und 5 Stärken */
   --fs1:.75rem;--fs2:.84375rem;--fs3:.9375rem;--fs4:1rem;--fs5:1.125rem;--fs6:1.375rem;--fs7:1.75rem;
   --fw-text:450;--fw-meta:560;--fw-label:650;--fw-title:750;--fw-strong:800;
+  /* Knöpfe: Tippfläche mindestens 44 px, Hauptknopf 46 px hoch und rund */
+  --tap:44px;--btn-h:46px;--btn-r:999px;
   --ease:cubic-bezier(.2,.8,.2,1);
 }
 html.dark{
@@ -58,7 +63,9 @@ html.dark{
   --sh-1:0 1px 2px rgba(0,0,0,.35);
   --sh-2:0 1px 2px rgba(0,0,0,.3),0 12px 30px -14px rgba(0,0,0,.6);
   --sh-3:0 18px 50px -18px rgba(0,0,0,.75);
-}/* ================= Grundlagen ================= */
+}
+/* ==== Ende Gemeinsame Design-Variablen ==== */
+/* ================= Grundlagen ================= */
 
 
 *{box-sizing:border-box}
@@ -115,7 +122,7 @@ small{font-size:var(--fs2)}
 .greet{color:var(--muted);font-weight:var(--fw-meta);font-size:var(--fs3)}
 .hh{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs6);font-weight:var(--fw-strong);letter-spacing:-.01em;line-height:1.15;border-radius:12px;padding:2px 4px;margin-left:-4px}
 .appkopf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 14px}
-.hsw{display:inline-flex;align-items:center;gap:7px;min-width:0;max-width:100%;min-height:44px;padding:0 10px 0 8px;margin-left:-8px;border-radius:12px;color:var(--muted);font-size:var(--fs3);font-weight:var(--fw-label);line-height:1.2}
+.hsw{display:inline-flex;align-items:center;gap:7px;min-width:0;max-width:100%;min-height:var(--tap);padding:0 10px 0 8px;margin-left:-8px;border-radius:12px;color:var(--muted);font-size:var(--fs3);font-weight:var(--fw-label);line-height:1.2}
 .hsw .hswn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hsw:hover{background:var(--surface-2);color:var(--text)}
 .pt{font-size:var(--fs6);font-weight:var(--fw-strong);letter-spacing:-.01em;margin:4px 2px 16px}/* ================= Karten ================= */
@@ -164,7 +171,7 @@ small{font-size:var(--fs2)}
 .sug .dis:hover{color:var(--text);background:var(--surface-2)}/* Knoepfe */
 
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--ink-fg);font-weight:var(--fw-title);box-shadow:var(--sh-1);transition:filter .15s,transform .06s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--btn-h);padding:0 20px;border-radius:var(--btn-r);background:var(--ink);color:var(--ink-fg);font-weight:var(--fw-title);box-shadow:var(--sh-1);transition:filter .15s,transform .06s}
 .btn:hover{filter:brightness(1.1)}.btn:active{transform:translateY(1px)}
 .btn.lg{min-height:54px;font-size:var(--fs4);padding:0 26px}
 .btn.full{width:100%}
@@ -173,7 +180,7 @@ small{font-size:var(--fs2)}
 .btn.sm::before{content:"";position:absolute;inset:-6px 0}
 .btn:disabled{opacity:.55;cursor:default;filter:none}
 .lnk{font-weight:var(--fw-title);color:var(--text);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-2)}
-.ibtn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--muted)}
+.ibtn{width:var(--tap);height:var(--tap);border-radius:12px;display:grid;place-items:center;color:var(--muted)}
 .ibtn:hover{background:var(--surface-2);color:var(--text)}/* Bottom-Sheet / Popover */
 
 
@@ -231,7 +238,7 @@ small{font-size:var(--fs2)}
 .amp.green{background:var(--pos)}.amp.red{background:var(--neg)}
 .hint.red{color:var(--neg)}.hint.green{color:var(--pos)}
 .factions{display:grid;gap:12px;margin-top:22px}/* ================= Verlauf ================= */
-.sel{min-height:44px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--surface);padding:0 12px;font-weight:var(--fw-label)}
+.sel{min-height:var(--tap);border-radius:999px;border:1.5px solid var(--line-2);background:var(--surface);padding:0 12px;font-weight:var(--fw-label)}
 .chart{display:block;width:100%;height:auto;margin-top:6px;overflow:visible}
 .lg{display:inline-block;width:14px;height:10px;border-radius:3px}
 .lg.dot{height:0;border-top:2.5px dotted var(--text);border-radius:0}
@@ -382,7 +389,7 @@ button.mrow2:hover,a.mrow2:hover{background:var(--surface-2)}
 
 
 .langrow{display:flex;gap:8px}
-.langrow .lb{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:12px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--surface);font-weight:var(--fw-label)}
+.langrow .lb{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:var(--tap);padding:12px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--surface);font-weight:var(--fw-label)}
 .langrow .lb.on{border-color:var(--ink);background:var(--surface-2)}/* ================= All-Home: Breite im Griff ================= */
 /* Eine Zeile darf die Seite nie verbreitern. Sonst rechnet das Handy mit einer
    breiteren Fläche, und die untere Leiste rutscht aus dem Bild (10.10.2026).
@@ -585,7 +592,7 @@ html.dark .logo{box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}/* Vertragskopf:
 .back{padding:11px 0;margin:-9px 0}
 main>a.lnk,.arow .lnk{display:inline-block;padding:11px 0;margin:-11px 0}
 .card>a.lnk{display:inline-block;padding:11px 0;margin:-1px 0 -11px}
-.drow3>.lnk{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 4px 0 8px;margin:-10px 0}
+.drow3>.lnk{flex:none;display:inline-flex;align-items:center;min-height:var(--tap);padding:0 4px 0 8px;margin:-10px 0}
 .sug .dis{padding:14px;margin:-14px -14px -10px 0}
 .drow3.wahl .wbox{position:relative}
 .drow3.wahl .wbox::after{content:"";position:absolute;inset:-9px}
@@ -923,16 +930,16 @@ html.dark{--nk1:#ffb23e;--nk2:#4cc3f5;--nk3:#a58bff;--nk4:#45d28f;--nk5:#ff7d70;
 /* ---- Heatmap (1.9.8) ---- */
 .nkmopt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .nkmseg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
-.nkmseg button{min-height:44px;padding:0 11px;font-weight:var(--fw-label);font-size:var(--fs2);color:var(--muted)}
+.nkmseg button{min-height:var(--tap);padding:0 11px;font-weight:var(--fw-label);font-size:var(--fs2);color:var(--muted)}
 .nkmseg button+button{border-left:1.5px solid var(--line)}
 .nkmseg button.on{background:var(--ink);color:var(--ink-fg)}
 .nkm th[scope=row]{font-weight:var(--fw-label);color:var(--text);font-size:var(--fs2)}
-.nkm .nkm-auf{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;text-align:left;font-weight:var(--fw-label)}
+.nkm .nkm-auf{display:flex;align-items:center;gap:6px;width:100%;min-height:var(--tap);text-align:left;font-weight:var(--fw-label)}
 .nkm .nkm-pf{flex:none;width:12px;color:var(--muted)}
 .nkm .nkm-p th[scope=row]{padding-left:24px;font-weight:var(--fw-meta);font-size:var(--fs2)}
 .nkm .nkm-p .nkm-pn{vertical-align:middle}
 .nkm td.nkm-z{padding:0}
-.nkm .nkm-z button{display:block;width:100%;min-height:44px;padding:7px 6px;text-align:right;font:inherit;font-weight:var(--fw-meta);color:inherit}
+.nkm .nkm-z button{display:block;width:100%;min-height:var(--tap);padding:7px 6px;text-align:right;font:inherit;font-weight:var(--fw-meta);color:inherit}
 .nkm .nkm-k .nkm-z button{font-weight:var(--fw-title)}
 .nkm .nkm-k th,.nkm .nkm-k td{border-top:1px solid var(--line-2)}
 .nkmspark{width:56px;height:18px;display:block;margin-left:auto}
@@ -1008,7 +1015,7 @@ textarea#nka_frage{width:100%;resize:vertical}
 .nkafr{overflow-wrap:anywhere}
 
 /* Hinweise: aufklappen, wieder einblenden */
-.nkhmehr,.nkhein{display:flex;align-items:center;gap:6px;min-height:44px;margin-top:4px;padding:0 4px;background:none;border:0;font:inherit;font-weight:var(--fw-label);color:var(--muted);cursor:pointer}
+.nkhmehr,.nkhein{display:flex;align-items:center;gap:6px;min-height:var(--tap);margin-top:4px;padding:0 4px;background:none;border:0;font:inherit;font-weight:var(--fw-label);color:var(--muted);cursor:pointer}
 .nkhmehr:hover,.nkhein:hover{color:var(--text)}
 .nkhmehr .ico{transition:transform .2s}
 .nkhmehr.auf .ico{transform:rotate(180deg)}
@@ -1037,7 +1044,7 @@ textarea#nka_frage{width:100%;resize:vertical}
 .aufmt{margin:6px 0 0}
 .auflbl{margin:18px 2px 8px;color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-label)}
 .aufsp{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
-.adminz{display:flex;align-items:center;gap:10px;margin:12px 0 0;min-height:44px;padding:0 12px;border-radius:14px;background:var(--surface-2);color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-label)}
+.adminz{display:flex;align-items:center;gap:10px;margin:12px 0 0;min-height:var(--tap);padding:0 12px;border-radius:14px;background:var(--surface-2);color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-label)}
 .adminz>span{flex:1;min-width:0}
 .adminz:hover{color:var(--text)}
 .vcard{padding:14px 14px 6px}
@@ -1047,7 +1054,7 @@ textarea#nka_frage{width:100%;resize:vertical}
 .vbar+.vrow{border-top:none}
 .vbody{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:10px 0;text-align:left;color:inherit;text-decoration:none}
 .vi{flex:none;width:34px;height:34px;border-radius:10px;background:var(--surface-2);display:grid;place-items:center;font-size:var(--fs4)}
-.vno{flex:none;max-width:42%;min-height:44px;padding:0 6px;border-radius:10px;color:var(--muted);font-size:var(--fs1);font-weight:var(--fw-label);text-align:right}
+.vno{flex:none;max-width:42%;min-height:var(--tap);padding:0 6px;border-radius:10px;color:var(--muted);font-size:var(--fs1);font-weight:var(--fw-label);text-align:right}
 .vno:hover{color:var(--text);background:var(--surface-2)}
 .vmehr{display:inline-block;margin:6px 0 10px}
 .auft,.aufs,.aufmh{-webkit-hyphens:auto;hyphens:auto}
@@ -1056,7 +1063,7 @@ textarea#nka_frage{width:100%;resize:vertical}
 /* ================= 1.27.0: Aktionen ordnen ================= */
 /* Meldungsleiste: Knopf mit voller Tippfläche, bei offenem Blatt oben unter der Statusleiste der App */
 #toast.top{top:calc(14px + var(--oben))}
-#toast button{flex:none;min-height:44px;margin:-12px -8px -12px 0;padding:0 8px;color:inherit;font-size:inherit}
+#toast button{flex:none;min-height:var(--tap);margin:-12px -8px -12px 0;padding:0 8px;color:inherit;font-size:inherit}
 /* Rückfrage über einem offenen Blatt */
 #rueckfrage .scrim{z-index:84}
 #rueckfrage .sheet{z-index:85}
@@ -1066,7 +1073,7 @@ textarea#nka_frage{width:100%;resize:vertical}
 .rfkn{flex-direction:column;margin-top:6px}
 .btn.rot{background:var(--neg);color:var(--surface);box-shadow:none}
 /* Kopf: Zurück links, Stift und ⋯ rechts */
-.kleiste{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin:-6px 0 2px}
+.kleiste{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:var(--tap);margin:-6px 0 2px}
 .kkn{display:flex;gap:8px;flex:none}
 .kknopf{background:var(--surface);border:1px solid var(--line);color:var(--text)}
 /* ⋯-Menü */
@@ -1094,7 +1101,7 @@ textarea#nka_frage{width:100%;resize:vertical}
 .dkm{color:var(--muted);font-size:var(--fs3);overflow-wrap:anywhere}
 /* Symbolleiste: eine Reihe gleich breiter Knöpfe; passen lange Wörter (Russisch, 320 px) nicht, bricht sie mittig um */
 .dleiste{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 6px;margin:16px 0 10px}
-.dlk{flex:1 1 0;max-width:96px;display:grid;justify-items:center;align-content:start;gap:6px;min-height:44px;padding:0;font-size:var(--fs1);font-weight:var(--fw-meta);color:var(--text);text-align:center}
+.dlk{flex:1 1 0;max-width:96px;display:grid;justify-items:center;align-content:start;gap:6px;min-height:var(--tap);padding:0;font-size:var(--fs1);font-weight:var(--fw-meta);color:var(--text);text-align:center}
 .dlki{width:48px;height:48px;border-radius:16px;background:var(--surface-2);display:grid;place-items:center}
 .dlk:hover .dlki{background:var(--surface-3)}
 .dfuss{display:flex;justify-content:center;border-top:1px solid var(--line);margin:16px 0 0;padding-top:8px}
@@ -1135,7 +1142,7 @@ textarea#nka_frage{width:100%;resize:vertical}
 .weg1{background:var(--ink);color:var(--ink-fg)}
 .weg1 .wegi{background:color-mix(in srgb,var(--ink-fg) 14%,transparent)}
 .weg1 .wegt small{color:color-mix(in srgb,var(--ink-fg) 80%,var(--ink))}
-.kizeile{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:10px 0 0;padding:8px 12px;border-radius:var(--r);font-size:var(--fs3);color:var(--muted);text-align:left}
+.kizeile{display:flex;align-items:center;gap:8px;width:100%;min-height:var(--tap);margin:10px 0 0;padding:8px 12px;border-radius:var(--r);font-size:var(--fs3);color:var(--muted);text-align:left}
 .kizeile:hover{background:var(--surface-2)}
 .kizeile>span{flex:1;min-width:0}
 .kizeile b{color:var(--text);font-weight:var(--fw-title)}
@@ -1163,12 +1170,12 @@ textarea#nka_frage{width:100%;resize:vertical}
 /* Sprungleiste: klebt unter der Statusleiste, Knöpfe mindestens 44 px */
 .sprung{position:sticky;top:var(--oben);z-index:6;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 8px;padding:6px 16px;background:var(--bg)}
 .sprung::-webkit-scrollbar{display:none}
-.sprung button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:var(--fs2);font-weight:var(--fw-label);color:var(--text);white-space:nowrap}
+.sprung button{flex:none;min-height:var(--tap);padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:var(--fs2);font-weight:var(--fw-label);color:var(--text);white-space:nowrap}
 .sprung button:hover{border-color:var(--line-2)}
 .sect[id^="nk-"]{scroll-margin-top:calc(var(--oben) + 66px)}
 @media (min-width:900px){.sprung{margin:0 -34px 10px;padding:8px 34px}}
 /* Auffälligkeit: Erklärung aufklappbar */
-.warum>summary{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:-8px 0 -10px;padding:0 2px;list-style:none;cursor:pointer;color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-label)}
+.warum>summary{display:inline-flex;align-items:center;gap:4px;min-height:var(--tap);margin:-8px 0 -10px;padding:0 2px;list-style:none;cursor:pointer;color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-label)}
 .warum>summary::-webkit-details-marker{display:none}
 .warum>summary .ico{transition:transform .2s}
 .warum[open]>summary{margin-bottom:-4px}
@@ -1190,7 +1197,7 @@ textarea#nka_frage{width:100%;resize:vertical}
 .suchkopf{position:sticky;top:var(--oben);z-index:6;display:flex;align-items:center;gap:6px;margin:-18px -16px 6px;padding:10px 16px 10px 8px;background:var(--bg)}
 .suchkopf .inp{flex:1;min-width:0;min-height:48px}
 .suchkopf .ibtn .ico{transform:rotate(180deg)}
-.sweg{display:inline-flex;align-items:center;min-height:44px;margin:4px 0 -10px}
+.sweg{display:inline-flex;align-items:center;min-height:var(--tap);margin:4px 0 -10px}
 @media (min-width:900px){.suchkopf{margin:-30px -34px 8px;padding:18px 34px 12px 26px}}
 </style>
 </head>
@@ -1210,7 +1217,7 @@ textarea#nka_frage{width:100%;resize:vertical}
    Backend: Supabase-Schema "butler" (Haushalte aus public wiederverwendet).
    ====================================================================== */
 
-var APP_VERSION="1.31.0";
+var APP_VERSION="1.32.0";
 
 /* ---------- Anbindung ---------- */
 var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
@@ -3024,7 +3031,9 @@ var T={ru:{
   "Selbst auswählen":"Выбрать самостоятельно",
   "Zuletzt gesucht":"Недавние запросы",
   "Verlauf löschen":"Очистить историю",
-  "Verträge, Dokumente, Personen …":"Договоры, документы, люди …"
+  "Verträge, Dokumente, Personen …":"Договоры, документы, люди …",
+  /* 1.32.0 System */
+  "Tarif endet am {0} · Zeit für einen Vergleich":"Тариф заканчивается {0} · время сравнить предложения"
 }};
 
 function t(s){
@@ -4205,19 +4214,47 @@ async function atDokAnzeigen(id){
     window.open(r.data.signedUrl,"_blank","noopener");
   }catch(e){toast(t("Konnte Dokument nicht öffnen")+": "+errMsg(e),true);}
 }
-/* Termine: Preiserhöhung samt Sonderkündigung bzw. neuer Tarif – je gespiegeltem Bereich einmal */
+/* Termine je gespiegeltem Bereich: Preiserhöhung samt Sonderkündigung bzw. neuer Tarif, dazu (1.32.0) der letzte
+   Kündigungstag oder das Tarifende */
 function atTermine(){
   var raus=[],heute=todayISO(),schon={};
   Object.keys(ARTEN).forEach(function(k){
     var sp=spiegelArt(k);if(!sp||schon[sp])return;schon[sp]=1;
-    var x=atKommend(sp);if(!x)return;
-    var a=artInfo(k),fr=x.frist&&x.frist>=heute?x.frist:null,d=daysUntil(fr||x.ab);
-    if(d==null||d<0)return;
-    raus.push({days:d,level:ampel(d),icon:a.icon,titel:a.label+(x.anbieter?" · "+x.anbieter:""),
-      text:fr?tf("Preiserhöhung ab {0} · Sonderkündigung bis {1}",fmtDate(x.ab),fmtDate(fr)):tf(x.erhoehung?"Preiserhöhung ab {0}":"Neuer Tarif ab {0}",fmtDate(x.ab)),
-      href:"#/art?k="+k});
+    var a=artInfo(k),x=atKommend(sp),y=atFrist(sp);
+    if(x){
+      var fr=x.frist&&x.frist>=heute?x.frist:null,d=daysUntil(fr||x.ab);
+      if(d!=null&&d>=0)raus.push({days:d,level:ampel(d),icon:a.icon,titel:a.label+(x.anbieter?" · "+x.anbieter:""),
+        text:fr?tf("Preiserhöhung ab {0} · Sonderkündigung bis {1}",fmtDate(x.ab),fmtDate(fr)):tf(x.erhoehung?"Preiserhöhung ab {0}":"Neuer Tarif ab {0}",fmtDate(x.ab)),
+        href:"#/art?k="+k});
+    }
+    if(y){var dy=daysUntil(y.datum);
+      raus.push({days:dy,level:ampel(dy),icon:a.icon,titel:a.label+(y.anbieter?" · "+y.anbieter:""),text:atFristText(y),href:"#/art?k="+k});}
   });
   return raus;
+}
+/* AllTrack-Tarif mit fester Laufzeit (12 oder 24 Monate; Laufzeit, Beginn und Frist pflegt AllTrack). Gerechnet wie
+   bei eigenen Verträgen: Ende = letzter Tag der Laufzeit, Frist davor (Wochen als Tage, Monate mit Monatsende).
+   AllTrack rechnet ab 7.11.0 genauso. */
+function atLaufzeit(sp){
+  var e=energieInfo(sp);if(!e||(e.laufzeit!=="12"&&e.laufzeit!=="24"))return null;
+  var start=istIsoDatum(e.vertragsstart)?String(e.vertragsstart).slice(0,10):(istIsoDatum(e.ab)?String(e.ab).slice(0,10):null);
+  if(!start)return null;
+  var ende=laufzeitEnde(start,Number(e.laufzeit)),kf=e.kuendigungsfrist;
+  var frist=kf==="2wochen"?plusTage(ende,-14):kf==="4wochen"?plusTage(ende,-28):kf==="6wochen"?plusTage(ende,-42):
+    kf==="1monat"?kuendigungBis(ende,1):kf==="3monate"?kuendigungBis(ende,3):ende;
+  return {anbieter:e.anbieter||"",ende:ende,frist:frist};
+}
+/* Was steht als Nächstes an: erst der letzte Kündigungstag, danach das Tarifende (dann monatlich kündbar) */
+function atFrist(sp){
+  var l=atLaufzeit(sp),heute=todayISO();if(!l)return null;
+  if(l.frist>=heute)return {art:"frist",datum:l.frist,anbieter:l.anbieter};
+  if(l.ende>=heute)return {art:"ende",datum:l.ende,anbieter:l.anbieter};
+  return null;
+}
+function atFristText(y){return y.art==="frist"?t("Letzter Kündigungstag")+" · "+fmtDate(y.datum):tf("Tarif endet am {0} · Zeit für einen Vergleich",fmtDate(y.datum));}
+function atLaufzeitKv(sp){
+  var l=atLaufzeit(sp),heute=todayISO();if(!l||l.ende<heute)return "";
+  return (l.frist>=heute?kv(t("Letzter Kündigungstag"),fmtDate(l.frist)):"")+kv(t("Laufzeit bis"),fmtDate(l.ende));
 }
 /* ---- Ist die AllTrack-Verbindung für dieses Haus an? ----
    household_setup.alltrack: true an, false aus, null automatisch (an, sobald
@@ -4892,6 +4929,7 @@ function viewArt(k){
           (e.grundpreisMon!=null?kv(t("Grundpreis"),eur(e.grundpreisMon)+" / "+t("Monat")):"")+
           (e.kundennummer?kv(t("Kundennummer"),esc(e.kundennummer)):"")+
           (e.ab?kv(t("Gültig ab"),fmtDate(e.ab)):"")+
+          atLaufzeitKv(sp)+
         '</div>':'<p class="hint">'+t("In AllTrack ist für diese Art noch kein Tarif erfasst.")+'</p>')+
         (e?atKommendHtml(sp):"")+
       '</section>'+
@@ -7867,6 +7905,15 @@ function aufgaben(){
       var a=artInfo(c.art||"sonstiges");
       v.push({key:"frist:"+c.id+":"+f.lastDay,ev:"c:"+c.id+":kuendigen",datum:f.lastDay,
         titel:terminTitel(c,a),text:(artFehltImNamen(c,a)?a.label+" · ":"")+t("Letzter Kündigungstag")+" · "+fmtDate(f.lastDay),href:"#/vertrag?id="+c.id});
+    });
+    /* AllTrack (1.32.0): letzter Kündigungstag bzw. Tarifende von Strom, Gas, Wasser in den nächsten 60 Tagen */
+    var schonAt={};
+    Object.keys(ARTEN).forEach(function(k){
+      var sp=spiegelArt(k);if(!sp||schonAt[sp])return;schonAt[sp]=1;
+      var y=atFrist(sp);if(!y||daysUntil(y.datum)>60)return;
+      var a=artInfo(k);
+      v.push({key:"at"+y.art+":"+sp+":"+y.datum,ev:"at:"+sp+":kuendigen",datum:y.datum,
+        titel:a.label+(y.anbieter?" · "+y.anbieter:""),text:atFristText(y),href:"#/art?k="+k});
     });
     /* Neuer Vertrag steht fest, der alte läuft ungekündigt weiter – dasselbe Ereignis wie seine Frist */
     CONTRACTS.forEach(function(c){
@@ -13959,15 +14006,19 @@ function appZurueck(){
   if(h&&h!=="#/start"&&h!=="#/"){if(window.history.length>1)window.history.back();else go("#/start");return;}
   var Ap=appP("App");if(Ap&&Ap.minimizeApp)Ap.minimizeApp();
 }
-/* Verknüpfung „Scannen“ am App-Symbol (allhome://scan) */
+/* allhome://scan (Verknüpfung „Scannen“ am App-Symbol) und allhome://start (AllTrack „Zu All-Home“, ab App 1.0.6) */
 function appLink(url){
   if(!url)return;
   if(/^allhome:\/\/scan/i.test(url))appSprung("#/scan",null);
+  else if(/^allhome:\/\/start/i.test(url))appSprung("#/start",null);
 }
 async function appSprung(href,hh){
   if(!href||href.charAt(0)!=="#")return;
   if(!me||booting||!HH){APP_ZIEL={href:href,hh:hh};return;}
   if(hh&&HH.id!==hh&&hausById(hh))await haushaltSetzen(hh);
+  /* Dokument-Ansicht, Rückfrage und Blatt zuerst schließen – auch wenn die Seite schon dieselbe ist (1.32.0) */
+  if(APP_ANSICHT)ansichtZu();
+  rueckfrageZu(false);closeModal(true);
   if(href==="#/scan")scanStart({});
   else go(href);
 }

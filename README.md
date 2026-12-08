@@ -142,16 +142,24 @@ Wer AllTrack nutzt, kann je Haus die **AllTrack-Verbindung** einschalten (Mehr �
 Automatisch (Standard, an sobald AllTrack für das Haus Tarife hat), An oder Aus. Ist sie an,
 **spiegelt** All-Home den aktuellen Tarif, zeigt ihn an und verlinkt dorthin — keine Doppelpflege.
 Eigene Einträge derselben Art bleiben sichtbar, zählen dann aber nicht doppelt zu den Kosten.
+Unter „Zu erledigen“ und bei den Fristen erscheinen dann auch die Termine aus AllTrack: Preiserhöhung samt
+Sonderkündigung und neuer Tarif, seit 1.32.0 auch der letzte Kündigungstag eines Tarifs mit fester Laufzeit
+und danach das Tarifende. Gerechnet wird in beiden Apps gleich: vom letzten Tag der Laufzeit aus, eine Frist zum Monatsende
+endet wieder an einem Monatsende.
 
 Beide Apps teilen Anmeldung und Haushalte (gleiches Supabase-Projekt, gleiche Domäne).
 In der All-Home-App startet „In AllTrack öffnen“ die AllTrack-App (`alltrack://start`), wenn sie installiert ist,
-sonst wie im Browser die AllTrack-Seite (seit 1.14.1).
+sonst wie im Browser die AllTrack-Seite (seit 1.14.1). Zurück geht es in AllTrack über „All-Home“ oben rechts
+auf der Startseite oder Mehr › Info › „Zu All-Home“ (AllTrack 7.11.0). In der AllTrack-App öffnet das die
+All-Home-App über `allhome://start` (ab All-Home-App 1.0.6), sonst die All-Home-Seite.
 
 ## Technik
 
 - Eine `index.html`, kein Build. Design und Rahmen aus AllTrack (Nunito, warme Palette).
   Schrift seit 1.25.0 in sieben Größen (`--fs1` … `--fs7`) und fünf Stärken (`--fw-text` … `--fw-strong`);
-  neue Angaben nur über diese Variablen.
+  neue Angaben nur über diese Variablen. Seit 1.32.0 teilen All-Home und AllTrack einen zeichengleichen Block
+  mit Farben, Rundungen, Schatten, Schrift und Knopfmaßen (`--tap` 44 px Tippfläche, `--btn-h`, `--btn-r`);
+  geändert wird er nur in beiden Apps zugleich.
 - Supabase: Schema `butler` (Verträge, Dokumente, Personen, Einrichtung, Nebenkostenabrechnungen),
   Haushalte aus `public` wiederverwendet, privater Bucket `butler-documents`.
 - Edge Functions: `butler-extract` (auslesen; Seitenbilder eines Scans in einem Aufruf, Modus `text` für den Volltext, Modi `nk` und `nk-bewertung` für Nebenkostenabrechnungen), `butler-research` (Markt),
