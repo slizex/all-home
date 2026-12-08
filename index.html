@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-7pz6Wi8JmMknOIGTZMewfa5avIIP1sjJSJEQXeCEQ/I='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-h97+34qGmEYuZV2aOaj99sjaWjxkccmk9APnTi9SCXA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -589,13 +589,16 @@ html.dark .logo{box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}/* Vertragskopf:
 .trow .tn,.slot .sn,.slot .ss,.artpick .pn,.hhw,.hhwa,.fzn,.krow .kl,.drow3 .dn,.drow3.wahl .wtxt .dn{
   white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word}
 /* Trefferflächen mindestens 44 px hoch (1.24.0) – Lage und Aussehen bleiben */
-.back{padding:11px 0;margin:-9px 0}
+/* 1.32.1: Mindesthöhe 44 px; position:relative legt den Link beim Antippen über die nächste große Überschrift –
+   deren Schriftbild ragt ~3 px über die eigene Zeile (Hausname bei 320 px verdeckte den unteren Rand) */
+.back{position:relative;min-height:var(--tap);padding:11px 0;margin:-9px 0}
 main>a.lnk,.arow .lnk{display:inline-block;padding:11px 0;margin:-11px 0}
 .card>a.lnk{display:inline-block;padding:11px 0;margin:-1px 0 -11px}
 .drow3>.lnk{flex:none;display:inline-flex;align-items:center;min-height:var(--tap);padding:0 4px 0 8px;margin:-10px 0}
 .sug .dis{padding:14px;margin:-14px -14px -10px 0}
 .drow3.wahl .wbox{position:relative}
-.drow3.wahl .wbox::after{content:"";position:absolute;inset:-9px}
+/* 1.32.1: inset zählt ab der Innenkante des 2-px-Rahmens (22 px) → −11 px ergibt 44 × 44 (vorher 40) */
+.drow3.wahl .wbox::after{content:"";position:absolute;inset:-11px}
 /* ---- 1.24.0: leere Plätze gebündelt, Darstellung als Liste ---- */
 .slot.leerb .go svg{transition:transform .15s}
 .slot.leerb[aria-expanded="true"] .go svg{transform:rotate(180deg)}
@@ -633,7 +636,7 @@ main>.sug+.card,main>.sug+.sug,main>.card+.sug,main>.card+.card{margin-top:12px}
 /* ---- Zentrale (1.10.0) ---- */
 .langrow.zttabs{display:flex;overflow-x:auto;scrollbar-width:none;gap:8px;margin-bottom:14px}
 .langrow.zttabs::-webkit-scrollbar{display:none}
-.zttabs .lb{flex:1 0 auto;padding:10px 14px;font-size:var(--fs2);text-align:center;white-space:nowrap}
+.zttabs .lb{flex:1 0 auto;min-width:var(--tap);padding:10px 14px;font-size:var(--fs2);text-align:center;white-space:nowrap}
 .zttabs .lb .pill{margin-left:2px}
 .ztbar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin-top:6px}
 .ztbar>i{display:block;height:100%;border-radius:inherit;background:var(--ink)}
@@ -1056,7 +1059,8 @@ textarea#nka_frage{width:100%;resize:vertical}
 .vi{flex:none;width:34px;height:34px;border-radius:10px;background:var(--surface-2);display:grid;place-items:center;font-size:var(--fs4)}
 .vno{flex:none;max-width:42%;min-height:var(--tap);padding:0 6px;border-radius:10px;color:var(--muted);font-size:var(--fs1);font-weight:var(--fw-label);text-align:right}
 .vno:hover{color:var(--text);background:var(--surface-2)}
-.vmehr{display:inline-block;margin:6px 0 10px}
+/* 1.32.1: Tippfläche 44 px hoch, Text bleibt an derselben Stelle (vorher 6 px Abstand oben, 10 px unten) */
+.vmehr{display:inline-flex;align-items:flex-start;min-height:var(--tap);padding:6px 0 0;margin:0 0 -4px}
 .auft,.aufs,.aufmh{-webkit-hyphens:auto;hyphens:auto}
 @media (max-width:359px){.vno{max-width:30%}.vbody .vi{display:none}}
 .spartipp{margin-top:16px}
@@ -1217,7 +1221,7 @@ textarea#nka_frage{width:100%;resize:vertical}
    Backend: Supabase-Schema "butler" (Haushalte aus public wiederverwendet).
    ====================================================================== */
 
-var APP_VERSION="1.32.0";
+var APP_VERSION="1.32.1";
 
 /* ---------- Anbindung ---------- */
 var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
