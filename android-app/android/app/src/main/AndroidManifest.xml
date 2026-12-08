@@ -28,6 +28,15 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <!-- allhome://start – aus der AllTrack-App („Zu All-Home“, ab App 1.0.6). Die Seite nimmt nur dieses Ziel
+                 und allhome://scan an, alles andere öffnet bloß die Startseite. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="allhome" android:host="start" />
+            </intent-filter>
+
             <!-- Teilen an All-Home: PDFs und Bilder aus anderen Apps -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />

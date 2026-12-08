@@ -7,6 +7,7 @@
 #  4. Schutz an      → FLAG_SECURE am Fenster
 #  5. Sperre an      → PIN-Abfrage, Abbrechen lässt das Sperrbild stehen, „Entsperren“ + PIN öffnet
 #  6. Verknüpfung, Teilen ohne Datei → kein Absturz
+#  7. allhome://start ohne Paketangabe (wie aus AllTrack „Zu All-Home“) → App kommt nach vorn
 # Bildschirmfotos (ohne Bildschirmschutz), Bildschirmtexte und ein gefiltertes Protokoll landen in emulator-ergebnis/.
 set -u
 APK="$1"
@@ -180,6 +181,15 @@ adb shell am start -W -a android.intent.action.VIEW -d "allhome://scan" -n "$AKT
 adb shell am start -W -a android.intent.action.SEND -t application/pdf -n "$AKT" > /dev/null; sleep 2
 warte 7-danach "Anmelden" 20; foto 7-danach
 if hat 7-danach "Anmelden"; then ok "Verknüpfung und Teilen: App bleibt stabil"; else nein "Verknüpfung/Teilen: Anmeldung nicht sichtbar (vorne: $(vorne))"; fi
+
+# 7. allhome://start wie aus der AllTrack-App: ohne Paketangabe, die App liegt vorher im Hintergrund
+ZIEL=$(adb shell cmd package resolve-activity --brief -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d "allhome://start" | tail -1 | tr -d '\r')
+echo "allhome://start → $ZIEL" >> "$OUT/ablauf.txt"
+if [ "$ZIEL" = "$AKT" ]; then ok "allhome://start: Filter greift ($ZIEL)"; else nein "allhome://start: kein passender Filter ($ZIEL)"; fi
+adb shell input keyevent 3; sleep 2
+adb shell am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d "allhome://start" > /dev/null; sleep 4
+warte 8-start "Anmelden" 20; foto 8-start
+if vorne | grep -q "$PKG" && hat 8-start "Anmelden"; then ok "allhome://start öffnet All-Home"; else nein "allhome://start öffnet All-Home nicht (vorne: $(vorne))"; fi
 
 # Protokoll: nur die App, Capacitor, Biometrie/Anmeldedialog, Abstürze, Aktivitäten
 adb logcat -d -v time > "$OUT/logcat-voll.txt"
