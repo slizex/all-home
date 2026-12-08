@@ -1,8 +1,8 @@
 {
-  "version": "1.0.5",
-  "code": 6,
+  "version": "1.0.6",
+  "code": 7,
   "mindest": 1,
-  "url": "https://github.com/slizex/all-home/releases/download/app-v1.0.5/all-home-1.0.5.apk",
-  "sha256": "79663ed65d5df1b1feaef246d45d591f827542b147958fdd8fc7fbaa57a92386",
-  "groesse": 3787157
+  "url": "https://github.com/slizex/all-home/releases/download/app-v1.0.6/all-home-1.0.6.apk",
+  "sha256": "41852af680717b4c4c1094d6dac36d6f6d3784d02628ce8951917695f42fe5ea",
+  "groesse": 3787273
 }
