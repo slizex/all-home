@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-h97+34qGmEYuZV2aOaj99sjaWjxkccmk9APnTi9SCXA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-upL6b11gs9FT8LZF1uaGSvBkSjfmAvq9tgULi0UvFTk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -1210,7 +1210,7 @@ textarea#nka_frage{width:100%;resize:vertical}
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="nkDatei" accept="application/pdf,image/*" multiple hidden>
 <div id="modal" hidden><div class="scrim" data-a="modal-close"></div><div class="sheet" id="modalBox"></div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/dist/umd/supabase.js" integrity="sha256-WdOUh8NYmEO0EDItij1WLOAiq6HlzLFomO8/sqDaLs0=" crossorigin="anonymous"></script>
+<script src="lib/supabase-2.117.2.js" integrity="sha256-WdOUh8NYmEO0EDItij1WLOAiq6HlzLFomO8/sqDaLs0="></script>
 <script>
 "use strict";
 (function(){
@@ -1221,7 +1221,7 @@ textarea#nka_frage{width:100%;resize:vertical}
    Backend: Supabase-Schema "butler" (Haushalte aus public wiederverwendet).
    ====================================================================== */
 
-var APP_VERSION="1.32.1";
+var APP_VERSION="1.33.0";
 
 /* ---------- Anbindung ---------- */
 var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
@@ -2533,6 +2533,20 @@ var T={ru:{
   "{0} von {1} angehakt":"отмечено {0} из {1}",
   "Angemeldet als {0}":"Вы вошли как {0}",
   "Abmelden":"Выйти",
+  "Angemeldete Geräte":"Устройства со входом",
+  "{0} Gerät":"Устройств: {0}",
+  "{0} Geräte":"Устройств: {0}",
+  "Unbekanntes Gerät":"Неизвестное устройство",
+  "Dieses Gerät":"Это устройство",
+  "Zuletzt {0}":"Последний раз {0}",
+  "Alle anderen abmelden":"Выйти на всех других",
+  "Alle anderen abmelden?":"Выйти на всех других устройствах?",
+  "Gerät abmelden?":"Выйти на этом устройстве?",
+  "Gerät abgemeldet":"Выход выполнен",
+  "{0} Gerät muss sich neu anmelden.":"Устройств, где нужно войти заново: {0}.",
+  "{0} Geräte müssen sich neu anmelden.":"Устройств, где нужно войти заново: {0}.",
+  "{0} Gerät abgemeldet":"Выход выполнен на устройствах: {0}",
+  "{0} Geräte abgemeldet":"Выход выполнен на устройствах: {0}",
   "Wird in AllTrack geführt":"Ведётся в AllTrack",
   "Tarife, Ablesungen und Jahresabrechnung liegen dort.":"Тарифы, показания и годовой расчёт находятся там.",
   "In AllTrack öffnen":"Открыть в AllTrack",
@@ -3736,7 +3750,7 @@ function themeSetzen(w){
 })();
 
 /* ================= Routing ================= */
-var ROUTES=["start","vertraege","neu","gesundheit","mehr","art","vertrag","einrichten","termine","fristen","kosten","vorschlaege","erledigen","haushalte","haushalt","logos","ablage","dokumente","kikosten","scan","nebenkosten","freigabe","registrierungen","umzug","zentrale","nkanalyse","archiv","formular","suche"];
+var ROUTES=["start","vertraege","neu","gesundheit","mehr","art","vertrag","einrichten","termine","fristen","kosten","vorschlaege","erledigen","haushalte","haushalt","logos","ablage","dokumente","kikosten","scan","nebenkosten","freigabe","registrierungen","umzug","zentrale","nkanalyse","archiv","formular","suche","geraete"];
 /* Adressteil lesen: „+“ bleibt, kaputte %-Folgen bleiben roh statt die Seite zu sprengen */
 function urlTeil(s){try{return decodeURIComponent(s);}catch(e){return s;}}
 function route(){
@@ -3916,7 +3930,7 @@ function render(){
   if(LADEFEHLER){r.innerHTML=shell(ladefehlerHtml(),"start");return;}
   if(rt.name==="scan"){r.innerHTML=shell("","neu");scannerZeigen(rt.params);return;}
   /* Noch nicht eingerichtet? Dann führt alles zuerst in die Arten-Auswahl. */
-  if(SETUP&&!SETUP.eingerichtet&&["einrichten","mehr","haushalte","haushalt","logos","dokumente","ablage","kikosten","nebenkosten","registrierungen","umzug","zentrale","nkanalyse","formular","suche"].indexOf(rt.name)<0){
+  if(SETUP&&!SETUP.eingerichtet&&["einrichten","mehr","haushalte","haushalt","logos","dokumente","ablage","kikosten","nebenkosten","registrierungen","umzug","zentrale","nkanalyse","formular","suche","geraete"].indexOf(rt.name)<0){
     r.innerHTML=shell(viewEinrichten(true),"start");
     return;
   }
@@ -3948,6 +3962,7 @@ function render(){
   else if(rt.name==="haushalt")  {inhalt=viewHaushalt(rt.params.id);cur="mehr";seite="haushalte";}
   else if(rt.name==="logos")     {inhalt=viewLogos();cur="mehr";}
   else if(rt.name==="kikosten")  {inhalt=viewKiKosten();cur="mehr";}
+  else if(rt.name==="geraete")   {inhalt=viewGeraete();cur="mehr";}
   else if(rt.name==="registrierungen"){ZT_ANSICHT.tab="konten";inhalt=viewZentrale();cur="mehr";seite="zentrale";}
   else if(rt.name==="zentrale")  {inhalt=viewZentrale();cur="mehr";seite="zentrale";}
   else if(rt.name==="nkanalyse") {inhalt=viewNkAnalyse();cur="dokumente";seite="nebenkosten";}
@@ -4849,9 +4864,78 @@ function viewMehr(){
     '<div class="mgrp">'+t("Konto")+'</div>'+
     '<section class="card">'+
       '<p class="hint" style="margin:0 0 10px">'+tf("Angemeldet als {0}",esc(me?me.email:""))+'</p>'+
-      '<button class="btn ghost full" data-a="logout">'+ic("logout")+' '+t("Abmelden")+'</button>'+
+      mehrZeile("#/geraete","handy",t("Angemeldete Geräte"),GERAETE&&GERAETE.liste?esc(tn(GERAETE.liste.length,"{0} Gerät","{0} Geräte")):"")+
+      '<button class="btn ghost full" data-a="logout" style="margin-top:10px">'+ic("logout")+' '+t("Abmelden")+'</button>'+
     '</section>'+
     '<p class="hint" style="text-align:center;margin-top:18px">All-Home '+APP_VERSION+'</p></div>';
+}
+
+/* ================= Angemeldete Geräte (1.33.0) =================
+   Anmeldungen laufen bei Supabase Free nie ab. Hier sieht man jede eigene (auch aus AllTrack)
+   und beendet sie einzeln oder alle anderen auf einmal. Nach 90 Tagen ohne Nutzung räumt die Datenbank selbst auf. */
+var GERAETE=null;   /* {liste, fehler, laedt, am} */
+window.addEventListener("hashchange",function(){if(GERAETE)GERAETE.am=0;});
+async function ladeGeraete(){
+  if(!GERAETE)GERAETE={liste:null,fehler:null};
+  var g=GERAETE;g.laedt=true;
+  try{
+    var r=await sbPub.rpc("meine_sitzungen");
+    if(r.error)throw r.error;
+    g.liste=r.data||[];g.fehler=null;
+  }catch(e){g.fehler=errMsg(e);if(!g.liste)g.liste=[];}
+  g.am=Date.now();g.laedt=false;
+  if(route().name==="geraete"||route().name==="mehr")render();
+}
+/* Aus der Browser-Kennung nur, was man zum Wiedererkennen braucht: Programm · System */
+function geraetName(ua){
+  ua=String(ua||"");
+  if(!ua)return t("Unbekanntes Gerät");
+  var sys=/iPhone/.test(ua)?"iPhone":/iPad/.test(ua)?"iPad":/Android/.test(ua)?"Android":/Windows/.test(ua)?"Windows":
+    /Mac OS X|Macintosh/.test(ua)?"Mac":/CrOS/.test(ua)?"ChromeOS":/Linux/.test(ua)?"Linux":"";
+  var prog=/; wv\)/.test(ua)?t("App"):/Edg\//.test(ua)?"Edge":/OPR\//.test(ua)?"Opera":/SamsungBrowser/.test(ua)?"Samsung Internet":
+    /Firefox\//.test(ua)?"Firefox":/Chrome\//.test(ua)?"Chrome":/Safari\//.test(ua)?"Safari":"";
+  return [prog,sys].filter(Boolean).join(" · ")||t("Unbekanntes Gerät");
+}
+function geraetSymbol(ua){return /iPhone|Android|iPad/.test(String(ua||""))?"handy":"globe";}
+function viewGeraete(){
+  var kopf=zurueck("#/mehr",t("Mehr"))+seitenTitel(t("Angemeldete Geräte"));
+  if(!GERAETE||(!GERAETE.laedt&&Date.now()-(GERAETE.am||0)>10000))ladeGeraete();
+  if(!GERAETE.liste)return kopf+'<section class="card"><div class="abrbusy"><span class="spin"></span></div></section>';
+  var l=GERAETE.liste,andere=l.filter(function(s){return !s.dieses;}).length;
+  return kopf+
+    (GERAETE.fehler?fehlerKarte(GERAETE.fehler):"")+
+    '<section class="card"><div class="dlist">'+
+      l.map(function(s){
+        return '<div class="drow3"><span class="di">'+ic(geraetSymbol(s.geraet),18)+'</span>'+
+          '<span class="db"><span class="dn">'+esc(geraetName(s.geraet))+(s.dieses?' <span class="pill">'+t("Dieses Gerät")+'</span>':"")+'</span>'+
+          '<span class="dm"><span>'+esc(tf("Zuletzt {0}",datumZeit(s.zuletzt)))+'</span><span>'+esc(tf("seit {0}",fmtDate(tsTag(s.angelegt))))+'</span></span></span>'+
+          (s.dieses?"":'<button class="btn ghost sm" type="button" data-a="geraet-weg" data-id="'+esc(s.id)+'">'+t("Abmelden")+'</button>')+
+        '</div>';
+      }).join("")+
+    '</div></section>'+
+    (andere>1?'<button class="btn ghost full" type="button" data-a="geraete-andere-weg" style="margin-top:12px">'+ic("logout")+' '+t("Alle anderen abmelden")+'</button>':"");
+}
+async function geraetAbmelden(id){
+  var s=(GERAETE&&GERAETE.liste||[]).filter(function(x){return x.id===id;})[0];
+  if(!s||s.dieses)return;
+  var ok=await rueckfrage({titel:t("Gerät abmelden?"),text:geraetName(s.geraet),ja:t("Abmelden"),gefahr:true});
+  if(!ok)return;
+  var r=await sbPub.rpc("sitzung_beenden",{p_id:id});
+  if(r.error){toast(errMsg(r.error),true);return;}
+  GERAETE.liste=GERAETE.liste.filter(function(x){return x.id!==id;});
+  render();toast(t("Gerät abgemeldet"),false,null,true);
+  ladeGeraete();
+}
+async function andereGeraeteAbmelden(){
+  var n=(GERAETE&&GERAETE.liste||[]).filter(function(x){return !x.dieses;}).length;
+  if(!n)return;
+  var ok=await rueckfrage({titel:t("Alle anderen abmelden?"),text:tn(n,"{0} Gerät muss sich neu anmelden.","{0} Geräte müssen sich neu anmelden."),ja:t("Abmelden"),gefahr:true});
+  if(!ok)return;
+  var r=await sbPub.rpc("andere_sitzungen_beenden");
+  if(r.error){toast(errMsg(r.error),true);return;}
+  GERAETE.liste=GERAETE.liste.filter(function(x){return x.dieses;});
+  render();toast(tn(Number(r.data)||n,"{0} Gerät abgemeldet","{0} Geräte abgemeldet"),false,null,true);
+  ladeGeraete();
 }
 /* Eine Zeile in Mehr: Ziel „#/…“ = Seite, sonst Aktion (Blatt). meta ist fertiges HTML. */
 function mehrZeile(ziel,icon,label,meta){
@@ -10896,15 +10980,15 @@ function seitenHinzufuegen(docId){
     '</div><input type="file" id="pdfAn" data-id="'+docId+'" accept="application/pdf" hidden>'+
     '<div class="factions"><button class="btn ghost full" data-a="modal-close">'+t("Abbrechen")+'</button></div>');
 }
-/* pdf-lib nur bei Bedarf, feste Version mit Prüfsumme (die Seite erlaubt nur jsDelivr) */
-var PDFLIB_URL="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js";
+/* pdf-lib nur bei Bedarf, feste Version mit Prüfsumme – seit 1.33.0 aus dem eigenen Repo (lib/), kein CDN mehr */
+var PDFLIB_URL="lib/pdf-lib-1.17.1.min.js";
 var PDFLIB_SRI="sha256-D5pcrQeUHwgmWGyU4InYm5GMRuXBfPLVo8b2ZuO8aU8=";
 var PDFLIB_LADEN=null;
 function ladePdfLib(){
   if(window.PDFLib)return Promise.resolve(window.PDFLib);
   if(PDFLIB_LADEN)return PDFLIB_LADEN;
   PDFLIB_LADEN=new Promise(function(ok,nein){
-    var s=document.createElement("script");s.src=PDFLIB_URL;s.integrity=PDFLIB_SRI;s.crossOrigin="anonymous";
+    var s=document.createElement("script");s.src=PDFLIB_URL;s.integrity=PDFLIB_SRI;
     s.onload=function(){window.PDFLib?ok(window.PDFLib):nein(new Error(t("PDF-Werkzeug konnte nicht geladen werden.")));};
     s.onerror=function(){PDFLIB_LADEN=null;s.remove();nein(new Error(t("PDF-Werkzeug konnte nicht geladen werden.")));};
     document.head.appendChild(s);
@@ -14549,6 +14633,8 @@ document.addEventListener("click",function(ev){
   if(a==="rf-nein"){rueckfrageZu(false);return;}
   if(a==="toast-aktion"){var ta=TOAST_AKTION;toastWeg();if(ta)ta.fn();return;}
   if(a==="logout"){laeuft(b,doLogout());return;}
+  if(a==="geraet-weg"){laeuft(b,geraetAbmelden(id));return;}
+  if(a==="geraete-andere-weg"){laeuft(b,andereGeraeteAbmelden());return;}
   if(a==="suche"){go("#/suche");return;}
   if(a==="noop"){return;}
   /* 1.31.0: Sprungleiste, Formularseite, Erststart, Suchseite */

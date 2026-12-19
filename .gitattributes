@@ -10,3 +10,6 @@ android-app/android/gradlew text eol=lf
 *.keystore binary
 *.p12 binary
 *.apk binary
+
+# Mitgelieferte Bibliotheken byte-genau lassen (Prüfsumme im integrity-Attribut)
+lib/** binary
