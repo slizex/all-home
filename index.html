@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-upL6b11gs9FT8LZF1uaGSvBkSjfmAvq9tgULi0UvFTk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-mdtKrQkxC2TcbQhHWdUJZCG6iqeJscOpliC6Q8k7Jvw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -36,7 +36,7 @@ if(window.top!==window.self){try{window.top.location.replace(window.location.hre
    Apps zugleich. Abgleich: DokumentenButler/werkzeug/design-abgleich.js */
 :root{
   --bg:#f7f4ef;--surface:#ffffff;--surface-2:#f2eee7;--surface-3:#e9e3d9;
-  --line:#e7e0d5;--line-2:#d9d0c2;
+  --line:#e7e0d5;--line-2:#d9d0c2;--line-3:#898074;
   --text:#231f1a;--muted:#6a6156;--muted-2:#a39a8d;
   --ink:#231f1a;--ink-fg:#fffaf2;
   --pos:#147a4a;--pos-bg:#e3f5ec;--neg:#b8352b;--neg-bg:#fde8e5;--warn:#965800;--warn-bg:#fff1d6;--info:#2f5cbb;--info-bg:#e6eefc;
@@ -55,7 +55,7 @@ if(window.top!==window.self){try{window.top.location.replace(window.location.hre
 }
 html.dark{
   --bg:#15130f;--surface:#1f1c17;--surface-2:#28241e;--surface-3:#332e27;
-  --line:#353029;--line-2:#453f36;
+  --line:#353029;--line-2:#453f36;--line-3:#7a7267;
   --text:#f4efe7;--muted:#a89e90;--muted-2:#7e7569;
   --ink:#f4efe7;--ink-fg:#15130f;
   --pos:#45d28f;--pos-bg:rgba(69,210,143,.13);--neg:#ff7d70;--neg-bg:rgba(255,125,112,.13);--warn:#ffb547;--warn-bg:rgba(255,181,71,.13);--info:#86a8ff;--info-bg:rgba(134,168,255,.13);
@@ -72,6 +72,12 @@ html.dark{
 [hidden]{display:none!important}
 html,body{margin:0}
 html{scrollbar-gutter:stable}
+/* Tastatur (1.34.0): Wer per Tab weiterwandert, landet nicht hinter der unteren Leiste, dem Plus-Knopf
+   (ragt 22 px darüber), der Einrichten-Leiste oder dem Formular-Fuß. Hilft auch beim Scrollen zu Feldern. */
+html{scroll-padding-bottom:calc(var(--nav-h) + 34px + env(safe-area-inset-bottom))}
+html:has(.setupbar){scroll-padding-bottom:calc(var(--nav-h) + 96px + env(safe-area-inset-bottom))}
+html:has(.formfuss){scroll-padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+@media (min-width:900px){html{scroll-padding-bottom:16px}html:has(.setupbar),html:has(.formfuss){scroll-padding-bottom:96px}}
 body{background:var(--bg);color:var(--text);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:var(--fs4);font-weight:var(--fw-text);line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
@@ -120,7 +126,7 @@ small{font-size:var(--fs2)}
 
 .top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:4px 2px 18px}
 .greet{color:var(--muted);font-weight:var(--fw-meta);font-size:var(--fs3)}
-.hh{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs6);font-weight:var(--fw-strong);letter-spacing:-.01em;line-height:1.15;border-radius:12px;padding:2px 4px;margin-left:-4px}
+.hh{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs6);font-weight:var(--fw-strong);letter-spacing:-.01em;line-height:1.15;border-radius:12px;padding:2px 4px;margin:0 0 0 -4px}
 .appkopf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 14px}
 .hsw{display:inline-flex;align-items:center;gap:7px;min-width:0;max-width:100%;min-height:var(--tap);padding:0 10px 0 8px;margin-left:-8px;border-radius:12px;color:var(--muted);font-size:var(--fs3);font-weight:var(--fw-label);line-height:1.2}
 .hsw .hswn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -167,7 +173,7 @@ small{font-size:var(--fs2)}
 .sug .st{font-weight:var(--fw-title)}
 .sug .sx{color:var(--muted);font-size:var(--fs3);margin-top:1px}
 .sug .sa{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
-.sug .dis{color:var(--muted-2);padding:4px;border-radius:10px;margin:-4px -4px 0 0}
+.sug .dis{color:var(--muted);padding:4px;border-radius:10px;margin:-4px -4px 0 0}
 .sug .dis:hover{color:var(--text);background:var(--surface-2)}/* Knoepfe */
 
 
@@ -188,6 +194,8 @@ small{font-size:var(--fs2)}
 .scrim.on{opacity:1}
 .sheet{position:fixed;z-index:81;left:0;right:0;bottom:0;max-height:86vh;overflow:auto;background:var(--surface);border-radius:26px 26px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));box-shadow:var(--sh-3);transform:translateY(100%);transition:transform .26s var(--ease)}
 .sheet.on{transform:none}
+/* Das Blatt selbst bekommt beim Öffnen den Fokus (Tastatur, 1.34.0) – ohne Rahmen um das ganze Blatt */
+#modalBox:focus{outline:none}
 .sheet .grab{width:42px;height:5px;border-radius:9px;background:var(--line-2);margin:4px auto 12px}
 .sheet h3{margin:4px 0 12px;font-size:var(--fs5);font-weight:var(--fw-title)}
 @media (min-width:900px){.sheet{left:50%;right:auto;bottom:auto;top:50%;width:480px;border-radius:24px;transform:translate(-50%,-46%);opacity:0;transition:transform .2s var(--ease),opacity .2s}.sheet.on{transform:translate(-50%,-50%);opacity:1}.sheet .grab{display:none}}
@@ -196,7 +204,7 @@ small{font-size:var(--fs2)}
 .opt .ck{margin-left:auto;color:var(--pos)}/* Hinweise, Leerzustaende, Laden */
 .empty{text-align:center;padding:34px 18px;color:var(--muted)}
 .empty .ei{width:64px;height:64px;border-radius:20px;background:var(--surface-2);display:grid;place-items:center;margin:0 auto 12px;color:var(--muted)}
-.empty h3{color:var(--text);margin:0 0 6px;font-weight:var(--fw-title)}
+.empty h2{color:var(--text);margin:0 0 6px;font-size:var(--fs5);font-weight:var(--fw-title)}
 .sk{background:linear-gradient(90deg,var(--surface-2),var(--surface-3),var(--surface-2));background-size:200% 100%;animation:sk 1.2s linear infinite;border-radius:14px}
 @keyframes sk{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}/* Toast */
@@ -204,7 +212,7 @@ small{font-size:var(--fs2)}
 
 #toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:90;width:max-content;max-width:calc(100% - 28px);background:var(--ink);color:var(--ink-fg);padding:12px 16px;border-radius:16px;font-weight:var(--fw-label);box-shadow:var(--sh-3);opacity:0;pointer-events:none;transition:opacity .2s,transform .25s var(--ease);display:flex;align-items:center;gap:12px}
 #toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-#toast.err{background:var(--neg);color:#fff}/* bei offenem Fenster oben, damit keine Knoepfe verdeckt werden */
+#toast.err{background:var(--neg);color:var(--ink-fg)}/* 1.34.0: Weiß auf --neg dunkel nur 2,49:1 → --ink-fg (5,64 hell, 7,44 dunkel), wie AllTrack 7.14.2 *//* bei offenem Fenster oben, damit keine Knoepfe verdeckt werden */
 
 #toast.top{bottom:auto;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-20px)}
 #toast.top.on{transform:translate(-50%,0)}
@@ -222,7 +230,10 @@ small{font-size:var(--fs2)}
 .authc p{color:var(--muted);margin:0 0 22px}
 .fld{display:block;margin-bottom:12px}
 .fld span{display:block;font-weight:var(--fw-label);font-size:var(--fs2);margin:0 0 6px 4px}
-.inp{width:100%;min-height:52px;padding:0 16px;border-radius:16px;border:1.5px solid var(--line-2);background:var(--surface);outline:none;transition:border-color .15s,box-shadow .15s}
+/* Feldrand --line-3: mindestens 3:1 gegen Karte und Seitengrund (WCAG 1.4.11, 1.34.0) */
+.inp{width:100%;min-height:52px;padding:0 16px;border-radius:16px;border:1.5px solid var(--line-3);background:var(--surface);outline:none;transition:border-color .15s,box-shadow .15s}
+/* Platzhalter: --muted erreicht hell 6:1 und dunkel 6,4:1 (die Browser-Vorgabe im Dunkelmodus nur 3,7:1) */
+::placeholder{color:var(--muted);opacity:1}
 .inp:focus{border-color:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--ink) 10%,transparent)}
 .amsg{min-height:22px;margin:10px 4px;font-weight:var(--fw-label);font-size:var(--fs3)}
 .amsg.err{color:var(--neg)}.amsg.ok{color:var(--pos)}
@@ -238,7 +249,7 @@ small{font-size:var(--fs2)}
 .amp.green{background:var(--pos)}.amp.red{background:var(--neg)}
 .hint.red{color:var(--neg)}.hint.green{color:var(--pos)}
 .factions{display:grid;gap:12px;margin-top:22px}/* ================= Verlauf ================= */
-.sel{min-height:var(--tap);border-radius:999px;border:1.5px solid var(--line-2);background:var(--surface);padding:0 12px;font-weight:var(--fw-label)}
+.sel{min-height:var(--tap);border-radius:999px;border:1.5px solid var(--line-3);background:var(--surface);padding:0 12px;font-weight:var(--fw-label)}
 .chart{display:block;width:100%;height:auto;margin-top:6px;overflow:visible}
 .lg{display:inline-block;width:14px;height:10px;border-radius:3px}
 .lg.dot{height:0;border-top:2.5px dotted var(--text);border-radius:0}
@@ -415,7 +426,9 @@ button.mrow2:hover,a.mrow2:hover{background:var(--surface-2)}
 .btn.danger{background:var(--neg-bg);color:var(--neg);box-shadow:none}/* Kennzahl-Kachel: Beschriftung · Wert · Zusatz */
 
 .kpi .kl{color:var(--muted);font-weight:var(--fw-label);font-size:var(--fs2)}
-.kpi .kv{display:block;margin:0;font-size:var(--fs6);font-weight:var(--fw-strong);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Beträge nie abschneiden (1.34.0): auf schmalen Schirmen eine Stufe kleiner, im Notfall umbrechen */
+.kpi .kv{display:block;margin:0;font-size:var(--fs6);font-weight:var(--fw-strong);line-height:1.2;overflow-wrap:anywhere}
+@media (max-width:359px){.kpis .kpi .kv{font-size:var(--fs5)}}
 .kpi .ks{color:var(--muted);font-weight:var(--fw-meta);font-size:var(--fs2)}
 a.kpi:hover{border-color:var(--line-2)}/* drei Kacheln: auf dem Handy die dritte über die volle Breite */
 
@@ -454,7 +467,7 @@ a.kpi:hover{border-color:var(--line-2)}/* drei Kacheln: auf dem Handy die dritte
 
 .hhkopf{display:flex;align-items:center;gap:14px;margin:6px 2px 18px}
 .hhi{width:54px;height:54px;border-radius:17px;background:var(--surface-2);display:grid;place-items:center;flex:none}
-.hhn{font-size:var(--fs6);font-weight:var(--fw-strong);letter-spacing:-.01em;line-height:1.15;overflow-wrap:anywhere}
+.hhn{font-size:var(--fs6);font-weight:var(--fw-strong);letter-spacing:-.01em;line-height:1.15;overflow-wrap:anywhere;margin:0}
 .hha{display:flex;align-items:center;gap:5px;color:var(--muted);font-weight:var(--fw-meta);font-size:var(--fs3);margin-top:3px;overflow-wrap:anywhere}
 .hha .ico{flex:none}/* Umschalter: Name mit Adresse darunter */
 
@@ -486,7 +499,7 @@ html.dark .logo{box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}/* Vertragskopf:
 @media (min-width:900px){.slots{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}}/* Kopfzeilen: Titel einer Detailseite bricht um, der Hausname-Knopf kürzt mit „…" */
 
 .top>div{min-width:0}
-.top div.hh{white-space:normal;overflow-wrap:break-word}/* ================= All-Home: Fahrzeuge ================= */
+.top h1.hh{white-space:normal;overflow-wrap:break-word}/* ================= All-Home: Fahrzeuge ================= */
 /* Kennzeichen als Schild: weiß, schwarzer Rand, blauer EU-Streifen */
 
 
@@ -582,12 +595,17 @@ html.dark .logo{box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}/* Vertragskopf:
 
 .vkopf .vk{flex:1 1 auto}
 .vkopf .hh{display:block}
-.vkopf .hh{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* Seitentitel nie kürzen (1.34.0): lange Anbieternamen eine Stufe kleiner und ganz umbrochen */
+.vkopf .hh.lang{font-size:var(--fs5)}
+@media (min-width:900px){.vkopf .hh.lang{font-size:var(--fs6)}}
 
 /* ================= 1.8.2: Lesbarkeit aus der Gesamtprüfung ================= */
 /* Zweizeilig statt abgeschnitten, wo sonst Wichtiges fehlt (Kennzeichen, Kündigungsdatum, lange Vertragsarten) */
 .trow .tn,.slot .sn,.slot .ss,.artpick .pn,.hhw,.hhwa,.fzn,.krow .kl,.drow3 .dn,.drow3.wahl .wtxt .dn{
   white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word}
+/* 1.34.0: Unterzeilen in Listen tragen Daten (Kündbar ab …) – drei Zeilen; Erklärungen in Auswahlblättern ganz */
+.slot .ss:not(.fzss){-webkit-line-clamp:3}
+.hhwa{display:block;overflow:visible}
 /* Trefferflächen mindestens 44 px hoch (1.24.0) – Lage und Aussehen bleiben */
 /* 1.32.1: Mindesthöhe 44 px; position:relative legt den Link beim Antippen über die nächste große Überschrift –
    deren Schriftbild ragt ~3 px über die eigene Zeile (Hausname bei 320 px verdeckte den unteren Rand) */
@@ -678,7 +696,7 @@ main>.sug+.card,main>.sug+.sug,main>.card+.sug,main>.card+.card{margin-top:12px}
 /* Vertragskopf: Text neben dem Logo nimmt die ganze freie Breite (sonst brach „Ostrom“ als „Ostro|m“ um) */
 .vkopf .vk>div{flex:1 1 auto}
 /* Lange Wörter (Tierkrankenversicherung, Nebenkostenabrechnung, Хронология) mit Trennstrich nach Silben */
-.top div.hh,.trow .tn,.slot .sn,.slot .ss,.artpick .pn,.drow3 .dn,.st,.lb,.hhn,.kvr .kk,.sug .sx,.empty h3{-webkit-hyphens:auto;hyphens:auto}
+.top h1.hh,.trow .tn,.slot .sn,.slot .ss,.artpick .pn,.drow3 .dn,.st,.lb,.hhn,.kvr .kk,.sug .sx,.empty h2{-webkit-hyphens:auto;hyphens:auto}
 /* Listentitel: drei statt zwei Zeilen, bevor gekürzt wird (Kennzeichen + langer Versicherername) */
 .trow .tn,.slot .sn,.artpick .pn,.drow3 .dn,.drow3.wahl .wtxt .dn{-webkit-line-clamp:3}
 /* Vorschlags-Einstellungen: Titel und Erklärung vollständig */
@@ -1221,7 +1239,7 @@ textarea#nka_frage{width:100%;resize:vertical}
    Backend: Supabase-Schema "butler" (Haushalte aus public wiederverwendet).
    ====================================================================== */
 
-var APP_VERSION="1.33.0";
+var APP_VERSION="1.34.0";
 
 /* ---------- Anbindung ---------- */
 var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
@@ -2453,7 +2471,12 @@ var T={ru:{
   "Ist jetzt Admin":"Теперь администратор",
   "Admin-Rechte entzogen":"Права администратора отозваны",
   "Entfernt":"Удалено",
-  "Haus verlassen":"Дом покинут",
+  "Haus verlassen":"Покинуть дом",
+  "Du hast das Haus verlassen.":"Вы покинули дом.",
+  "Du bist das letzte Mitglied. Mit dem Verlassen werden Verträge, Dokumente, Gesundheit und die AllTrack-Zählerstände dieses Hauses gelöscht.":"Вы последний участник. При выходе будут удалены договоры, документы, раздел здоровья и показания счётчиков AllTrack этого дома.",
+  "Verlassen und löschen":"Покинуть и удалить",
+  "„{0}“ verlassen und gelöscht":"Вы покинули «{0}», дом удалён",
+  "Inzwischen gibt es weitere Mitglieder – bitte die Seite neu laden.":"Тем временем появились другие участники — перезагрузите страницу.",
   "Endgültig – nicht rückgängig zu machen":"Окончательно — отменить нельзя",
   "Löscht für alle {0} Mitglieder: Verträge, Dokumente, Gesundheit und die AllTrack-Zählerstände dieses Hauses.":"Удаляет для всех участников ({0}): договоры, документы, раздел здоровья и показания счётчиков AllTrack этого дома.",
   "Löscht Verträge, Dokumente, Gesundheit und die AllTrack-Zählerstände dieses Hauses.":"Удаляет договоры, документы, раздел здоровья и показания счётчиков AllTrack этого дома.",
@@ -3239,7 +3262,52 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function ic(n,s,cls){return '<svg class="ico'+(cls?" "+cls:"")+'" width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[n]||"")+'</svg>';}
 /* Inhalts-Symbol (1.30.0): Vertragsart, Dokumenttyp, Fachrichtung … – die Größe kommt aus der Kachel (.sym) */
 function sym(n,s){return ic(n,s,"sym");}
-function errMsg(e){if(!e)return t("Unbekannter Fehler");if(typeof e==="string")return e;return e.message||e.error_description||e.msg||JSON.stringify(e);}
+function fehlerText(e){if(!e)return t("Unbekannter Fehler");if(typeof e==="string")return e;return e.message||e.error_description||e.msg||JSON.stringify(e);}
+function errMsg(e){
+  var m=fehlerText(e);
+  /* Merken für toast(): eine Fehlermeldung, die genau diesen Text zeigt, wird gemeldet (fehlerMelden) */
+  if(e&&typeof e==="object")FEHLER_ZULETZT=e.erwartet?null:{m:m,am:Date.now(),e:e};
+  return m;
+}
+/* ================= Fehler melden (1.34.0) =================
+   Unerwartete Ausnahmen, Fehlerkarten und gescheiterte Lese-/Schreibzugriffe landen gedrosselt in
+   butler.error_log (RLS: nur ins eigene Haus); die Zentrale zeigt sie unter Ereignisse › Fehler.
+   Gemeldet werden Ort, Ansicht, Version, Gerät und die technische Meldung – keine Inhalte, keine Suchbegriffe.
+   Erwartetes zählt nicht: Hinweise an der Eingabe (hinweisFehler), Rechte-Codes wie last_admin, Netzausfall. */
+var FEHLER_GEMELDET={},FEHLER_ANZAHL=0,FEHLER_ZULETZT=null;
+var FEHLER_ERWARTET=/last_admin|last_household|not_admin|cannot_remove_self|invalid_or_expired|not.a.member|invalid login|email not confirmed|already (been )?registered|rate limit|too many|failed to fetch|networkerror|load failed|network request failed|abort/i;
+function hinweisFehler(txt){var e=new Error(txt);e.erwartet=true;return e;}
+function fehlerMelden(ort,e){
+  try{
+    if(!me||!HH||!HH.id||navigator.onLine===false||e==null||e===""||e.erwartet)return;
+    var m=String(fehlerText(e)).replace(/\s+/g," ").trim();
+    if(!m||m==="Script error."||FEHLER_ERWARTET.test(m))return;
+    var schluessel=ort+"|"+m.slice(0,160);
+    if(FEHLER_GEMELDET[schluessel]||FEHLER_ANZAHL>=10)return;
+    FEHLER_GEMELDET[schluessel]=1;FEHLER_ANZAHL++;
+    var ansicht=String(location.hash||"").replace(/^#\/?/,"").split(/[?&]/)[0]||"start";
+    var ua=navigator.userAgent||"",geraet=(/; wv\)/.test(ua)?"App":"Browser")+" "+(/iPhone|iPad/.test(ua)?"iOS":/Android/.test(ua)?"Android":/Windows/.test(ua)?"Windows":/Mac OS X/.test(ua)?"Mac":"");
+    var st=String((e&&e.stack)||""),zl=st.match(/:(\d+):\d+/),fn=st.match(/at ([\w$.]+) \(|^([\w$.]+)@/m);
+    var wo=zl?" · "+((fn&&(fn[1]||fn[2]))||"?")+":"+zl[1]:"";
+    /* fehlerpfade: bewusst – scheitert die Meldung selbst, wird das nicht wieder gemeldet (sonst Schleife) */
+    sb.from("error_log").insert({household_id:HH.id,user_email:me.email||null,
+      context:(ort+" · "+ansicht+" · "+APP_VERSION+" · "+geraet.trim()+wo).slice(0,200),message:m.slice(0,500)
+    }).then(function(){},function(){});
+  }catch(_){}
+}
+/* Zeigt eine Anzeige (Kurzmeldung, Scanner, Ergebnisliste) einen eben aufgetretenen technischen Fehler (errMsg),
+   wird er gemeldet. Eingabe-Hinweise und übersetzte Rechte-Codes (hausFehler) enthalten ihn nicht und bleiben still. */
+function fehlerAngezeigt(ort,txt){
+  var fz=FEHLER_ZULETZT;
+  if(fz&&Date.now()-fz.am<5000&&fz.m&&String(txt).indexOf(fz.m)>=0){FEHLER_ZULETZT=null;fehlerMelden(ort,{message:String(txt),stack:fz.e&&fz.e.stack});}
+}
+/* Schreibzugriff nebenbei (Aufräumen, Merker, Suchtext): Ein Fehlschlag hält nichts auf, wird aber gemeldet */
+async function nebenbei(ort,anfrage){
+  try{var r=await anfrage();if(r&&r.error)fehlerMelden(ort,r.error);return r;}
+  catch(e){fehlerMelden(ort,e);return {error:e};}
+}
+window.addEventListener("error",function(ev){if(ev&&ev.error)fehlerMelden("Ausnahme",ev.error);});
+window.addEventListener("unhandledrejection",function(ev){fehlerMelden("Ausnahme",ev&&ev.reason);});
 /* Zahl aus Eingabe oder Datenbank. Versteht „9,90", „9.90", „1.234,56", „12,50 €"
    und „65.000" (deutscher Tausenderpunkt). „0.086" bleibt 0,086. */
 function numOrNull(v){
@@ -3419,6 +3487,7 @@ function toast(msg,err,aktion,ok){
     k.type="button";k.setAttribute("data-a","toast-aktion");k.textContent=TOAST_AKTION.label||t("Rückgängig");
     el.appendChild(k);
   }
+  if(err)fehlerAngezeigt("Meldung",msg);
   var oben=document.body.classList.contains("modal-open")||document.body.classList.contains("rf-open");
   el.className="on"+(err?" err":"")+(oben?" top":"");
   clearTimeout(toastTimer);toastTimer=setTimeout(toastWeg,(TOAST_AKTION||err)?6000:3600);
@@ -3832,24 +3901,34 @@ function topBar(){
     '<button class="ibtn" data-a="suche" title="'+t("Suchen")+'" aria-label="'+t("Suchen")+'">'+ic("search")+'</button>'+
   '</div>';
 }
-function seitenTitel(s){return '<div class="pt">'+esc(s)+'</div>';}
+/* Seitentitel ist die Hauptüberschrift (h1, 1.34.0) – Aussehen über .pt wie bisher */
+function seitenTitel(s){return '<h1 class="pt">'+esc(s)+'</h1>';}
 function zurueck(hash,label){return '<a class="back" href="'+esc(hash)+'">'+ic("arrow")+' '+esc(label)+'</a>';}
 
 /* ================= Modal / Blatt ================= */
 /* Im AllTrack-Stil erscheinen Blatt und Abdeckung erst mit der Klasse .on –
    ohne sie bleibt das Blatt unter dem Rand und die unsichtbare Abdeckung
    schluckt den nächsten Tipp (Fehler bis 10.10.2026). */
+/* Tastatur (1.34.0, wie die Rückfrage): Auslöser merken, Blatt fokussieren, Tab bleibt im Blatt, Esc schließt,
+   danach Fokus zurück zum Auslöser. Die Seite dahinter ist so lange inert (weder Tab noch Vorleser kommen hin).
+   Fokus aufs Blatt, nicht aufs erste Feld – sonst klappt auf dem Handy bei jedem Öffnen die Tastatur auf. */
+var MODAL_VORHER=null;   /* {el, sel} – Auslöser des offenen Blatts; sel findet ihn nach render() wieder */
 function openModal(html){
   var w=$("#modal");if(!w)return;
   var box=$("#modalBox"),scrim=w.querySelector(".scrim");
+  if(w.hidden)MODAL_VORHER=fokusMerken(document.activeElement);
   box.innerHTML='<div class="grab"></div>'+html;
   box.scrollTop=0;
-  box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");
+  box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.tabIndex=-1;
+  var kopf=box.querySelector("h2.mhead");
+  if(kopf){kopf.id="modalT";box.setAttribute("aria-labelledby","modalT");}else box.removeAttribute("aria-labelledby");
   box.classList.remove("on");if(scrim)scrim.classList.remove("on");
   w.hidden=false;
   document.body.classList.add("modal-open");
+  var r=$("#root");if(r)r.inert=true;
   void box.offsetWidth;   /* Ausgangslage festschreiben, damit der Übergang läuft – ohne requestAnimationFrame */
   box.classList.add("on");if(scrim)scrim.classList.add("on");
+  if(!RUECKFRAGE)try{box.focus({preventScroll:true});}catch(e){}
 }
 function closeModal(still){
   var w=$("#modal");if(!w||w.hidden)return;
@@ -3857,8 +3936,55 @@ function closeModal(still){
   $("#modalBox").classList.remove("on");
   w.hidden=true;$("#modalBox").innerHTML="";
   document.body.classList.remove("modal-open");
+  var r=$("#root");if(r)r.inert=false;
+  var f=MODAL_VORHER;MODAL_VORHER=null;
   if(!still)render();
+  fokusZurueck(f);
 }
+function fokusMerken(el){
+  if(!el||el===document.body||!el.getAttribute||!document.body.contains(el))return null;
+  var sel=null,a=el.getAttribute("data-a"),id=el.getAttribute("data-id"),href=el.getAttribute("href");
+  try{
+    if(el.id)sel="#"+CSS.escape(el.id);
+    else if(a)sel='[data-a="'+CSS.escape(a)+'"]'+(id?'[data-id="'+CSS.escape(id)+'"]':"");
+    else if(href)sel='a[href="'+CSS.escape(href)+'"]';
+  }catch(e){}
+  return {el:el,sel:sel};
+}
+function fokusZurueck(f){
+  if(!f)return;
+  try{
+    var el=document.body.contains(f.el)?f.el:null;
+    /* Nach render() neu gesucht – den sichtbaren Treffer (Seitenleiste und untere Leiste haben dieselben Knöpfe) */
+    if(!el&&f.sel)el=[].slice.call(document.querySelectorAll("#root "+f.sel)).filter(function(x){return x.getClientRects().length>0;})[0]||null;
+    if(el&&el.focus&&!el.closest("[inert],[hidden]"))el.focus({preventScroll:true});
+  }catch(e){}
+}
+/* Was im Blatt per Tab erreichbar ist (sichtbar, nicht gesperrt; von Optionsfeldern nur das gewählte) */
+function fokussierbar(box){
+  var alle=Array.prototype.filter.call(box.querySelectorAll('a[href],button,input,select,textarea,summary,[tabindex]'),function(el){
+    return !el.disabled&&el.type!=="hidden"&&el.tabIndex>=0&&!el.closest("[hidden],[inert]")&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=="hidden";
+  });
+  return alle.filter(function(el){
+    if(el.type!=="radio"||!el.name)return true;
+    var gruppe=alle.filter(function(x){return x.type==="radio"&&x.name===el.name;}),an=gruppe.filter(function(x){return x.checked;})[0];
+    return an?el===an:el===gruppe[0];
+  });
+}
+document.addEventListener("keydown",function(ev){
+  if(ev.defaultPrevented||RUECKFRAGE)return;          /* Die Rückfrage liegt obenauf und regelt das selbst */
+  var w=$("#modal");if(!w||w.hidden||$("#scan")||$("#appAnsicht"))return;
+  var box=$("#modalBox");
+  if(ev.key==="Escape"){ev.preventDefault();closeModal();return;}
+  if(ev.key!=="Tab"||ev.altKey||ev.ctrlKey||ev.metaKey)return;
+  var akt=document.activeElement;
+  if(akt&&/^(date|time|datetime-local|month|week)$/.test(akt.type||"")&&box.contains(akt))return;   /* Tab springt dort durch Tag/Monat/Jahr */
+  var f=fokussierbar(box);
+  if(!f.length){ev.preventDefault();box.focus();return;}
+  var i=f.indexOf(akt),drin=box.contains(akt);
+  if(ev.shiftKey){if(i===0||!drin||akt===box){ev.preventDefault();f[f.length-1].focus();}}
+  else if(i===f.length-1||!drin){ev.preventDefault();f[0].focus();}
+});
 
 /* ================= Rückfrage (1.27.0) =================
    Eigenes Blatt statt Browser-Fenster: klar benannte Aktion, „Abbrechen“ hat den Fokus.
@@ -3976,7 +4102,8 @@ function render(){
     ohne=false;
     /* Eine Ansicht scheitert an unerwarteten Daten: sichtbar melden, Navigation bleibt */
     try{console.error(e);}catch(_){}
-    inhalt=zurueck("#/start",t("Start"))+fehlerKarte(t("Diese Ansicht ließ sich nicht aufbauen. Deine Daten sind nicht betroffen."))+
+    fehlerMelden("Ansicht",e);
+    inhalt=zurueck("#/start",t("Start"))+fehlerKarte(t("Diese Ansicht ließ sich nicht aufbauen. Deine Daten sind nicht betroffen."),true)+
       '<button class="btn" type="button" data-a="neu-laden">'+t("Neu laden")+'</button>';
   }
   r.innerHTML=shell(inhalt,cur,ohne,seite);
@@ -3993,13 +4120,16 @@ function reiterImBlick(){
     if(a.left<b.left||a.right>b.right)leiste.scrollLeft+=a.left-b.left-(b.width-a.width)/2;
   });
 }
-/* Fehler, der stehen bleibt – anders als eine Kurzmeldung, die man verpasst */
-function fehlerKarte(txt){
+/* Fehler, der stehen bleibt – anders als eine Kurzmeldung, die man verpasst.
+   Wird einmal je Text gemeldet (fehlerMelden), außer der Aufrufer hat die Ursache schon gemeldet (still). */
+function fehlerKarte(txt,still){
+  if(!still)fehlerMelden("Fehlerkarte",txt);
   return '<div class="sug bad" style="margin-bottom:14px"><span class="si">'+ic("alert")+'</span><div class="sb2">'+
     '<div class="st">'+t("Das hat nicht geklappt")+'</div>'+
     '<div class="sx">'+esc(txt)+'</div></div></div>';
 }
 function ladefehlerHtml(){
+  fehlerMelden("Laden",LADEFEHLER);
   return seitenTitel(t("Daten nicht erreichbar"))+
     '<div class="sugs"><div class="sug bad"><span class="si">'+ic("alert")+'</span><div class="sb2">'+
       '<div class="st">'+t("All-Home kommt gerade nicht an deine Daten.")+'</div>'+
@@ -4649,7 +4779,7 @@ function viewStart(){
   /* Monatskosten: dieselbe Rechnung wie auf der Kostenseite */
   var mk=kostenPosten().reduce(function(s,p){return s+p.m;},0);
   var fristen=naheTermine(60),offen=aufgabenOffen();
-  return topBar()+appUpdateKarte()+
+  return topBar()+'<h1 class="sr">'+esc(t("Start"))+'</h1>'+appUpdateKarte()+
     '<div class="kpis">'+
       '<a class="kpi" href="#/kosten"><div class="kl">'+t("Pro Monat")+'</div><div class="kv">'+eur0(mk)+'</div><div class="ks">'+tf("{0} im Jahr",eur0(mk*12))+'</div></a>'+
       '<a class="kpi" href="#/fristen"><div class="kl">'+t("Fristen")+'</div><div class="kv">'+fristen.length+'</div><div class="ks">'+t("in 60 Tagen")+'</div></a>'+
@@ -4675,7 +4805,7 @@ function viewVertraege(){
   if(!aktiv.length){
     return topBar()+seitenTitel(t("Verträge"))+
       '<section class="card"><div class="empty"><div class="ei">'+ic("doc",28)+'</div>'+
-      '<h3>'+t("Noch nichts eingerichtet")+'</h3><p>'+t("Hake einmal ab, welche Verträge dein Haushalt hat.")+'</p>'+
+      '<h2>'+t("Noch nichts eingerichtet")+'</h2><p>'+t("Hake einmal ab, welche Verträge dein Haushalt hat.")+'</p>'+
       '<a class="btn" href="#/einrichten" style="margin-top:12px">'+t("Jetzt einrichten")+'</a></div></section>';
   }
   var body=GRUPPEN.map(function(g){
@@ -4812,7 +4942,7 @@ function viewTermine(){
     (liste.length
       ?'<section class="card">'+liste.map(terminZeile).join("")+'</section>'
       :'<section class="card"><div class="empty"><div class="ei">'+ic("calendar",28)+'</div>'+
-       '<h3>'+t("Keine Fristen")+'</h3><p>'+t("Sobald Verträge mit Fristen hinterlegt sind, erscheinen sie hier.")+'</p></div></section>');
+       '<h2>'+t("Keine Fristen")+'</h2><p>'+t("Sobald Verträge mit Fristen hinterlegt sind, erscheinen sie hier.")+'</p></div></section>');
 }
 
 /* ================= Kosten ================= */
@@ -4830,7 +4960,7 @@ function viewKosten(){
            '<span class="kv">'+eur0(p.m)+'</span></div>';
        }).join("")+'</section>'
       :'<section class="card"><div class="empty"><div class="ei">'+ic("euro",28)+'</div>'+
-       '<h3>'+t("Noch keine Kosten erfasst")+'</h3><p>'+t("Trage bei deinen Verträgen die Kosten ein, dann erscheint hier die Aufschlüsselung.")+'</p></div></section>')+
+       '<h2>'+t("Noch keine Kosten erfasst")+'</h2><p>'+t("Trage bei deinen Verträgen die Kosten ein, dann erscheint hier die Aufschlüsselung.")+'</p></div></section>')+
     sparTippHtml();
 }
 
@@ -5046,7 +5176,7 @@ function viewArt(k){
            '<span class="go">'+ic("right",18)+'</span></span></a>';
        }).join("")+'</div>'
       :'<section class="card"><div class="empty"><div class="ei">'+sym(a.icon)+'</div>'+
-       '<h3>'+t("Noch nichts hinterlegt")+'</h3><p>'+t("Lade ein Dokument hoch oder trage den Vertrag von Hand ein.")+'</p></div></section>')+
+       '<h2>'+t("Noch nichts hinterlegt")+'</h2><p>'+t("Lade ein Dokument hoch oder trage den Vertrag von Hand ein.")+'</p></div></section>')+
     (function(){var n=vertraegeDerArt(a.key,true).filter(imArchiv).length;return n?'<a class="lnk" href="#/archiv?k='+a.key+'" style="display:inline-block;margin-top:12px">'+sym("kiste")+' '+tn(n,"{0} beendeter Vertrag im Archiv","{0} beendete Verträge im Archiv")+'</a>':"";})()+
     '<div class="factions" style="margin-top:18px">'+
       '<a class="btn" href="#/neu?art='+a.key+'">'+ic("plus")+' '+t("Hinzufügen")+'</a>'+
@@ -5120,7 +5250,7 @@ function viewArchiv(){
   var l=CONTRACTS.filter(function(c){return imArchiv(c)&&(!k||(c.art||"sonstiges")===k);})
     .sort(function(x,y){return String(y.gekuendigt_zum||y.updated_at||"").localeCompare(String(x.gekuendigt_zum||x.updated_at||""));});
   var kopf=zurueck(k?"#/art?k="+k:"#/vertraege",k?artInfo(k).label:t("Verträge"))+seitenTitel(t("Archiv"));
-  if(!l.length)return kopf+'<section class="card"><div class="empty"><div class="ei">'+sym("kiste")+'</div><h3>'+t("Noch nichts im Archiv")+'</h3></div></section>';
+  if(!l.length)return kopf+'<section class="card"><div class="empty"><div class="ei">'+sym("kiste")+'</div><h2>'+t("Noch nichts im Archiv")+'</h2></div></section>';
   return kopf+'<div class="slots">'+l.map(function(c){
     var a=artInfo(c.art||"sonstiges"),f=fristInfo(c),nd=DOCS.filter(function(d){return d.contract_id===c.id;}).length;
     return '<a class="slot" href="#/vertrag?id='+c.id+'">'+anbieterKachel(c.anbieter,sym(a.icon))+
@@ -5146,7 +5276,7 @@ function viewVertrag(id){
   return kopfLeiste(zurueck("#/vertraege",t("Verträge")),kopfKnopf("v-edit",c.id,"pencil",t("Bearbeiten"))+kopfKnopf("v-menue",c.id,"more",t("Weitere Aktionen"),true))+
     '<div class="top vkopf" style="margin-bottom:12px"><div class="vk">'+anbieterKachel(c.anbieter,sym(a.icon),"hhi",28)+'<div style="min-width:0">'+
       '<div class="greet">'+esc(a.label)+'</div>'+
-      '<div class="hh">'+esc(c.anbieter||a.label)+'</div>'+
+      '<h1 class="hh'+(String(c.anbieter||a.label).length>40?" lang":"")+'">'+esc(c.anbieter||a.label)+'</h1>'+
       (fahrzeugVon(c)?'<div class="vfzg">'+fahrzeugZeile(c,true)+'</div>':"")+
       (c.produkt?'<div class="greet">'+esc(c.produkt)+'</div>':"")+
     '</div></div></div>'+
@@ -5875,7 +6005,7 @@ async function dateienVerarbeiten(files,ziel){
     zeigeArbeit(files.length>1?tf("Dokument {0} von {1} wird gelesen …",i+1,files.length)
                               :t("All-Home liest das Dokument … (10–30 Sek.)"));
     try{await einesVerarbeiten(files[i],ziel);}
-    catch(e){IMPORT.ergebnisse.push({name:files[i].name||t("Datei"),icon:"alert",text:errMsg(e)});}
+    catch(e){fehlerMelden("Import",e);IMPORT.ergebnisse.push({name:files[i].name||t("Datei"),icon:"alert",text:errMsg(e)});}
   }
   await ladeDaten();
   /* Was laut KI zusammengehört (Vorder-/Rückseite, Seiten eines Schreibens), wird gleich ein Dokument */
@@ -5897,8 +6027,8 @@ async function dateienVerarbeiten(files,ziel){
 async function einesVerarbeiten(file,ziel){
   var istPdf=file.type==="application/pdf"||/\.pdf$/i.test(file.name||"");
   if(!istPdf&&!ALLOWED_IMG[file.type]&&!/^image\//.test(file.type))
-    throw new Error(t("Format nicht unterstützt (nur PDF oder Foto)."));
-  if(istPdf&&file.size>12*1024*1024)throw new Error(t("PDF größer als 12 MB"));
+    throw hinweisFehler(t("Format nicht unterstützt (nur PDF oder Foto)."));
+  if(istPdf&&file.size>12*1024*1024)throw hinweisFehler(t("PDF größer als 12 MB"));
   var blob=file,mime=file.type||"application/pdf",name=file.name||("scan-"+Date.now()+".jpg");
   if(!istPdf){blob=await bildKlein(file);mime="image/jpeg";name=name.replace(/\.[^.]+$/,"")+".jpg";}
 
@@ -5926,7 +6056,7 @@ async function einesVerarbeiten(file,ziel){
     contract_id:(ziel&&ziel.vertrag)||null
   }).select("*").single();
   if(ins.error){
-    try{await sb.storage.from(BUCKET).remove([pfad]);}catch(e){}
+    await nebenbei("Aufräumen",function(){return sb.storage.from(BUCKET).remove([pfad]);});
     throw new Error(netzFehler(ins.error));
   }
   var reihe=ins.data,ext=null;
@@ -5938,12 +6068,12 @@ async function einesVerarbeiten(file,ziel){
   }catch(e){
     if(e&&e.code==="ki_guthaben"){
       IMPORT.guthabenLeer=true;
-      try{await sb.from("documents").update({ki_pending:true}).eq("id",reihe.id);}catch(_e){}
+      await nebenbei("KI-Merker",function(){return sb.from("documents").update({ki_pending:true}).eq("id",reihe.id);});
       IMPORT.ergebnisse.push({name:name,icon:"sanduhr",text:t("gespeichert – KI-Guthaben leer, Analyse später"),docId:reihe.id});
       return;
     }
     if(nkKiGesperrt(e)){
-      try{await sb.from("documents").update({ki_pending:true}).eq("id",reihe.id);}catch(_e){}
+      await nebenbei("KI-Merker",function(){return sb.from("documents").update({ki_pending:true}).eq("id",reihe.id);});
       IMPORT.ergebnisse.push({name:name,icon:"sanduhr",text:t("gespeichert – Analyse später")+": "+errMsg(e),docId:reihe.id});
       return;
     }
@@ -5957,7 +6087,7 @@ async function einesVerarbeiten(file,ziel){
   /* Ließ sich das Gelesene nicht speichern, darf nicht „eingelesen“ dastehen */
   var kiSp=null;
   try{var ku=await sb.from("documents").update(kiFelder(ext,name,false)).eq("id",reihe.id);if(ku&&ku.error)kiSp=ku.error;}catch(e){kiSp=e;}
-  if(kiSp){IMPORT.ergebnisse.push({name:name,icon:"alert",text:t("abgelegt, aber KI-Analyse fehlgeschlagen")+": "+errMsg(kiSp),docId:reihe.id});return;}
+  if(kiSp){fehlerMelden("Import KI",kiSp);IMPORT.ergebnisse.push({name:name,icon:"alert",text:t("abgelegt, aber KI-Analyse fehlgeschlagen")+": "+errMsg(kiSp),docId:reihe.id});return;}
   /* Arztdokument: Volltext für die Suche im Hintergrund (günstigstes Modell) */
   if(ext.istMedizin){if(istPdf)volltextAusPdf(reihe.id,bytes);else volltextHolen(reihe.id,[bytes],"");}
   IMPORT.ergebnisse.push({name:name,icon:"check",text:t("eingelesen"),docId:reihe.id});
@@ -6844,7 +6974,7 @@ function viewDokumente(){
   /* eigener Platz in der Leiste: Kopfzeile wie Start; aus „Zu erledigen“ kommend zurück zum Start */
   var kopf=(p.von==="start"?zurueck("#/start",t("Start")):topBar())+seitenTitel(t("Dokumente"))+dokReiter(p,f);
   if(!nAlle)return kopf+'<section class="card"><div class="empty"><div class="ei">'+ic("folder",28)+'</div>'+
-    '<h3>'+t("Noch keine Dokumente")+'</h3></div>'+
+    '<h2>'+t("Noch keine Dokumente")+'</h2></div>'+
     '<div class="factions"><a class="btn" href="#/neu">'+ic("plus")+' '+t("Hinzufügen")+'</a></div></section>';
   return kopf+
     (f==="ohne"&&!wahl?nachholKarte()+vorschlagListe(liste):"")+
@@ -6859,7 +6989,7 @@ function viewDokumente(){
           (n&&HOUSEHOLDS.length>1&&HH&&ichAdmin(HH.id)?'<button class="btn ghost" data-a="uz-doks">'+ic("house")+' '+t("In anderen Haushalt")+'</button>':"")+
           '<button class="btn ghost" data-a="ab-alle">'+(alle?t("Auswahl aufheben"):t("Alle auswählen"))+'</button>'+
         '</div>':"")
-      :'<section class="card"><div class="empty"><div class="ei">'+ic(f==="ohne"?"check":"folder",28)+'</div><h3>'+(f==="ohne"?t("Alles zugeordnet"):t("Noch keine Dokumente"))+'</h3></div></section>');
+      :'<section class="card"><div class="empty"><div class="ei">'+ic(f==="ohne"?"check":"folder",28)+'</div><h2>'+(f==="ohne"?t("Alles zugeordnet"):t("Noch keine Dokumente"))+'</h2></div></section>');
 }
 /* Reiter (1.28.0): Alle · Verträge · Gesundheit · Nebenkosten · Ohne Vertrag – immer sichtbar, auch ohne Dokumente,
    denn Gesundheit und Nebenkosten sind nur hier erreichbar. Diese beiden öffnen ihren ganzen Bereich.
@@ -6970,7 +7100,7 @@ async function dokQuelle(d){
   var dl=await sb.storage.from(BUCKET).download(d.storage_path);
   if(dl.error)throw new Error(t("Datei konnte nicht geladen werden."));
   var pdf=new Uint8Array(await dl.data.arrayBuffer());
-  if(pdf.length>14*1024*1024)throw new Error(t("Datei zu groß für die Analyse (max. ca. 14 MB)."));
+  if(pdf.length>14*1024*1024)throw hinweisFehler(t("Datei zu groß für die Analyse (max. ca. 14 MB)."));
   return {pdf:pdf};
 }
 /* Alle noch nicht ausgelesenen Dokumente nacheinander lesen. Danach zeigt „Ohne Vertrag“ die Vorschläge:
@@ -7265,7 +7395,7 @@ function viewGesundheit(){
   if(!meds.length){
     return zurueck("#/dokumente",t("Dokumente"))+seitenTitel(t("Gesundheit"))+
       '<section class="card"><div class="empty"><div class="ei">'+ic("health",28)+'</div>'+
-      '<h3>'+t("Noch keine Arztdokumente")+'</h3>'+
+      '<h2>'+t("Noch keine Arztdokumente")+'</h2>'+
       '<p>'+t("Lade eine Arztrechnung oder einen Befund hoch. All-Home erkennt Fachrichtung, Arzt und Betrag selbst – und erklärt dir auf Wunsch, was abgerechnet wurde.")+'</p>'+
       '<div class="factions" style="margin-top:12px"><button class="btn" data-a="scan" data-med="1">'+ic("camera")+' '+t("Arztdokument scannen")+'</button>'+
       '<button class="btn ghost" data-a="datei-waehlen">'+ic("folder")+' '+t("Datei auswählen")+'</button></div></div></section>';
@@ -7380,7 +7510,7 @@ async function medNachholen(ids){
         else{var dl=await sb.storage.from(BUCKET).download(d.storage_path);if(dl.error)throw new Error(t("Datei konnte nicht geladen werden."));pdf=new Uint8Array(await dl.data.arrayBuffer());}
         if(!(d.extracted&&d.extracted.medizin)){
           var body={model:kiStufe(),lang:curLang};
-          if(pdf){if(pdf.length>14*1024*1024)throw new Error(t("Datei zu groß für die Analyse (max. ca. 14 MB)."));body.fileBase64=bytesBase64(pdf);body.mimeType="application/pdf";}
+          if(pdf){if(pdf.length>14*1024*1024)throw hinweisFehler(t("Datei zu groß für die Analyse (max. ca. 14 MB)."));body.fileBase64=bytesBase64(pdf);body.mimeType="application/pdf";}
           else{body.bilder=bilderFuerKi(bilder.slice(0,SCAN_KI_SEITEN));body.mimeType="image/jpeg";}
           var ext=(await edgeRuf(EDGE_EXTRACT,body)).dokument||{};
           var neu=Object.assign({},d.extracted||{},{medizin:(ext.medizin&&typeof ext.medizin==="object")?ext.medizin:{}});
@@ -7404,7 +7534,7 @@ function medDetail(d){
   return kopfLeiste(zurueck("#/gesundheit",t("Gesundheit")),kopfKnopf("med-edit",d.id,"pencil",t("Bearbeiten"))+kopfKnopf("med-menue",d.id,"more",t("Weitere Aktionen"),true))+
     '<div class="top" style="margin-bottom:12px"><div>'+
       '<div class="greet">'+sym(fa.icon)+' '+esc(fa.label)+' · '+mt.label+'</div>'+
-      '<div class="hh">'+esc(aiVal(d,"titel")||d.arzt||mt.label)+'</div>'+
+      '<h1 class="hh">'+esc(aiVal(d,"titel")||d.arzt||mt.label)+'</h1>'+
     '</div></div>'+
     '<section class="card"><div class="kvl">'+
       (d.arzt?kv(t("Arzt / Praxis"),esc(d.arzt)):"")+
@@ -8482,7 +8612,7 @@ function viewHaushalt(id){
     }).join("");
   return zurueck("#/haushalte",t("Häuser & Mitglieder"))+
     '<div class="hhkopf"><span class="hhi">'+ic("house",26)+'</span><div style="min-width:0">'+
-      '<div class="hhn">'+esc(h.name||t("Haushalt"))+'</div>'+
+      '<h1 class="hhn">'+esc(h.name||t("Haushalt"))+'</h1>'+
       '<div class="hha">'+ic("pin",15)+' '+(h.adresse?esc(h.adresse):t("Keine Adresse"))+'</div></div></div>'+
     '<div class="factions" style="margin-top:0">'+
       (aktiv?'':'<button class="btn" data-a="hh-pick" data-id="'+esc(h.id)+'">'+ic("swap")+' '+t("Zu diesem Haus wechseln")+'</button>')+
@@ -8666,33 +8796,45 @@ async function hausVerlassen(hid){
   var h=hausById(hid);if(!h)return;
   /* vorab erklären statt in die Sperre laufen */
   if(ichAdmin(hid)&&adminZahl(hid)<=1&&mitgliederZahl(hid)>1){toast(hausFehler("last_admin"),true);return;}
+  /* Letztes Mitglied (1.34.0): Verlassen löscht das Haus samt allem (leave_household) – also wie „Haus löschen“
+     deutlich warnen, Namen eintippen lassen und vorher die Dateien beider Apps entfernen */
+  if(mitgliederZahl(hid)<=1){
+    if(HOUSEHOLDS.length<=1){toast(hausFehler("last_household"),true);return;}
+    loeschenFormular(hid,true);return;
+  }
   if(!await rueckfrage({titel:tf("„{0}“ verlassen?",h.name||""),text:t("Du siehst danach nichts mehr aus diesem Haus."),ja:t("Haus verlassen"),gefahr:true}))return;
   if(hhBusy)return;hhBusy=true;
   try{
+    /* Frisch nachsehen: Sind die anderen inzwischen gegangen, wäre das hier das Löschen – dann der Weg oben */
+    var alle=await sbPub.from("household_members").select("user_id").eq("household_id",hid);
+    if(alle.error)throw alle.error;
+    if(!(alle.data||[]).some(function(m){return m.user_id!==me.id;})){loeschenFormular(hid,true);return;}
     var r=await sbPub.rpc("leave_household",{p_household_id:hid});
     if(r.error)throw r.error;
     delete MITGL[hid];
     await haeuserNeuLaden();
-    toast(t("Haus verlassen"));
+    toast(t("Du hast das Haus verlassen."));
     go("#/haushalte");
   }catch(e){toast(hausFehler(e),true);}
   finally{hhBusy=false;}
 }
 
 /* ---- Löschen: erst Dateien (All-Home und AllTrack), dann die Daten ---- */
-function loeschenFormular(hid){
+/* verlassen = letztes Mitglied verlässt das Haus: gleicher Ablauf, am Ende leave_household statt delete_household */
+function loeschenFormular(hid,verlassen){
   var h=hausById(hid);if(!h)return;
   var n=mitgliederZahl(hid);
-  openModal('<h2 class="mhead">'+t("Haus löschen")+'</h2>'+
+  openModal('<h2 class="mhead">'+(verlassen?t("Haus verlassen"):t("Haus löschen"))+'</h2>'+
     '<div class="sug bad" style="margin-bottom:14px"><span class="si">'+ic("alert")+'</span><div class="sb2">'+
       '<div class="st">'+t("Endgültig – nicht rückgängig zu machen")+'</div>'+
-      '<div class="sx">'+(n>1?tf("Löscht für alle {0} Mitglieder: Verträge, Dokumente, Gesundheit und die AllTrack-Zählerstände dieses Hauses.",n)
+      '<div class="sx">'+(verlassen?t("Du bist das letzte Mitglied. Mit dem Verlassen werden Verträge, Dokumente, Gesundheit und die AllTrack-Zählerstände dieses Hauses gelöscht.")
+                       :n>1?tf("Löscht für alle {0} Mitglieder: Verträge, Dokumente, Gesundheit und die AllTrack-Zählerstände dieses Hauses.",n)
                            :t("Löscht Verträge, Dokumente, Gesundheit und die AllTrack-Zählerstände dieses Hauses."))+'</div>'+
     '</div></div>'+
-    '<form data-form="haus-loeschen" data-id="'+esc(hid)+'">'+
+    '<form data-form="haus-loeschen" data-id="'+esc(hid)+'"'+(verlassen?' data-verlassen="1"':"")+'>'+
       fld(tf("Zum Bestätigen „{0}“ eintippen",h.name||""),'<input class="inp" id="h_bestaetigen" autocomplete="off" spellcheck="false">')+
       '<div class="factions">'+
-        '<button class="btn danger" type="submit">'+ic("trash")+' '+t("Endgültig löschen")+'</button>'+
+        '<button class="btn danger" type="submit">'+ic("trash")+' '+(verlassen?t("Verlassen und löschen"):t("Endgültig löschen"))+'</button>'+
         '<button class="btn ghost" type="button" data-a="modal-close">'+t("Abbrechen")+'</button>'+
       '</div>'+
     '</form>');
@@ -8708,33 +8850,39 @@ async function dateienEntfernen(client,bucket,tabelle,hid,mitSeiten){
   }
   return pfade.length;
 }
-async function hausLoeschen(hid){
+async function hausLoeschen(hid,verlassen){
   var h=hausById(hid);if(!h)return;
   if(val("h_bestaetigen").trim()!==(h.name||"").trim()){
     toast(t("Der Name stimmt nicht überein."),true);var f=$("#h_bestaetigen");if(f){f.focus();f.classList.add("bad");}return;
   }
   if(hhBusy)return;hhBusy=true;
-  var knopf=document.querySelector('[data-form="haus-loeschen"] button[type=submit]');
+  var knopf=document.querySelector('[data-form="haus-loeschen"] button[type=submit]'),knopfText=knopf?knopf.innerHTML:"";
   if(knopf){knopf.disabled=true;knopf.textContent=t("Wird gelöscht …");}
   try{
     /* Frisch nachsehen (anderes Gerät kann inzwischen etwas geändert haben): Admin? Nicht das letzte Haus? */
     var pm=await sbPub.from("household_members").select("household_id,is_admin").eq("user_id",me.id);
     if(pm.error)throw pm.error;
     var eigene=pm.data||[];
-    if(!eigene.some(function(m){return m.household_id===hid&&m.is_admin;}))throw new Error("not_admin");
     if(eigene.length<=1)throw new Error("last_household");
+    if(verlassen){
+      /* Nur wenn wirklich niemand sonst mehr drin ist – sonst würde hier fremdes Material gelöscht */
+      var alle=await sbPub.from("household_members").select("user_id").eq("household_id",hid);
+      if(alle.error)throw alle.error;
+      if((alle.data||[]).some(function(m){return m.user_id!==me.id;}))throw hinweisFehler(t("Inzwischen gibt es weitere Mitglieder – bitte die Seite neu laden."));
+    }else if(!eigene.some(function(m){return m.household_id===hid&&m.is_admin;}))throw new Error("not_admin");
     await dateienEntfernen(sb,BUCKET,"documents",hid,true);     /* All-Home (mit weiteren Seiten) */
     await dateienEntfernen(sbPub,"documents","documents",hid);  /* AllTrack */
-    var r=await sbPub.rpc("delete_household",{p_household_id:hid});
+    /* Letztes Mitglied: leave_household löscht Haus und Daten (_haushalt_daten_loeschen), auch ohne Admin-Rolle */
+    var r=await sbPub.rpc(verlassen?"leave_household":"delete_household",{p_household_id:hid});
     if(r.error)throw r.error;
     delete MITGL[hid];
     closeModal(true);
     await haeuserNeuLaden();
-    toast(tf("„{0}“ gelöscht",h.name||""));
+    toast(verlassen?tf("„{0}“ verlassen und gelöscht",h.name||""):tf("„{0}“ gelöscht",h.name||""));
     go("#/haushalte");
   }catch(e){
     toast(t("Löschen fehlgeschlagen")+": "+hausFehler(e),true);
-    if(knopf){knopf.disabled=false;knopf.innerHTML=ic("trash")+' '+t("Endgültig löschen");}
+    if(knopf){knopf.disabled=false;knopf.innerHTML=knopfText;}
   }
   finally{hhBusy=false;}
 }
@@ -9078,7 +9226,7 @@ async function logoLoeschen(id){
     var r=await sb.from("anbieter_logos").delete().eq("id",id);
     if(r.error)throw r.error;
     var m=String(e.bild_url).split("/"+LOGO_BUCKET+"/")[1];
-    if(m)try{await sb.storage.from(LOGO_BUCKET).remove([decodeURIComponent(m)]);}catch(x){}
+    if(m)await nebenbei("Logo-Datei",function(){return sb.storage.from(LOGO_BUCKET).remove([decodeURIComponent(m)]);});
     closeModal(true);await ladeLogos();render();
     toast(t("Gelöscht"));
   }catch(x){toast(t("Löschen fehlgeschlagen")+": "+errMsg(x),true);}
@@ -9149,7 +9297,7 @@ function viewKiKosten(){
               '<span class="dm"><span>'+esc(kiModell(r.model))+'</span><span>'+num(Number(r.input_tokens)||0,0)+' / '+num(Number(r.output_tokens)||0,0)+' Tokens</span></span></span>'+
               '<span class="kibetrag">'+kiEur(r.cost_usd)+'</span></div>';
           }).join("")+'</div></section>'
-      :'<section class="card"><div class="empty"><div class="ei">'+ic("sparkles",28)+'</div><h3>'+t("Noch keine KI-Auswertungen")+'</h3></div></section>')+
+      :'<section class="card"><div class="empty"><div class="ei">'+ic("sparkles",28)+'</div><h2>'+t("Noch keine KI-Auswertungen")+'</h2></div></section>')+
     '<p class="hint" style="text-align:center;margin-top:14px">'+tf("Umgerechnet aus US-Dollar (1 $ ≈ {0} €).",String(USD_EUR).replace(".",","))+'</p>'+
     '<p class="hint" style="text-align:center;margin-top:4px">'+esc(kiStufenLegende())+'</p>';
 }
@@ -10676,6 +10824,7 @@ function speichernHtml(){
 }
 function scanFehlerZeigen(txt){
   if(!SCAN||!$("#scInhalt")){toast(txt,true);return;}
+  fehlerAngezeigt("Scanner",txt);
   var inh=$("#scInhalt");SCAN.modus="fehler";
   inh.innerHTML='<div class="sc-leer"><div class="sc-mitte">'+
     '<div class="sc-symbol">'+ic("alert",34)+'</div><h2>'+t("Das hat nicht geklappt")+'</h2><p>'+esc(txt)+'</p>'+
@@ -10727,7 +10876,7 @@ async function scanSpeichern(){
     var pfade=[],mime,gesamt=0,hash=null;
     if(opt.format==="pdf"){
       var pdf=sbPdf(seiten,name);
-      if(pdf.length>15*1024*1024)throw new Error(t("Das PDF wird größer als 15 MB – bitte auf mehrere Dokumente aufteilen."));
+      if(pdf.length>15*1024*1024)throw hinweisFehler(t("Das PDF wird größer als 15 MB – bitte auf mehrere Dokumente aufteilen."));
       arbeitText(t("Wird hochgeladen …"));
       var up=await hochladenMitWiederholung(basis+".pdf",pdf,"application/pdf");
       if(up.error)throw new Error(netzFehler(up.error));
@@ -10788,7 +10937,7 @@ async function scanSpeichern(){
     scanFehlerZeigen(errMsg(e));
   }finally{SCAN_SPEICHERN=null;}
 }
-async function dateienWeg(pfade){if(pfade&&pfade.length){try{await sb.storage.from(BUCKET).remove(pfade);}catch(e){}}}
+async function dateienWeg(pfade){if(pfade&&pfade.length)await nebenbei("Aufräumen",function(){return sb.storage.from(BUCKET).remove(pfade);});}
 function bilderFuerKi(bilder){return bilder.map(function(b){return {data:bytesBase64(b),mime:"image/jpeg"};});}
 /* KI-Auslesung für ein gespeichertes Dokument. quelle: {bilder:[Uint8Array]} oder {pdf:Uint8Array}.
    stufe: Genauigkeit für diesmal (1.29.0), sonst der Standard der Person.
@@ -10807,7 +10956,7 @@ async function kiAuslesen(dok,quelle,med,still,stufe){
     if(r.error)throw r.error;
     return "ok";
   }catch(e){
-    if(nkKiGesperrt(e)){try{await sb.from("documents").update({ki_pending:true}).eq("id",dok.id);}catch(x){}
+    if(nkKiGesperrt(e)){await nebenbei("KI-Merker",function(){return sb.from("documents").update({ki_pending:true}).eq("id",dok.id);});
       var grund=e.code==="ki_guthaben"?t("gespeichert – KI-Guthaben leer, Analyse später"):t("gespeichert – Analyse später")+": "+errMsg(e);
       if(!still)toast(grund,true);return still?grund:"guthaben";}
     if(!still)toast(t("abgelegt, aber KI-Analyse fehlgeschlagen")+": "+errMsg(e),true);
@@ -10858,7 +11007,7 @@ async function volltextHolen(docId,seiten,vorher,ab){
   await Promise.all([arbeiter(),arbeiter()]);
   var text=[vorher||""].concat(teile).filter(Boolean).join("\n\n").slice(0,200000);
   if(!text)return;
-  try{await sb.from("documents").update({volltext:text}).eq("id",docId);}catch(e){}
+  await nebenbei("Suchtext",function(){return sb.from("documents").update({volltext:text}).eq("id",docId);});
 }
 /* Volltext eines PDF-Scans, der erst später ausgelesen wird */
 async function volltextAusPdf(docId,pdf){
@@ -10866,7 +11015,7 @@ async function volltextAusPdf(docId,pdf){
   try{
     var b=await edgeRuf(EDGE_EXTRACT,{modus:"text",fileBase64:bytesBase64(pdf),mimeType:"application/pdf",lang:curLang});
     var text=String(b.text||"").trim().slice(0,200000);
-    if(text)await sb.from("documents").update({volltext:text}).eq("id",docId);
+    if(text)await nebenbei("Suchtext",function(){return sb.from("documents").update({volltext:text}).eq("id",docId);});
   }catch(e){}
 }
 /* Nach dem Speichern: Scanner zu, Prüfen-Ansicht oder zurück, woher man kam */
@@ -10897,7 +11046,7 @@ async function anfuegenAusfuehren(d,seiten,opt){
       doc.addPage([W,H]).drawImage(bild,{x:0,y:0,width:W,height:H});
     }
     var bytes=await doc.save(),anzahl=doc.getPageCount();
-    if(bytes.length>15*1024*1024)throw new Error(t("Das PDF wird größer als 15 MB – bitte als eigenes Dokument speichern."));
+    if(bytes.length>15*1024*1024)throw hinweisFehler(t("Das PDF wird größer als 15 MB – bitte als eigenes Dokument speichern."));
     arbeitText(t("Wird hochgeladen …"));
     var pfad=HH.id+"/"+Date.now()+"_"+Math.random().toString(36).slice(2,7)+"_"+pfadName(String(d.filename||"dokument").replace(/\.pdf$/i,""))+".pdf";
     var up=await hochladenMitWiederholung(pfad,bytes,"application/pdf");
@@ -10958,7 +11107,7 @@ async function pdfAnhaengen(docId,datei){
     catch(e){throw new Error(/encrypt/i.test(errMsg(e))?t("Eines der PDFs ist geschützt – Anhängen geht nicht."):t("Dieses PDF lässt sich nicht erweitern."));}
     var kopie=await doc.copyPages(neu,neu.getPageIndices());kopie.forEach(function(pg){doc.addPage(pg);});
     var bytes=await doc.save();
-    if(bytes.length>15*1024*1024)throw new Error(t("Das PDF wird größer als 15 MB – bitte als eigenes Dokument speichern."));
+    if(bytes.length>15*1024*1024)throw hinweisFehler(t("Das PDF wird größer als 15 MB – bitte als eigenes Dokument speichern."));
     var pfad=HH.id+"/"+Date.now()+"_"+Math.random().toString(36).slice(2,7)+"_"+pfadName(String(d.filename||"dokument").replace(/\.pdf$/i,""))+".pdf";
     var up=await hochladenMitWiederholung(pfad,bytes,"application/pdf");
     if(up.error)throw new Error(netzFehler(up.error));
@@ -11398,7 +11547,7 @@ function viewNebenkosten(){
   var kopf=zurueck(p.von==="vertrag"&&c?"#/vertrag?id="+c.id:"#/dokumente",p.von==="vertrag"&&c?(c.anbieter||t("Miete")):t("Dokumente"))+
     seitenTitel(t("Nebenkosten"));
   if(!alle.length)return kopf+'<section class="card"><div class="empty"><div class="ei">'+ic("euro",28)+'</div>'+
-    '<h3>'+t("Noch keine Abrechnung")+'</h3>'+
+    '<h2>'+t("Noch keine Abrechnung")+'</h2>'+
     '<p>'+t("Lege jedes Jahr die Nebenkostenabrechnung ab – All-Home liest sie aus, vergleicht die Jahre und prüft Fristen, umlagefähige Posten und Heizkosten.")+'</p></div>'+
     nkHinzuKnoepfe()+'</section>'+nkOffenKarte();
   kopf+=(HH?'<p class="hint" style="margin:-6px 0 14px">'+esc(HH.name||"")+(c?" · "+esc(c.anbieter||""):"")+'</p>':"");
@@ -11563,7 +11712,7 @@ function nkDetail(n){
   var gruppen={};nkPos(n).forEach(function(p,i){var k=nkKatVon(p);(gruppen[k]=gruppen[k]||[]).push(p);});
   return zurueck("#/nebenkosten",t("Nebenkosten"))+
     '<div class="top" style="margin-bottom:10px"><div style="min-width:0"><div class="greet">'+fmtDate(n.von)+' – '+fmtDate(n.bis)+(c?" · "+esc(c.anbieter||""):"")+'</div>'+
-      '<div class="hh">'+tf("Nebenkosten {0}",nkLabel(n))+'</div></div></div>'+
+      '<h1 class="hh">'+tf("Nebenkosten {0}",nkLabel(n))+'</h1></div></div>'+
     sprungLeiste([["nk-pruef",t("Prüfung")],["nk-pos",t("Positionen")],nkHeizkosten(n)>0||Object.keys(heiz).length?["nk-heiz",t("Heizung")]:null,
       st.dienst+st.handwerk>0?["nk-steuer",t("Steuer")]:null,["nk-ang",t("Angaben")],["nk-dok",t("Dokumente")]])+
     '<div class="kpis nkkpi">'+
@@ -11876,7 +12025,7 @@ async function nkEineAbrechnung(dateien,nkId){
     /* Fotos sind erst nach dem Verkleinern genau bekannt – deshalb jetzt noch einmal, aber vor dem Hochladen */
     var schon=DOCS.filter(function(d){return ids.indexOf(d.id)>=0;}).concat(alt);
     var b64=bereit.reduce(function(s,v){return s+nkB64(v.bytes.length);},0)+schon.reduce(function(s,d){return s+nkB64(d.size_bytes);},0);
-    if(b64>NK_MAX_B64)throw new Error(t("Zusammen zu groß für einen Durchgang (höchstens etwa 14 MB) – bitte aufteilen."));
+    if(b64>NK_MAX_B64)throw hinweisFehler(t("Zusammen zu groß für einen Durchgang (höchstens etwa 14 MB) – bitte aufteilen."));
     if(bereit.length)nkArbeitText(t("Dateien werden abgelegt …"));
     for(var j=0;j<bereit.length;j++){ids.push(await nkAblegen(bereit[j],nkId,c));neu++;}
     if(neu)await ladeDaten();
@@ -11906,9 +12055,9 @@ async function nkNutzlast(ids){
 async function nkKiLesen(dateien){
   var summe=0;dateien.forEach(function(x){summe+=x.data.length;});
   if(!dateien.length)throw new Error(t("Kein Dokument zum Auslesen gefunden."));
-  if(dateien.length>NK_MAX_TEILE||summe>NK_MAX_B64)throw new Error(t("Zu viele oder zu große Dateien für einen Durchgang – bitte einzeln ablegen."));
+  if(dateien.length>NK_MAX_TEILE||summe>NK_MAX_B64)throw hinweisFehler(t("Zu viele oder zu große Dateien für einen Durchgang – bitte einzeln ablegen."));
   var b=await edgeRuf(EDGE_EXTRACT,{modus:"nk",dateien:dateien,model:kiStufe(),lang:curLang});
-  if(!b.abrechnung)throw new Error(t("Nichts erkannt."));
+  if(!b.abrechnung)throw hinweisFehler(t("Nichts erkannt."));
   return b;
 }
 /* Ein oder mehrere Dokumente (bei einer bestehenden Abrechnung: alle ihre Dokumente) gemeinsam lesen */
@@ -11999,10 +12148,10 @@ async function nkMehrereJahre(dateien){
           if(x&&(x.code==="ki_guthaben"||x.code==="limit"||x.code==="budget"))kiAus=p.fehler;
         }
         posten.push(p);
-      }catch(x){fuss.push({icon:"alert",name:name,text:errMsg(x)});}
+      }catch(x){fehlerMelden("Nebenkosten",x);fuss.push({icon:"alert",name:name,text:errMsg(x)});}
     }
     kopf=(await nkBuendeln(posten,kiAus,nkArbeitText)).zeilen;
-  }catch(x){fuss.push({icon:"alert",name:t("Datei"),text:errMsg(x)});}
+  }catch(x){fehlerMelden("Nebenkosten",x);fuss.push({icon:"alert",name:t("Datei"),text:errMsg(x)});}
   finally{NK_LAEUFT=false;}
   NK_BERICHT={zeilen:kopf.concat(fuss)};
   closeModal(true);
@@ -12077,7 +12226,7 @@ async function nkAlleErfassen(){
     var a=leer.length?await nkLeereFuellen(leer,nkArbeitText):{zeilen:[],kiAus:null};
     r.zeilen=a.zeilen;
     if(ids.length)r.zeilen=r.zeilen.concat((await nkDokumenteErfassen(ids,nkArbeitText,a.kiAus)).zeilen);
-  }catch(x){r.zeilen.push({icon:"alert",name:t("Datei"),text:errMsg(x)});}
+  }catch(x){fehlerMelden("Nebenkosten",x);r.zeilen.push({icon:"alert",name:t("Datei"),text:errMsg(x)});}
   finally{NK_LAEUFT=false;}
   NK_BERICHT={zeilen:r.zeilen};closeModal(true);
   nkNach("#/nebenkosten",nkBerichtZeigen);
@@ -12575,6 +12724,8 @@ async function nkmVorschlagAblehnen(i){
 /* Nach dem Zeichnen: Sichtbreite für die Aktionszeilen setzen und so scrollen, dass die neuesten Jahre zu sehen sind
    (beim Umschalten bleibt die Position, die man gerade hatte) */
 function nkmNachZeichnen(){
+  /* Feste erste Spalte: Tab-Ziele beim Seitwärts-Scrollen nicht darunter verstecken (1.34.0) */
+  document.querySelectorAll(".nktab").forEach(function(b){var z=b.querySelector("th,td");if(z)b.style.scrollPaddingLeft=(z.offsetWidth+4)+"px";});
   var box=document.querySelector(".nkmbox");if(!box)return;
   box.style.setProperty("--nkm-w",box.clientWidth+"px");
   if(NKM.scrollX!=null){box.scrollLeft=NKM.scrollX;NKM.scrollX=null;return;}
@@ -12912,7 +13063,7 @@ async function umzugAusfuehren(plan,zd,melde){
       zeilen.push({icon:"alert",name:docTitel(d),text:umzugFehler(x)});
       /* Bleibt das Dokument zurück, darf es nicht an einem Vertrag/einer Abrechnung im anderen Haushalt hängen */
       var los={};if(d.contract_id&&cOk[d.contract_id])los.contract_id=null;if(d.nk_id&&nOk[d.nk_id])los.nk_id=null;
-      if(Object.keys(los).length){try{await sb.from("documents").update(los).eq("id",d.id);}catch(_e){}}
+      if(Object.keys(los).length)await nebenbei("Umzug",function(){return sb.from("documents").update(los).eq("id",d.id);});
     }
   }
   if(mitDok)zeilen.push({icon:"doc",name:tn(mitDok,"{0} Dokument","{0} Dokumente"),text:t("mit den Verträgen bzw. Abrechnungen umgezogen")});
@@ -13686,7 +13837,7 @@ async function nkaAbschreiben(d){
     var dl=await sb.storage.from(BUCKET).download(d.storage_path);
     if(dl.error)throw new Error(t("Datei konnte nicht geladen werden."));
     var bytes=new Uint8Array(await dl.data.arrayBuffer());
-    if(bytes.length>10*1024*1024)throw new Error(t("Datei zu groß zum Abschreiben."));
+    if(bytes.length>10*1024*1024)throw hinweisFehler(t("Datei zu groß zum Abschreiben."));
     var b=await edgeRuf(EDGE_EXTRACT,{modus:"text",fileBase64:bytesBase64(bytes),mimeType:"application/pdf",lang:curLang});
     text=String(b.text||"");
   }else{
@@ -13727,7 +13878,7 @@ async function nkaLos(q){
     var fakten=nkaFakten(),vorher=A.berichte[0]?nkaVorherKurz(A.berichte[0].bericht):null;
     var b=await edgeRuf(EDGE_NKA,{modus:"bericht",qualitaet:q,fakten:fakten,texte:A.texte.map(function(x){return {titel:x.titel,text:x.text};}),
       gedaechtnis:nkaGedaechtnisTexte(),vorher:vorher,lang:curLang});
-    if(!b.bericht)throw new Error(t("Nichts erkannt."));
+    if(!b.bericht)throw hinweisFehler(t("Nichts erkannt."));
     /* 3. speichern (Bericht + neue Gedächtnis-Einträge) */
     nkArbeitText(t("Wird gespeichert …"));
     var ins=await sb.from("nk_berichte").insert({household_id:hh,modell:b.modell||null,qualitaet:q,kosten_usd:b.kosten_usd||null,lang:b.lang||curLang,
@@ -13844,7 +13995,7 @@ function viewNkAnalyse(){
   if(NKA.texte==null&&!NKA.texteLaedt){NKA.texteLaedt=true;nkaTexteLaden().then(function(){NKA.texteLaedt=false;if(route().name==="nkanalyse")render();},function(){NKA.texteLaedt=false;NKA.texte=[];});}
   var id=route().params.id,B=NKA.berichte.filter(function(x){return x.id===id;})[0]||NKA.berichte[0];
   if(!B)return kopf+(NKA.fehler?fehlerKarte(NKA.fehler):"")+'<section class="card"><div class="empty"><div class="ei">'+ic("sparkles",28)+'</div>'+
-    '<h3>'+t("Noch kein Bericht")+'</h3></div><div class="factions"><button class="btn" data-a="nka-start">'+ic("sparkles")+' '+t("Analyse starten")+'</button></div></section>'+nkaGedaechtnisHtml();
+    '<h2>'+t("Noch kein Bericht")+'</h2></div><div class="factions"><button class="btn" data-a="nka-start">'+ic("sparkles")+' '+t("Analyse starten")+'</button></div></section>'+nkaGedaechtnisHtml();
   var roh=NKA.uebersetzt[B.id]||B.bericht||{},b=nkaGeprueft(roh,NKA.texte||[]),am=NKA_AMPEL[b.ampel]||NKA_AMPEL.gelb;
   var veraltet=B.stand!==nkaStandJetzt(),neuester=B.id===NKA.berichte[0].id;
   var alle=nkMitWerten(nkSortiert());
@@ -13991,7 +14142,7 @@ async function nkaUebersetzen(id){
   function weg(o){if(o&&o.beleg){zitate.push([o,o.beleg,o.dokument]);o.beleg="#"+(zitate.length-1);o.dokument=null;}}
   (kopie.pruefpunkte||[]).forEach(weg);((kopie.treiber||{}).punkte||[]).forEach(weg);
   try{var b=await edgeRuf("butler-translate",{texte:kopie,ziel:curLang,quelle:B.lang||"de",level:"basic"});
-    if(!b.uebersetzung)throw new Error(t("Nichts erkannt."));
+    if(!b.uebersetzung)throw hinweisFehler(t("Nichts erkannt."));
     var u=b.uebersetzung;
     function zurueckLegen(o){var m=o&&/^#(\d+)$/.exec(String(o.beleg||""));if(m&&zitate[+m[1]]){o.beleg=zitate[+m[1]][1];o.dokument=zitate[+m[1]][2];}}
     (u.pruefpunkte||[]).forEach(zurueckLegen);((u.treiber||{}).punkte||[]).forEach(zurueckLegen);
@@ -14882,7 +15033,7 @@ document.addEventListener("submit",function(ev){
   if(f.dataset.form==="haus"){ev.preventDefault();laeuft(f,hausSpeichern(f.dataset.id||null));return;}
   if(f.dataset.form==="logo"){ev.preventDefault();laeuft(f,logoSpeichern());return;}
   if(f.dataset.form==="beitreten"){ev.preventDefault();laeuft(f,beitreten());return;}
-  if(f.dataset.form==="haus-loeschen"){ev.preventDefault();laeuft(f,hausLoeschen(f.dataset.id));return;}
+  if(f.dataset.form==="haus-loeschen"){ev.preventDefault();laeuft(f,hausLoeschen(f.dataset.id,f.dataset.verlassen==="1"));return;}
   if(f.id==="nkForm"){ev.preventDefault();laeuft(f,nkSpeichern());return;}
   if(f.id==="zlEdit"){ev.preventDefault();var zlTx=(val("zl_text")||"").trim();if(zlTx.length<5){toast("Bitte die Regel eintragen.",true);return;}laeuft(f,zlSetzen(f.dataset.id,"aktiv",zlTx));return;}
   if(f.id==="ztGrenzen"){ev.preventDefault();laeuft(f,ztGrenzenSpeichern());return;}
@@ -15037,7 +15188,7 @@ function sucheMerken(){
   try{localStorage.setItem(suchVerlaufKey(),JSON.stringify(l.slice(0,SUCH_MAX)));}catch(e){}
 }
 function viewSuche(q){
-  return '<div class="suchseite"><div class="suchkopf">'+
+  return '<div class="suchseite"><h1 class="sr">'+esc(t("Suchen"))+'</h1><div class="suchkopf">'+
       '<button class="ibtn" type="button" data-a="such-zurueck" aria-label="'+esc(t("Zurück"))+'" title="'+esc(t("Zurück"))+'">'+ic("arrow")+'</button>'+
       '<input class="inp" id="sq" type="search" data-lang="'+curLang+'" value="'+esc(q||"")+'" placeholder="'+esc(t("Verträge, Dokumente, Personen …"))+'" aria-label="'+esc(t("Suchen"))+'" autocomplete="off" spellcheck="false" enterkeyhint="search">'+
     '</div><div id="sErg" aria-live="polite"></div></div>';
