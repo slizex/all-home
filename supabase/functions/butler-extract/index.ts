@@ -26,6 +26,8 @@
 //      (butler.ki_korrekturen). Modus "lernen" (nur Superadmin) verdichtet sie mit Opus zu kurzen Regeln (Vorschlaege),
 //      Modus "pruefen" liest Dokumente mit Korrekturen zweimal aus (aktive Regeln / zusaetzlich die Vorschlaege) und zaehlt
 //      Treffer. Freigegebene Regeln (status aktiv) haengen beim Auslesen am festen Auftrag (zwischengespeichert).
+// v29 (22.12.2026): "sonderkuendigungBis" bei Preisaenderungen (nur wenn das Schreiben das Datum nennt); abgelehnte Anfragen
+//      werden mit ihren Kosten gebucht, bevor der Fehler zurueckgeht.
 // Gemeinsamer Kern (Anmeldung, Limits, Kosten-Protokoll, Claude-Aufruf): gemeinsam.ts
 
 import { ANTHROPIC_API_KEY, antwortText, claude, claudeFehler, cors, datei, dienst, istSuperadmin, json, level, protokoll, pruefeAufruf, repairJson, stufe, systemFest } from "./gemeinsam.ts";
@@ -134,6 +136,7 @@ const PROMPT = [
   `- \"rechnungsnummer\": Rechnungs-/Belegnummer bei Rechnungen (string|null).`,
   `- \"datum\": Dokumentdatum ISO YYYY-MM-DD|null.`,
   `- \"gueltigAb\": bei Preisaenderung, Beitragsanpassung oder Tarifwechsel das Datum, ab dem der neue Preis bzw. Tarif gilt, ISO|null (sonst null).`,
+    `- \"sonderkuendigungBis\": letzter Tag fuer die Sonderkuendigung wegen der Preisaenderung, NUR wenn das Schreiben ihn als Datum nennt (z. B. \"kuendigen bis zum 31.12.2026\"), ISO|null. Nicht selbst ausrechnen; eine Frist ohne Datum = null.`,
   `- \"vertragsstart\": Vertragsbeginn/Lieferbeginn/Versicherungsbeginn ISO|null.`,
   `- \"mindestlaufzeitMonate\": Zahl (0 = keine; null unbekannt).`,
   `- \"kuendigungsfristMonate\": Zahl, Wochen als Dezimal (2 Wochen=0.5, 6 Wochen=1.5). null unbekannt.`,
@@ -396,10 +399,10 @@ Deno.serve(async (req: Request) => {
     try { rt = await claude(lvT, bodyT); } catch (e) { return json({ error: "KI nicht erreichbar: " + String(e), code: "netz" }, 502); }
     if (!rt.resp.ok) return await claudeFehler(rt.resp, "Texterkennung", chk.wer);
     const dt = await rt.resp.json();
-    if (dt.stop_reason === "refusal") return json({ error: "Die KI hat dieses Dokument nicht ausgewertet." }, 422);
     const text = antwortText(dt).trim();
     const modellT = String(dt.model || rt.lv.model);
-    const kostenT = await protokoll(chk.wer, "allhome-text", "basic", modellT, dt.usage, !!text, dt.stop_reason);
+    const kostenT = await protokoll(chk.wer, "allhome-text", "basic", modellT, dt.usage, !!text && dt.stop_reason !== "refusal", dt.stop_reason);
+    if (dt.stop_reason === "refusal") return json({ error: "Die KI hat dieses Dokument nicht ausgewertet." }, 422);
     return json({ text, modell: modellT, stufe: "basic", kosten_usd: kostenT });
   }
   // Modi "nk" und "nk-bewertung": Nebenkosten auslesen bzw. ueber alle Jahre einordnen
@@ -419,10 +422,10 @@ Deno.serve(async (req: Request) => {
     try { rn = await claude(lvN, bodyN); } catch (e) { return json({ error: "KI nicht erreichbar: " + String(e), code: "netz" }, 502); }
     if (!rn.resp.ok) return await claudeFehler(rn.resp, bew ? "Einschaetzung" : "Auswertung", chk.wer);
     const dn = await rn.resp.json();
-    if (dn.stop_reason === "refusal") return json({ error: "Die KI hat dieses Dokument nicht ausgewertet." }, 422);
     const ergebnis = repairJson(antwortText(dn));
     const modellN = String(dn.model || rn.lv.model);
-    const kostenN = await protokoll(chk.wer, bew ? "allhome-nk-bewertung" : "allhome-nk", st, modellN, dn.usage, !!ergebnis, dn.stop_reason);
+    const kostenN = await protokoll(chk.wer, bew ? "allhome-nk-bewertung" : "allhome-nk", st, modellN, dn.usage, !!ergebnis && dn.stop_reason !== "refusal", dn.stop_reason);
+    if (dn.stop_reason === "refusal") return json({ error: "Die KI hat dieses Dokument nicht ausgewertet." }, 422);
     if (!ergebnis) return json({ error: "Antwort konnte nicht gelesen werden." }, 500);
     return json({ [bew ? "einschaetzung" : "abrechnung"]: ergebnis, modell: modellN, stufe: st, lang, kosten_usd: kostenN, abgeschnitten: dn.stop_reason === "max_tokens" });
   }
@@ -432,10 +435,10 @@ Deno.serve(async (req: Request) => {
   try { r = await claude(lv, body); } catch (e) { return json({ error: "KI nicht erreichbar: " + String(e), code: "netz" }, 502); }
   if (!r.resp.ok) return await claudeFehler(r.resp, "Auswertung", chk.wer);
   const data = await r.resp.json();
-  if (data.stop_reason === "refusal") return json({ error: "Die KI hat dieses Dokument nicht ausgewertet." }, 422);
   const parsed = repairJson(antwortText(data));
   const modell = String(data.model || r.lv.model);
-  const kosten = await protokoll(chk.wer, "allhome-extract", st, modell, data.usage, !!parsed, data.stop_reason);
+  const kosten = await protokoll(chk.wer, "allhome-extract", st, modell, data.usage, !!parsed && data.stop_reason !== "refusal", data.stop_reason);
+  if (data.stop_reason === "refusal") return json({ error: "Die KI hat dieses Dokument nicht ausgewertet." }, 422);
   if (!parsed) return json({ error: "Antwort konnte nicht gelesen werden." }, 500);
   // Abgeschnittene Antwort: repairJson rettet den Anfang - der Nutzer soll wissen, dass hinten etwas fehlen kann
   if (data.stop_reason === "max_tokens") {

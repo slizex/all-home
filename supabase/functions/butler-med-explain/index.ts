@@ -78,10 +78,11 @@ Deno.serve(async (req: Request) => {
   try { r = await claude(lv, body); } catch (e) { return json({ error: "KI nicht erreichbar: " + String(e), code: "netz" }, 502); }
   if (!r.resp.ok) return await claudeFehler(r.resp, "Erklaerung", chk.wer);
   const data = await r.resp.json();
-  if (data.stop_reason === "refusal") return json({ error: "Die KI hat dieses Dokument nicht ausgewertet." }, 422);
   const parsed = repairJson(antwortText(data));
   const modell = String(data.model || r.lv.model);
-  const kosten = await protokoll(chk.wer, "allhome-med", st, modell, data.usage, !!parsed);
+  const abgelehnt = data.stop_reason === "refusal";   // auch abgelehnte Aufrufe kosten: erst buchen, dann melden
+  const kosten = await protokoll(chk.wer, "allhome-med", st, modell, data.usage, !!parsed && !abgelehnt);
+  if (abgelehnt) return json({ error: "Die KI hat dieses Dokument nicht ausgewertet." }, 422);
   if (!parsed) return json({ error: "Antwort konnte nicht gelesen werden." }, 500);
   return json({ recherche: parsed, modell, stufe: st, lang, kosten_usd: kosten });
 });

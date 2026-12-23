@@ -208,12 +208,13 @@ Deno.serve(async (req: Request) => {
     catch (e) { return json({ error: "KI nicht erreichbar: " + String(e), code: "netz" }, 502); }
     if (!r.resp.ok) return await kiFehler(r.resp);
     const data = await r.resp.json();
-    if (data.stop_reason === "refusal") return json({ error: "Die KI hat die Analyse abgelehnt.", code: "abgelehnt" }, 422);
     const roh = antwortText(data);
     let bericht: Record<string, unknown> | null = null;
     try { bericht = JSON.parse(roh); } catch (_) { bericht = repairJson(roh); }
     const modell = String(data.model || MODELL[q]);
-    const kosten = await protokoll(chk.wer, "allhome-nk-analyse", STUFE[q], MODELL[q], protokollUsage(data.usage), !!bericht);
+    const kosten = await protokoll(chk.wer, "allhome-nk-analyse", STUFE[q], MODELL[q], protokollUsage(data.usage), !!bericht && data.stop_reason !== "refusal");
+    // auch abgelehnte Aufrufe kosten: erst buchen, dann melden
+    if (data.stop_reason === "refusal") return json({ error: "Die KI hat die Analyse abgelehnt.", code: "abgelehnt" }, 422);
     if (!bericht) return json({ error: "Antwort konnte nicht gelesen werden." + (data.stop_reason === "max_tokens" ? " (abgeschnitten)" : "") }, 500);
     return json({ bericht, modell, qualitaet: q, lang, kosten_usd: kosten, ohne_schema: r.ohneFormat, abgeschnitten: data.stop_reason === "max_tokens" });
   }
@@ -256,7 +257,6 @@ Deno.serve(async (req: Request) => {
     data.stop_reason = d2.stop_reason;
     data.content = d2.content;
   }
-  if (data.stop_reason === "refusal") return json({ error: "Die KI hat die Frage abgelehnt.", code: "abgelehnt" }, 422);
   data.usage = { ...data.usage, ...usage };
   // Text, Zitate aus den Dokumenten, Web-Quellen
   let text = "";
@@ -288,7 +288,8 @@ Deno.serve(async (req: Request) => {
   const merken: string[] = [];
   text = text.replace(/^\s*MERKEN:\s*(.+)$/gim, (_m: string, f: string) => { if (merken.length < 2) merken.push(f.trim().slice(0, 300)); return ""; }).trim();
   const modell = String(data.model || MODELL[q]);
-  const kosten = await protokoll(chk.wer, "allhome-nk-frage", STUFE[q], MODELL[q], protokollUsage(data.usage), !!text);
+  const kosten = await protokoll(chk.wer, "allhome-nk-frage", STUFE[q], MODELL[q], protokollUsage(data.usage), !!text && data.stop_reason !== "refusal");
+  if (data.stop_reason === "refusal") return json({ error: "Die KI hat die Frage abgelehnt.", code: "abgelehnt" }, 422);
   if (!text) return json({ error: "Keine Antwort erhalten." }, 500);
   return json({ antwort: { text, belege: belege.slice(0, 12), quellen: quellen.slice(0, 8), merken }, modell, qualitaet: q, lang, kosten_usd: kosten,
     cache: { gelesen: Number(data.usage?.cache_read_input_tokens) || 0, geschrieben: Number(data.usage?.cache_creation_input_tokens) || 0 } });
