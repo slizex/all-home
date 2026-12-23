@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-f+HWc3TDS2kmTHaGoudUsnqzNeog1fqMDyS+Rqn9Ph4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-h071SiHBNH6xsSLhyv63lJVo4F6rJQ1QMNkTP/+oTtQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -885,6 +885,16 @@ body.scan-open #toast.on{transform:translate(-50%,0)}
 .abgl{display:flex;flex-direction:column;gap:8px}
 .abz{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px;border-radius:var(--r);background:var(--surface-2);border:1.5px solid transparent;color:var(--text)}
 .abz.an{border-color:var(--ink)}
+.pvr{align-items:center;flex-wrap:nowrap}
+.pvr .kk{flex:1 0 92px}
+.sect+.sug+.card{margin-top:12px}
+.pvr .ibtn,.pvr .pvl{flex:none;width:44px;margin:-6px -10px -6px 0}
+#pvBox{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+#pvBox .fld,.fkarte>.two:has(+#pvBox[hidden])>.fld{margin-bottom:0}
+.pvz{display:block}
+.pvp{white-space:nowrap;font-size:var(--fs2);color:var(--muted)}
+.pvp.rauf{color:var(--neg)}
+.pvp.runter{color:var(--pos)}
 .abz .wbox{flex:none;width:24px;height:24px;border-radius:var(--r-xs);border:2px solid var(--line-2);display:grid;place-items:center;background:var(--surface);margin-top:1px}
 .abz.an .wbox{background:var(--ink);border-color:var(--ink);color:var(--ink-fg)}
 .abt{display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -1244,7 +1254,7 @@ textarea#nka_frage{width:100%;resize:vertical}
    Backend: Supabase-Schema "butler" (Haushalte aus public wiederverwendet).
    ====================================================================== */
 
-var APP_VERSION="1.36.0";
+var APP_VERSION="1.37.0";
 
 /* ---------- Anbindung ---------- */
 var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
@@ -2533,6 +2543,41 @@ var T={ru:{
   "Sprache konnte nicht dauerhaft gespeichert werden.":"Не удалось сохранить язык.",
   "üblich":"обычно есть",
   "üblich {0}":"обычно {0}",
+  "Ausgestellt am (Feld 4a)":"Дата выдачи (поле 4a)",
+  "Ausstellungsdatum fehlt":"Нет даты выдачи",
+  "Steht vorne in Feld 4a. Daraus ergibt sich die Umtauschfrist.":"Указана на лицевой стороне в поле 4a. По ней определяется срок обмена.",
+  "Eintragen":"Указать",
+  "Nach dem Ausstellungsdatum endet die Umtauschfrist schon am {0}.":"По дате выдачи срок обмена истекает уже {0}.",
+  "in 6 Monaten":"через 6 месяцев",
+  "Preisverlauf":"История цены",
+  "bis {0}":"до {0}",
+  "Preis bis {0} löschen":"Удалить цену до {0}",
+  "Preis gelöscht":"Цена удалена",
+  "Änderung":"Изменение",
+  "Neuer Preis":"Новая цена",
+  "Korrektur":"Исправление",
+  "Gilt ab":"Действует с",
+  "zum {0}, spätestens am {1} kündigen":"с {0}, уведомить не позднее {1}",
+  "{0} von {1} Dokumenten gelesen":"Прочитано документов: {0} из {1}",
+  "Wird angehalten …":"Останавливается …",
+  "Anhalten":"Остановить",
+  "{0} Dokument gelesen":"Прочитан {0} документ",
+  "{0} Dokumente gelesen":"Прочитано документов: {0}",
+  "Notfallmappe":"Папка на крайний случай",
+  "Verträge und Nummern als PDF":"Договоры и номера в PDF",
+  "Zusätzlich zu den Verträgen":"Кроме договоров",
+  "Ausweise":"Документы, удостоверяющие личность",
+  "Arzt":"Врач",
+  "PDF erstellen":"Создать PDF",
+  "PDF erstellt":"PDF создан",
+  "PDF ließ sich nicht erstellen":"Не удалось создать PDF",
+  "Nicht alles geladen – bitte neu laden und noch einmal versuchen.":"Загружено не всё – обновите страницу и попробуйте ещё раз.",
+  "Von Hand ergänzen":"Дополнить от руки",
+  "Vertrauensperson, Telefon":"Доверенное лицо, телефон",
+  "Testament und Vollmachten liegen":"Завещание и доверенности хранятся",
+  "Ersatzschlüssel":"Запасные ключи",
+  "Zugang zu Passwörtern":"Доступ к паролям",
+  "Vertraulich":"Конфиденциально",
   "Was hat dein Haushalt?":"Что есть в вашем хозяйстве?",
   "Hake ab, was bei dir läuft. Nur Angehaktes erscheint später in der App – alles andere bleibt dir aus den Augen.":"Отметьте то, что у вас есть. В приложении появится только отмеченное — остальное не будет вас отвлекать.",
   "Vorausgewählt: das Übliche":"Предварительно выбрано: обычный набор",
@@ -3340,9 +3385,11 @@ function numOrNull(v){
   if(typeof v==="number")return isNaN(v)?null:v;
   var s=String(v).replace(/[€\s\u00a0]/g,"");
   if(!s)return null;
-  if(s.indexOf(",")>=0)s=s.replace(/\./g,"").replace(",",".");
+  if(/^[+-]?\d{1,3}(,\d{3})+\.\d+$/.test(s))s=s.replace(/,/g,"");   /* 1,234.56 – englische Schreibweise (1.37.0) */
+  else if(s.indexOf(",")>=0){if(s.lastIndexOf(".")>s.indexOf(","))return null;s=s.replace(/\./g,"").replace(",",".");}
   else if(/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");
-  var n=Number(s);return isNaN(n)?null:n;
+  /* nur Ziffern: „1e5“ oder „0x10“ sind Tippfehler, keine Beträge */
+  return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)?Number(s):null;
 }
 
 /* ---- Geld & Zahlen ---- */
@@ -3498,10 +3545,40 @@ function fristInfo(c){
   return fest(ende,true);
 }
 function terminInfo(c){
-  var a=artInfo(c.art||"sonstiges"),w=a.termin&&c.details?c.details[a.termin.k]:null;
+  var a=artInfo(c.art||"sonstiges"),w=terminDatum(c,a);
   if(!w)return null;
   var d=daysUntil(w);
-  return {days:d,level:ampel(d),label:t(a.termin.l)+": "+fmtDate(w),sub:d==null?"":tageTxt(d)};
+  return {days:d,level:ampel(d),label:terminWas(c,a)+": "+fmtDate(w),sub:d==null?"":tageTxt(d)};
+}
+/* Pflichttermin eines Vertrags (HU, Wartung, Ausweis). Führerschein ohne „Gültig bis“: aus dem Ausstellungsdatum (1.37.0) */
+function terminDatum(c,a){
+  a=a||artInfo(c.art||"sonstiges");var d=(c&&c.details)||{};
+  if(!a.termin)return null;
+  return d[a.termin.k]||(a.key==="fuehrerschein"?umtauschFrist(d.ausgestellt_am):null)||null;
+}
+function terminWas(c,a){
+  var am=((c&&c.details)||{}).ausgestellt_am;
+  return t(a.key==="fuehrerschein"&&istIsoDatum(am)&&am>=FS_NEU?"Läuft ab":a.termin.l);
+}
+/* Pflichtumtausch nach dem Ausstellungsdatum (Anlage 8e FeV); ab 19.01.2013 ausgestellte gelten 15 Jahre (§ 24a FeV).
+   Vor 1999 ausgestellte: Für alle ab 1953 Geborenen ist die letzte Frist am 19.01.2025 abgelaufen.
+   Vor 1953 Geborene haben bis 19.01.2033 Zeit – dann „Gültig bis“ von Hand eintragen, das geht vor. */
+var FS_NEU="2013-01-19";
+function umtauschFrist(iso){
+  if(!istIsoDatum(iso))return null;
+  iso=String(iso).slice(0,10);
+  if(iso>=FS_NEU)return laufzeitEnde(iso,180);
+  var j=Number(iso.slice(0,4));
+  return (j<1999?2025:j<=2001?2026:j<=2004?2027:j<=2007?2028:j<=2011?j+21:2033)+"-01-19";
+}
+/* Ausweise melden sich zweimal: 6 Monate vorher (so lange Restgültigkeit verlangen viele Länder) und 8 Wochen vorher
+   (so lange kann ein neuer Pass dauern). Zwei Schlüssel, damit „Erledigt“ beim ersten Mal das zweite nicht schluckt.
+   Liefert 0 = noch nicht, 1 = ab 6 Monaten, 2 = ab 8 Wochen; null = kein Ausweis. */
+var AUSWEIS_TAGE=56;
+function ausweisStufe(art,dt){
+  if(!AUSWEIS_ARTEN[art])return null;
+  if(daysUntil(dt)<=AUSWEIS_TAGE)return 2;
+  return todayISO()>=addMonthsISO(dt,-6)?1:0;
 }
 function fristTxt(m){
   m=numOrNull(m);
@@ -3518,6 +3595,62 @@ function monatskosten(c){
   var m=INTERVALL[c.kosten_intervall];
   if(!m)return 0;
   return Number(c.kosten)/m;
+}
+
+/* ================= Preisverlauf (1.37.0) =================
+   Ändert sich der Betrag, merkt sich details.preise den alten: {bis: letzter Tag, kosten, intervall}, ältester zuerst.
+   Strom, Gas und Wasser aus AllTrack haben ihren Verlauf dort. */
+function preisMonat(k,iv){var n=numOrNull(k),m=INTERVALL[iv||"monatlich"];return n==null||!m?null:n/m;}
+/* Ist der Betrag ein anderer? Gleicher Preis in anderem Rhythmus (120 im Jahr statt 10 im Monat) zählt nicht */
+function preisAnders(c,kosten,iv){
+  var alt=c?preisMonat(c.kosten,c.kosten_intervall):null,neu=preisMonat(kosten,iv);
+  return alt!=null&&neu!=null&&Math.abs(alt-neu)>=0.005;
+}
+function preisListe(c){
+  var l=c&&c.details&&c.details.preise;
+  return (Array.isArray(l)?l:[]).filter(function(p){return p&&istIsoDatum(p.bis)&&numOrNull(p.kosten)!=null;})
+    .sort(function(a,b){return a.bis<b.bis?-1:(a.bis>b.bis?1:0);});
+}
+/* det mit dem alten Preis, gültig bis zum Tag vor „ab“. Galt der alte nie (vor Vertragsbeginn oder vor dem letzten Wechsel), bleibt alles */
+function preisMerken(c,det,kosten,iv,ab){
+  det=Object.assign({},det||{});
+  if(!istIsoDatum(ab)||!preisAnders(c,kosten,iv))return det;
+  if(istIsoDatum(c.vertragsstart)&&ab<=String(c.vertragsstart).slice(0,10))return det;
+  var bis=plusTage(String(ab).slice(0,10),-1),l=preisListe(c);
+  if(l.length&&l[l.length-1].bis>=bis)return det;
+  det.preise=l.concat([{bis:bis,kosten:numOrNull(c.kosten),intervall:c.kosten_intervall||"monatlich"}]).slice(-30);
+  return det;
+}
+function preisProzent(alt,neu){return alt>0&&neu!=null?(neu-alt)/alt:null;}
+function preisProzentHtml(p){return p==null||Math.abs(p)<0.0005?"":' <span class="pvp '+(p>0?"rauf":"runter")+'">'+prozent(p,1)+'</span>';}
+function preisVerlaufHtml(c){
+  var l=preisListe(c);if(!l.length||c.kosten==null)return "";
+  var r=l.map(function(p,i){return {von:i?plusTage(l[i-1].bis,1):isoOderNull(c.vertragsstart),bis:p.bis,k:p.kosten,iv:p.intervall};});
+  r.push({von:plusTage(l[l.length-1].bis,1),bis:null,k:c.kosten,iv:c.kosten_intervall});
+  var erster=r[0],ges=l.length>1?preisProzent(preisMonat(erster.k,erster.iv),preisMonat(c.kosten,c.kosten_intervall)):null;
+  return '<div class="sect">'+t("Preisverlauf")+(ges==null?"":preisProzentHtml(ges))+'</div><section class="card"><div class="kvl">'+r.map(function(x,i){
+    var wann=x.bis?(x.von&&x.von<=x.bis?fmtDate(x.von)+" – "+fmtDate(x.bis):tf("bis {0}",fmtDate(x.bis))):tf("ab {0}",fmtDate(x.von));
+    var p=i?preisProzent(preisMonat(r[i-1].k,r[i-1].iv),preisMonat(x.k,x.iv)):null;
+    return '<div class="kvr pvr"><span class="kk">'+esc(wann)+'</span><span class="kw">'+esc(eur(numOrNull(x.k)))+'<span class="pvz"><span class="pvp">'+esc(ivLabel(x.iv||"monatlich"))+'</span>'+preisProzentHtml(p)+'</span></span>'+
+      (x.bis?'<button class="ibtn" type="button" data-a="pv-weg" data-id="'+esc(c.id)+'" data-bis="'+esc(x.bis)+'" aria-label="'+esc(tf("Preis bis {0} löschen",fmtDate(x.bis)))+'">'+ic("x",18)+'</button>':'<span class="pvl"></span>')+'</div>';
+  }).reverse().join("")+'</div></section>';
+}
+async function preiseSpeichern(id,liste){
+  var c=vertragById(id);if(!c)return false;
+  var det=Object.assign({},c.details||{});
+  if(liste.length)det.preise=liste;else delete det.preise;
+  try{
+    var r=await sb.from("contracts").update({details:Object.keys(det).length?det:null}).eq("id",id).select("id");
+    if(r.error)throw r.error;
+    if(!r.data||!r.data.length)throw new Error(t("Es wurde nichts geändert – fehlende Berechtigung?"));
+    await ladeDaten();render();return true;
+  }catch(e){toast(t("Speichern fehlgeschlagen")+": "+errMsg(e),true);return false;}
+}
+async function preisWeg(id,bis){
+  var c=vertragById(id);if(!c)return;
+  var vorher=preisListe(c);
+  if(await preiseSpeichern(id,vorher.filter(function(p){return p.bis!==bis;})))
+    toastRueck(t("Preis gelöscht"),function(){return preiseSpeichern(id,vorher);});
 }
 
 /* ---- Meldungen ----
@@ -3615,6 +3748,7 @@ var FELDER={
   beitragsnummer: {l:"Beitragsnummer",              t:"text"},
   steuernummer:   {l:"Steuernummer / Aktenzeichen", t:"text"},
   dok_nummer:     {l:"Dokumentnummer",              t:"text"},
+  ausgestellt_am: {l:"Ausgestellt am (Feld 4a)",    t:"date"},
   gueltig_bis:    {l:"Gültig bis",                  t:"date"},
   behoerde:       {l:"Ausstellende Behörde",        t:"text"},
   inhaber:        {l:"Inhaber",                     t:"text"}
@@ -3686,7 +3820,7 @@ var ARTEN={
   grundsteuer:    {g:"pflicht",label:"Grundsteuer",               icon:"amt",felder:["objekt","steuernummer","gueltig_bis"],termin:{k:"gueltig_bis",l:"Nächste Fälligkeit"}},
   personalausweis:{g:"pflicht",label:"Personalausweis",            icon:"ausweis",kein_anbieter:1,einzig:0,felder:["inhaber","dok_nummer","gueltig_bis","behoerde"],termin:{k:"gueltig_bis",l:"Läuft ab"}},
   reisepass:      {g:"pflicht",label:"Reisepass",                 icon:"pass",kein_anbieter:1,felder:["inhaber","dok_nummer","gueltig_bis","behoerde"],termin:{k:"gueltig_bis",l:"Läuft ab"}},
-  fuehrerschein:  {g:"pflicht",label:"Führerschein",               icon:"fuehrerschein",kein_anbieter:1,felder:["inhaber","dok_nummer","gueltig_bis","behoerde"],termin:{k:"gueltig_bis",l:"Umtausch fällig"}},
+  fuehrerschein:  {g:"pflicht",label:"Führerschein",               icon:"fuehrerschein",kein_anbieter:1,felder:["inhaber","dok_nummer","ausgestellt_am","gueltig_bis","behoerde"],termin:{k:"gueltig_bis",l:"Umtausch fällig"}},
 
   sonstiges:      {g:"pflicht",label:"Sonstiges",                 icon:"doc",felder:[]}
 };
@@ -5041,11 +5175,12 @@ function naheTermine(tage){
                    href:"#/vertrag?id="+c.id});
     }
     /* Pflichttermin aus den Zusatzfeldern */
-    if(!imArchiv(c)&&a.termin&&c.details&&c.details[a.termin.k]){
-      var d=daysUntil(c.details[a.termin.k]);
+    var td=imArchiv(c)?null:terminDatum(c,a);
+    if(td){
+      var d=daysUntil(td);
       if(d!=null&&d<=tage)
         raus.push({days:d,level:ampel(d),icon:a.icon,
-                   titel:terminTitel(c,a),text:(artFehltImNamen(c,a)?a.label+" · ":"")+t(a.termin.l)+" · "+fmtDate(c.details[a.termin.k]),
+                   titel:terminTitel(c,a),text:(artFehltImNamen(c,a)?a.label+" · ":"")+terminWas(c,a)+" · "+fmtDate(td),
                    href:"#/vertrag?id="+c.id});
     }
   });
@@ -5100,6 +5235,7 @@ function viewMehr(){
       mehrZeile("#/haushalte","users",t("Häuser & Mitglieder"),
         tn(HOUSEHOLDS.length,"{0} Haus","{0} Häuser")+(HH?' · '+tn(mitgliederZahl(HH.id),"{0} Mitglied","{0} Mitglieder")+' '+t("hier"):""))+
       mehrZeile("pers-verw","user",t("Personen"),PERSONS.length?tn(PERSONS.length,"{0} Person","{0} Personen"):(TEIL_FEHLT.personen?t("nicht geladen"):t("Noch keine Personen.")))+
+      (CONTRACTS.length?mehrZeile("mappe-blatt","schild_person",t("Notfallmappe"),t("Verträge und Nummern als PDF")):"")+
     '</section>'+
     '<div class="mgrp">'+t("Einstellungen")+'</div>'+
     '<section class="card">'+
@@ -5312,7 +5448,9 @@ function kv(k,v){return '<div class="kvr"><span class="kk">'+esc(k)+'</span><spa
 /* Statt Kündigungsfrist: der Pflichttermin (Ausweis läuft ab, HU fällig …) */
 function terminKarte(c){
   var ti=terminInfo(c);
-  if(!ti)return "";
+  if(!ti)return c.art==="fuehrerschein"&&!imArchiv(c)?'<section class="card"><div style="display:flex;align-items:center;gap:10px"><span class="dot amber"></span>'+
+    '<b style="font-size:var(--fs4)">'+t("Ausstellungsdatum fehlt")+'</b></div><p class="hint" style="margin:6px 0 0">'+t("Steht vorne in Feld 4a. Daraus ergibt sich die Umtauschfrist.")+'</p>'+
+    '<button class="btn sm" data-a="v-edit" data-id="'+esc(c.id)+'" style="margin-top:12px">'+ic("pencil",16)+' '+t("Eintragen")+'</button></section>':"";
   return '<section class="card"><div style="display:flex;align-items:center;gap:10px"><span class="dot '+ti.level+'"></span>'+
     '<b style="font-size:var(--fs4)">'+esc(ti.label)+'</b></div><p class="hint" style="margin:6px 0 0">'+esc(ti.sub)+'</p></section>';
 }
@@ -5443,6 +5581,7 @@ function viewVertrag(id){
                (v?kv(t("Ersetzt"),'<a class="lnk" href="#/vertrag?id='+v.id+'">'+esc(v.anbieter||artInfo(v.art).label)+'</a>'):"");})()+
       (c.notizen?'<div class="kvr notiz"><span class="kk">'+esc(t("Notizen"))+'</span><span class="kw">'+esc(c.notizen)+'</span></div>':"")+
     '</div></section>'+
+    preisVerlaufHtml(c)+
     rechercheKarte(c)+
     nkVertragKarte(c)+'</div>'+
     /* Dokumente */
@@ -5668,7 +5807,9 @@ function vertragFormular(){
     (g("kosten")?karte(t("Kosten"),'<div class="two">'+
       fld(t(pr.kl),inp("f_kosten",v("kosten"),"number"))+
       fld(t("Zahlungsintervall"),sel("f_iv",ivOpts,(en&&en.kosten_intervall)||(c&&c.kosten_intervall)||p.kostenIntervall||pr.iv))+
-    '</div>'):"")+
+    '</div>'+(c&&c.kosten!=null?'<div id="pvBox" class="two" hidden>'+
+      fld(t("Änderung"),sel("f_pw",[["neu",t("Neuer Preis")],["korrektur",t("Korrektur")]],"neu"))+
+      '<div id="pvAb">'+fld(t("Gilt ab"),inp("f_pab",todayISO(),"date"))+'</div></div>':"")):"")+
     karte(t(g("ml")?"Laufzeit & Kündigung":"Laufzeit"),laufzeit)+
     (pr.felder.length&&zusatz?karte(t("Zusätzliche Angaben"),zusatz):"")+
     karte(t("Notizen"),'<textarea class="inp" id="f_notizen" aria-label="'+esc(t("Notizen"))+'" rows="'+Math.min(12,Math.max(2,String(v("notizen")||"").split("\n").length+1))+'">'+esc(v("notizen"))+'</textarea>')+
@@ -5758,6 +5899,12 @@ function formVorschau(){
     var f=fristInfo(c);
     if(f.kind!=="unbekannt"&&f.label)teile.push("<b>"+esc(f.label)+"</b>"+(f.sub?" – "+esc(f.sub):""));
   }
+  if(c.art==="fuehrerschein"&&$("#f_d_ausgestellt_am")){
+    var fd={art:c.art,details:{ausgestellt_am:val("f_d_ausgestellt_am"),gueltig_bis:val("f_d_gueltig_bis")}},fi=terminInfo(fd);
+    if(fi&&!fd.details.gueltig_bis)teile.push("<b>"+esc(fi.label)+"</b> – "+esc(fi.sub));
+  }
+  var pv=$("#pvBox");
+  if(pv){pv.hidden=!preisAnders(FORM&&FORM.id?vertragById(FORM.id):null,c.kosten,c.kosten_intervall);$("#pvAb").hidden=val("f_pw")!=="neu";}
   var m=monatskosten(c);
   if(m>0&&c.kosten_intervall!=="monatlich")teile.push(tf("Entspricht {0} pro Monat ({1} pro Jahr).",eur(m),eur(m*12)));
   else if(m>0)teile.push(tf("{0} pro Jahr.",eur(m*12)));
@@ -5827,6 +5974,10 @@ async function speichereVertrag(){
   if(g("ml"))spalten.mindestlaufzeit_monate=valNum("f_ml");
   if(g("kf"))spalten.kuendigungsfrist_monate=valNum("f_kf");
   if(g("vl"))spalten.verlaengerung_monate=valNum("f_vl");
+  if(FORM.id&&g("kosten")&&$("#f_pw")&&val("f_pw")==="neu"){
+    det=preisMerken(vertragById(FORM.id),det,spalten.kosten,spalten.kosten_intervall,isoOderNull(val("f_pab"))||todayISO());
+    spalten.details=Object.keys(det).length?det:null;
+  }
   /* Ganzzahl-Spalten runden, egal woher der Wert kommt */
   ["mindestlaufzeit_monate","verlaengerung_monate"].forEach(function(k){
     if(spalten[k]!=null)spalten[k]=Math.round(spalten[k]);
@@ -5842,6 +5993,9 @@ async function speichereVertrag(){
   if(!FORM.id&&a.einzig&&vertraegeDerArt(a.key).some(function(c){return vertragPhase(c)==="laufend";}))
     warn.push(tf("Für „{0}“ gibt es schon einen aktiven Vertrag. Doppelt versichert?",a.label));
   warn=warn.concat(fahrzeugWarnungen(det));
+  var fsBis=a.key==="fuehrerschein"?umtauschFrist(det.ausgestellt_am):null;
+  if(fsBis&&istIsoDatum(det.gueltig_bis)&&det.gueltig_bis>fsBis)
+    warn.push(tf("Nach dem Ausstellungsdatum endet die Umtauschfrist schon am {0}.",fmtDate(fsBis)));
   if(warn.length&&!await rueckfrage({titel:t("All-Home ist stutzig"),liste:warn,ja:t("Trotzdem speichern"),nein:t("Zurück")}))return;
   try{
     if(FORM.id){
@@ -6157,6 +6311,8 @@ async function dateienVerarbeiten(files,ziel){
     var ergU=await vertragErgaenzen(ziel.vertrag,IMPORT.ergebnisse.map(function(r){return r.docId;}).filter(Boolean));
     if(ergU.length){await ladeDaten();toastOk(tf("Ergänzt: {0}",ergU.join(", ")));}
   }
+  /* Text für die Suche im Hintergrund – erst jetzt, da zusammengeführte Seiten ein Dokument sind (1.37.0) */
+  suchtextEinreihen(IMPORT.ergebnisse.map(function(r){return r.docId;}));
   IMPORT.laeuft=false;versteckeArbeit();
   /* Genau ein Dokument → direkt zur Bestätigung (Nebenkosten: zur Abrechnung), sonst Sammelbericht */
   var einz=IMPORT.ergebnisse.length===1&&IMPORT.ergebnisse[0].docId?DOCS.filter(function(d){return d.id===IMPORT.ergebnisse[0].docId;})[0]||null:null;
@@ -6228,8 +6384,6 @@ async function einesVerarbeiten(file,ziel){
   var kiSp=null;
   try{var ku=await sb.from("documents").update(kiFelder(ext,name,false)).eq("id",reihe.id);if(ku&&ku.error)kiSp=ku.error;}catch(e){kiSp=e;}
   if(kiSp){fehlerMelden("Import KI",kiSp);IMPORT.ergebnisse.push({name:name,icon:"alert",text:t("abgelegt, aber KI-Analyse fehlgeschlagen")+": "+errMsg(kiSp),docId:reihe.id});return;}
-  /* Arztdokument: Volltext für die Suche im Hintergrund (günstigstes Modell) */
-  if(ext.istMedizin){if(istPdf)volltextAusPdf(reihe.id,bytes);else volltextHolen(reihe.id,[bytes],"");}
   IMPORT.ergebnisse.push({name:name,icon:"check",text:t("eingelesen"),docId:reihe.id});
 }
 /* Was die KI gelesen hat → Spalten des Dokuments. med: im Gesundheitsbereich gescannt */
@@ -6679,6 +6833,11 @@ async function abgleichUebernehmen(){
     if(z.spalten)Object.keys(z.spalten).forEach(function(k){upd[k]=z.spalten[k];});
     if(z.details){det=det||Object.assign({},c.details||{});Object.keys(z.details).forEach(function(k){det[k]=z.details[k];});}
   });
+  /* Neuer Preis laut Schreiben: den alten merken (nur, wenn es das neueste mit Konditionen ist) */
+  if("kosten" in upd&&abgleichAktuell(d,c,d.extracted||{})){
+    var dp=preisMerken(c,det||c.details,upd.kosten,upd.kosten_intervall,preisAb(d)||isoOderNull(docDatum(d))||todayISO());
+    if((dp.preise||[]).length>preisListe(c).length)det=dp;
+  }
   if(det)upd.details=det;
   if(!Object.keys(upd).length){abgleichFertig();return;}
   try{
@@ -6926,14 +7085,18 @@ async function dokumentHerunterladen(id){
    Verfällt die Erlaubnis des Tipps während des Ladens (Safari), bietet die Meldung „Teilen“ als neuen Tipp an. */
 async function dokumentTeilen(id){
   var d=DOCS.filter(function(x){return x.id===id;})[0];if(!d||!d.storage_path)return;
+  try{await dateiTeilen(await dokDatei(d),docTitel(d));}
+  catch(e){toast(t("Teilen fehlgeschlagen")+": "+errMsg(e),true);}
+}
+/* x: {blob,name,mime} */
+async function dateiTeilen(x,titel){
   try{
-    var x=await dokDatei(d);
     if(istApp()){await appWeitergeben(x.blob,x.name,"teilen");return;}
     var f=new File([x.blob],x.name,{type:x.mime});
     if(!(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]}))){
       lade(x.blob,x.name);toast(t("Teilen geht hier nicht – die Datei wurde heruntergeladen."));return;
     }
-    var teile=function(){return navigator.share({files:[f],title:docTitel(d)});};
+    var teile=function(){return navigator.share({files:[f],title:titel});};
     try{await teile();}
     catch(e){
       if(e&&e.name==="AbortError")return;
@@ -6941,6 +7104,168 @@ async function dokumentTeilen(id){
       throw e;
     }
   }catch(e){toast(t("Teilen fehlgeschlagen")+": "+errMsg(e),true);}
+}
+/* ================= Notfallmappe (1.37.0) =================
+   Alles, was Angehörige brauchen, falls jemand anderes übernehmen muss: laufende Verträge mit Nummern, auf Wunsch
+   Ausweise, Ärzte und Notizen, am Ende Zeilen zum Ausfüllen von Hand. Entsteht im Gerät und wird nirgends abgelegt. */
+var MAPPE={ausweise:true,notizen:true,aerzte:false};
+function mappeAerzte(){
+  var schon={},aus=[];
+  DOCS.forEach(function(d){
+    var n=String(d.arzt||"").trim(),k=n.toLowerCase();if(!istMed(d)||!n||schon[k])return;
+    schon[k]=1;aus.push([d.fachrichtung?fachInfo(d.fachrichtung).label:t("Arzt"),n]);
+  });
+  return aus.sort(function(a,b){return a[0].localeCompare(b[0],locale())||a[1].localeCompare(b[1],locale());});
+}
+function mappeBlatt(){
+  function opt(k,label){var an=!!MAPPE[k];return '<button class="abz'+(an?" an":"")+'" type="button" data-a="mappe-opt" data-k="'+k+'" role="checkbox" aria-checked="'+an+'">'+
+    '<span class="wbox">'+(an?ic("check",16):"")+'</span><span class="abt"><span class="abw"><b>'+esc(label)+'</b></span></span></button>';}
+  openModal('<h2 class="mhead">'+t("Notfallmappe")+'</h2>'+
+    '<div class="auflbl">'+t("Zusätzlich zu den Verträgen")+'</div>'+
+    '<div class="abgl">'+opt("ausweise",t("Ausweise"))+opt("notizen",t("Notizen"))+(mappeAerzte().length?opt("aerzte",t("Ärzte")):"")+'</div>'+
+    '<div class="factions" style="margin-top:16px;flex-direction:column">'+
+      '<button class="btn full" type="button" data-a="mappe-pdf">'+ic("download")+' '+t("PDF erstellen")+'</button>'+
+      (dateiTeilenMoeglich()?'<button class="btn line full" type="button" data-a="mappe-teilen">'+ic("share")+' '+t("Teilen")+'</button>':"")+
+      '<button class="btn ghost full" type="button" data-a="modal-close">'+t("Schließen")+'</button></div>');
+}
+function mappeWahl(b){
+  var k=b.dataset.k,an=!MAPPE[k];MAPPE[k]=an;
+  b.classList.toggle("an",an);b.setAttribute("aria-checked",String(an));b.querySelector(".wbox").innerHTML=an?ic("check",16):"";
+}
+/* Inhalt ohne Gestaltung: [{titel, eintraege:[{name, zeilen:[[Bezeichnung, Wert]]}]}] */
+function mappeDaten(opt){
+  opt=opt||{};
+  function eintrag(name,zeilen){return {name:name,zeilen:zeilen.filter(function(z){return z&&z[1]!=null&&String(z[1]).trim()!=="";})};}
+  function betrag(k,iv){return eur(numOrNull(k))+" / "+ivLabel(iv||"monatlich");}
+  function ausVertrag(c,a){
+    var d=c.details||{},pr=artProfil(a.key),f=hatFristen(a.key)&&c.status==="aktiv"?fristInfo(c):null,td=terminDatum(c,a);
+    var mensch=c.person_id?personName(c.person_id):null,kopf=[a.label,c.anbieter||(mensch&&a.kein_anbieter?mensch:"")].filter(Boolean).join(" · ");
+    return eintrag(kopf,[
+      [t("Person"),mensch&&kopf.indexOf(mensch)<0&&mensch!==d.inhaber?mensch:null],
+      [t("Status"),vertragPhase(c)==="gekuendigt"?(c.gekuendigt_zum?tf("gekündigt zum {0}",fmtDate(c.gekuendigt_zum)):t("gekündigt")):(vertragPhase(c)==="kommend"?tf("beginnt am {0}",fmtDate(c.vertragsstart)):null)],
+      [t("Tarif / Produkt"),c.produkt],
+      [t("Kundennummer"),c.kundennummer],
+      [t(pr.vn),c.vertragsnummer],
+      [t(pr.kl).replace(/\s*\(€\)$/,""),c.kosten!=null?betrag(c.kosten,c.kosten_intervall):null],
+      [t("Vertragsbeginn"),c.vertragsstart?fmtDate(c.vertragsstart):null],
+      [t("Kündigung"),f&&f.kind!=="unbekannt"?(f.kind==="fest"?tf("zum {0}, spätestens am {1} kündigen",fmtDate(f.end),fmtDate(f.lastDay)):f.label+(f.sub?" – "+f.sub.split(" · ")[0]:"")):null]
+    ].concat(artFelder(a.key).map(function(x){return a.termin&&x.k===a.termin.k?null:[x.l,feldText(x,d[x.k])];}))
+     .concat([[a.termin?terminWas(c,a):"",td?fmtDate(td):null],[t("Notizen"),opt.notizen?c.notizen:null]]));
+  }
+  var teile=[];
+  GRUPPEN.forEach(function(g){
+    var liste=[];
+    artenDerGruppe(g.k).concat(g.k==="pflicht"?["sonstiges"]:[]).forEach(function(k){
+      if(AUSWEIS_ARTEN[k]&&!opt.ausweise)return;
+      var a=artInfo(k),sp=spiegelArt(k);
+      if(sp){   /* Strom, Gas, Wasser stehen in AllTrack */
+        var e=energieInfo(sp),l=atLaufzeit(sp);
+        if(e)liste.push(eintrag([a.label,e.anbieter].filter(Boolean).join(" · "),[[t("Kundennummer"),e.kundennummer],
+          [t("Abschlag"),e.abschlag!=null?betrag(e.abschlag,"monatlich"):null],[t("Letzter Kündigungstag"),l&&l.frist>=todayISO()?fmtDate(l.frist)+atAngenommen(l):null]]));
+        return;
+      }
+      CONTRACTS.filter(function(c){var ck=c.art||"sonstiges";return (ck===k||(k==="sonstiges"&&!ARTEN[ck]))&&!imArchiv(c);})
+        .forEach(function(c){liste.push(ausVertrag(c,a));});
+    });
+    if(liste.length)teile.push({titel:t(g.label),eintraege:liste});
+  });
+  if(opt.aerzte){var ae=mappeAerzte();if(ae.length)teile.push({titel:t("Ärzte"),eintraege:[{name:"",zeilen:ae}]});}
+  teile.push({titel:t("Von Hand ergänzen"),leer:[t("Vertrauensperson, Telefon"),t("Hausarzt"),t("Testament und Vollmachten liegen"),t("Ersatzschlüssel"),t("Zugang zu Passwörtern")]});
+  return {titel:t("Notfallmappe"),haus:HH?HH.name||"":"",stand:tf("Stand {0}",fmtDate(todayISO())),personen:PERSONS.map(function(p){return p.name;}).join(", "),teile:teile};
+}
+async function mappePdf(m){
+  var lib=await ladePdfLib(),doc=await lib.PDFDocument.create();
+  var N=await doc.embedFont(lib.StandardFonts.Helvetica),F=await doc.embedFont(lib.StandardFonts.HelveticaBold);
+  var B=595.28,H=841.89,R=48,UNTEN=62,WERT=R+168,seite=null,y=0,bilder={};
+  var DUNKEL=[0.1,0.1,0.12],GRAU=[0.4,0.4,0.44];
+  function farbe(f){return lib.rgb(f[0],f[1],f[2]);}
+  function sauber(x){return String(x==null?"":x).replace(/[\u00a0\u2007\u2009\u202f]/g," ").replace(/[\u200b-\u200d\ufeff\u00ad]/g,"").replace(/\t/g," ").replace(/[\u0000-\u0009\u000b-\u001f]/g,"");}
+  /* Die eingebauten PDF-Schriften kennen nur westeuropäische Zeichen – alles andere (Russisch) kommt als kleines Bild */
+  function kann(x){try{N.encodeText(x);return true;}catch(e){return false;}}
+  var fam=getComputedStyle(document.body).fontFamily||"sans-serif",mc=document.createElement("canvas").getContext("2d");
+  function breite(x,g,fett){
+    if(kann(x))return (fett?F:N).widthOfTextAtSize(x,g);
+    mc.font=(fett?"700 ":"400 ")+(g*4)+"px "+fam;return mc.measureText(x).width/4;
+  }
+  async function bild(x,g,fett,f){
+    var k=[x,g,fett,f].join("|");if(bilder[k])return bilder[k];
+    var c=document.createElement("canvas"),b=breite(x,g,fett)+2,h=g*1.5;
+    c.width=Math.ceil(b*4);c.height=Math.ceil(h*4);
+    var z=c.getContext("2d");z.font=(fett?"700 ":"400 ")+(g*4)+"px "+fam;z.textBaseline="alphabetic";
+    z.fillStyle="rgb("+f.map(function(v){return Math.round(v*255);}).join(",")+")";z.fillText(x,0,g*1.1*4);
+    var blob=await new Promise(function(ok){c.toBlob(ok,"image/png");});
+    return (bilder[k]={i:await doc.embedPng(new Uint8Array(await blob.arrayBuffer())),b:c.width/4,h:c.height/4,u:c.height/4-g*1.1});
+  }
+  async function schreib(x,px,py,g,fett,f){
+    if(!x)return;
+    if(kann(x)){seite.drawText(x,{x:px,y:py,size:g,font:fett?F:N,color:farbe(f)});return;}
+    var b=await bild(x,g,fett,f);seite.drawImage(b.i,{x:px,y:py-b.u,width:b.b,height:b.h});
+  }
+  function umbruch(x,g,fett,max){
+    var aus=[];
+    sauber(x).split("\n").forEach(function(absatz){
+      var zeile="";
+      absatz.split(/ +/).forEach(function(w){
+        while(breite(w,g,fett)>max){   /* ein Wort breiter als die Spalte: hart trennen */
+          var i=w.length;while(i>1&&breite(w.slice(0,i),g,fett)>max)i--;
+          if(zeile){aus.push(zeile);zeile="";}
+          aus.push(w.slice(0,i));w=w.slice(i);
+        }
+        var neu=zeile?zeile+" "+w:w;
+        if(zeile&&breite(neu,g,fett)>max){aus.push(zeile);zeile=w;}else zeile=neu;
+      });
+      aus.push(zeile);
+    });
+    while(aus.length>1&&!aus[aus.length-1])aus.pop();
+    return aus;
+  }
+  function neueSeite(){seite=doc.addPage([B,H]);y=H-R;}
+  function platz(h){if(y-h<UNTEN)neueSeite();}
+  function strich(py,f){seite.drawLine({start:{x:R,y:py},end:{x:B-R,y:py},thickness:0.6,color:farbe(f)});}
+  neueSeite();
+  y-=20;await schreib(sauber(m.titel),R,y,22,true,DUNKEL);
+  y-=20;await schreib(sauber([m.haus,m.stand].filter(Boolean).join(" · ")),R,y,10.5,false,GRAU);
+  if(m.personen){var pz=umbruch(m.personen,10.5,false,B-2*R);for(var q=0;q<pz.length;q++){y-=15;await schreib(pz[q],R,y,10.5,false,GRAU);}}
+  for(var i=0;i<m.teile.length;i++){
+    var teil=m.teile[i];
+    platz(teil.leer?60+teil.leer.length*30:96);   /* Überschrift nie allein am Seitenende; „von Hand“ bleibt zusammen */
+    y-=32;await schreib(sauber(teil.titel),R,y,14,true,DUNKEL);y-=8;strich(y,DUNKEL);y-=4;
+    if(teil.leer){
+      for(var l=0;l<teil.leer.length;l++){y-=30;await schreib(sauber(teil.leer[l]),R,y,10,false,GRAU);
+        seite.drawLine({start:{x:WERT+20,y:y-2},end:{x:B-R,y:y-2},thickness:0.6,color:farbe(GRAU)});}
+      continue;
+    }
+    for(var e=0;e<teil.eintraege.length;e++){
+      var ein=teil.eintraege[e],zz=ein.zeilen.map(function(z){return [umbruch(z[0],9.5,false,WERT-R-10),umbruch(z[1],9.5,false,B-R-WERT)];});
+      var hoehe=22+zz.reduce(function(s,z){return s+Math.max(z[0].length,z[1].length)*13+2;},0);
+      platz(Math.min(hoehe,220));   /* kurze Einträge nicht trennen */
+      if(ein.name){var nz=umbruch(ein.name,11,true,B-2*R);y-=4;for(var nn=0;nn<nz.length;nn++){y-=15;await schreib(nz[nn],R,y,11,true,DUNKEL);}}
+      for(var k=0;k<zz.length;k++){
+        var n=Math.max(zz[k][0].length,zz[k][1].length);
+        for(var r=0;r<n;r++){platz(14);y-=13;await schreib(zz[k][0][r],R,y,9.5,false,GRAU);await schreib(zz[k][1][r],WERT,y,9.5,false,DUNKEL);}
+        y-=2;
+      }
+      y-=6;
+    }
+  }
+  var alle=doc.getPages();
+  for(var s=0;s<alle.length;s++){
+    seite=alle[s];
+    await schreib(sauber(t("Vertraulich")+(m.haus?" · "+m.haus:"")),R,34,8.5,false,GRAU);
+    var sz=tf("Seite {0} von {1}",s+1,alle.length);await schreib(sz,B-R-breite(sz,8.5,false),34,8.5,false,GRAU);
+  }
+  doc.setTitle(m.titel+(m.haus?" – "+m.haus:""));doc.setLanguage(curLang);doc.setCreator("All-Home");doc.setProducer("All-Home");
+  return new Blob([await doc.save()],{type:"application/pdf"});
+}
+async function mappeErstellen(teilen){
+  /* lieber keine Mappe als eine, in der still etwas fehlt */
+  if(teileFehlen().length){toast(t("Nicht alles geladen – bitte neu laden und noch einmal versuchen."),true);return;}
+  try{
+    var m=mappeDaten(MAPPE),blob=await mappePdf(m);
+    var name=(m.titel+(m.haus?" "+m.haus:"")+" "+todayISO()).replace(/[\\/:*?"<>|\u0000-\u001f]+/g,"_")+".pdf";
+    if(teilen){await dateiTeilen({blob:blob,name:name,mime:"application/pdf"},m.titel);return;}
+    lade(blob,name);if(!istApp())toastOk(t("PDF erstellt"));
+  }catch(e){toast(t("PDF ließ sich nicht erstellen")+": "+errMsg(e),true);}
 }
 /* Bildseiten in Ablagereihenfolge zu einem PDF; A4 und Ausweisformat behalten ihr Maß,
    alles andere wird auf höchstens A4-Höhe verkleinert */
@@ -7114,11 +7439,13 @@ function viewDokumente(){
   var alle=sicht.length&&sicht.every(function(d){return ABLAGE_WAHL[d.id];});
   /* eigener Platz in der Leiste: Kopfzeile wie Start; aus „Zu erledigen“ kommend zurück zum Start */
   var kopf=(p.von==="start"?zurueck("#/start",t("Start")):topBar())+seitenTitel(t("Dokumente"))+dokReiter(p,f);
+  if(nAlle)medVolltextLaden();
   if(!nAlle)return kopf+'<section class="card"><div class="empty"><div class="ei">'+ic("folder",28)+'</div>'+
     '<h2>'+t("Noch keine Dokumente")+'</h2></div>'+
     '<div class="factions"><a class="btn" href="#/neu">'+ic("plus")+' '+t("Hinzufügen")+'</a></div></section>';
   return kopf+
     (f==="ohne"&&!wahl?nachholKarte()+vorschlagListe(liste):"")+
+    (f==="alle"&&!wahl?'<div id="vtPlatz">'+suchtextKarte()+'</div>':"")+
     (liste.length
       ?'<div class="filt dsrow"><input class="inp" id="dsuche" type="search" value="'+esc(DOK_Q)+'" placeholder="'+esc(t("Dokument suchen"))+'" aria-label="'+esc(t("Dokument suchen"))+'" autocomplete="off">'+
           '<a class="btn ghost sm" href="'+dokAdresse(p,{wahl:wahl?"":"1"})+'">'+(wahl?t("Fertig"):t("Auswählen"))+'</a></div>'+
@@ -7257,6 +7584,7 @@ async function analyseAlleNachholen(){
       if(erg==="ok")gut.push(liste[i]);else if(erg==="fehler")fehler++;else{stopp=erg;break;}
     }
     closeModal(true);await ladeDaten();
+    suchtextEinreihen(gut.map(function(d){return d.id;}));
     var ergN=[];
     for(var j=0;j<gut.length;j++)if(gut[j].contract_id&&vertragById(gut[j].contract_id))ergN=ergN.concat(await vertragErgaenzen(gut[j].contract_id,[gut[j].id]));
     if(ergN.length)await ladeDaten();
@@ -7277,9 +7605,8 @@ async function analyseNachholen(id,stufe,knopfEl){
     var quelle=await dokQuelle(d);
     var erg=await kiAuslesen(d,quelle,istMed(d),false,stufe);
     if(erg!=="ok")return;
-    /* Volltext gibt es für Scans */
-    if(d.seiten){if(quelle.bilder)volltextHolen(d.id,quelle.bilder,"");else volltextAusPdf(d.id,quelle.pdf);}
     closeModal(true);await ladeDaten();
+    suchtextEinreihen([d.id]);
     var ergN=d.contract_id?await vertragErgaenzen(d.contract_id,[id]):[];if(ergN.length)await ladeDaten();
     REVIEW=DOCS.filter(function(x){return x.id===id;})[0]||null;REVIEW_WAHL=null;REVIEW_TROTZDEM=false;
     if(REVIEW)go("#/neu");else render();
@@ -7409,16 +7736,109 @@ function medFundstelle(d,q){
   var f=kand.filter(function(k){var s=artText(k[1]);return w.some(function(x){return s.indexOf(x)>=0;});})[0];
   return f?f[0]+": "+f[1]:"";
 }
-/* Volltext: welche Arztdokumente haben schon einen (für „noch nicht durchsuchbar“), und Treffer der letzten Suche */
-var MED_VT={geladen:false,versucht:false,ids:{},q:"",treffer:{}},MED_UHR=null;
+/* Volltext: welche Dokumente dieses Hauses haben schon einen (für „noch nicht durchsuchbar“), und Treffer der letzten Suche */
+var MED_VT={geladen:false,versucht:false,hh:null,ids:{},q:"",treffer:{}},MED_UHR=null;
 async function medVolltextLaden(neu){
-  if(!HH||(MED_VT.versucht&&!neu))return;
+  if(!HH)return;
+  var hh=HH.id;
+  if(MED_VT.hh!==hh){MED_VT.hh=hh;MED_VT.geladen=false;MED_VT.versucht=false;MED_VT.ids={};}   /* anderes Haus, andere Texte (1.37.0) */
+  if(MED_VT.versucht&&!neu)return;
   MED_VT.versucht=true;
   try{
-    var r=await sb.from("documents").select("id").eq("household_id",HH.id).eq("bereich","medizin").not("volltext","is",null);
-    if(r&&!r.error){MED_VT.ids={};(r.data||[]).forEach(function(x){MED_VT.ids[x.id]=1;});MED_VT.geladen=true;
-      if(route().name==="gesundheit"&&!route().params.doc)render();}
+    var r=await alleSeiten(function(){return sb.from("documents").select("id").eq("household_id",hh).not("volltext","is",null);});
+    if(r&&!r.error&&MED_VT.hh===hh){MED_VT.ids={};(r.data||[]).forEach(function(x){MED_VT.ids[x.id]=1;});MED_VT.geladen=true;
+      if(route().name==="gesundheit"&&!route().params.doc)render();else suchtextKarteZeigen();}
   }catch(e){}
+}
+/* ================= Suchtext (1.37.0) =================
+   Damit die Suche den Inhalt findet, bekommt jedes mit KI gelesene Dokument seinen Text: günstigstes Modell, im
+   Hintergrund, zwei gleichzeitig. Ältere holt der Knopf auf der Dokumente-Seite nach. Ohne KI Abgelegtes bleibt außen vor. */
+var ST=stNeu();
+function stNeu(){return {reihe:[],aktiv:0,gesamt:0,fertig:0,gut:0,fehler:0,folge:0,hand:false,halt:false,grund:""};}
+var ST_NICHT={};   /* in dieser Sitzung gescheitert: nicht noch einmal anbieten */
+function suchtextFaellig(d){return !!d&&!!d.storage_path&&!d.ohne_ki&&!d.ki_pending&&(!!d.extracted||!!d.nk_id);}
+function suchtextOffen(){
+  if(!HH||!MED_VT.geladen||MED_VT.hh!==HH.id)return [];
+  return DOCS.filter(function(d){return !istMed(d)&&suchtextFaellig(d)&&!MED_VT.ids[d.id]&&!ST_NICHT[d.id];});
+}
+function suchtextKarte(){
+  if(ST.aktiv&&ST.hand)return '<div class="sug info" style="margin-bottom:12px"><span class="si">'+ic("search")+'</span><div class="sb2">'+
+    '<div class="st" role="status">'+tf("{0} von {1} Dokumenten gelesen",ST.fertig,ST.gesamt)+'</div>'+
+    '<div class="sa"><button class="btn sm ghost" type="button" data-a="vt-halt"'+(ST.halt?" disabled":"")+'>'+(ST.halt?t("Wird angehalten …"):t("Anhalten"))+'</button></div></div></div>';
+  if(ST.aktiv)return "";
+  var n=suchtextOffen().length;if(!n)return "";
+  return '<div class="sug info" style="margin-bottom:12px"><span class="si">'+ic("search")+'</span><div class="sb2">'+
+    '<div class="st">'+tn(n,"{0} Dokument noch nicht voll durchsuchbar","{0} Dokumente noch nicht voll durchsuchbar")+'</div>'+
+    '<div class="sa"><button class="btn sm" type="button" data-a="vt-alle">'+ic("sparkles")+' '+t("Jetzt lesen")+'</button></div></div></div>';
+}
+/* nur die Karte neu, nicht die Seite – sonst verliert die Suche ihren Cursor */
+function suchtextKarteZeigen(){
+  var e=$("#vtPlatz");if(!e)return;
+  var fokus=e.contains(document.activeElement);
+  e.innerHTML=suchtextKarte();
+  if(fokus){var k=e.querySelector("button:not([disabled])")||$("#dsuche");if(k)try{k.focus({preventScroll:true});}catch(x){}}
+}
+function suchtextEinreihen(ids,hand){
+  if(!HH)return;
+  var hh=HH.id;
+  (ids||[]).forEach(function(id){
+    if(!id||ST.reihe.some(function(x){return x.id===id;}))return;
+    ST.reihe.push({id:id,hh:hh});ST.gesamt++;
+  });
+  if(hand)ST.hand=true;
+  for(var frei=2-ST.aktiv;frei>0&&ST.reihe.length&&!ST.halt;frei--){ST.aktiv++;suchtextArbeiter();}
+  suchtextKarteZeigen();
+}
+async function suchtextArbeiter(){
+  while(ST.reihe.length&&!ST.halt){
+    var x=ST.reihe.shift();
+    /* anderes Haus offen: dessen Limit und Kosten nicht belasten – die Karte bietet den Rest wieder an */
+    if(!HH||HH.id!==x.hh){ST.gesamt--;continue;}
+    try{if(await suchtextEines(x.id))ST.gut++;ST.folge=0;}
+    catch(e){
+      if(e&&/^(ki_guthaben|limit|budget)$/.test(e.code||"")){ST.halt=true;ST.grund=errMsg(e);break;}
+      ST.fehler++;ST_NICHT[x.id]=1;
+      if(++ST.folge>=3){ST.halt=true;ST.grund=errMsg(e);}   /* dreimal hintereinander: Verbindung oder KI gestört */
+    }
+    ST.fertig++;suchtextKarteZeigen();
+  }
+  if(--ST.aktiv)return;
+  var s=ST;ST=stNeu();
+  suchtextKarteZeigen();
+  if(!s.hand)return;
+  if(s.grund)toast((s.gut?tn(s.gut,"{0} Dokument gelesen","{0} Dokumente gelesen")+" · ":"")+s.grund,true);
+  else toast(tn(s.gut,"{0} Dokument gelesen","{0} Dokumente gelesen")+(s.fehler?" · "+tn(s.fehler,"{0} ging nicht","{0} gingen nicht"):""),false,null,!s.fehler);
+}
+async function suchtextEines(id){
+  var d=DOCS.filter(function(x){return x.id===id;})[0];
+  if(!suchtextFaellig(d))return false;
+  await nkaAbschreiben(d);
+  if(MED_VT.hh===d.household_id)MED_VT.ids[id]=1;
+  return true;
+}
+/* PDF abschreiben in Teilen: Mehr als 8 dichte Seiten passen nicht in eine Antwort, der Rest fehlte sonst */
+var TEXT_PDF_SEITEN=8;
+async function pdfTeile(bytes){
+  try{
+    var lib=await ladePdfLib(),doc=await lib.PDFDocument.load(bytes),n=doc.getPageCount(),aus=[];
+    if(n<=TEXT_PDF_SEITEN)return [bytes];
+    for(var i=0;i<n;i+=TEXT_PDF_SEITEN){
+      var teil=await lib.PDFDocument.create(),nr=[];
+      for(var j=i;j<Math.min(n,i+TEXT_PDF_SEITEN);j++)nr.push(j);
+      (await teil.copyPages(doc,nr)).forEach(function(p){teil.addPage(p);});
+      aus.push(await teil.save());
+    }
+    return aus;
+  }catch(e){return [bytes];}   /* geschützt oder beschädigt: als Ganzes versuchen */
+}
+async function pdfText(bytes){
+  var teile=await pdfTeile(bytes),aus=[];
+  for(var i=0;i<teile.length;i++){
+    if(teile[i].length>10*1024*1024)throw hinweisFehler(t("Datei zu groß zum Abschreiben."));
+    var b=await edgeRuf(EDGE_EXTRACT,{modus:"text",fileBase64:bytesBase64(teile[i]),mimeType:"application/pdf",lang:curLang});
+    aus.push(String(b.text||"").trim());
+  }
+  return aus.filter(Boolean).join("\n\n").slice(0,200000);
 }
 function medUnvollstaendig(d){
   if(d.ki_pending)return false;
@@ -8333,10 +8753,14 @@ function aufgaben(){
   /* Pflichttermine (HU/TÜV, Ausweise, Wartung) */
   if(smartAn("termine"))CONTRACTS.forEach(function(c){
     var a=artInfo(c.art||"sonstiges");
-    if(imArchiv(c)||!a.termin||!c.details||!istIsoDatum(c.details[a.termin.k]))return;
-    var dt=String(c.details[a.termin.k]).slice(0,10);if(daysUntil(dt)>60)return;
-    v.push({key:"termin:"+c.id+":"+c.details[a.termin.k],ev:"c:"+c.id+":termin",datum:dt,
-      titel:terminTitel(c,a),text:(artFehltImNamen(c,a)?a.label+" · ":"")+t(a.termin.l)+" · "+fmtDate(dt),href:"#/vertrag?id="+c.id});
+    if(imArchiv(c)||!a.termin)return;
+    var td=terminDatum(c,a);
+    if(!td&&a.key==="fuehrerschein"){v.push({key:"fsdatum:"+c.id,ev:"c:"+c.id+":termin",level:"amber",
+      titel:terminTitel(c,a),text:(artFehltImNamen(c,a)?a.label+" · ":"")+t("Ausstellungsdatum fehlt"),href:"#/vertrag?id="+c.id});return;}
+    if(!istIsoDatum(td))return;
+    var dt=String(td).slice(0,10),st=ausweisStufe(a.key,dt);if(st===null?daysUntil(dt)>60:!st)return;
+    v.push({key:(st===1?"termin6:":"termin:")+c.id+":"+td,ev:"c:"+c.id+":termin",datum:dt,
+      titel:terminTitel(c,a),text:(artFehltImNamen(c,a)?a.label+" · ":"")+terminWas(c,a)+" · "+fmtDate(dt),href:"#/vertrag?id="+c.id});
   });
   /* Doppelt bezahlt */
   if(smartAn("doppelt"))Object.keys(ARTEN).forEach(function(k){
@@ -11165,12 +11589,11 @@ async function volltextHolen(docId,seiten,vorher,ab){
   if(!text)return;
   await nebenbei("Suchtext",function(){return sb.from("documents").update({volltext:text}).eq("id",docId);});
 }
-/* Volltext eines PDF-Scans, der erst später ausgelesen wird */
+/* Volltext eines PDFs, im Hintergrund */
 async function volltextAusPdf(docId,pdf){
-  if(!pdf||pdf.length>10*1024*1024)return;
+  if(!pdf)return;
   try{
-    var b=await edgeRuf(EDGE_EXTRACT,{modus:"text",fileBase64:bytesBase64(pdf),mimeType:"application/pdf",lang:curLang});
-    var text=String(b.text||"").trim().slice(0,200000);
+    var text=await pdfText(pdf);
     if(text)await nebenbei("Suchtext",function(){return sb.from("documents").update({volltext:text}).eq("id",docId);});
   }catch(e){}
 }
@@ -11225,15 +11648,23 @@ async function anfuegenAusfuehren(d,seiten,opt){
     if(r2.error||!r2.data||!r2.data.length){await dateienWeg(neuPfade);throw new Error(r2.error?netzFehler(r2.error):t("Das Dokument ließ sich nicht ändern."));}
   }
   await entwurfLoeschen();
-  var kiNeu=opt.ki,kiBilder=seiten.map(function(s){return s.ki;}).filter(Boolean),med=istMed(d);
+  var kiNeu=opt.ki,kiBilder=seiten.map(function(s){return s.ki;}).filter(Boolean),med=istMed(d),ganzLesen=false;
   if(kiNeu){
     arbeitText(t("All-Home liest das Dokument … (10–30 Sek.)"));
     var quelle;
     if(pdfFuerKi&&pdfFuerKi.length<=10*1024*1024)quelle={pdf:pdfFuerKi};
     else if(!pdfFuerKi)quelle={bilder:(await bilderDesDokuments(d)).concat(kiBilder)};
-    if(quelle){var erg=await kiAuslesen(d,quelle,med);if(erg==="ok")volltextHolen(d.id,seiten.map(function(x){return x.jpeg;}),d.volltext||"",(d.seiten||1)+1);}
+    if(quelle){
+      var erg=await kiAuslesen(d,quelle,med);
+      if(erg==="ok"){
+        var vt=await sb.from("documents").select("volltext").eq("id",d.id).maybeSingle(),bisher=(vt&&!vt.error&&vt.data&&vt.data.volltext)||"";
+        if(bisher)volltextHolen(d.id,seiten.map(function(x){return x.jpeg;}),bisher,(d.seiten||1)+1);
+        else ganzLesen=true;
+      }
+    }
   }
   await ladeDaten();
+  if(ganzLesen)suchtextEinreihen([d.id]);
   var neu=DOCS.filter(function(x){return x.id===d.id;})[0]||d;
   SCAN_SPEICHERN=null;scannerAus();SCAN_INAPP=false;
   if(kiNeu&&neu.extracted&&!neu.ki_pending){REVIEW=neu;REVIEW_WAHL=null;REVIEW_TROTZDEM=false;location.replace("#/neu");return;}
@@ -11271,6 +11702,7 @@ async function pdfAnhaengen(docId,datei){
     if(r.error||!r.data||!r.data.length){await dateienWeg([pfad]);throw new Error(r.error?netzFehler(r.error):t("Das Dokument ließ sich nicht ändern."));}
     await dateienWeg([d.storage_path]);
     closeModal(true);await ladeDaten();render();
+    suchtextEinreihen([d.id]);
     toastOk(tn(neu.getPageCount(),"{0} Seite angehängt","{0} Seiten angehängt"));
   }catch(e){toast(t("Anhängen fehlgeschlagen")+": "+errMsg(e),true);}
 }
@@ -11529,7 +11961,7 @@ function nkErgebnis(n){
 function nkVorschlag(n){var m=nkSumme(n)*nkFaktor(n)/12;return m>0?Math.ceil(m/5)*5:null;}
 function monatsEnde(iso){var p=String(iso).split("-").map(Number);return isoAusUTC(new Date(Date.UTC(p[0],p[1],0)));}
 /* § 556 Abs. 3 BGB: Abrechnung binnen 12 Monaten nach Zeitraumende, Einwände bis Ende des 12. Monats nach Zugang */
-function nkFristAbrechnung(n){return addMonthsISO(n.bis,12);}
+function nkFristAbrechnung(n){return laufzeitEnde(plusTage(n.bis,1),12);}   /* Ende 28.02.2023 → 29.02.2024 */
 function nkFristEinwand(n){return n.zugang_am?monatsEnde(addMonthsISO(n.zugang_am,12)):null;}
 function nkCo2Anteil(kg){for(var i=0;i<NK_CO2.length;i++)if(kg<NK_CO2[i][0])return NK_CO2[i][1];return 5;}
 function nkDelta(neu,alt){return (alt>0)?(neu-alt)/alt:null;}
@@ -14050,10 +14482,7 @@ async function nkaAbschreiben(d){
   if(!bilder){
     var dl=await sb.storage.from(BUCKET).download(d.storage_path);
     if(dl.error)throw new Error(t("Datei konnte nicht geladen werden."));
-    var bytes=new Uint8Array(await dl.data.arrayBuffer());
-    if(bytes.length>10*1024*1024)throw hinweisFehler(t("Datei zu groß zum Abschreiben."));
-    var b=await edgeRuf(EDGE_EXTRACT,{modus:"text",fileBase64:bytesBase64(bytes),mimeType:"application/pdf",lang:curLang});
-    text=String(b.text||"");
+    text=await pdfText(new Uint8Array(await dl.data.arrayBuffer()));
   }else{
     var seiten=await bilderDesDokuments(d),teile=[];
     for(var i=0;i<seiten.length;i+=4){
@@ -14065,7 +14494,8 @@ async function nkaAbschreiben(d){
     text=teile.filter(Boolean).join("\n\n");
   }
   text=text.trim().slice(0,200000);
-  if(text){var u=await sb.from("documents").update({volltext:text}).eq("id",d.id);if(u.error)throw u.error;}
+  /* auch ohne Text speichern („gelesen, nichts drin“), sonst böte die Dokumente-Seite es immer wieder an */
+  var u=await sb.from("documents").update({volltext:text}).eq("id",d.id);if(u.error)throw u.error;
   return text;
 }
 /* Neue Nebenkosten-Datei: Text gleich im Hintergrund abschreiben (Fehler still – der Bot holt es sonst nach) */
@@ -14865,10 +15295,11 @@ async function haushaltDaten(id){
     function(){return sb.from("household_setup").select("*").eq("household_id",id).maybeSingle();},
     function(){return sb.from("erledigt").select("schluessel").eq("household_id",id).limit(1000);}
   ].map(mitWiederholung).concat([atAbfragen(id)]));
-  for(var i=0;i<5;i++)if(a[i].error)throw a[i].error;
-  var at=a[6];
-  return {energie:at.fehler?{}:energieAuswerten(at.tarife,at.aenderungen,todayISO()),atDoks:at.doks||[],contracts:a[0].data||[],docs:a[1].data||[],persons:a[2].data||[],nk:a[3].data||[],setup:a[4].data||{household_id:id,arten:[],eingerichtet:true},
-    erledigt:(a[5]&&!a[5].error&&a[5].data)||[]};
+  /* auch Erledigtes und AllTrack: lieber den bisherigen Plan dieses Hauses behalten als mit halben Daten neu planen (1.37.0) */
+  for(var i=0;i<6;i++)if(a[i].error)throw a[i].error;
+  var at=a[6];if(at.fehler)throw at.fehler;
+  return {energie:energieAuswerten(at.tarife,at.aenderungen,todayISO()),atDoks:at.doks||[],contracts:a[0].data||[],docs:a[1].data||[],persons:a[2].data||[],nk:a[3].data||[],setup:a[4].data||{household_id:id,arten:[],eingerichtet:true},
+    erledigt:a[5].data||[]};
 }
 /* Rechnet mit den Daten eines anderen Haushalts, ohne die Anzeige anzufassen (alles synchron) */
 function mitHaushalt(h,daten,fn){
@@ -14883,6 +15314,7 @@ function mitHaushalt(h,daten,fn){
 function erinnerungName(c){var a=artInfo(c.art||"sonstiges"),d=c.details||{},n=terminTitel(c,a);
   if(a.kein_anbieter&&d.inhaber&&n.indexOf(d.inhaber)<0)n+=" · "+d.inhaber;
   return n+(artFehltImNamen(c,a)?" ("+a.label+")":"");}
+function tageZwischen(a,b){return Math.round((Date.parse(b+"T00:00:00Z")-Date.parse(a+"T00:00:00Z"))/86400000);}
 function plusTage(iso,n){var d=new Date(iso+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
 /* Fristen eines Haushalts: {key, datum, art, name, text, href} */
 function fristenDesHaushalts(h){
@@ -14920,9 +15352,14 @@ function fristenDesHaushalts(h){
   });
   if(smartAn("termine"))CONTRACTS.forEach(function(c){
     var a=artInfo(c.art||"sonstiges");
-    if(imArchiv(c)||!a.termin||!c.details||!c.details[a.termin.k])return;
-    var dt=String(c.details[a.termin.k]).slice(0,10);if(!/^\d{4}-\d\d-\d\d$/.test(dt)||dt<heute)return;
-    aus.push({key:"termin:"+c.id+":"+c.details[a.termin.k],datum:dt,art:"termin",name:erinnerungName(c),was:t(a.termin.l),href:"#/vertrag?id="+c.id});
+    var td=imArchiv(c)?null:terminDatum(c,a);if(!istIsoDatum(td))return;
+    var dt=String(td).slice(0,10);if(dt<heute)return;
+    var x={key:"termin:"+c.id+":"+td,datum:dt,art:"termin",name:erinnerungName(c),was:terminWas(c,a),href:"#/vertrag?id="+c.id};
+    if(AUSWEIS_ARTEN[a.key]){
+      x.tage=[AUSWEIS_TAGE,7,0];
+      aus.push(Object.assign({},x,{key:"termin6:"+c.id+":"+td,tage:[-tageZwischen(dt,addMonthsISO(dt,-6))],wann:t("in 6 Monaten")}));
+    }
+    aus.push(x);
   });
   if(smartAn("nebenkosten")){
     var neu=nkNeueste();
@@ -14932,7 +15369,7 @@ function fristenDesHaushalts(h){
   return aus.filter(function(x){return !istWeg(x.key)&&!erinnerungErledigt(x.key);}).map(function(x){x.hh=h.id;x.haus=h.name||"";x.bis=spaeterBis(x.key);return x;});
 }
 function erinnerungText(f,vorher){
-  var wann=vorher===0?t("heute"):tn(vorher,"in {0} Tag","in {0} Tagen");
+  var wann=f.wann||(vorher===0?t("heute"):tn(vorher,"in {0} Tag","in {0} Tagen"));
   if(f.art==="frist")return {titel:vorher===0?tf("{0}: heute letzter Kündigungstag",f.name):tf("{0}: Kündigungsfrist {1}",f.name,wann),
     text:tf("Letzter Kündigungstag: {0}",fmtDate(f.datum))+atAngenommen(f)};
   if(f.art==="termin")return {titel:f.name+": "+f.was+" "+wann,text:fmtDate(f.datum)};
@@ -14941,23 +15378,33 @@ function erinnerungText(f,vorher){
   if(f.art==="ende")return {titel:f.name,text:tf("Tarif endet am {0} · Zeit für einen Vergleich",fmtDate(f.datum))};
   return {titel:tf("{0}: Einwände bis {1}",f.name,fmtDate(f.datum)),text:t("Danach gilt die Abrechnung als anerkannt.")};
 }
+/* Feste Nummern je Haus (Platz für 100): Ist eines gerade nicht erreichbar, bleiben genau seine Erinnerungen stehen (1.37.0) */
+function erinnerungNummern(haeuser){
+  var aus={},belegt={};
+  haeuser.map(function(h){return String(h.id);}).sort().forEach(function(id){
+    var n=0;for(var i=0;i<id.length;i++)n=(n*31+id.charCodeAt(i))%20000;
+    while(belegt[n])n=(n+1)%20000;
+    belegt[n]=1;aus[id]=100000+n*100;
+  });
+  return aus;
+}
 async function erinnerungenPlanen(){
   if(!istApp()||!erinnerungenAn()||!me||!HH)return;
   var LN=appP("LocalNotifications");if(!LN)return;
   APP_PLAN_AM=Date.now();
   try{var p=await LN.checkPermissions();if(p.display!=="granted")return;}catch(e){return;}
   if(teileFehlen().length)return;   /* unvollständig geladen: den bisherigen Plan stehen lassen (1.36.0) */
-  var fristen=[];
+  var fristen=[],nummern=erinnerungNummern(HOUSEHOLDS),bleibt=[],zaehler={};
   for(var i=0;i<HOUSEHOLDS.length;i++){
     var h=HOUSEHOLDS[i];
     try{
       var daten=h.id===HH.id?null:await haushaltDaten(h.id);
       fristen=fristen.concat(mitHaushalt(h,daten,fristenDesHaushalts));
-    }catch(e){/* ein Haushalt nicht erreichbar – die anderen trotzdem planen */}
+    }catch(e){bleibt.push(nummern[h.id]);}   /* nicht erreichbar: sein bisheriger Plan bleibt, die anderen werden neu geplant */
   }
   var jetzt=Date.now(),liste=[],mehrHaeuser=HOUSEHOLDS.length>1;
   fristen.forEach(function(f){
-    (f.art==="preis"?[7,0]:(f.art==="ende"?[30]:[30,7,0])).forEach(function(v){
+    (f.tage||(f.art==="preis"?[7,0]:(f.art==="ende"?[30]:[30,7,0]))).forEach(function(v){
       var p=f.datum.split("-"),at=new Date(+p[0],+p[1]-1,+p[2]-v,9,0,0);
       if(at.getTime()<=jetzt)return;
       if(f.bis){var sp=f.bis.split("-");if(at<new Date(+sp[0],+sp[1]-1,+sp[2],0,0,0))return;}   /* Später: vorher nicht erinnern */
@@ -14970,9 +15417,11 @@ async function erinnerungenPlanen(){
   try{
     await LN.createChannel({id:"fristen",name:t("Fristen und Termine"),importance:4,visibility:0});
     var offen=await LN.getPending();
-    if(offen&&offen.notifications&&offen.notifications.length)await LN.cancel({notifications:offen.notifications.map(function(n){return {id:n.id};})});
-    if(liste.length)await LN.schedule({notifications:liste.map(function(x,i){
-      return {id:1000+i,title:x.titel,body:x.text,channelId:"fristen",smallIcon:"ic_stat_allhome",
+    var weg=((offen&&offen.notifications)||[]).filter(function(n){return !bleibt.some(function(b){return n.id>=b&&n.id<b+100;});});
+    if(weg.length)await LN.cancel({notifications:weg.map(function(n){return {id:n.id};})});
+    if(liste.length)await LN.schedule({notifications:liste.map(function(x){
+      var nr=zaehler[x.hh]=(zaehler[x.hh]||0)+1;
+      return {id:nummern[x.hh]+nr-1,title:x.titel,body:x.text,channelId:"fristen",smallIcon:"ic_stat_allhome",
         schedule:{at:x.at,allowWhileIdle:true},isExactNotification:false,extra:{hh:x.hh,href:x.href}};
     })});
   }catch(e){}
@@ -15173,6 +15622,13 @@ document.addEventListener("click",function(ev){
   if(a==="d-neu-lesen"){neuLesenBlatt(id,b);return;}
   if(a==="d-relesen"){laeuft(b,analyseNachholen(id,b.dataset.v,b));return;}
   if(a==="d-alle-nachholen"){laeuft(b,analyseAlleNachholen());return;}
+  if(a==="vt-alle"){suchtextEinreihen(suchtextOffen().map(function(d){return d.id;}),true);return;}
+  if(a==="vt-halt"){ST.halt=true;suchtextKarteZeigen();return;}
+  if(a==="pv-weg"){laeuft(b,preisWeg(id,b.dataset.bis));return;}
+  if(a==="mappe-blatt"){mappeBlatt();return;}
+  if(a==="mappe-opt"){mappeWahl(b);return;}
+  if(a==="mappe-pdf"){laeuft(b,mappeErstellen(false));return;}
+  if(a==="mappe-teilen"){laeuft(b,mappeErstellen(true));return;}
   if(a==="d-seiten"){laeuft(b,seitenHinzufuegen(id));return;}
   if(a==="d-pdf-an"){var pa=$("#pdfAn");if(pa)pa.click();return;}
   if(a==="bb"){laeuft(b,bbBlaettern(Number(b.dataset.r)||0));return;}
