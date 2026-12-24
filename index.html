@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-xN+cpXr6tpiLGN3uKrwb0Qcw63Q4UZ2q0N9POUR5Kd0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6BJ+aE8frk3Ov2UHGREMh69MZ0KqgamEDsgqymYgwLM=' 'sha256-3Mht6gQAuSx1q5dtdh/108JYunU74u97mv0z8mYjxMc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://xiwibfscbfrglgfjadza.supabase.co; font-src 'self'; connect-src 'self' https://xiwibfscbfrglgfjadza.supabase.co wss://xiwibfscbfrglgfjadza.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ef">
@@ -13,9 +13,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="All-Home">
-<link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
-<link rel="icon" href="icon-192.png?v=2" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="icon-180.png?v=2">
+<link rel="icon" href="icon-klein.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="icon-192.png?v=3" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png?v=3">
 <link rel="preload" href="fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 /* Nicht in fremden Seiten einbetten lassen (Clickjacking). */
@@ -426,6 +426,8 @@ a.kpi:hover{border-color:var(--line-2)}/* drei Kacheln: auf dem Handy die dritte
 
 .hhw{display:block;font-weight:var(--fw-title);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hhwa{font-size:var(--fs2);font-weight:var(--fw-meta);color:var(--muted);text-overflow:ellipsis;white-space:nowrap}
+.dhaus{margin-top:14px}
+.dbild{display:block;width:100%;height:190px;object-fit:cover;object-position:50% 62%;border-radius:var(--r);margin-bottom:10px}
 .mlist .setupcat{border-radius:0;border:0;border-bottom:1px solid var(--line)}
 .mlist .setupcat:last-child,.mlist .setupcat:has(+.setupcat[hidden]){border-bottom:0}
 .nkki{margin-bottom:12px}
@@ -1187,7 +1189,7 @@ textarea#nka_frage{width:100%;resize:vertical}
    Backend: Supabase-Schema "butler" (Haushalte aus public wiederverwendet).
    ====================================================================== */
 
-var APP_VERSION="1.38.0";
+var APP_VERSION="1.39.0";
 
 /* ---------- Anbindung ---------- */
 var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
@@ -1243,6 +1245,7 @@ var SETUP=null;              /* butler.household_setup des aktiven Haushalts */
 var CONTRACTS=[],DOCS=[],PERSONS=[];
 var ENERGIE={};              /* aus AllTrack gespiegelt: {strom:{...},gas:{...},wasser:{...}} */
 var PREFS={};                /* persönliche Einstellungen (Sprache, Modell, Vorschläge) */
+var PREFS_DA=false;          /* sind sie vom Server gelesen? */
 var booting=true;
 
 /* ================= Sprache =================
@@ -1252,6 +1255,58 @@ var booting=true;
 var LANGS={de:{label:"Deutsch"},ru:{label:"Русский"}};
 var curLang="de";
 var T={ru:{
+  "Haus-Design":"Дизайн «Дом»",
+  "Das ganze Haus als Startseite":"Весь дом на главном экране",
+  "Kleine Überraschungen":"Маленькие сюрпризы",
+  "Katze, Lichterkette, Feuerwerk":"Кошка, гирлянда, фейерверк",
+  "Noch einmal versuchen":"Попробовать ещё раз",
+  "Das Haus-Design ließ sich nicht laden – hier ist das bisherige.":"Не удалось загрузить дизайн «Дом» – показан прежний.",
+  "Im Haus-Design ist etwas schiefgelaufen – hier ist das bisherige.":"В дизайне «Дом» произошла ошибка – показан прежний.",
+  "Haus":"Дом",
+  "Zum Haus":"К дому",
+  "Dach anheben: Kosten je Bereich, Notfallmappe und Archiv":"Поднять крышу: расходы по разделам, экстренная папка и архив",
+  "Geld & Versicherungen":"Деньги и страховки",
+  "Medien & Vereine":"Связь и клубы",
+  "Auto & Mobilität":"Авто и транспорт",
+  "Ausweise & Pflichten":"Документы и сборы",
+  "In den Hausanschlussraum":"В техническую комнату",
+  "Ins Arbeitszimmer":"В кабинет",
+  "Ins Wohnzimmer":"В гостиную",
+  "In die Garage":"В гараж",
+  "Ins Bad":"В ванную",
+  "In den Flur":"В прихожую",
+  "Ansehen":"Открыть",
+  "{0} weiterer Brief im Kasten":"Ещё писем в ящике: {0}",
+  "{0} weitere Briefe im Kasten":"Ещё писем в ящике: {0}",
+  "Briefkasten":"Почтовый ящик",
+  "Vorheriger Brief":"Предыдущее письмо",
+  "Nächster Brief":"Следующее письмо",
+  "{0} Brief":"Писем: {0}",
+  "{0} Briefe":"Писем: {0}",
+  "In den nächsten 60 Tagen":"В ближайшие 60 дней",
+  "{0} Frist":"Сроков: {0}",
+  "{0} Fristen":"Сроков: {0}",
+  "{0} überfällig":"просрочено: {0}",
+  "überfällig":"просрочено",
+  "nächste {0}":"ближайший {0}",
+  "nächste am {0}":"ближайший {0}",
+  "Nichts steht an":"Ничего не предстоит",
+  "Frist {0}":"Срок {0}",
+  "Nächste Frist":"Ближайший срок",
+  "Etwas anderes":"Другое",
+  "Zuletzt":"Последнее",
+  "Zähler in AllTrack":"Счётчики в AllTrack",
+  "{0} Praxis":"Врачей: {0}",
+  "{0} Praxen":"Врачей: {0}",
+  "Arztkosten":"Расходы на врачей",
+  "für die Steuer":"для налоговой",
+  "noch nicht erfasst":"ещё не внесено",
+  "Vergleich und Auswertung":"Сравнение и анализ",
+  "Abrechnung hinzufügen":"Добавить расчёт",
+  "Noch keine Beträge":"Сумм пока нет",
+  "Liegt im Ordner":"Лежит в папке",
+  "{0} im Monat":"{0} в месяц",
+  "{0} zu erledigen":"дел: {0}",
 
 /* ---- 1.17.2 ---- */
 
@@ -3877,9 +3932,10 @@ function anbieterKachel(name,ersatz,cls,groesse){
 /* ================= Hell / Dunkel ================= */
 function isDark(){return document.documentElement.classList.contains("dark");}
 function applyTheme(dark,ohneMerken){
+  if(ohneMerken&&dhAktiv()&&themeWahl()==="auto")dark=DH.nacht();   /* im Haus-Design folgt „Automatisch“ dem Himmel */
   document.documentElement.classList.toggle("dark",!!dark);
   var m=document.querySelector('meta[name="theme-color"]');
-  if(m)m.setAttribute("content",dark?"#15130f":"#f7f4ef");
+  if(m)m.setAttribute("content",dhAktiv()?DH.himmelfarbe():(dark?"#15130f":"#f7f4ef"));
   if(!ohneMerken){try{localStorage.setItem("ahTheme",dark?"dark":"light");}catch(e){}}
   systemLeisten();
 }
@@ -3962,7 +4018,7 @@ function seitenLeiste(){
 /* cur = Eintrag der Leiste unten, seite = Eintrag der Seitenleiste (feiner, z. B. Gesundheit unter Dokumente) */
 function shell(content,cur,noNav,seite){
   seite=seite||cur;
-  var side='<nav class="side" aria-label="'+t("Hauptnavigation")+'"><div class="brand"><img class="logo" src="icon.svg?v=2" alt="">All-Home</div>'+
+  var side='<nav class="side" aria-label="'+t("Hauptnavigation")+'"><div class="brand"><img class="logo" src="icon.svg?v=3" alt="">All-Home</div>'+
     '<a class="sb sb-add" href="#/neu" data-a="neu-blatt" aria-haspopup="dialog"'+(seite==="neu"?' aria-current="page"':"")+'>'+ic("plus")+' '+t("Neu hinzufügen")+'</a>'+
     seitenLeiste().map(function(n){
       return '<a class="sb'+(n[3]?" sub":"")+(n[4]?" sbab":"")+'" href="#/'+n[0]+'"'+(seite===n[0]?' aria-current="page"':"")+'>'+ic(n[1])+'<span>'+t(n[2])+'</span></a>';
@@ -4124,27 +4180,127 @@ document.addEventListener("keydown",function(ev){
 });
 
 /* ================= Zeichnen ================= */
+/* ================= Haus-Design (1.39.0) =================
+   Zweite Oberfläche in haus.js und haus.css, verwandt mit AllTrack 8.0.0. Jede Person schaltet sie unter Mehr › Darstellung selbst
+   ein (user_settings.smart.haus, ab Werk aus). Gerechnet und gespeichert wird nur hier; das Haus zeichnet.
+   Lädt oder zeichnet es nicht, geht es ohne Zutun im bisherigen Design weiter (für diese Version auf diesem Gerät gemerkt). */
+var DH=null,DH_LAEDT=false,DH_AUS=false,DH_UHR=null;
+function dhMerk(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}return null;}
+function dhAn(){return !!(PREFS&&PREFS.smart&&PREFS.smart.haus===true);}
+function dhKaputt(){return DH_AUS||dhMerk("ah_haus_fehler")===APP_VERSION;}
+/* Solange die Einstellungen noch laden (oder offline fehlen), gilt der letzte Stand auf diesem Gerät */
+function dhGewuenscht(){
+  if(dhKaputt())return false;
+  if(booting||!PREFS_DA)return dhMerk("ah_haus")==="1";
+  dhMerk("ah_haus",dhAn()?"1":null);return dhAn();
+}
+function dhAktiv(){return !!(DH&&DH.HX.an);}
+function dhWeg(){if(!dhAktiv())return;try{DH.weg();}catch(e){}applyTheme(themeWahl()==="auto"?systemDunkel():themeWahl()==="dark",true);}
+function dhLaden(){
+  if(DH||DH_LAEDT)return;DH_LAEDT=true;
+  var offen=2,l=document.createElement("link"),s=document.createElement("script");
+  function da(){
+    if(--offen||!DH_LAEDT)return;clearTimeout(DH_UHR);DH_LAEDT=false;
+    try{DH=window.AllHomeHaus(dhBruecke());}catch(e){dhFehler(e);}
+    NEU_ZEICHNEN=true;render();
+  }
+  function nicht(){
+    if(!DH_LAEDT)return;clearTimeout(DH_UHR);DH_LAEDT=false;DH_AUS=true;l.remove();s.remove();
+    if(me)toast(t("Das Haus-Design ließ sich nicht laden – hier ist das bisherige."),true);
+    NEU_ZEICHNEN=true;render();
+  }
+  l.rel="stylesheet";l.href="haus.css?v="+APP_VERSION;s.src="haus.js?v="+APP_VERSION;
+  l.onload=s.onload=da;l.onerror=s.onerror=nicht;DH_UHR=setTimeout(nicht,7000);
+  document.head.appendChild(l);document.head.appendChild(s);
+}
+function dhFehler(e){
+  try{console.error(e);}catch(_){}
+  fehlerMelden("Haus-Design",e);DH_AUS=true;dhMerk("ah_haus_fehler",APP_VERSION);
+  dhWeg();NEU_ZEICHNEN=true;
+  toast(t("Im Haus-Design ist etwas schiefgelaufen – hier ist das bisherige."),true);
+}
+/* Anmeldung, Warteseite, Pflicht-Update: immer im bisherigen Kleid */
+function tor(html){dhWeg();$("#root").innerHTML=html;}
+/* Rahmen um den Seiteninhalt: das Haus, wenn eingeschaltet, sonst der bisherige. false = es steht schon etwas anderes da
+   (Haus lädt noch, oder nach einem Fehler wurde neu gezeichnet). */
+function rahmen(inhalt,cur,ohne,seite,o){
+  if(dhGewuenscht()){
+    if(!DH){dhLaden();if(DH_LAEDT){$("#root").innerHTML=ladeHtml();return false;}}
+    else{
+      var rt=route();
+      try{DH.zeichne(Object.assign({name:rt.name,params:rt.params,inhalt:inhalt,cur:cur,ohne:ohne},o||{}));return true;}
+      catch(e){dhFehler(e);render();return false;}
+    }
+  }
+  dhWeg();$("#root").innerHTML=shell(inhalt,cur,ohne,seite);
+  return true;
+}
+/* Während Daten laden: das Haus steht mit dunklen Fenstern da. art 1 = App-Start, 2 = Hauswechsel */
+function dhPause(art){
+  if(!me||!dhGewuenscht())return false;
+  if(!DH){dhLaden();return false;}
+  try{DH.zeichne({name:"start",params:{},inhalt:"",cur:"start",laedt:art});return true;}catch(e){dhFehler(e);return false;}
+}
+/* Nach dem Ablegen zeigt das Haus, in welchem Zimmer das Dokument liegt; sonst geht es wie bisher weiter */
+function ablageZiel(d,sonst){
+  d=d&&(dokById(d.id)||d);
+  if(!dhAktiv()||!d||!DH.zimmer(d))return sonst;
+  DH.HX.wurf=d.id;return "#/start?d="+d.id;
+}
+/* Schalter unter Mehr › Darstellung */
+function dhSchalterHtml(){
+  var an=dhAn();
+  return '<div class="dhaus">'+(an?"":'<img class="dbild" src="haus-vorschau.svg" alt="" width="400" height="366">')+'<div class="pickliste">'+
+    appWahl("dh-an",an,t("Haus-Design"),t("Das ganze Haus als Startseite"),false)+
+    (an?appWahl("dh-extras",dhMerk("ah_haus_extras")!=="0",t("Kleine Überraschungen"),t("Katze, Lichterkette, Feuerwerk"),false):"")+'</div>'+
+    (an&&dhKaputt()?'<button class="btn full" type="button" data-a="dh-neu" style="margin-top:10px">'+t("Noch einmal versuchen")+'</button>':"")+'</div>';
+}
+function dhSchalten(an){
+  dhMerk("ah_haus_fehler",null);DH_AUS=false;closeModal(true);NEU_ZEICHNEN=true;
+  smartSchalten("haus",an);
+  if(an&&route().name!=="start")go("#/start");
+}
+/* Alles, was haus.js aus dieser Datei braucht */
+function dhBruecke(){
+  return {ic:ic,sym:sym,esc:esc,t:t,tf:tf,tn:tn,eur:eur,eur0:eur0,ARTEN:ARTEN,ALLTRACK_URL:ALLTRACK_URL,
+    get CONTRACTS(){return CONTRACTS;},get HOUSEHOLDS(){return HOUSEHOLDS;},get HH(){return HH;},get LEER_AUF(){return LEER_AUF;},
+    sprache:function(){return curLang;},todayISO:todayISO,plusTage:plusTage,fmtDate:fmtDate,tageTxt:tageTxt,
+    route:route,go:go,render:render,openModal:openModal,closeModal:closeModal,blattZu:blattZu,
+    applyTheme:applyTheme,themeWahl:themeWahl,isDark:isDark,systemLeisten:systemLeisten,haushaltSetzen:haushaltSetzen,
+    gesperrt:function(){var m=$("#modal");return !!(RUECKFRAGE||APP_ANSICHT||SCAN||(m&&!m.hidden));},
+    artInfo:artInfo,aktiveArten:aktiveArten,artMonatskosten:artMonatskosten,spiegelArt:spiegelArt,vertraegeDerArt:vertraegeDerArt,weitereVertraege:weitereVertraege,
+    monatskosten:monatskosten,nkVorauszahlungMonat:nkVorauszahlungMonat,slotKosten:slotKosten,imArchiv:imArchiv,vertragById:vertragById,personName:personName,
+    fristInfo:fristInfo,terminInfo:terminInfo,naheTermine:naheTermine,terminZeile:terminZeile,fahrzeugVon:fahrzeugVon,kzHtml:kzHtml,anbieterKachel:anbieterKachel,
+    energieInfo:energieInfo,energieKuenftig:energieKuenftig,energieFehlt:energieFehlt,alltrackAn:alltrackAn,
+    aufgabenOffen:aufgabenOffen,aufgStufe:aufgStufe,escPunkt:escPunkt,
+    dokById:dokById,istMed:istMed,docTitel:docTitel,alleDokumente:alleDokumente,blickZeile:blickZeile,dokKurzInhalt:dokKurzInhalt,
+    medZeile:medZeile,medDatum:medDatum,medSumme:medSumme,medNeuesteZuerst:medNeuesteZuerst,medArztGruppen:medArztGruppen,fachInfo:fachInfo,
+    medSuche:function(q){medFilter.q=q;medFilter.ansicht="zeit";medFilter.fach=medFilter.person=medFilter.jahr="";go("#/gesundheit");},
+    nkSortiert:nkSortiert,nkErgebnis:nkErgebnis,nkLabel:nkLabel,
+    topBar:topBar,appUpdateKarte:appUpdateKarte,teilFehltHtml:teilFehltHtml,adminZeile:adminZeile,lueckenKarte:lueckenKarte,zuletztBlock:zuletztBlock};
+}
+
 function render(){
   var erzwingen=NEU_ZEICHNEN;NEU_ZEICHNEN=false;
   var r=$("#root");if(!r)return;
   /* Freigabe-Link aus der Mail: geht auch ohne Anmeldung */
-  if(route().name==="freigabe"){r.innerHTML=freigabeSeiteHtml();return;}
-  if(appUpdatePflicht()){r.innerHTML=appPflichtHtml();return;}
+  if(route().name==="freigabe"){tor(freigabeSeiteHtml());return;}
+  if(appUpdatePflicht()){tor(appPflichtHtml());return;}
   /* Neues Passwort vergeben: die Sitzung aus Link/Code öffnet die App erst danach */
-  if(AUTH_MODE==="reset"){r.innerHTML=authHtml();return;}
-  if(booting){r.innerHTML=ladeHtml();return;}
-  if(!me){r.innerHTML=authHtml();return;}
+  if(AUTH_MODE==="reset"){tor(authHtml());return;}
+  if(booting){if(!dhPause(1))tor(ladeHtml());return;}
+  if(!me){tor(authHtml());return;}
   /* Konto noch nicht freigegeben: nur die Warteseite */
-  if(freigabeFehlt()){r.innerHTML=wartenHtml();return;}
+  if(freigabeFehlt()){tor(wartenHtml());return;}
   var rt=route();
   /* Scanner: eigene Ebene über der App; die Adresse hält ihn offen */
   if(rt.name!=="scan"&&SCAN&&!SCAN_SPEICHERN)scannerAus();   /* beim Speichern bleibt er offen, bis alles oben ist */
   /* Daten kamen nicht an? Das muss man sehen, nicht erraten. */
-  if(LADEFEHLER){r.innerHTML=shell(ladefehlerHtml(),"start");return;}
-  if(rt.name==="scan"){r.innerHTML=shell("","neu");scannerZeigen(rt.params);return;}
+  if(LADEFEHLER){rahmen(ladefehlerHtml(),"start",false,"",{fehler:true});return;}
+  if(rt.name==="scan"){if(rahmen("","neu"))scannerZeigen(rt.params);return;}
   /* Noch nicht eingerichtet? Dann führt alles zuerst in die Arten-Auswahl. */
   if(SETUP&&!SETUP.eingerichtet&&["einrichten","mehr","haushalte","haushalt","logos","dokumente","ablage","kikosten","nebenkosten","registrierungen","umzug","zentrale","nkanalyse","formular","suche","geraete"].indexOf(rt.name)<0){
-    r.innerHTML=shell(viewEinrichten(true),"start");
+    rahmen(viewEinrichten(true),"start");
     return;
   }
   /* Seiten mit Eingaben (1.31.0): ein render() aus dem Hintergrund zeichnet sie nicht neu – Eingaben, Fokus und Cursor bleiben.
@@ -4157,7 +4313,7 @@ function render(){
   if(!erzwingen&&rt.name==="suche"&&sq&&sq.getAttribute("data-lang")===curLang){sucheLaufen();return;}
   if(rt.name!=="dokumente"&&rt.name!=="ablage")DOK_Q="";   /* Suche gilt nur, solange man dort bleibt */
   /* cur = Leiste unten, seite = Seitenleiste am Rechner (leer = wie cur) */
-  var inhalt="",cur=rt.name,seite="",von=rt.params.von,ohne=false;
+  var inhalt="",cur=rt.name,seite="",von=rt.params.von,ohne=false,heil=true;
   try{
   if(rt.name==="start")           inhalt=viewStart();
   else if(rt.name==="vertraege")  inhalt=viewVertraege();
@@ -4186,14 +4342,14 @@ function render(){
   else if(rt.name==="suche")     {inhalt=viewSuche(rt.params.q);cur="";ohne=true;}
   else                            inhalt=viewStart();
   }catch(e){
-    ohne=false;
+    ohne=false;heil=false;
     /* Eine Ansicht scheitert an unerwarteten Daten: sichtbar melden, Navigation bleibt */
     try{console.error(e);}catch(_){}
     fehlerMelden("Ansicht",e);
     inhalt=zurueck("#/start",t("Start"))+fehlerKarte(t("Diese Ansicht ließ sich nicht aufbauen. Deine Daten sind nicht betroffen."),true)+
       '<button class="btn" type="button" data-a="neu-laden">'+t("Neu laden")+'</button>';
   }
-  r.innerHTML=shell(inhalt,cur,ohne,seite);
+  if(!rahmen(inhalt,cur,ohne,seite,{eigen:heil}))return;
   if(rt.name==="formular"&&FORM)formularBereit();
   if(rt.name==="suche")sucheBereit();
   if(rt.name==="nebenkosten"&&typeof nkmNachZeichnen==="function"){try{nkmNachZeichnen();}catch(e){try{console.error(e);}catch(_){}}}
@@ -4231,7 +4387,7 @@ function ladefehlerHtml(){
 }
 function ladeHtml(){
   return '<div class="auth"><div class="authc" style="text-align:center">'+
-    '<img src="icon.svg?v=2" alt="" style="width:64px;height:64px;border-radius:var(--r-lg);margin:0 auto 14px;display:block">'+
+    '<img src="icon.svg?v=3" alt="" style="width:64px;height:64px;border-radius:var(--r-lg);margin:0 auto 14px;display:block">'+
     '<div class="spin" style="margin:0 auto"></div>'+
     '<p class="mut" style="margin-top:14px">'+t("All-Home wird geladen …")+'</p>'+
   '</div></div>';
@@ -4617,7 +4773,7 @@ function energieMonat(art){var e=energieInfo(art);return (e&&e.abschlag&&!energi
 
 /* ---- Persönliche Einstellungen (Sprache, Modell, Vorschläge) ---- */
 async function ladePrefs(){
-  PREFS={};WEG=null;
+  PREFS={};PREFS_DA=false;WEG=null;
   var lok="de";try{lok=localStorage.getItem("ah_lang")||"de";}catch(e){}
   curLang=(lok==="ru")?"ru":"de";applyLangAttr();
   if(!me)return;
@@ -4629,7 +4785,7 @@ async function ladePrefs(){
       if(r.data.lang){curLang=(r.data.lang==="ru")?"ru":"de";applyLangAttr();
         try{localStorage.setItem("ah_lang",curLang);}catch(e){}}
     }
-    if(r&&!r.error)wegAbgleichen();
+    if(r&&!r.error){PREFS_DA=true;wegAbgleichen();}
   }catch(e){}
 }
 async function setzeSprache(v){
@@ -4664,7 +4820,7 @@ var AUTH_MODE="login";
 var AUTH_CODE=null;   /* {mail, art:"recovery"|"signup"} – wofür der Code aus der Mail gilt */
 var AUTH_HINWEIS="";      /* einmalige Meldung auf dem Anmelde-Bildschirm (z. B. abgelaufener Link) */
 var RESET_WARTET=false;   /* Passwort-Code wird geprüft: SIGNED_IN kommt vor der Antwort und darf die App noch nicht öffnen */
-var AUTH_KOPF='<div class="auth"><form class="authc" id="authForm" novalidate><img class="logo" src="icon.svg?v=2" alt="">';
+var AUTH_KOPF='<div class="auth"><form class="authc" id="authForm" novalidate><img class="logo" src="icon.svg?v=3" alt="">';
 var AUTH_LINK_ALT="Der Link aus der Mail ist abgelaufen oder wurde schon benutzt. Bitte fordere einen neuen an.";
 function authMailFeld(wert){return '<label class="fld"><span>E-Mail</span><input class="inp" id="a_mail" type="email" autocomplete="username" inputmode="email"'+(wert==null?"":' value="'+esc(wert)+'"')+'></label>';}
 function authHtml(){
@@ -5174,7 +5330,7 @@ function viewMehr(){
       mehrZeile("alltrack-blatt","link",t("AllTrack-Verbindung"),esc(alltrackStatus()))+
       mehrZeile("ki-blatt","sparkles",t("KI"),esc(tf("Genauigkeit: {0}",t(KI_STUFEN[kiStufe()].name))))+
       mehrZeile("sprache-blatt","globe",t("Sprache"),esc(LANGS[curLang].label))+
-      mehrZeile("darst-blatt",th[0],t("Darstellung"),t(th[1]))+
+      mehrZeile("darst-blatt",th[0],t("Darstellung"),t(th[1])+(dhAn()?" · "+t("Haus-Design"):""))+
     '</section>'+
     appMehrBlock()+
     (IST_SUPERADMIN||IST_APP_ADMIN||(HH&&ichAdmin(HH.id))?'<div class="mgrp">'+t("Verwaltung")+'</div><section class="card">'+
@@ -5286,7 +5442,7 @@ function darstellungBlatt(){
       var an=akt===o[0];
       return '<button class="setupcat'+(an?" on":"")+'" type="button" data-a="theme-set" data-d="'+o[0]+'" aria-pressed="'+an+'">'+ic(o[1])+
         '<span style="flex:1"><span class="hhw">'+t(o[2])+'</span></span><span class="ck">'+ic("check",18)+'</span></button>';
-    }).join("")+'</div>'+
+    }).join("")+'</div>'+dhSchalterHtml()+
     blattZu());
 }
 
@@ -6809,7 +6965,7 @@ async function vertragAusDokumenten(id){
 function abgleichFertig(){
   var d=REVIEW,cid=d&&d.contract_id;
   REVIEW=null;REVIEW_WAHL=null;REVIEW_TROTZDEM=false;
-  go(cid&&vertragById(cid)?"#/vertrag?id="+cid:"#/dokumente");
+  go(ablageZiel(d,cid&&vertragById(cid)?"#/vertrag?id="+cid:"#/dokumente"));
 }
 function importBericht(){
   return '<section class="card">'+
@@ -7834,6 +7990,16 @@ function bekannteAerzte(){
   });
   return aus.slice(0,30);
 }
+/* Dokumente je Praxis, neueste zuerst; dieselbe Praxis in zwei Schreibweisen ist eine Gruppe */
+function medArztGruppen(liste){
+  var gr={},keys=[];
+  liste.slice().sort(medNeuesteZuerst).forEach(function(d){
+    var k=arztSchluessel(d.arzt)||"~",gleich=keys.find(function(x){return x!=="~"&&arztGleich(x,k);})||k;
+    if(!gr[gleich]){gr[gleich]=[];keys.push(gleich);}
+    gr[gleich].push(d);
+  });
+  return keys.map(function(k){return gr[k];});
+}
 function medInhalt(){
   var liste=medGefiltert(),q=medFilter.q.trim();
   if(q){
@@ -7846,12 +8012,8 @@ function medInhalt(){
   var a=medFilter.ansicht,gr={},keys=[];
   function dazu(k,d){if(!gr[k]){gr[k]=[];keys.push(k);}gr[k].push(d);}
   if(a==="aerzte"){
-    liste.slice().sort(medNeuesteZuerst).forEach(function(d){
-      var k=arztSchluessel(d.arzt)||"~",gleich=keys.find(function(x){return x!=="~"&&arztGleich(x,k);});
-      dazu(gleich||k,d);
-    });
-    return keys.map(function(k){
-      var l=gr[k],d0=l[0],fa=fachInfo(d0.fachrichtung||"sonstiges");
+    return medArztGruppen(liste).map(function(l){
+      var d0=l[0],fa=fachInfo(d0.fachrichtung||"sonstiges");
       return medGruppe(fa.icon,d0.arzt||t("Ohne Arztangabe"),medGruppenInfo(l)+" · "+tf("zuletzt {0}",fmtDate(medDatum(d0))),l.map(function(d){return medZeile(d);}).join(""));
     }).join("");
   }
@@ -9169,7 +9331,7 @@ async function haushaltSetzen(id){
   HH=neu;
   try{localStorage.setItem(hhKey(),id);}catch(e){}
   closeModal(true);
-  $("#root").innerHTML=ladeHtml();
+  if(!dhPause(2))tor(ladeHtml());
   LADEFEHLER=null;
   try{await ladeSetup();await ladeDaten();await ladeEnergie();}
   catch(e){LADEFEHLER=errMsg(e);}
@@ -11519,9 +11681,7 @@ function scanFertig(docId,mitKi,ziel){
   scannerAus();SCAN_INAPP=false;
   if(mitKi&&d&&!d.ki_pending&&d.extracted){REVIEW=d;REVIEW_WAHL=null;REVIEW_TROTZDEM=false;location.replace("#/neu");return;}
   toastOk(t("Gespeichert"));
-  if(ziel.vertrag)location.replace("#/vertrag?id="+ziel.vertrag);
-  else if(ziel.med)location.replace(d?"#/gesundheit?doc="+d.id:"#/gesundheit");
-  else location.replace("#/dokumente");
+  location.replace(ablageZiel(d,ziel.vertrag?"#/vertrag?id="+ziel.vertrag:ziel.med?(d?"#/gesundheit?doc="+d.id:"#/gesundheit"):"#/dokumente"));
 }
 
 /* ================= Seiten an ein bestehendes Dokument anfügen ================= */
@@ -13306,7 +13466,7 @@ async function ladeFreigabe(){
 }
 function wartenHtml(){
   var gesperrt=FREIGABE==="gesperrt";
-  return '<div class="auth"><div class="authc"><img class="logo" src="icon.svg?v=2" alt="">'+
+  return '<div class="auth"><div class="authc"><img class="logo" src="icon.svg?v=3" alt="">'+
     (gesperrt?'<h1>Konto gesperrt</h1>'+
       '<p>Dein Konto <b>'+esc((me&&me.email)||"")+'</b> ist gesperrt. Wende dich an den Administrator.</p>'
     :'<h1>Fast geschafft</h1>'+
@@ -13343,7 +13503,7 @@ function fgName(d){return [d&&d.vorname,d&&d.nachname].filter(Boolean).join(" ")
 function freigabeSeiteHtml(){
   var p=route().params;
   if(!FG||FG.token!==(p.t||"")){FG={token:p.t||"",aktion:p.a==="ablehnen"?"ablehnen":"freigeben",laedt:true};freigabeInfo();}
-  var kopf='<div class="auth"><div class="authc"><img class="logo" src="icon.svg?v=2" alt=""><h1>Registrierung</h1>';
+  var kopf='<div class="auth"><div class="authc"><img class="logo" src="icon.svg?v=3" alt=""><h1>Registrierung</h1>';
   var fuss='<div class="arow"><a class="lnk" href="#/start">Zu All-Home</a></div></div></div>';
   if(FG.laedt)return kopf+'<div class="abrbusy"><span class="spin"></span></div>'+fuss;
   if(FG.ergebnis){
@@ -14778,7 +14938,7 @@ function appWiederDa(){
 /* Statusleiste passend zu Hell/Dunkel der App (nicht des Handys) */
 function systemLeisten(){
   var S=appP("SystemBars");if(!S||!istApp())return;
-  var dunkel=isDark()||document.body.classList.contains("scan-open");
+  var dunkel=(dhAktiv()?DH.leisteDunkel():isDark())||document.body.classList.contains("scan-open");
   try{S.setStyle({style:dunkel?"DARK":"LIGHT"});}catch(e){}
 }
 
@@ -14788,6 +14948,7 @@ function appZurueck(){
   if(APP_ANSICHT){ansichtZu();return;}
   var m=$("#modal");if(m&&!m.hidden){closeModal();return;}
   if(SCAN){scanZurueck();return;}
+  if(dhAktiv()&&DH.zurueck())return;   /* offenes Dach zuerst schließen */
   var h=location.hash||"";
   if(h&&h!=="#/start"&&h!=="#/"){if(window.history.length>1)window.history.back();else go("#/start");return;}
   var Ap=appP("App");if(Ap&&Ap.minimizeApp)Ap.minimizeApp();
@@ -14822,7 +14983,7 @@ function appEinrichtenZeigen(){
     '<div class="factions"><button class="btn lg full" data-a="app-einrichten-ok">'+t("Fertig")+'</button></div>');
 }
 function appWahl(a,an,titel,text,aus){
-  return '<button class="artpick'+(an?" on":"")+'" data-a="'+a+'"'+(aus?' disabled':'')+'>'+
+  return '<button class="artpick'+(an?" on":"")+'" data-a="'+a+'" aria-pressed="'+!!an+'"'+(aus?' disabled':'')+'>'+
     '<span class="pn">'+esc(titel)+'<span class="ps">'+esc(text)+'</span></span>'+
     '<span class="ck">'+ic("check",14)+'</span></button>';
 }
@@ -14916,7 +15077,7 @@ function appUpdateKarte(){
 }
 /* Website braucht eine neuere Hülle: nur noch das Update */
 function appPflichtHtml(){
-  return '<div class="auth"><div class="authc"><img class="logo" src="icon.svg?v=2" alt="">'+
+  return '<div class="auth"><div class="authc"><img class="logo" src="icon.svg?v=3" alt="">'+
     '<h1>'+t("App-Update nötig")+'</h1><p>'+tf("Diese Version ({0}) wird nicht mehr unterstützt.",esc(APP.version||"?"))+'</p>'+
     '<p class="mut" id="appUpdStand">'+(APP_UPD?appUpdText():"")+'</p>'+
     '<button class="btn lg full" data-a="app-update"'+(APP_UPD?' disabled':'')+'>'+(APP_UPD?t("Lädt …"):tf("Auf {0} aktualisieren",esc(APP_UPDATE.version)))+'</button>'+
@@ -15441,6 +15602,9 @@ document.addEventListener("click",function(ev){
   if(a==="ki-einmal-set"){neuWegeNeu(b,b.dataset.v,false);return;}
   if(a==="sprache-blatt"){spracheBlatt();return;}
   if(a==="darst-blatt"){darstellungBlatt();return;}
+  if(a==="dh-an"){dhSchalten(!dhAn());return;}
+  if(a==="dh-neu"){dhSchalten(true);return;}
+  if(a==="dh-extras"){dhMerk("ah_haus_extras",dhMerk("ah_haus_extras")==="0"?null:"0");render();darstellungBlatt();return;}
   if(a==="alltrack-blatt"){laeuft(b,alltrackBlatt());return;}
   if(a==="alltrack-set"){laeuft(b,setzeAlltrack(b.dataset.v));return;}
   if(a==="logo-neu"){laeuft(b,logoFormular(null,b.dataset.name||""));return;}
@@ -15505,7 +15669,7 @@ document.addEventListener("click",function(ev){
   if(a==="ab-zeile"){if(REVIEW_WAHL){var kz=b.dataset.k;REVIEW_WAHL[kz]=!REVIEW_WAHL[kz];render();}return;}
   if(a==="rv-uebernehmen"){laeuft(b,abgleichUebernehmen());return;}
   if(a==="rv-fertig"){laeuft(b,abgleichFertig());return;}
-  if(a==="rv-med-ok"){REVIEW=null;go("#/gesundheit");return;}
+  if(a==="rv-med-ok"){var md=REVIEW;REVIEW=null;go(ablageZiel(md,"#/gesundheit"));return;}
 
   /* --- Dokumente --- */
   if(a==="d-open"){laeuft(b,dokumentOeffnen(id));return;}

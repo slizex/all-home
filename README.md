@@ -155,6 +155,10 @@ All-Home-App über `allhome://start` (ab All-Home-App 1.0.6), sonst die All-Home
 
 ## Technik
 
+- Haus-Design (ab 1.39.0, ab Werk aus): zweite Oberfläche in `haus.js` und `haus.css`, die erst beim Einschalten
+  unter Mehr › Darstellung geladen wird (je Person in `user_settings.smart.haus`). Sechs Zimmer = sechs Bereiche,
+  Briefkasten = Zu erledigen, Wetter = Fristen, unter dem Dach die Kosten je Bereich, Notfallmappe und Archiv.
+  Gerechnet wird nur in `index.html`; lädt oder zeichnet das Haus nicht, geht es im bisherigen Design weiter.
 - Eine `index.html`, kein Build. Design und Rahmen aus AllTrack (Nunito, warme Palette).
   Schrift seit 1.25.0 in sieben Größen (`--fs1` … `--fs7`) und fünf Stärken (`--fw-text` … `--fw-strong`);
   neue Angaben nur über diese Variablen. Seit 1.32.0 teilen All-Home und AllTrack einen zeichengleichen Block
