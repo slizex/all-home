@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Einfarbige Fassung für „Designte Symbole“ (Android 13+) -->
+<!-- Einfarbige Fassung für „Designte Symbole“ (Android 13+): Rahmen und Farbfelder aus icon.svg, erzeugt mit werkzeug/haus/icons.js -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
@@ -9,16 +9,11 @@
         android:scaleX="0.15"
         android:scaleY="0.15"
         android:translateX="15.6"
-        android:translateY="14.4">
-        <path android:fillColor="#FF000000" android:pathData="M200,232h30a18,18 0 0 1 18,18v30a18,18 0 0 1 -18,18h-30a18,18 0 0 1 -18,-18v-30a18,18 0 0 1 18,-18z" />
-        <path android:fillColor="#FF000000" android:pathData="M282,232h30a18,18 0 0 1 18,18v30a18,18 0 0 1 -18,18h-30a18,18 0 0 1 -18,-18v-30a18,18 0 0 1 18,-18z" />
-        <path android:fillColor="#FF000000" android:pathData="M200,314h30a18,18 0 0 1 18,18v30a18,18 0 0 1 -18,18h-30a18,18 0 0 1 -18,-18v-30a18,18 0 0 1 18,-18z" />
-        <path android:fillColor="#FF000000" android:pathData="M282,314h30a18,18 0 0 1 18,18v30a18,18 0 0 1 -18,18h-30a18,18 0 0 1 -18,-18v-30a18,18 0 0 1 18,-18z" />
-        <path
-            android:fillColor="#00000000"
-            android:pathData="M256,104L408,226L408,392Q408,412 388,412L124,412Q104,412 104,392L104,226Z"
-            android:strokeColor="#FF000000"
-            android:strokeLineJoin="round"
-            android:strokeWidth="30" />
+        android:translateY="16.05">
+        <path android:fillColor="#FF000000" android:fillType="evenOdd" android:pathData="M237.2 107.8Q256 93 274.8 107.8L392.2 200.5Q411 215.4 411.0 239.4L411.0 393.0Q411 417 387.0 417.0L125.0 417.0Q101 417 101.0 393.0L101.0 239.4Q101 215.4 119.8 200.5ZM242.7 140.5Q256 129.9 269.3 140.5L368.7 218.9Q382 229.5 382.0 246.5L382.0 371.0Q382 388 365.0 388.0L147.0 388.0Q130 388 130.0 371.0L130.0 246.5Q130 229.5 143.3 218.9Z" />
+        <path android:fillColor="#FF000000" android:pathData="M203,212h29a19,19 0 0 1 19,19v29a19,19 0 0 1 -19,19h-29a19,19 0 0 1 -19,-19v-29a19,19 0 0 1 19,-19z" />
+        <path android:fillColor="#FF000000" android:pathData="M280,212h29a19,19 0 0 1 19,19v29a19,19 0 0 1 -19,19h-29a19,19 0 0 1 -19,-19v-29a19,19 0 0 1 19,-19z" />
+        <path android:fillColor="#FF000000" android:pathData="M203,289h29a19,19 0 0 1 19,19v29a19,19 0 0 1 -19,19h-29a19,19 0 0 1 -19,-19v-29a19,19 0 0 1 19,-19z" />
+        <path android:fillColor="#FF000000" android:pathData="M280,289h29a19,19 0 0 1 19,19v29a19,19 0 0 1 -19,19h-29a19,19 0 0 1 -19,-19v-29a19,19 0 0 1 19,-19z" />
     </group>
 </vector>
