@@ -1,10 +1,11 @@
-// Supabase Edge Function: allhome-sicherung (v1, 19.12.2026)
+// Supabase Edge Function: allhome-sicherung (v2, 25.12.2026: Teil "aufbau")
 // Nur-Lese-Export fuer die lokale Monatssicherung von All-Home und AllTrack
 // (Skript werkzeug/sicherung/sichern.js auf dem PC des Superadmins, geplante Aufgabe ab dem 5. um 19 Uhr).
 // Zugang: eigener Schluessel im Header x-sicherung, in der DB nur als SHA-256 (public.sicherung_zugang).
 // Kann nichts aendern oder loeschen. Liefert:
 //   teil "inhalt"  – Tabellen mit Zeilenzahl, Dateien, Konten (ohne Passwoerter); steht in der Zentrale unter Ereignisse
 //   teil "tabelle" – eine Seite Zeilen einer Tabelle
+//   teil "aufbau"  – Aufbau der Datenbank als SQL (Tabellen, Regeln, Funktionen, Ausloeser) und alle Migrationen, ohne Zeilen
 //   teil "links"   – kurzlebige Download-Links (10 Minuten) fuer Dateien eines Buckets
 // Datenbankzugriff nur ueber eigene Funktionen, die allein service_role ausfuehren darf. Ohne Anmeldung (verify_jwt aus),
 // weil das Skript kein Nutzerkonto hat – der Schluessel ersetzt die Anmeldung.
@@ -61,6 +62,11 @@ Deno.serve(async (req: Request) => {
     const anzahl = Number.isFinite(p.anzahl) ? Math.min(1000, Math.max(1, Math.floor(p.anzahl as number))) : 500;
     const r = await rpc("sicherung_tabelle", { p_schema: p.schema, p_tabelle: p.tabelle, p_ab: ab, p_anzahl: anzahl });
     return r.ok ? json({ zeilen: r.data }) : json({ error: "Tabelle nicht lesbar." }, 400);
+  }
+
+  if (p.teil === "aufbau") {
+    const r = await rpc("sicherung_aufbau", {});
+    return r.ok ? json(r.data) : json({ error: "Aufbau nicht lesbar." }, 500);
   }
 
   if (p.teil === "links") {
