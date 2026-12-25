@@ -11,5 +11,9 @@ android-app/android/gradlew text eol=lf
 *.p12 binary
 *.apk binary
 
+# Prüfsummen in index.html gelten für diese Zeilenenden
+index.html text eol=lf
+app.js text eol=lf
+
 # Mitgelieferte Bibliotheken byte-genau lassen (Prüfsumme im integrity-Attribut)
 lib/** binary

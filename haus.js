@@ -1,8 +1,8 @@
 /* ================= All-Home · Haus-Design (ab 1.39.0) =================
-   Zweite Oberfläche neben der bisherigen, verwandt mit dem Haus-Design von AllTrack 8.0.0: das Haus als Bühne im
+   Oberfläche neben der bisherigen (seit 1.4.0 ab Werk an), verwandt mit dem Haus-Design von AllTrack 8.0.0: das Haus als Bühne im
    Papierschnitt, sechs Zimmer für sechs Lebensbereiche, der Briefkasten für alles, was zu tun ist.
-   Wird nur geladen, wenn die Person es unter Mehr › Darstellung einschaltet (user_settings.smart.haus). Gerechnet und
-   gespeichert wird ausschließlich in index.html; hierher kommt alles über die Brücke A (hxBruecke in index.html).
+   Wird nicht geladen, wenn die Person es unter Mehr › Darstellung abschaltet (user_settings.smart.haus===false). Gerechnet
+   und gespeichert wird ausschließlich in app.js; hierher kommt alles über die Brücke A (dhBruecke in app.js).
    Aufbau: 1 Himmel und Zeit · 2 Szene · 3 Bühne und Kamera · 4 Daten je Zimmer · 5 Seiten · 6 Zeichnen und Bedienung
    Gebaut mit werkzeug/haus/bau-haus.js – dort ändern, nicht hier. */
 window.AllHomeHaus=function(A){
@@ -414,10 +414,6 @@ function wetterArt(d){return !d?"offen":d.offen.some(function(x){return x.days!=
 function lichtVon(z){return z.offen.length?1:z.akten.length||z.doks.length?.55:.22;}
 
 /* ================= 5. Seiten ================= */
-function wetterBild(w){
-  var s=k(8,8,4.6,"#ffc53d")+strich("M8 .9v1.6M8 13.5v1.6M.9 8h1.6M13.5 8h1.6M3 3l1.1 1.1M11.9 11.9l1.1 1.1M3 13l1.1-1.1M11.9 4.1L13 3","#ffc53d",1.5),c=function(f){return p("M5 14.5q-3.5 0-3.5-3t3.2-3.2Q5.5 5 9 5t4.2 3.4Q19 8.6 19 11.6t-3.2 2.9Z",f);};
-  return svg(20,20,w==="klar"?'<g transform="translate(2 2)">'+s+'</g>':w==="knapp"?'<g transform="translate(6 -1) scale(.8)">'+s+'</g><g transform="translate(0 2)">'+c("#aebccb")+'</g>':c("#8894a8")+strich("M6 17l-1 2M10.5 17l-1 2M15 17l-1 2","#4c9fd8",1.7),"hx-wb");
-}
 function briefBild(){return svg(22,18,r(1,2,20,14,"#f3dcc2",2)+p("M1 4q0-2 2-2h16q2 0 2 2l-10 7Z","#e3bf9b")+k(11,10,2.6,"#d8552f"),"hx-bb");}
 /* Ordnerfarbe aus dem Namen: derselbe Anbieter behält seine Farbe */
 var ORDNERFARBEN=["#c4532d","#2f8077","#d08a14","#7a3b53","#1a7fae","#3f8a5f","#2f5cbb"];
@@ -452,22 +448,21 @@ function brief(x){
       '<button class="btn sm ghost" type="button" data-a="aufg" data-k="'+esc(x.key)+'">'+ic("clock",16)+' '+t("Später")+'</button>'+
       '<button class="btn sm ghost ah-hak" type="button" data-a="erl-ok" data-k="'+esc(x.key)+'" aria-label="'+esc(t("Erledigt")+": "+x.titel)+'" title="'+esc(t("Erledigt"))+'">'+ic("check",17)+'</button></div></div></div></div>';
 }
-/* d = ganzes Haus oder ein Zimmer (hat k): derselbe Hinweis auf weitere Briefe */
-function postZeile(d){
-  var n=d.offen.length;
-  if(!n&&d.k)return "";
-  if(!n)return '<a class="hx-mehrpost" href="#/erledigen">'+ic("check",20)+t("Nichts zu tun")+pfeil()+'</a>';
-  return n>1?'<button class="hx-mehrpost" type="button" data-h="post" data-v="1"'+(d.k?' data-r="'+d.k+'"':"")+'>'+briefBild()+tn(n-1,"{0} weiterer Brief im Kasten","{0} weitere Briefe im Kasten")+pfeil()+'</button>':"";
+/* weitere Briefe eines Zimmers */
+function postZeile(z){
+  var n=z.offen.length;
+  return n>1?'<button class="hx-mehrpost" type="button" data-h="post" data-v="1" data-r="'+z.k+'">'+briefBild()+tn(n-1,"{0} weiterer Brief im Kasten","{0} weitere Briefe im Kasten")+pfeil()+'</button>':"";
 }
+/* Aufgaben zuerst (1.4.0): eine Zahl wie am Briefkasten, darunter alle Briefe als Liste (höchstens 5), dann Monat und Fristen */
 function seiteHaus(d){
-  var n=d.termine.length,ueber=d.termine.filter(function(x){return x.days<0;}).length;
-  var prog='<section class="hx-prog"><a class="hx-pk" href="#/fristen"><span class="lbl">'+t("In den nächsten 60 Tagen")+'</span>'+
-      '<span class="big num ah-big">'+(n?tn(n,"{0} Frist","{0} Fristen"):t("Keine Fristen"))+'</span>'+
-      '<span class="hx-wt">'+wetterBild(wetterArt(d))+'<span>'+(ueber?tn(ueber,"{0} überfällig","{0} überfällig"):n?tf("nächste {0}",A.tageTxt(d.termine[0].days)):t("Nichts steht an"))+'</span></span></a>'+
-    '<button class="hx-saldo" type="button" data-h="dach"><span>'+t("Pro Monat")+(A.energieFehlt()?'<small>'+t("ohne Strom, Gas, Wasser")+'</small>':"")+'</span><b class="num">'+eur0(d.summe)+'</b>'+ic("right",16)+'</button></section>';
+  var n=d.offen.length;
+  var auf='<h2 class="ah-zu">'+(n?tf("{0} zu erledigen",n):t("Nichts zu tun"))+'</h2>'+
+    (n?'<section class="ah-auf">'+d.offen.slice(0,5).map(A.aufgZeile).join("")+(n>5?'<a class="lnk" href="#/erledigen">'+tf("Alle {0} anzeigen",n)+'</a>':"")+'</section>':"");
+  var paar='<div class="ah-zwei"><button class="hx-saldo" type="button" data-h="dach"><span>'+t("Pro Monat")+(A.energieFehlt()?'<small>'+t("ohne Strom, Gas, Wasser")+'</small>':"")+'</span><b class="num">'+eur0(d.summe)+'</b></button>'+
+    '<a class="hx-saldo" href="#/fristen"><span>'+t("Fristen")+'</span><b class="num">'+d.termine.length+'</b></a></div>';
   var liste='<section class="hx-karte hx-liste">'+RAEUME.map(function(x){return raumZeile(d.r[x.k],x);}).join("")+'</section>';
   return '<h1 class="sr">'+t("Haus")+'</h1>'+A.appUpdateKarte()+A.teilFehltHtml()+
-    '<div class="hx-spalten"><div>'+prog+(d.offen[0]?brief(d.offen[0]):"")+postZeile(d)+A.adminZeile()+'</div><div>'+liste+A.lueckenKarte()+A.zuletztBlock()+'</div></div>';
+    '<div class="hx-spalten"><div>'+auf+paar+A.adminZeile()+'</div><div>'+liste+A.lueckenKarte()+A.zuletztBlock()+'</div></div>';
 }
 function raumZeile(z,x){
   var eil=z.termine.filter(function(y){return y.level==="red";})[0],nv=z.nVertrag,sub;

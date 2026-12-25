@@ -173,12 +173,9 @@ html.haus #toast.top{bottom:auto}
 .hx-papier .btn:active{transform:translateY(1px)}
 .hx-papier :is(.pt,.mgrp,.sect){margin-left:0;margin-right:0;padding-left:0;padding-right:0}
 html.haus{--hx-i:14px}
-.hx-prog{display:grid;gap:12px}
 .hx-pk{display:block;width:100%;text-align:left;padding:2px 0;border-radius:var(--r)}
 .hx-pk .lbl{display:block;color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-label)}
 .hx-pk .big{display:block;font-size:calc(2.75rem*var(--k,1));line-height:1.12;font-weight:850;letter-spacing:-.03em;white-space:nowrap}
-.hx-wt{display:flex;align-items:center;gap:8px;min-height:26px;color:var(--text);font-weight:var(--fw-label);font-size:var(--fs3)}
-.hx-wb{flex:none;overflow:visible}
 .hx-saldo{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:0 var(--hx-i);border-radius:var(--r);background:var(--surface);border:1px solid var(--line);font-size:var(--fs3);font-weight:var(--fw-meta)}
 .hx-saldo span{flex:1;text-align:left;color:var(--muted)}
 .hx-saldo b{font-size:var(--fs4)}
@@ -346,6 +343,15 @@ html.haus:has(.setupbar){scroll-padding-bottom:calc(170px + var(--unten))}
 .ah-st{display:flex;gap:8px;align-items:baseline;justify-content:space-between}
 .ah-tage{flex:none;font-size:var(--fs2);font-weight:var(--fw-title);color:var(--muted);white-space:nowrap}.ah-tage.red{color:var(--neg)}.ah-tage.amber{color:var(--warn)}
 .ah-post .hx-mehrpost{margin-top:4px}
+/* Aufgaben zuerst: Überschrift und Briefe als eine Karte mit Luftpostrand */
+.ah-zu{margin:0 0 10px;font-size:calc(1.75rem*var(--k,1));line-height:1.15;font-weight:850;letter-spacing:-.02em}
+.ah-zu::first-letter{text-transform:uppercase}
+.ah-auf{position:relative;padding:8px var(--hx-i) 2px;border-radius:6px 6px var(--r) var(--r);background:var(--surface);box-shadow:0 1px 0 rgba(43,24,48,.06),0 10px 22px -14px rgba(43,24,48,.5)}
+.ah-auf::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-radius:6px 6px 0 0;background:repeating-linear-gradient(135deg,#d8552f 0 9px,var(--surface) 9px 16px,#2f7fae 16px 25px,var(--surface) 25px 32px)}
+.ah-auf>.aufg:last-child{border-bottom:none}
+.ah-auf .auft,.ah-auf .aufs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ah-auf>.lnk{display:flex;align-items:center;min-height:44px}
+.ah-zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
 .hx-brief .sa{margin-right:0}/* hier ohne Kreuz oben rechts */
 @media (max-width:359px){.hx-brief .sa{margin-left:-50px}}
 .hx-mehrpost .ico:first-child{margin-left:0;color:var(--pos)}

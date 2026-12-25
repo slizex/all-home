@@ -1,7 +1,7 @@
 # 🏠 All-Home
 
 Alle Verträge, Dokumente und Fristen deines Haushalts an einem Ort — eine schlanke PWA
-(Handy + Desktop), ohne Build-Schritt: eine einzige `index.html`.
+(Handy + Desktop) ohne Framework: `index.html` (Seite, Stile), `app.js` (Programm), `haus.js` (Haus-Design).
 
 ## Was All-Home macht
 
@@ -74,11 +74,12 @@ Der Kreis vor einem Eintrag bietet „Erledigt“ (gilt für den ganzen Haushalt
 **Haushalt vervollständigen** sammelt in einer Karte mit Fortschritt, was noch fehlt: leere Arten, fehlende
 Unterlagen je Vertragsart (Police und Beitragsrechnung, Mietvertrag, Jahresabrechnung, letzte Rechnung) und
 fehlende Laufzeiten. „Brauche ich nicht“ gilt für den ganzen Haushalt, bei 100 % verschwindet die Karte.
-Unter Haushaltskosten steht ein Spar-Tipp zum größten Posten mit Markt-Recherche. Jede Hinweis-Art ist einzeln
-abschaltbar.
+Unter Haushaltskosten öffnet jede Zeile ihren Vertrag; Verträge ohne Betrag stehen in einem eigenen Abschnitt.
+Jede Hinweis-Art ist einzeln abschaltbar.
 
-**Gesundheit** als eigener Bereich (Reiter in Dokumente): Arztrechnungen und Befunde, Erklärung der
-Abrechnungsziffern (GOÄ/GOZ) in Alltagssprache samt verwendeter Materialien, und eine
+**Papierkorb.** Gelöschte Verträge und Dokumente bleiben 30 Tage unter Mehr › Papierkorb und lassen sich zurückholen.
+
+**Gesundheit** als eigener Bereich (Reiter in Dokumente): Arztrechnungen und Befunde und eine
 Steuerübersicht als CSV — nach Person getrennt.
 
 **Nebenkostenabrechnung, Jahr für Jahr.** Unter Dokumente › Nebenkosten und am Mietvertrag: Abrechnung scannen,
@@ -155,19 +156,23 @@ All-Home-App über `allhome://start` (ab All-Home-App 1.0.6), sonst die All-Home
 
 ## Technik
 
-- Haus-Design (ab 1.39.0, ab Werk aus): zweite Oberfläche in `haus.js` und `haus.css`, die erst beim Einschalten
-  unter Mehr › Darstellung geladen wird (je Person in `user_settings.smart.haus`). Sechs Zimmer = sechs Bereiche,
+- Haus-Design (seit 1.39.0, seit 1.40.0 ab Werk an): Oberfläche in `haus.js` und `haus.css`; abschalten unter
+  Mehr › Darstellung (je Person in `user_settings.smart.haus`). Sechs Zimmer = sechs Bereiche,
   Briefkasten = Zu erledigen, Wetter = Fristen, unter dem Dach die Kosten je Bereich, Notfallmappe und Archiv.
-  Gerechnet wird nur in `index.html`; lädt oder zeichnet das Haus nicht, geht es im bisherigen Design weiter.
-- Eine `index.html`, kein Build. Design und Rahmen aus AllTrack (Nunito, warme Palette).
+  Gerechnet wird nur in `app.js`; lädt oder zeichnet das Haus nicht, geht es im bisherigen Design weiter.
+- `app.js` wird mit Prüfsumme geladen (`integrity` und `?v=` in `index.html`); wer app.js ändert, muss beide Angaben
+  neu eintragen. Der Service Worker legt beide Dateien schon beim ersten Besuch ab.
+- Papierkorb (1.40.0): Verträge und Dokumente bekommen `papierkorb_bis`, die 30 Tage setzt die Datenbank. Danach oder
+  auf Wunsch sofort wird endgültig gelöscht, erst dann verschwinden auch die Dateien.
+- Design und Rahmen aus AllTrack (Nunito, warme Palette).
   Schrift seit 1.25.0 in sieben Größen (`--fs1` … `--fs7`) und fünf Stärken (`--fw-text` … `--fw-strong`);
   neue Angaben nur über diese Variablen. Seit 1.32.0 teilen All-Home und AllTrack einen zeichengleichen Block
   mit Farben, Rundungen, Schatten, Schrift und Knopfmaßen (`--tap` 44 px Tippfläche, `--btn-h`, `--btn-r`);
   geändert wird er nur in beiden Apps zugleich.
 - Supabase: Schema `butler` (Verträge, Dokumente, Personen, Einrichtung, Nebenkostenabrechnungen),
   Haushalte aus `public` wiederverwendet, privater Bucket `butler-documents`.
-- Edge Functions: `butler-extract` (auslesen; Seitenbilder eines Scans in einem Aufruf, Modus `text` für den Volltext, Modi `nk` und `nk-bewertung` für Nebenkostenabrechnungen), `butler-research` (Markt),
-  `butler-med-explain` (Abrechnungsziffern), `butler-translate` (Nachübersetzen) –
+- Edge Functions: `butler-extract` (auslesen; Seitenbilder eines Scans in einem Aufruf, Modus `text` für den Volltext, Modi `nk` und `nk-bewertung` für Nebenkostenabrechnungen),
+  `butler-nk-analyse` (Nebenkosten über alle Jahre), `butler-translate` (Nachübersetzen) –
   mit gemeinsamem Kern `gemeinsam.ts` (Anmeldung, Limits, Kosten in `public.ai_calls`).
 - Scanner ohne fremde Bibliothek: Kantenerkennung (Canny + Hough + Vierecks-Bewertung, im Stresstest mit 1.200
   Zufallsszenen rund 98 % genau), Licht- und Unschärfe-Prüfung (Kantenbreite nach Marziliano), Entzerrung über
