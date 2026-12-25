@@ -1,5 +1,5 @@
 /* All-Home · Haus-Design (ab 1.39.0). Wird nur zusammen mit haus.js geladen; alles hängt an html.haus oder .hx.
-   Teil 1 = Haus-Design von AllTrack 8.0.0, ohne dessen Messgeräte; Teil 2 = Zusätze für All-Home. Gebaut mit werkzeug/haus/bau-haus.js. */
+   Teil 1 = Haus-Design von AllTrack 8.0.1, ohne dessen Messgeräte; Teil 2 = Zusätze für All-Home. Gebaut mit werkzeug/haus/bau-haus.js. */
 html.haus{--hx-himmel:#a5dbee;--hx-himmel2:#dff3f4;--hx-sonne:#fff3b0;--hx-hof:rgba(255,244,190,.75);--hx-h1:#93d1a2;--hx-h1d:#74b98a;--hx-h2:#5aa87c;--hx-gd:#2f6650;--hx-weg:#d8c7a0;--hx-busch:#3f8f66;--hx-v1:#1d4a3a;--hx-v2:#2a6550;
   --hx-l1:#8fd38a;--hx-l2:#5fbb74;--hx-l3:#3d9a62;--hx-wand:#fffaf2;--hx-wolke:#ffffff;--hx-nacht:.24;--hx-df:#bfe6f3;--hx-schnee:#f4f7ff;--hx-dsch:#fff;
   --hx-fh:#a5dbee;--hx-fw:#7cc48d;--hx-fl:#5fbb74;--hx-kopf:#17261f;}
@@ -78,8 +78,6 @@ html[data-hxst=abend] .hx-buehne[data-w=regen],html[data-hxst=morgen] .hx-buehne
 .hx-buehne[data-fz=winter] .hx-fschnee{opacity:1}
 .hx-buehne[data-jz=winter] .hx-laub{display:none}
 .hx-welt-svg path,.hx-welt-svg rect,.hx-land1 path,.hx-land2 path{transition:fill .5s}
-.hx-nl{fill:#7a5a4a}
-html[data-hxst=nacht] .hx-nl,html[data-hxst=abend] .hx-nl{fill:#ffcf7a}
 .hx-welt>*{position:absolute}
 .hx-dunkel{opacity:calc(var(--hx-nacht)*.42);transition:opacity .45s}
 .hx-teil,.hx-schein,.hx-tropfen{pointer-events:none}
@@ -116,10 +114,10 @@ html[data-hxst=nacht] .hx-extras .hx-katze-nacht{display:block}
 .hx-buehne[data-dach=auf] .hx-rauch{opacity:0}
 .hx-kasten{border-radius:8px}
 .hx-kasten svg{position:static!important;overflow:visible}
-.hx-kasten::after{content:"";position:absolute;inset:-4px -8px}
-.hx-fahne{transform:rotate(90deg);transform-box:fill-box;transform-origin:0 100%;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.hx-kasten::after{content:"";position:absolute;inset:-4px -6px}
+.hx-fahne{transform:rotate(-90deg);transform-box:fill-box;transform-origin:0 100%;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
 .hx-kasten.voll .hx-fahne{transform:none}
-.hx-kzahl{position:absolute;left:-4px;top:4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#fffaf2;color:#8d2a14;font-size:12px;line-height:20px;font-weight:var(--fw-strong);text-align:center;box-shadow:0 1.5px 3px rgba(43,24,48,.35)}
+.hx-kzahl{position:absolute;left:0;top:-1px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#c62f1c;color:#fff;font-size:12px;line-height:20px;font-weight:var(--fw-strong);text-align:center;box-shadow:0 0 0 2px #fffaf2,0 2px 5px rgba(43,24,48,.45)}
 .hx-buehne:not([data-blick=haus]) .hx-kasten{pointer-events:none}
 .hx-raketen{display:none;inset:0 0 45% 0}
 html[data-hxst=nacht] .hx-silvester .hx-raketen{display:block}
@@ -174,7 +172,7 @@ html.haus #toast.top{bottom:auto}
 .hx-papier .card{box-shadow:0 1px 0 rgba(43,24,48,.05),0 8px 22px -16px rgba(43,24,48,.45)}
 .hx-papier .btn:active{transform:translateY(1px)}
 .hx-papier :is(.pt,.mgrp,.sect){margin-left:0;margin-right:0;padding-left:0;padding-right:0}
-.hx{--hx-i:14px}
+html.haus{--hx-i:14px}
 .hx-prog{display:grid;gap:12px}
 .hx-pk{display:block;width:100%;text-align:left;padding:2px 0;border-radius:var(--r)}
 .hx-pk .lbl{display:block;color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-label)}
@@ -187,6 +185,7 @@ html.haus #toast.top{bottom:auto}
 .hx-saldo .ico,.hx-mehrpost .ico,.hx-zeile>.ico,.hx-zet .ico{color:var(--muted)}
 .hx-brief .sug{position:relative;border:0;border-radius:6px 6px var(--r) var(--r);background:var(--surface);box-shadow:0 1px 0 rgba(43,24,48,.06),0 10px 22px -14px rgba(43,24,48,.5);padding:20px calc(var(--hx-i) + 1px) calc(var(--hx-i) + 1px)}
 .hx-brief .sug::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-radius:6px 6px 0 0;background:repeating-linear-gradient(135deg,#d8552f 0 9px,var(--surface) 9px 16px,#2f7fae 16px 25px,var(--surface) 25px 32px)}
+.hx-brief .sa{margin-right:-40px}
 .hx-mehrpost{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0;color:var(--text);font-weight:var(--fw-label);font-size:var(--fs3);text-align:left}
 .hx-mehrpost .ico{margin-left:auto}
 .hx-bb{flex:none}
@@ -257,7 +256,8 @@ html.haus.dark .hx-front .neg-t{color:#ffa399}
 .hx-papier .mrow2:has(>.btn){flex-wrap:wrap}
 .hx-papier .mrow2:has(>.btn)>.mt2{flex:1 1 9em}
 @media (min-width:900px),(min-width:640px) and (max-height:480px){
-.hx{--hx-l:46vw;--hx-i:18px;padding-left:var(--hx-l)}
+html.haus{--hx-i:18px}
+.hx{--hx-l:46vw;padding-left:var(--hx-l)}
 .hx-buehne{position:fixed;left:0;top:0;width:calc(var(--hx-l) + 30px);height:100vh}
 .hx-papier{--hx-r:40px}
 .hx-papier.main{margin:0;padding:34px var(--hx-r) 64px;min-height:100vh;border-radius:30px 0 0 30px;box-shadow:-10px 0 30px -12px rgba(43,24,48,.45)}
@@ -297,7 +297,7 @@ html.haus #toast,html.haus.hx-ohne #toast{left:71vw}
 .hx-leiste a{min-width:66px;padding:0 10px}
 }
 @media (min-width:640px) and (max-height:480px){
-.hx{--hx-i:14px}
+html.haus{--hx-i:14px}
 .hx-papier{--hx-r:22px}
 .hx-papier.main{padding:18px var(--hx-r) 40px;border-radius:22px 0 0 22px}
 .hx-papier.main::before{border-radius:20px 0 0 20px}
@@ -346,8 +346,8 @@ html.haus:has(.setupbar){scroll-padding-bottom:calc(170px + var(--unten))}
 .ah-st{display:flex;gap:8px;align-items:baseline;justify-content:space-between}
 .ah-tage{flex:none;font-size:var(--fs2);font-weight:var(--fw-title);color:var(--muted);white-space:nowrap}.ah-tage.red{color:var(--neg)}.ah-tage.amber{color:var(--warn)}
 .ah-post .hx-mehrpost{margin-top:4px}
-#modal .hx-brief .sug{padding:16px 0 4px;box-shadow:none;background:none}
-#modal .hx-brief .sug::before{border-radius:3px}
+.hx-brief .sa{margin-right:0}/* hier ohne Kreuz oben rechts */
+@media (max-width:359px){.hx-brief .sa{margin-left:-50px}}
 .hx-mehrpost .ico:first-child{margin-left:0;color:var(--pos)}
 .hx-papier .adminz{margin-top:12px}
 /* Verträge als Ordner: farbiger Rücken, Etikett mit Logo oder Symbol */

@@ -43,7 +43,7 @@ function himmel(){return HX.stimmungFest||stimmung();}
 /* Die Welt ist 400 × 440 Einheiten groß, der Boden liegt bei 376. Feste Teile sind ein SVG; alles, was sich bewegt, liegt als
    eigenes Element darüber – sonst müsste das Handy das ganze Haus bei jedem Bild neu zeichnen. */
 var BODEN=376;
-var PLAN={wx:58,ww:284,sicht:398,tuer:200,dach:"M34 171q-6 0-2.5-5l160-93q8.5-5 17 0l160 93q3.5 5-2.5 5Z",
+var PLAN={wx:58,ww:284,sicht:412,tuer:200,dach:"M34 171q-6 0-2.5-5l160-93q8.5-5 17 0l160 93q3.5 5-2.5 5Z",
   raeume:{arbeit:{x:67,y:178,w:84,h:91},wohn:{x:158,y:178,w:84,h:91},bad:{x:249,y:178,w:84,h:91},garage:{x:67,y:277,w:84,h:91},flur:{x:158,y:277,w:84,h:99},technik:{x:249,y:277,w:84,h:91}}};
 function r(x,y,w,h,f,rx,mehr){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"'+(rx?' rx="'+rx+'"':"")+' fill="'+f+'"'+(mehr||"")+'/>';}
 function p(d,f,mehr){return '<path d="'+d+'" fill="'+f+'"'+(mehr||"")+'/>';}
@@ -217,10 +217,6 @@ function kette(){
   for(i=0;i<n;i++)o+=k((li+s*(i+.5)).toFixed(1),174.6+(i%2?1:0),2.5,f[i%4],' class="hx-lk'+(i%2)+'"');
   return '<svg class="hx-kette" width="400" height="440" viewBox="0 0 400 440" aria-hidden="true">'+strich("M"+li+" 171"+Array.from({length:n},function(_,j){return "q"+(s/2).toFixed(2)+" "+(j%2?5:3)+" "+s.toFixed(2)+" 0";}).join(""),"#3b2740",.9)+o+'</svg>';
 }
-function kasten(){
-  return '<svg width="44" height="70" viewBox="0 0 44 70" aria-hidden="true"><g transform="translate(3.08 9.8) scale(.86)">'+r(19.5,30,5,40,"#5b3d33",1)+lage("M4 34V21Q4 8 17 8h10Q40 8 40 21v13Z","#c4532d",2)+p("M4 34V21Q4 8 17 8t13 13v13Z","#dd7549")+r(9,20,16,3,"#7e2f16",1.5)+
-    '<g class="hx-fahne">'+r(34.5,3,2.6,21,"#fffaf2",1)+p("M37 3h11l-3 4 3 4H37Z","#ffc24d")+'</g></g></svg>';
-}
 function katze(schlaeft){
   return schlaeft?'<svg width="26" height="14" viewBox="0 0 26 14" aria-hidden="true">'+p("M3 13q-3-9 8-10 12-1 13 8 0 2-2 2Z","#35263c")+p("M4 8L3 3l4 2 4-2 1 5q0 4-4 4T4 8Z","#46354d")+strich("M23 11q3-3-1-6","#35263c",2)+strich("M5.5 8.5h1.5M9 8.5h1.500","#ffcf7a",.8)+'</svg>'
     :'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">'+p("M7 23q-2-9 3-13 7-1 8 6 1 5-1 7Z","#1b1426")+p("M4 10L3 3l4 2.5L11 3l0 7q0 3-3.5 3T4 10Z","#1b1426")+strich("M17 21q6-1 4-8","#1b1426",2.2)+k(6,8.5,.8,"#ffd27a")+k(9,8.5,.8,"#ffd27a")+'</svg>';
@@ -230,14 +226,26 @@ function vordergrund(){
   return '<svg class="hx-vl" viewBox="0 0 160 90" aria-hidden="true">'+p("M0 90V46q14-6 20 10 4-22 18-22-2 14-8 22 12-10 22-4-6 12-16 16 12 0 14 22Z","var(--hx-v2)")+p("M0 90V66q22-8 34 6 12-6 24 0 16 4 22 18Z","var(--hx-v1)")+'<g class="hx-blume">'+k(24,50,4,"#fffaf2")+k(24,50,1.7,"#ffb23e")+k(52,60,3.4,"#ff9d7a")+k(52,60,1.4,"#fffaf2")+'</g></svg>'+
     '<svg class="hx-vr" viewBox="0 0 160 90" aria-hidden="true">'+p("M160 90V38q-16-4-22 14-4-20-20-18 4 12 10 20-14-8-22 0 8 10 18 12-14 2-14 24Z","var(--hx-v2)")+p("M160 90V62q-20-8-32 8-14-8-26 2-14 4-20 18Z","var(--hx-v1)")+'<g class="hx-blume">'+k(132,48,3.8,"#fffaf2")+k(132,48,1.6,"#ffb23e")+k(108,64,3.2,"#c9b3ff")+k(108,64,1.3,"#fffaf2")+'</g></svg>';
 }
+function kasten(){
+  var form="M8 47V25Q8 9 22 9H44Q58 9 58 25V47Z";
+  return '<svg width="50" height="72.2" viewBox="0 0 64 92.4" aria-hidden="true"><ellipse cx="32.5" cy="88.5" rx="16" ry="3" fill="#2b1830" opacity=".3"/>'+
+    r(28,44,9,45,"#6b4630",1.5)+r(28,44,3,45,"#8f6447",1.5)+
+    '<g class="hx-fahne">'+r(50.5,2,3.2,28,"#fffaf2",1.6)+p("M53.7 2.5h15.5l-4.2 5.2 4.2 5.2H53.7Z","#d8442a")+'</g>'+
+    '<path d="'+form+'" fill="#2b1830" opacity=".2" transform="translate(0 3)" stroke="#2b1830" stroke-width="4" stroke-linejoin="round"/>'+
+    '<path d="'+form+'" fill="#f4ab1d" stroke="#fffaf2" stroke-width="4.500" stroke-linejoin="round" paint-order="stroke"/>'+
+    p("M8 47V25Q8 9 21 9T34 25V47Z","#ffcf4d")+p("M8 42.5h50V47H8Z","#8a4a08",' opacity=".22"')+
+    r(13,28,16,3.6,"#6b3a0c",1.8)+
+    /* Umschlag auf der Seite: daran erkennt man ihn auch klein */
+    r(37,23.5,18,13,"#fffaf2",1.6)+strich("M38.3 25.3l7.7 6 7.7-6","#8a4a08",1.8)+
+    '<g class="hx-schnee">'+p("M9.5 18Q12 5.5 22 5.5H44Q54 5.5 56.5 18q-4 1.5-8-2.5-5 3.5-10 0-5.5 3.5-10.5 0-5 4-9.5 1-4 2.5-9 1.5Z","var(--hx-dsch)")+'</g></svg>';
+}
 function huegel(){
   var h1="M-900 280C-820 280 -710 248 -620 248C-530 248 -410 288 -320 288C-230 288 -105 240 -25 240C55 240 140 300 200 300C260 300 345 240 425 240C505 240 630 288 720 288C810 288 930 248 1020 248C1110 248 1220 280 1300 280V1200H-900Z",h2="M-900 350C-820 350 -660 312 -560 312C-460 312 -320 344 -230 344C-140 344 -25 318 35 318C95 318 150 345 200 345C250 345 305 318 365 318C425 318 540 344 630 344C720 344 860 312 960 312C1060 312 1220 350 1300 350V1200H-900Z";
   return '<svg class="hx-h1" width="400" height="440" viewBox="0 0 400 440" aria-hidden="true">'+p(h1,"var(--hx-h1)")+
       '<g fill="var(--hx-h1d)">'+[[27,253],[13,249],[-57,245],[-73,247],[-129,258],[359,253],[373,249],[443,245],[459,247],[515,258]].map(function(q){return '<path d="M'+q[0]+' '+q[1]+'l7-24 7 24Z"/>';}).join("")+'</g></svg>'+
     '<svg class="hx-h2" width="400" height="440" viewBox="0 0 400 440" aria-hidden="true">'+p(h2,"#2b1830",' opacity=".12" transform="translate(0 -3)"')+p(h2,"var(--hx-h2)")+
-      '<g class="hx-schnee"><clipPath id="hxh2"><path d="'+h2+'"/></clipPath><path d="'+h2+'" clip-path="url(#hxh2)" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="22"/></g><g class="hx-nachbarn"></g></svg>';
+      '<g class="hx-schnee"><clipPath id="hxh2"><path d="'+h2+'"/></clipPath><path d="'+h2+'" clip-path="url(#hxh2)" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="22"/></g></svg>';
 }
-function nachbar(x,y,s,f){return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 0v-26h34V0Z" fill="#fffaf2" opacity=".92"/><path d="M-5-25L17-44 39-25Z" fill="'+f+'"/><rect x="6" y="-19" width="8" height="8" rx="1" class="hx-nl"/><rect x="20" y="-19" width="8" height="8" rx="1" class="hx-nl"/><rect x="13" y="-9" width="8" height="9" rx="1" fill="#a5642c"/></g>';}
 function ding(x,y,w,h,klasse,inhalt,mehr){return '<div class="'+klasse+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px'+(mehr?";"+mehr:"")+'">'+(inhalt||"")+'</div>';}
 function teil(q,inhalt,kl2){return ding(q.x+(q.w-84)/2,q.y,84,q.h,"hx-teil"+(kl2?" "+kl2:""),'<svg width="84" height="'+q.h+'" viewBox="0 0 84 '+q.h+'" aria-hidden="true">'+inhalt+'</svg>');}
 function schein(q,cx,cy,rx,ry,f,name){return ding(q.x,q.y,q.w,q.h,"hx-schein","",'border-radius:7px;background:radial-gradient('+rx+'px '+ry+'px at '+(cx+(q.w-84)/2)+'px '+cy+'px,'+f+');opacity:calc(var(--l-'+name+')*.95)');}
@@ -266,7 +274,7 @@ function szeneHtml(){
   /* Zimmer, Briefkasten, Dach: echte Links und Knöpfe über der Zeichnung */
   n.forEach(function(x){var q=R[x];w+='<a class="hx-tuer" href="#/vertraege?r='+x+'" data-zi="'+x+'" style="left:'+q.x+'px;top:'+q.y+'px;width:'+q.w+'px;height:'+q.h+'px"><span class="sr"></span></a>'+
     '<span class="ah-zahl" data-zz="'+x+'" aria-hidden="true" style="left:'+(q.x+q.w-17)+'px;top:'+(q.y-6)+'px" hidden></span>';});
-  w+='<button class="hx-kasten" type="button" data-h="post" style="left:12px;top:314px;width:44px;height:70px">'+kasten()+'<span class="hx-kzahl" hidden></span></button>';
+  w+='<button class="hx-kasten" type="button" data-h="post" style="left:0;top:309px;width:50px;height:72px">'+kasten()+'<span class="hx-kzahl" hidden></span></button>';
   w+='<div class="hx-rauch" aria-hidden="true"><i></i><i></i><i></i></div>';
   w+='<div class="hx-dach">'+dachSvg()+kette()+'<span class="hx-katze-nacht">'+katze(false)+'</span><button class="hx-dachknopf" type="button" data-h="dach" aria-expanded="false" aria-label="'+esc(t("Dach anheben: Kosten je Bereich, Notfallmappe und Archiv"))+'"></button></div>';
   return '<div class="hx-himmel"></div><div class="hx-sterne"></div><div class="hx-raketen" aria-hidden="true"><i></i><i></i><i></i></div><div class="hx-gestirn"></div>'+wolke("w1")+wolke("w2")+wolke("w3")+
@@ -283,8 +291,6 @@ function buehneBauen(){
   var h=document.createElement("div");h.innerHTML=huegel();
   bild.querySelector(".hx-land1").appendChild(h.firstChild);bild.querySelector(".hx-land2").appendChild(h.firstChild);
   welt=bild.querySelector(".hx-welt");HX.licht={};
-  /* mehrere Häuser: Nachbarn an der Straße – wischen führt hinüber */
-  if(A.HOUSEHOLDS.length>1)bild.querySelector(".hx-nachbarn").innerHTML=nachbar(8,326.5,.78,"#3f7fa3")+(A.HOUSEHOLDS.length>2?nachbar(368,327,.62,"#c98a2b"):"");
 }
 /* ---- Kamera ---- */
 function hoeheFuer(blick){
