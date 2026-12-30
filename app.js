@@ -7,7 +7,7 @@
    Backend: Supabase-Schema "butler" (Haushalte aus public wiederverwendet).
    ====================================================================== */
 
-var APP_VERSION="1.40.0";
+var APP_VERSION="1.40.1";
 
 /* ---------- Anbindung ---------- */
 var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
@@ -3080,6 +3080,7 @@ function dhBruecke(){
 
 function render(){
   var erzwingen=NEU_ZEICHNEN;NEU_ZEICHNEN=false;
+  energieHeute();FRISCH.offen=false;
   var r=$("#root");if(!r)return;
   /* Freigabe-Link aus der Mail: geht auch ohne Anmeldung */
   if(route().name==="freigabe"){tor(freigabeSeiteHtml());return;}
@@ -3302,10 +3303,53 @@ async function teileNeuLaden(still){
   if(!still||["formular","suche"].indexOf(route().name)<0&&!document.body.classList.contains("modal-open"))render();
   erinnerungenPlanen();
 }
-window.addEventListener("online",function(){if(me&&HH&&!LADEFEHLER&&teileFehlen().length)teileNeuLaden(true);});
-async function ladeDaten(){
+window.addEventListener("online",function(){if(me&&HH&&!LADEFEHLER&&teileFehlen().length)teileNeuLaden(true);else if(FRISCH.faellig)auffrischen();});
+/* ================= Auffrischen (1.40.1) =================
+   Bis 1.40.0 blieb eine offene App auf dem Stand, mit dem sie geladen wurde: Nach Mitternacht galten weiter Preis, Abschlag und
+   „heute“ von gestern, und was andere eintrugen, fehlte bis zum nächsten Start.
+   Neuer Tag: Die Seite wird gleich neu gezeichnet, auch ohne Netz (energieHeute). Danach und nach mehr als einer Minute im
+   Hintergrund lädt die App still nach und zeichnet nur, wenn sich etwas geändert hat.
+   Offene Blätter, Eingaben, Scanner und laufende Arbeit gehen vor; nachgeholt wird im Minutentakt. */
+var FRISCH={tag:todayISO(),weg:0,laeuft:false,faellig:false,offen:false};   /* faellig: Nachladen steht aus · offen: Zeichnen steht aus */
+function frischGesperrt(){
+  if(RUECKFRAGE||APP_ANSICHT||SCAN||IMPORT.laeuft||document.body.classList.contains("modal-open")||$('[aria-busy="true"]'))return true;
+  var r=$("#root"),a=document.activeElement;
+  if(r&&a&&r.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return true;
+  return !!r&&[].some.call(r.querySelectorAll("input,textarea"),function(e){
+    if(e.type==="hidden"||e.type==="file")return false;
+    return e.type==="checkbox"||e.type==="radio"?e.checked!==e.defaultChecked:e.value!==e.defaultValue;
+  });
+}
+function frischBereit(){return !!(me&&HH&&!booting&&!SITZUNG_LAEUFT&&!LADEFEHLER&&!freigabeFehlt());}
+function frischZeigen(){if(FRISCH.offen&&frischBereit()&&!frischGesperrt())render();}
+function frischStand(){return JSON.stringify([CONTRACTS,DOCS,PERSONS,NK,ERLEDIGT,ENERGIE,AT_DOKS,AT_ABR,TEIL_FEHLT]);}
+async function auffrischen(){
+  FRISCH.faellig=true;
+  if(FRISCH.laeuft||!frischBereit()||navigator.onLine===false||frischGesperrt())return;
+  FRISCH.laeuft=true;
+  var h=HH.id,vorher=frischStand();
+  try{
+    /* Nicht erreichbar oder überholt (false): Der bisherige Stand bleibt, die nächste Minute versucht es wieder. Beide Teile abwarten */
+    var da=await Promise.all([ladeDaten(true).then(null,function(){return false;}),ladeEnergie()]);
+    FRISCH.faellig=da[0]===false;
+    if(HH&&HH.id===h&&frischStand()!==vorher){FRISCH.offen=true;frischZeigen();erinnerungenPlanen();}
+  }catch(e){fehlerMelden("Auffrischen",e);}
+  FRISCH.laeuft=false;
+}
+/* Takt und Rückkehr: Tag prüfen, Ausstehendes zeigen, bei Bedarf nachladen */
+function frischPruefen(nachladen){
+  if(FRISCH.tag!==todayISO()){FRISCH.tag=todayISO();FRISCH.offen=true;nachladen=true;}
+  frischZeigen();
+  if(nachladen||FRISCH.faellig)auffrischen();
+}
+function frischZurueck(){var weg=FRISCH.weg?Date.now()-FRISCH.weg:0;FRISCH.weg=0;frischPruefen(weg>60000);}
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")frischZurueck();else FRISCH.weg=Date.now();});
+setInterval(function(){if(document.visibilityState==="visible"&&me)frischPruefen();},60000);
+/* still (1.40.1): Nachladen im Hintergrund. Hat inzwischen jemand hier etwas gespeichert oder erledigt, ist die Antwort überholt: false */
+var DATEN_STAND=0;
+async function ladeDaten(still){
   if(!HH){CONTRACTS=[];DOCS=[];PERSONS=[];NK=[];ERLEDIGT=[];return;}
-  var h=HH.id;
+  var h=HH.id,stand=still?DATEN_STAND:++DATEN_STAND,erl=ERLEDIGT_STAND;
   var antw=await Promise.all([
     function(){return alleSeiten(function(){return ohnePapierkorb(sb.from("contracts").select("*").eq("household_id",h)).order("created_at",{ascending:false});});},
     function(){return alleSeiten(function(){return ohnePapierkorb(sb.from("documents").select(DOK_SPALTEN).eq("household_id",h)).order("created_at",{ascending:false});});},
@@ -3314,6 +3358,7 @@ async function ladeDaten(){
     function(){return sb.from("erledigt").select("*").eq("household_id",h).order("erledigt_am",{ascending:false}).limit(1000);}
   ].map(mitWiederholung));
   if(!HH||HH.id!==h)return;   /* Haus inzwischen gewechselt */
+  if(still&&(stand!==DATEN_STAND||erl!==ERLEDIGT_STAND))return false;
   if(antw[0].error)throw antw[0].error;
   CONTRACTS=antw[0].data||[];
   if(antw[1].error)throw antw[1].error;
@@ -3456,7 +3501,14 @@ async function ladeEnergie(){
   if(!HH||HH.id!==hh)return;   /* Haus inzwischen gewechselt */
   if(r.doks)AT_DOKS=r.doks;
   if(r.abr)AT_ABR=r.abr;
-  if(teilDa("energie",hh,r.fehler)){ENERGIE=energieAuswerten(r.tarife,r.aenderungen,todayISO());teileMelden();}
+  if(teilDa("energie",hh,r.fehler)){ENERGIE_ROH={hh:hh,tag:"",tarife:r.tarife,aenderungen:r.aenderungen};energieHeute();teileMelden();}
+}
+/* Preis und Abschlag gelten für einen Tag: Nach Mitternacht aus denselben Daten für heute neu bestimmen (1.40.1) */
+var ENERGIE_ROH=null;   /* {hh, tag, tarife, aenderungen} */
+function energieHeute(){
+  var r=ENERGIE_ROH,heute=todayISO();
+  if(!r||r.tag===heute||!HH||r.hh!==HH.id||TEIL_HAUS.energie!==HH.id)return;
+  r.tag=heute;ENERGIE=energieAuswerten(r.tarife,r.aenderungen,heute);
 }
 /* Wie AllTrack: Es gilt der jüngste Tarif mit „gültig ab“ bis heute (am selben Tag der zuletzt angelegte).
    Der Abschlag ist der jüngste Eintrag aus Tarifen und Abschlagsänderungen bis heute – am selben Tag gewinnt die Änderung.
@@ -13561,6 +13613,7 @@ function appNachLaden(){
 }
 function appWiederDa(){
   if(!istApp())return;
+  frischZurueck();
   appUpdatePruefen(false);
   if(me&&!booting&&Date.now()-APP_PLAN_AM>10*60*1000)erinnerungenPlanen();
 }
@@ -14080,7 +14133,7 @@ function erinnerungNummern(haeuser){
 async function erinnerungenPlanen(){
   if(!istApp()||!erinnerungenAn()||!me||!HH)return;
   var LN=appP("LocalNotifications");if(!LN)return;
-  APP_PLAN_AM=Date.now();
+  APP_PLAN_AM=Date.now();energieHeute();
   try{var p=await LN.checkPermissions();if(p.display!=="granted")return;}catch(e){return;}
   if(teileFehlen().length)return;   /* unvollständig geladen: den bisherigen Plan stehen lassen (1.36.0) */
   var fristen=[],nummern=erinnerungNummern(HOUSEHOLDS),bleibt=[],zaehler={};
