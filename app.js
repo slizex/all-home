@@ -7,7 +7,7 @@
    Backend: Supabase-Schema "butler" (Haushalte aus public wiederverwendet).
    ====================================================================== */
 
-var APP_VERSION="1.40.1";
+var APP_VERSION="1.40.2";
 
 /* ---------- Anbindung ---------- */
 var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
@@ -2353,6 +2353,9 @@ function monatskosten(c){
   return Number(c.kosten)/m;
 }
 
+/* Was der Vertrag im Monat kostet oder kosten wird: auch vor dem Beginn (1.40.2). Nur zum Anzeigen, Summen rechnen mit monatskosten */
+function monatsBetrag(c){return monatskosten(c)||(vertragPhase(c)==="kommend"?preisMonat(c.kosten,c.kosten_intervall):0)||0;}
+
 /* ================= Preisverlauf (1.37.0) =================
    Ändert sich der Betrag, merkt sich details.preise den alten: {bis: letzter Tag, kosten, intervall}, ältester zuerst.
    Strom, Gas und Wasser aus AllTrack haben ihren Verlauf dort. */
@@ -4093,10 +4096,12 @@ function startSpalten(links,rechts){
 
 /* ================= Verträge: Plätze je Gruppe ================= */
 function gruppenSumme(m){return m>0?'<span class="gn">'+eur0(m)+' / '+t("Monat")+'</span>':"";}
-/* Betrag am Platz; Nebenkosten der Miete stehen klein darunter, sie zählen in der Gruppensumme mit */
+/* Betrag am Platz, je Monat; Nebenkosten der Miete stehen klein darunter, sie zählen in der Gruppensumme mit.
+   Ein einzelner Vertrag zeigt klein, was tatsächlich abgebucht wird (355 € / Jahr), und seinen Betrag auch schon vor dem Beginn (1.40.2) */
 function slotKosten(m,liste){
-  var nk=nkVorauszahlungMonat(liste);
-  return m>0||nk>0?'<span class="scost">'+(m>0?eur0(m):"")+(nk>0?'<small>'+tf("+ {0} NK",eur0(nk))+'</small>':"")+'</span>':"";
+  var nk=nkVorauszahlungMonat(liste),c=liste.length===1?liste[0]:null,iv="";
+  if(c){m=monatsBetrag(c);if(m>0&&INTERVALL[c.kosten_intervall]>1)iv=eur0(numOrNull(c.kosten))+" "+t(INTERVALL_JE[c.kosten_intervall]);}
+  return m>0||nk>0?'<span class="scost">'+(m>0?eur0(m):"")+(iv?'<small>'+iv+'</small>':"")+(nk>0?'<small>'+tf("+ {0} NK",eur0(nk))+'</small>':"")+'</span>':"";
 }
 function viewVertraege(){
   var aktiv=aktiveArten();
@@ -4185,6 +4190,7 @@ function artSlot(k){
   }
   /* Gefüllt: ein Vertrag direkt, mehrere über die Art-Ansicht */
   var kosten=artMonatskosten(k),fr=artFrist(k);
+  if(!fr&&liste.length===1&&vertragPhase(liste[0])==="kommend"){var fk=fristInfo(liste[0]);fr={level:fk.level,f:fk};}
   var ti=!fr&&liste.length===1?terminInfo(liste[0]):null;
   if(ti)fr={level:ti.level,f:{label:ti.label}};
   var ziel=liste.length===1?("#/vertrag?id="+liste[0].id):("#/art?k="+k);
@@ -4578,7 +4584,7 @@ function viewVertrag(id){
   var c=vertragById(id);
   if(!c)return vertragFehlt();
   var a=artInfo(c.art||"sonstiges"),f=fristInfo(c);
-  var mk=monatskosten(c);
+  var mk=monatsBetrag(c);
   var neuesRecht=neuesRechtGilt(c)&&!!c.vertragsstart&&(c.verlaengerung_monate==null||numOrNull(c.verlaengerung_monate)>1);
   var det=c.details||{};
   var zusatz=artFelder(a.key).map(function(fd){
@@ -4956,7 +4962,7 @@ function formVorschau(){
   }
   var pv=$("#pvBox");
   if(pv){pv.hidden=!preisAnders(FORM&&FORM.id?vertragById(FORM.id):null,c.kosten,c.kosten_intervall);$("#pvAb").hidden=val("f_pw")!=="neu";}
-  var m=monatskosten(c);
+  var m=monatsBetrag(c);
   if(m>0&&c.kosten_intervall!=="monatlich")teile.push(tf("Entspricht {0} pro Monat ({1} pro Jahr).",eur(m),eur(m*12)));
   else if(m>0)teile.push(tf("{0} pro Jahr.",eur(m*12)));
   if(c.kuendigungsfrist_monate!=null&&c.mindestlaufzeit_monate>0&&c.kuendigungsfrist_monate>c.mindestlaufzeit_monate)
@@ -5213,16 +5219,26 @@ function zuletztBlock(){
     (alleDokumente().length?'<a class="lnk" href="#/dokumente?von=start">'+t("Alle Dokumente")+'</a>':"")+'</section>';
 }
 
+/* Regelmäßiger Beitrag, den ein Schein, Vertrag oder eine Preisänderung nennt: {b, iv} (1.40.2) */
+function dokBeitrag(d){
+  var x=(d&&d.extracted)||{},b=numOrNull(x.kosten);
+  return b>0&&/^(police|vertrag|preisaenderung)$/.test(d.doc_type||"")?{b:b,iv:INTERVALL_LABEL[x.kostenIntervall]?x.kostenIntervall:""}:null;
+}
+/* Rechnungsbetrag, sonst der genannte Beitrag mit Rhythmus */
+function dokBetragTxt(d){
+  var r=numOrNull(((d&&d.extracted)||{}).betrag),x=r==null?dokBeitrag(d):null;
+  return r!=null?eur(r):x?(x.iv?betragJe(x.b,x.iv):eur(x.b)):"";
+}
 /* ---- Dokumentliste an einem Vertrag (mit Lücken-Anzeige) ---- */
 function dokListe(c){
   var doks=DOCS.filter(function(d){return d.contract_id===c.id;});
   var zeilen=doks.map(function(d){
-    var ty=dtInfo(d.doc_type);
+    var ty=dtInfo(d.doc_type),bt=dokBetragTxt(d);
     return blickZeile(d,"d-open",
       '<span class="di">'+sym(ty.icon)+'</span>'+
       '<span class="db"><span class="dn">'+esc(docTitel(d))+'</span>'+
       '<span class="dm"><span>'+ty.label+'</span><span>'+fmtDate(docDatum(d))+'</span>'+
-      (d.extracted&&d.extracted.betrag!=null?'<span>'+eur(d.extracted.betrag)+'</span>':"")+'</span></span>');
+      (bt?'<span>'+bt+'</span>':"")+'</span></span>');
   }).join("");
   /* Dokumenten-Lücken: welche Unterlage fehlt? „Brauche ich nicht“ (Haushalt vervollständigen) blendet sie aus */
   var soll=sollDoks(c);
@@ -5986,7 +6002,7 @@ async function dokumentOeffnen(id){
     rueckseiteHtml(d,"d-rueckseite")+
     '<div class="kvl">'+
       (d.person_id&&personById(d.person_id)?kv(t("Person"),esc(personName(d.person_id))):"")+
-      (ext.betrag!=null?kv(t("Betrag"),eur(ext.betrag)):"")+
+      (dokBetragTxt(d)?kv(ext.betrag==null?t(artProfil(ext.art||(c&&c.art)||"sonstiges").kl).replace(/\s*\(€\)$/,""):t("Betrag"),dokBetragTxt(d)):"")+
       (ext.kundennummer?kv(t("Kundennummer"),esc(ext.kundennummer)):"")+
       (ext.vertragsnummer?kv(t("Vertragsnummer"),esc(ext.vertragsnummer)):"")+
       kv(t("Datei"),esc(d.filename||"–"))+
@@ -7861,7 +7877,9 @@ async function erledigtZurueck(key){
    Bei 100 % verschwindet die Karte. */
 var LUECKEN_AUF=false;
 function fehlendeDoks(c){
-  var da={};DOCS.forEach(function(d){if(d.contract_id===c.id)da[d.doc_type]=1;});
+  var da={},vers=artInfo(c.art||"sonstiges").g==="vers";
+  DOCS.forEach(function(d){if(d.contract_id!==c.id)return;da[d.doc_type]=1;
+    if(vers&&dokBeitrag(d))da.rechnung=1;});   /* Versicherer schicken die erste Beitragsrechnung meist im Versicherungsschein mit (1.40.2) */
   return Object.keys(sollDoks(c)).filter(function(k){
     if(da[k])return false;
     if(k==="police"&&da.vertrag)return false;   /* Versicherung: ein Vertragsdokument genügt statt der Police */
