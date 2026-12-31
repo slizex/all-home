@@ -300,7 +300,7 @@ button.mrow2:hover,a.mrow2:hover{background:var(--surface-2)}
 .slot .ai{width:40px;height:40px;border-radius:var(--r-sm);background:var(--surface-2);display:grid;place-items:center;font-size:var(--fs5);flex:none}
 .slot .sb3{flex:1;min-width:0}
 .slot .sn{font-weight:var(--fw-title);font-size:var(--fs4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.slot .sart{display:block;color:var(--muted);font-size:var(--fs1);font-weight:var(--fw-label);letter-spacing:.05em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:1px}
+.slot .sart{display:block;color:var(--muted);font-size:var(--fs1);font-weight:var(--fw-label);letter-spacing:.05em;text-transform:uppercase;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;margin-bottom:1px}
 .slot .ss{color:var(--muted);font-size:var(--fs2);font-weight:var(--fw-meta);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .slot .srt{flex:none;display:flex;align-items:center;gap:8px}
 .slot .scost{font-weight:var(--fw-title);font-size:var(--fs3);white-space:nowrap;text-align:right}
@@ -471,7 +471,7 @@ html.dark .logo{box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}/* Vertragskopf:
 .kz.gross{font-size:var(--fs3);border-width:2px;border-radius:var(--r-xs)}
 .kz.gross::before{width:14px;font-size:.6rem}
 .kz.gross>span{padding:5px 9px 5px 7px}
-.fzg{display:inline-flex;align-items:center;gap:8px;min-width:0;max-width:100%}
+.fzg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0;max-width:100%}
 .fzn{font-weight:var(--fw-label);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .slot .ss.fzss{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px;overflow:visible}
 .slot .ss .fzn{color:var(--text)}
@@ -1177,6 +1177,6 @@ textarea#nka_frage{width:100%;resize:vertical}
 <input type="file" id="nkDatei" accept="application/pdf,image/*" multiple hidden>
 <div id="modal" hidden><div class="scrim" data-a="modal-close"></div><div class="sheet" id="modalBox"></div></div>
 <script src="lib/supabase-2.117.2.js" integrity="sha256-WdOUh8NYmEO0EDItij1WLOAiq6HlzLFomO8/sqDaLs0="></script>
-<script src="app.js?v=2e26de0d4e" integrity="sha256-LibeDU5vWtSoLzN6OvXSv/j9BwkNdYKS3ZOfRcih/CM="></script>
+<script src="app.js?v=219c9871bb" integrity="sha256-IZyYcbt5RqgVlBaxqe5tndkkbkEoJm1by+JGh36AxZM="></script>
 </body>
 </html>

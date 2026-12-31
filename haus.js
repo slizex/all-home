@@ -437,7 +437,7 @@ function leiste(cur,name){
 /* Ein Brief: eine offene Aufgabe mit „Ansehen“, „Später“ und dem Haken für „Erledigt“ */
 function briefIcon(x){
   var k=String(x.key||"").split(":")[0];
-  return x.level==="red"?"alert":{frist:"clock",termin:"calendar",termin6:"calendar",fsdatum:"calendar",kbest:"doc",abloesen:"doc",frei:"folder",kipend:"sparkles",nkab:"beleg_haus",nkoffen:"beleg_haus",nkfehlt:"beleg_haus",nkvz:"beleg_haus"}[k]||"clock";
+  return x.level==="red"?"alert":{frist:"clock",termin:"calendar",termin6:"calendar",fsdatum:"calendar",kbest:"doc",abloesen:"doc",betrag:"euro",frei:"folder",kipend:"sparkles",nkab:"beleg_haus",nkoffen:"beleg_haus",nkfehlt:"beleg_haus",nkvz:"beleg_haus"}[k]||"clock";
 }
 function brief(x){
   var lv=A.aufgStufe(x),rechts=x.days!=null?A.tageTxt(x.days):x.betrag?eur(x.betrag):"",kls="btn sm ah-soft";

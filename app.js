@@ -7,7 +7,7 @@
    Backend: Supabase-Schema "butler" (Haushalte aus public wiederverwendet).
    ====================================================================== */
 
-var APP_VERSION="1.40.2";
+var APP_VERSION="1.41.0";
 
 /* ---------- Anbindung ---------- */
 var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
@@ -120,14 +120,8 @@ var T={ru:{
   "Nächster Brief":"Следующее письмо",
   "{0} Brief":"Писем: {0}",
   "{0} Briefe":"Писем: {0}",
-  "In den nächsten 60 Tagen":"В ближайшие 60 дней",
-  "{0} Frist":"Сроков: {0}",
-  "{0} Fristen":"Сроков: {0}",
-  "{0} überfällig":"просрочено: {0}",
   "überfällig":"просрочено",
-  "nächste {0}":"ближайший {0}",
   "nächste am {0}":"ближайший {0}",
-  "Nichts steht an":"Ничего не предстоит",
   "Frist {0}":"Срок {0}",
   "Nächste Frist":"Ближайший срок",
   "Etwas anderes":"Другое",
@@ -570,7 +564,6 @@ var T={ru:{
 
 /* ---- 1.9.0: Freigabe ---- */
   "Registrierungen":"Регистрации",
-  "Nur für den Superadmin.":"Только для суперадминистратора.",
   "Wartet auf Freigabe":"Ожидают подтверждения",
   "Freigeben":"Подтвердить",
   "Ablehnen":"Отклонить",
@@ -948,6 +941,12 @@ var T={ru:{
   "Bei einer Preiserhöhung besteht oft ein Sonderkündigungsrecht – meist 4 Wochen ab Zugang des Schreibens.":"При повышении цены часто есть право досрочного расторжения (Sonderkündigungsrecht) – обычно 4 недели с получения письма.",
   "Nichts angehakt":"Ничего не отмечено",
   "Nichts übernehmen":"Ничего не переносить",
+  "Neuer Beitrag: {0}":"Новый взнос: {0}",
+  "Neuer Betrag: {0}":"Новая сумма: {0}",
+  "laut {0} vom {1}":"по документу «{0}» от {1}",
+  "bisher {0}":"сейчас {0}",
+  "Nicht übernehmen":"Не переносить",
+  "Bisheriger Betrag bleibt":"Прежняя сумма остаётся", "Nicht übernommen":"Не перенесено",
   "Es wurde nichts geändert – fehlende Berechtigung?":"Ничего не изменилось – нет прав?",
   "Übernommen":"Перенесено",
   "Ohne KI abgelegt":"Сохранено без ИИ",
@@ -1771,7 +1770,7 @@ var T={ru:{
   "Offene Dokumente":"Необработанные документы",
   "Ohne Vertrag oder noch nicht ausgelesen.":"Без договора или ещё не прочитаны.",
   "Fristen und fehlende Kündigungsbestätigungen.":"Сроки и отсутствующие подтверждения расторжения.",
-  "Sonderkündigungsrecht, auch aus AllTrack.":"Право досрочного расторжения, в том числе из AllTrack.",
+  "Sonderkündigungsrecht, auch aus AllTrack, und neue Beträge laut Dokument.":"Право досрочного расторжения, в том числе из AllTrack, и новые суммы по документам.",
   /* 1.27.0 Aktionen ordnen */
   "Rückgängig gemacht":"Отменено",
   "Weitere Aktionen":"Другие действия",
@@ -4616,7 +4615,7 @@ function viewVertrag(id){
       (f.lastDay?'<div class="factions" style="margin-top:12px"><button class="btn ghost" data-a="ics" data-id="'+c.id+'">'+ic("calendar")+' '+t("Frist in den Kalender")+'</button></div>':"")+
     '</section>')+'</div>'+
     /* Angaben */
-    '<div class="vang"><div class="sect">'+t("Angaben")+'</div>'+
+    '<div class="vang"><div class="sect">'+t("Angaben")+'</div>'+betragHinweisKarte(c)+
     (plan.zeilen.length?'<div class="sug info"><span class="si">'+ic("doc")+'</span><div class="sb2">'+
       '<div class="st">'+tn(plan.zeilen.length,"{0} Angabe aus den Dokumenten","{0} Angaben aus den Dokumenten")+'</div>'+
       '<div class="sx">'+esc(plan.zeilen.map(function(z){return z.label+": "+z.neu;}).join(" · "))+'</div>'+
@@ -7558,7 +7557,7 @@ function medCsv(){
    Ein Eintrag erscheint nur, wenn er auch etwas zu sagen hat. */
 var SMART_GRUPPEN=[
   {k:"fristen",    label:"Kündigungsfristen",         text:"Fristen und fehlende Kündigungsbestätigungen."},
-  {k:"preis",      label:"Preiserhöhungen",           text:"Sonderkündigungsrecht, auch aus AllTrack."},
+  {k:"preis",      label:"Preiserhöhungen",           text:"Sonderkündigungsrecht, auch aus AllTrack, und neue Beträge laut Dokument."},
   {k:"termine",    label:"Pflichttermine",            text:"HU/TÜV, Ausweise, Wartung."},
   {k:"doppelt",    label:"Doppelt versichert",        text:"Zwei Verträge derselben Art."},
   {k:"dokumente",  label:"Offene Dokumente",          text:"Ohne Vertrag oder noch nicht ausgelesen."},
@@ -7637,6 +7636,76 @@ function preisFrist(d){
   }
   var bis=plusTage(dt,28);
   return vorher&&vorher<bis?vorher:bis;
+}
+
+/* ---------------- Neuer Betrag laut Dokument (1.41.0) ----------------
+   Nennt das neueste Dokument mit Konditionen (Police, Vertrag, Preisänderung, bei Versicherungen auch die Beitragsrechnung) einen
+   anderen Betrag als der Vertrag, wurde er beim Hochladen nicht übernommen. {c, d, k, iv, ab, key} oder null. Kein Hinweis, wenn
+   - ein gleich altes oder neueres Dokument den Betrag im Vertrag bestätigt (Warm- und Kaltmiete, Angebot und Rechnung),
+   - der Betrag im Vertrag laut Preisverlauf erst nach dem Dokument galt,
+   - der neue Betrag noch nicht gilt (dann ab diesem Tag),
+   - jemand „Nicht übernehmen“ gewählt hat (der Haken an der Aufgabe räumt nur die Aufgabe weg, nicht diesen Hinweis). */
+function betragGiltAb(d){
+  var dt=isoOderNull(docDatum(d)),ab=isoOderNull(d.extracted&&d.extracted.gueltigAb);
+  return ab&&(!dt||(ab>=plusTage(dt,-366)&&ab<=plusTage(dt,731)))?ab:dt;   /* rückwirkend höchstens ein Jahr, sonst Lesefehler */
+}
+function betragHinweis(c){
+  var art=c.art||"sonstiges",ph=vertragPhase(c),heute=todayISO();
+  if(c.kosten==null||(ph!=="laufend"&&ph!=="kommend")||!grundfeld(art,"kosten")||spiegelArt(art))return null;
+  var vers=artInfo(art).g==="vers",beginn=isoOderNull(c.vertragsstart),pl=preisListe(c),zuletzt=pl.length?pl[pl.length-1].bis:"";
+  var l=DOCS.filter(function(d){
+    var x=d.extracted;
+    return d.contract_id===c.id&&x&&!istMed(d)&&!x.istMedizin&&numOrNull(x.kosten)>0&&INTERVALL[x.kostenIntervall]&&anbieterPasst(c,x);
+  }).map(function(d){
+    var x=d.extracted,dt=isoOderNull(docDatum(d))||"";
+    return {c:c,d:d,k:numOrNull(x.kosten),iv:x.kostenIntervall,dt:dt,ab:betragGiltAb(d),anders:preisAnders(c,x.kosten,x.kostenIntervall),
+      gilt:/^(police|vertrag|preisaenderung)$/.test(d.doc_type)||(vers&&d.doc_type==="rechnung"),key:"betragdok:"+d.id};
+  });
+  var x=l.filter(function(y){return y.gilt&&(!y.ab||y.ab<=heute||(beginn&&y.ab<=beginn));})
+    .sort(function(a,b){return a.dt===b.dt?0:(a.dt<b.dt?1:-1);})[0];
+  if(!x||!x.anders||(x.ab>x.dt?x.ab:x.dt)<=zuletzt||istErledigt(x.key))return null;
+  if(l.some(function(y){return !y.anders&&y.dt>=x.dt;}))return null;
+  var nk=numOrNull((c.details||{}).nebenkosten);
+  if(istMiete(art)&&nk>0&&Math.abs(preisMonat(x.k,x.iv)-preisMonat(c.kosten,c.kosten_intervall)-nk)<0.01)return null;   /* Warmmiete */
+  return x;
+}
+function betragFest(b,iv){return betragJe(b,iv).replace(/ /g,"\u00a0");}   /* ohne Umbruch vor „/ Jahr“ */
+function betragHinweisTitel(x){
+  return tf(artProfil(x.c.art||"sonstiges").kl==="Beitrag (€)"?"Neuer Beitrag: {0}":"Neuer Betrag: {0}",betragFest(x.k,x.iv));
+}
+function betragHinweisQuelle(x){return tf("laut {0} vom {1}",dtInfo(x.d.doc_type).label,fmtDate(docDatum(x.d)));}
+function betragHinweisKarte(c){
+  var x=betragHinweis(c);if(!x)return "";
+  var p=preisProzent(preisMonat(c.kosten,c.kosten_intervall),preisMonat(x.k,x.iv));
+  return '<div class="sug '+(p>0?"warn":"info")+'"><span class="si">'+ic("euro")+'</span><div class="sb2">'+
+    '<div class="st">'+esc(betragHinweisTitel(x))+preisProzentHtml(p)+'</div>'+
+    '<div class="sx">'+esc(betragHinweisQuelle(x)+" · "+tf("bisher {0}",betragFest(c.kosten,c.kosten_intervall)))+'</div>'+
+    '<div class="sa"><button class="btn sm" data-a="bh-ja" data-id="'+esc(c.id)+'" data-k="'+esc(x.d.id)+'">'+ic("check",16)+' '+t("Übernehmen")+'</button>'+
+      '<button class="btn ghost sm" data-a="d-open" data-id="'+esc(x.d.id)+'">'+t("Ansehen")+'</button>'+
+      '<button class="btn ghost sm" data-a="bh-nein" data-id="'+esc(c.id)+'" data-k="'+esc(x.d.id)+'">'+t("Nicht übernehmen")+'</button></div></div></div>';
+}
+async function betragSpeichern(id,upd){
+  var r=await sb.from("contracts").update(upd).eq("id",id).select("id");
+  geschrieben(r,t("Es wurde nichts geändert – fehlende Berechtigung?"));
+  await ladeDaten();render();
+}
+/* did: das Dokument, dessen Betrag auf dem Knopf stand – hat sich inzwischen etwas geändert, nichts Falsches übernehmen */
+async function betragUebernehmen(id,did){
+  var c=vertragById(id),x=c&&betragHinweis(c);if(!x||x.d.id!==did){render();return;}
+  var alt={kosten:c.kosten,kosten_intervall:c.kosten_intervall,details:c.details||null};
+  var det=preisMerken(c,c.details,x.k,x.iv,x.ab||todayISO());
+  try{
+    await betragSpeichern(id,{kosten:x.k,kosten_intervall:x.iv,details:Object.keys(det).length?det:null});
+    toastRueck(t("Übernommen"),async function(){
+      try{await betragSpeichern(id,alt);toast(t("Rückgängig gemacht"));}catch(e){toast(t("Speichern fehlgeschlagen")+": "+errMsg(e),true);}
+    },true);
+  }catch(e){toast(t("Speichern fehlgeschlagen")+": "+errMsg(e),true);}
+}
+async function betragNicht(id,did){
+  var c=vertragById(id),x=c&&betragHinweis(c);if(!x||x.d.id!==did||!HH){render();return;}
+  await erledigtEintragen(x.key,"nicht_noetig",terminTitel(c,artInfo(c.art||"sonstiges"))+" · "+betragHinweisTitel(x),async function(){
+    toastRueck(t("Bisheriger Betrag bleibt"),function(){return erledigtZurueck(x.key);});
+  });
 }
 
 /* Laufende Sonderkündigungsfristen aus Schreiben. at: dasselbe Ereignis steht schon aus AllTrack da */
@@ -7728,6 +7797,11 @@ function aufgaben(){
     preisBriefe().forEach(function(x){
       v.push({key:"preis:"+x.d.id,ev:x.sp?"at:"+x.sp:(x.c?"c:"+x.c.id+":preis":"d:"+x.d.id+":preis"),datum:x.bis,titel:preisBriefTitel(x),text:preisBriefText(x),
         href:x.c?"#/vertrag?id="+x.c.id:null,aktion:x.c?null:"d-open",id:x.c?null:x.d.id});
+    });
+    CONTRACTS.forEach(function(c){
+      var x=betragHinweis(c);if(!x)return;
+      v.push({key:"betrag:"+x.d.id,ev:"c:"+c.id+":preis",level:"amber",titel:terminTitel(c,artInfo(c.art||"sonstiges")),
+        text:betragHinweisTitel(x)+" · "+betragHinweisQuelle(x),href:"#/vertrag?id="+c.id});
     });
   }
   /* Pflichttermine (HU/TÜV, Ausweise, Wartung) */
@@ -7984,7 +8058,7 @@ function viewErledigen(){
     }).join("")+'</section>':"")+
     (verlauf.length?'<div class="sect">'+t("Zuletzt erledigt")+'</div><section class="card aufliste">'+verlauf.map(function(z){
       var wer=(me&&z.user_id===me.id)?t("Du"):(z.user_name||t("Jemand"));
-      var sub=(z.art==="nicht_noetig"?t("Brauche ich nicht")+" · ":"")+wer+" · "+fmtDate(tsTag(z.erledigt_am));
+      var sub=(z.art==="nicht_noetig"?t(/^betragdok:/.test(z.schluessel)?"Nicht übernommen":"Brauche ich nicht")+" · ":"")+wer+" · "+fmtDate(tsTag(z.erledigt_am));
       return '<div class="aufg"><span class="aufi ok">'+ic("check",18)+'</span>'+
         '<span class="aufx aufb"><span class="auft">'+escPunkt(z.titel||t("Eintrag"))+'</span><span class="aufs">'+escPunkt(sub)+'</span></span>'+
         '<button class="btn sm line" type="button" data-a="erl-weg" data-k="'+esc(z.schluessel)+'">'+t("Wieder öffnen")+'</button></div>';
@@ -10767,7 +10841,8 @@ function nkTage(n){return Math.round((Date.parse(n.bis+"T00:00:00Z")-Date.parse(
 /* Länge in Kalendermonaten: 1.1.–31.12. sind genau 12, 1.4.–31.12. genau 9; Resttage anteilig */
 function nkMonate(n){
   var a=String(n.von).split("-").map(Number),e=new Date(Date.parse(n.bis+"T00:00:00Z")+864e5);
-  var m=(e.getUTCFullYear()-a[0])*12+(e.getUTCMonth()+1-a[1])-(e.getUTCDate()<a[2]?1:0);
+  var letzter=new Date(e.getTime()+864e5).getUTCDate()===1;   /* 31.5.–29.9. sind vier volle Monate (1.41.0) */
+  var m=(e.getUTCFullYear()-a[0])*12+(e.getUTCMonth()+1-a[1])-(e.getUTCDate()<a[2]&&!letzter?1:0);
   var anker=Date.parse(addMonthsISO(n.von,m)+"T00:00:00Z");
   return m+Math.max(0,(e.getTime()-anker)/864e5)/30.436875;
 }
@@ -14455,6 +14530,8 @@ document.addEventListener("click",function(ev){
   if(a==="uz-vertrag"){umzugMit({v:[id]});UMZUG.ansicht="vertraege";go("#/umzug?von=vertrag&id="+encodeURIComponent(id));return;}
   if(a==="uz-doks"){umzugMit({d:Object.keys(ABLAGE_WAHL)});UMZUG.ansicht="dokumente";go("#/umzug?von=dokumente");return;}
   if(a==="v-ergaenzen"){laeuft(b,vertragAusDokumenten(id));return;}
+  if(a==="bh-ja"){laeuft(b,betragUebernehmen(id,b.dataset.k));return;}
+  if(a==="bh-nein"){laeuft(b,betragNicht(id,b.dataset.k));return;}
   if(a==="nkm-opt"){var nkmO=b.dataset.o,nkmV=b.dataset.v;NKM[nkmO]=nkmO==="anzahl"?Number(nkmV):nkmV;nkmMerken();nkmNeuZeichnen();return;}
   if(a==="nkm-kat"){var nkmK=b.dataset.k;if(NKM.offen[nkmK])delete NKM.offen[nkmK];else NKM.offen[nkmK]=1;if(NKM.wahl&&NKM.wahl.k===nkmK&&!NKM.offen[nkmK])NKM.wahl=null;nkmNeuZeichnen();return;}
   if(a==="nkm-zelle"){nkmZelle(b.dataset.r,Number(b.dataset.i));return;}

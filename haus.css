@@ -364,9 +364,11 @@ html.haus:has(.setupbar){scroll-padding-bottom:calc(170px + var(--unten))}
 .ah-ruecken{position:relative;display:grid;place-items:center;flex:none;width:44px;height:50px;padding-left:7px;border-radius:5px;background:var(--o);box-shadow:inset 7px 0 0 rgba(43,24,48,.22),inset 8px 0 0 rgba(255,255,255,.16),0 2px 0 rgba(43,24,48,.2)}
 .ah-etikett{display:grid;place-items:center;width:30px;height:30px;border-radius:5px;background:#fffaf2;color:#33241c;overflow:hidden}
 .ah-etikett.logo img{width:30px;height:30px}
-.ah-ordner .hx-zt b{font-weight:var(--fw-title);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.ah-ordner .kz{margin:4px 0 3px}
+.ah-ordner .hx-zt b{font-weight:var(--fw-title);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;-webkit-hyphens:auto;hyphens:auto}.ah-ordner .kz{margin:4px 0 3px}
 .ah-fr{display:flex!important;align-items:baseline;gap:6px}.ah-fr .dot{flex:none;width:8px;height:8px;transform:translateY(-1px)}
 .ah-ordner>.ico{flex:none;color:var(--muted)}
+/* sehr schmale Handys: ohne Pfeil passt „BavariaDirekt Versicherung AG“ neben die Jahreszeile (1.41.0) */
+@media(max-width:340px){.ah-ordner{gap:8px}.ah-ordner>.ico{display:none}}
 .ah-eur{white-space:nowrap;font-size:var(--fs3);text-align:right;line-height:1.25}
 .ah-eur .scost{display:block}.ah-eur small{display:block;color:var(--muted);font-size:var(--fs1);font-weight:var(--fw-meta)}
 .ah-dazu{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 0;color:var(--muted);font-weight:var(--fw-label);font-size:var(--fs3);text-align:left}
