@@ -7,7 +7,7 @@
    Backend: Supabase-Schema "butler" (Haushalte aus public wiederverwendet).
    ====================================================================== */
 
-var APP_VERSION="1.41.0";
+var APP_VERSION="1.41.1";
 
 /* ---------- Anbindung ---------- */
 var SB_URL="https://xiwibfscbfrglgfjadza.supabase.co";
@@ -3076,7 +3076,7 @@ function dhBruecke(){
     dokById:dokById,istMed:istMed,docTitel:docTitel,alleDokumente:alleDokumente,blickZeile:blickZeile,dokKurzInhalt:dokKurzInhalt,
     medZeile:medZeile,medDatum:medDatum,medSumme:medSumme,medNeuesteZuerst:medNeuesteZuerst,medArztGruppen:medArztGruppen,fachInfo:fachInfo,
     medSuche:function(q){medFilter.q=q;medFilter.ansicht="zeit";medFilter.fach=medFilter.person=medFilter.jahr="";go("#/gesundheit");},
-    nkSortiert:nkSortiert,nkErgebnis:nkErgebnis,nkLabel:nkLabel,
+    nkSortiert:nkSortiert,nkErgebnis:nkErgebnis,nkLabel:nkLabel,nkSumme:nkSumme,nkOhneWerte:nkOhneWerte,istNkDok:istNkDok,
     topBar:topBar,appUpdateKarte:appUpdateKarte,teilFehltHtml:teilFehltHtml,adminZeile:adminZeile,lueckenKarte:lueckenKarte,zuletztBlock:zuletztBlock};
 }
 
@@ -5171,7 +5171,14 @@ function lade(blob,name){
    Dokumente hängen am Vertrag. Die KI liest sie aus, All-Home schlägt die
    Zuordnung vor – gespeichert wird erst, wenn du bestätigst. */
 function dtInfo(k){var o=DOCTYPE[k]||DOCTYPE.sonstiges;return {icon:o.icon,label:t(o.label)};}
-function docTitel(d){return (d&&aiVal(d,"titel"))||(d&&d.filename)||t("Dokument");}
+/* Eine gescannte Nebenkostenabrechnung heißt zuerst nach dem Scan-Tag. Gehört sie zu einem Zeitraum, nennt der Titel ihn –
+   sonst stünden mehrere Jahre mit demselben Namen untereinander (1.41.1). Selbst vergebene Titel bleiben. */
+var NK_SCANTITEL=/^(Расчёт [^()]*\()?Nebenkostenabrechnung\)? \d{2}\.\d{2}\.\d{4}$/;
+function docTitel(d){
+  var n=d&&d.nk_id&&NK_SCANTITEL.test(d.titel||"")?nkById(d.nk_id):null;
+  if(n)return tf("Nebenkosten {0}",nkLabel(n));
+  return (d&&aiVal(d,"titel"))||(d&&d.filename)||t("Dokument");
+}
 function docDatum(d){return d.doc_date||tsTag(d.created_at);}
 function istMed(d){return d.bereich==="medizin";}
 
@@ -5975,20 +5982,22 @@ async function dokumentOeffnen(id){
   /* Fehlt die Fassung in der aktiven Sprache, im Hintergrund nachholen */
   uebersetzeDok(id).then(function(ok){if(ok)render();});
   var ext=d.extracted||{},ty=dtInfo(d.doc_type);
-  var c=d.contract_id?vertragById(d.contract_id):null;
+  var c=d.contract_id?vertragById(d.contract_id):null,nz=d.nk_id?nkById(d.nk_id):null,rt=route();
   var wichtig=aiExt(d,"wichtig"),hinweise=aiExt(d,"hinweise");
-  var n=dokSeiten(d);
+  var n=dokSeiten(d),wo=[];
+  if(nz){var nkTxt=esc(tf("Abrechnung {0}",nkLabel(nz)));wo.push(rt.name==="nebenkosten"&&rt.params.id===nz.id?nkTxt:'<a class="mlink" href="#/nebenkosten?id='+esc(nz.id)+'">'+nkTxt+'</a>');}
+  if(c)wo.push(esc(c.anbieter||artInfo(c.art).label));
   var meta=[ty.label,fmtDate(d.doc_date||tsTag(d.created_at)),n>1?tn(n,"{0} Seite","{0} Seiten"):""].filter(Boolean).join(" · ");
   openModal('<div class="dkopf">'+vorschauHtml(d)+
       '<div class="dkt"><h2 class="mhead">'+esc(docTitel(d))+'</h2>'+
         '<div class="dkm">'+escPunkt(meta)+'</div>'+
-        '<div class="dkm">'+(c?esc(c.anbieter||artInfo(c.art).label):t("nicht zugeordnet"))+'</div>'+
+        '<div class="dkm">'+(wo.length?wo.join(" · "):istNkDok(d)?t("noch nicht erfasst"):t("nicht zugeordnet"))+'</div>'+
       '</div></div>'+
     '<button class="btn full lg" type="button" data-a="d-view" data-id="'+esc(d.id)+'">'+ic("doc")+' '+t("Öffnen")+'</button>'+
-    dokLeiste(d,{zuordnen:!c,neuLesen:!!(d.extracted&&!d.nk_id)})+
+    dokLeiste(d,{zuordnen:!c&&!nz,neuLesen:!!(d.extracted&&!d.nk_id)})+
     (kiFehlt(d)&&!d.ohne_ki?'<div class="sug bad"><span class="si">'+ic("alert")+'</span><div class="sb2">'+
       '<div class="st">'+t("Noch nicht ausgelesen")+'</div><div class="sx">'+t("Die KI war beim Hochladen nicht verfügbar.")+'</div>'+
-      '<div class="sa"><button class="btn" data-a="d-reanalyze" data-id="'+d.id+'">'+ic("sparkles")+' '+t("Jetzt lesen")+'</button></div>'+
+      '<div class="sa"><button class="btn" data-a="'+(d.doc_type==="nebenkosten"?"nk-aus-dok":"d-reanalyze")+'" data-id="'+d.id+'">'+ic("sparkles")+' '+t("Jetzt lesen")+'</button></div>'+
     '</div></div>':"")+
     (d.ohne_ki&&!d.ki_pending?'<div class="sug info"><span class="si">'+ic("info")+'</span><div class="sb2">'+
       '<div class="st">'+t("Ohne KI abgelegt")+'</div><div class="sx">'+t("Auslesen lässt sich jederzeit nachholen.")+'</div>'+
@@ -6403,8 +6412,12 @@ async function dokumentLoeschen(id){
 function hatVertrag(d){return !!(d.contract_id&&vertragById(d.contract_id));}
 /* Noch nicht ausgelesen: ausdrücklich markiert oder die KI lief nie durch (z. B. Tagesbudget aufgebraucht, Netzfehler) */
 function kiFehlt(d){return !!d&&(!!d.ki_pending||(!d.extracted&&!d.ohne_ki&&!d.nk_id&&d.bereich!=="medizin"));}
-function dokumenteOhneVertrag(){return DOCS.filter(function(d){return !istMed(d)&&!hatVertrag(d);});}
-function dokumenteOhneKi(){return DOCS.filter(function(d){return !istMed(d)&&kiFehlt(d);});}
+/* Nebenkostenabrechnungen gehören zu ihrem Jahr, nicht in einen Vertrag (1.41.1): Sie stehen unter „Nebenkosten“ – dort auch,
+   solange sie noch nicht erfasst sind – und werden dort ausgelesen. */
+function istNkDok(d){return !!d&&(!!d.nk_id||nkSicher(d));}
+function nkDokZeit(d){var n=d&&d.nk_id?nkById(d.nk_id):null;return n?nkLabel(n):"";}
+function dokumenteOhneVertrag(){return DOCS.filter(function(d){return !istMed(d)&&!hatVertrag(d)&&!istNkDok(d);});}
+function dokumenteOhneKi(){return DOCS.filter(function(d){return !istMed(d)&&kiFehlt(d)&&!istNkDok(d);});}
 /* „Alle“ heißt alle – auch Arztdokumente (1.24.0), jedes nach seinem eigenen Datum */
 function dokSortDatum(d){return String((istMed(d)?medDatum(d):docDatum(d))||"");}
 function alleDokumente(){
@@ -6452,7 +6465,7 @@ function dokSuchtext(d){
   if(istMed(d))return suchNorm([docTitel(d),d.filename,d.arzt,medTypInfo(d.med_typ).label,t("Gesundheit"),personName(d.person_id),fmtDate(medDatum(d))].filter(Boolean).join(" "));
   var c=hatVertrag(d)?vertragById(d.contract_id):null,ext=d.extracted||{};
   return suchNorm([docTitel(d),d.filename,dtInfo(d.doc_type).label,fmtDate(docDatum(d)),
-    c?c.anbieter:"",c?artInfo(c.art||"sonstiges").label:"",ext.anbieter].filter(Boolean).join(" "));
+    c?c.anbieter:"",c?artInfo(c.art||"sonstiges").label:"",ext.anbieter,nkDokZeit(d)].filter(Boolean).join(" "));
 }
 function dokPasst(d){var q=DOK_Q.trim().toLowerCase();return !q||suchTrifft(dokSuchtext(d),suchWoerter(q))||(VT_CACHE.q===q&&!!VT_CACHE.ids[d.id]);}
 /* Suche im Text gescannter Dokumente – in der Datenbank, der Text wird nicht mitgeladen */
@@ -6481,11 +6494,12 @@ async function volltextSuche(q){
 }
 function ablageAuswahl(){return dokListeAktuell().filter(function(d){return ABLAGE_WAHL[d.id];});}
 function dokZeile(d,wahl,mitVertrag){
-  var med=istMed(d),ty=med?medTypInfo(d.med_typ):dtInfo(d.doc_type),c=hatVertrag(d)?vertragById(d.contract_id):null,an=!!ABLAGE_WAHL[d.id];
+  var med=istMed(d),ty=med?medTypInfo(d.med_typ):dtInfo(d.doc_type),c=hatVertrag(d)?vertragById(d.contract_id):null,an=!!ABLAGE_WAHL[d.id],nkZ=nkDokZeit(d);
   var such=' data-such="'+esc(dokSuchtext(d))+'"'+(dokPasst(d)?"":" hidden");
   var meta=med?'<span class="dm"><span>'+esc(ty.label)+'</span><span>'+fmtDate(medDatum(d))+'</span><span>'+esc(personName(d.person_id)||t("Gesundheit"))+'</span></span>'
     :'<span class="dm"><span>'+ty.label+'</span><span>'+fmtDate(docDatum(d))+'</span>'+
     (!mitVertrag?(kiFehlt(d)?'<span class="pill warnp">'+t("Noch nicht ausgelesen")+'</span>':""):c?'<span>'+esc(c.anbieter||artInfo(c.art||"sonstiges").label)+'</span>'
+      :istNkDok(d)?(!d.nk_id?'<span class="pill">'+t("noch nicht erfasst")+'</span>':nkZ&&docTitel(d).indexOf(nkZ)<0?'<span>'+esc(tf("Abrechnung {0}",nkZ))+'</span>':"")
       :'<span class="pill'+(kiFehlt(d)?" warnp":"")+'">'+(kiFehlt(d)?t("Noch nicht ausgelesen"):t("nicht zugeordnet"))+'</span>')+'</span>';
   such+=' data-dok="'+d.id+'"';
   if(wahl)return '<div class="drow3 wahl'+(an?" an":"")+'"'+such+'>'+
@@ -11359,6 +11373,8 @@ function nkLeer(){var c=nkMieteVertrag(null),vor=nkNeueste();
 function nkFormular(id,vorlage,docIds){
   var n=id?nkById(id):null;
   var w=Object.assign({},n||nkLeer(),vorlage||{});
+  /* Ältere Abrechnung nachgetragen: Sie kam nicht heute an – sonst hieße es zu Unrecht „kam verspätet“ (1.41.1) */
+  if(!n&&!(vorlage&&vorlage.zugang_am)&&w.bis&&todayISO()>nkFristAbrechnung(w))w.zugang_am=null;
   NK_FORM={id:id||null,docIds:(docIds||[]).slice(),ki:(vorlage&&vorlage.ki)||null,
     positionen:JSON.parse(JSON.stringify(nkPos(w).length?nkPos(w):[{bez:"",kat:"grundsteuer",betrag:null}])),heizung:Object.assign({},w.heizung||{}),w:w};
   nkFormZeichnen();
@@ -12641,7 +12657,7 @@ async function umzugAusfuehren(plan,zd,melde){
         await dateienWeg(pfade);
         log.push({typ:"d",id:d.id,alt:{storage_path:d.storage_path,weitere_seiten:d.weitere_seiten||[],contract_id:d.contract_id||null,nk_id:d.nk_id||null,person_id:d.person_id||null},neu:neu});
         if(pd.mit)mitDok++;
-        if(!pd.mit)zeilen.push({icon:"check",name:docTitel(d),text:vertrag?tf("verschoben → {0}",umzugVertragName(vertrag,plan,zd)):t("verschoben · ohne Vertrag")});
+        if(!pd.mit)zeilen.push({icon:"check",name:docTitel(d),text:vertrag?tf("verschoben → {0}",umzugVertragName(vertrag,plan,zd)):nk&&nkById(d.nk_id)?tf("verschoben → {0}",tf("Nebenkosten {0}",nkLabel(nkById(d.nk_id)))):t("verschoben · ohne Vertrag")});
       }
     }catch(x){
       zeilen.push({icon:"alert",name:docTitel(d),text:umzugFehler(x)});
@@ -12782,7 +12798,7 @@ function umzugListe(e){
   }else if(a==="dokumente"||a==="gesundheit"){
     DOCS.filter(function(d){return a==="gesundheit"?istMed(d):!istMed(d);}).slice().sort(function(x,y){return String(docDatum(y)).localeCompare(String(docDatum(x)));}).forEach(function(d){
       var c=hatVertrag(d)?vertragById(d.contract_id):null,ty=istMed(d)?medTypInfo(d.med_typ):dtInfo(d.doc_type);
-      zeilen.push(umzugZeile("d",d.id,ty.icon,docTitel(d),[fmtDate(istMed(d)?medDatum(d):docDatum(d)),istMed(d)?(d.arzt||""):(c?(c.anbieter||artInfo(c.art).label):t("ohne Vertrag"))],[docTitel(d),d.filename,d.arzt,c?c.anbieter:""].join(" "),e));
+      zeilen.push(umzugZeile("d",d.id,ty.icon,docTitel(d),[fmtDate(istMed(d)?medDatum(d):docDatum(d)),istMed(d)?(d.arzt||""):(c?(c.anbieter||artInfo(c.art).label):nkById(d.nk_id)?tf("Nebenkosten {0}",nkLabel(nkById(d.nk_id))):istNkDok(d)?t("Nebenkosten"):t("ohne Vertrag"))],[docTitel(d),d.filename,d.arzt,c?c.anbieter:""].join(" "),e));
     });
   }else{
     nkSortiert().slice().reverse().forEach(function(n){

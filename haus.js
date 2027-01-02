@@ -378,7 +378,7 @@ function raumVonArt(k){k=k||"sonstiges";return SONDER[k]||raumVonGruppe(A.artInf
 function raumVonVertrag(id){var c=A.vertragById(id);return c?raumVonArt(c.art):null;}
 function raumVonDok(d){
   if(!d)return null;if(A.istMed(d))return "bad";
-  return d.contract_id&&A.vertragById(d.contract_id)?raumVonVertrag(d.contract_id):d.nk_id?"technik":null;
+  return d.contract_id&&A.vertragById(d.contract_id)?raumVonVertrag(d.contract_id):A.istNkDok(d)?"technik":null;
 }
 /* Frist oder Aufgabe → Zimmer (über ihr Ziel) */
 function raumVon(x){
@@ -559,7 +559,10 @@ function ladeInnen(d,k,was){
   if(was==="alt")return '<div class="ah-liste">'+kurz(z.alt,function(c){return akte({art:c.art||"sonstiges",c:c},true);})+'</div>';
   if(was==="nk"){
     var nk=A.nkSortiert().reverse();
-    return (nk.length?kurz(nk,function(n){var e=A.nkErgebnis(n);return '<a class="hx-zeile" href="#/nebenkosten?id='+esc(n.id)+'"><span class="cb ah-cb">'+ic("beleg_haus",19)+'</span><span class="hx-zt"><b>'+esc(A.nkLabel(n))+'</b><small>'+(e==null?t("noch nicht erfasst"):e<0?t("Guthaben"):t("Nachzahlung"))+'</small></span><span class="hx-zv"><b class="num '+(e<0?"pos-t":"")+'">'+(e!=null?eur0(Math.abs(e)):"")+'</b></span>'+pfeil()+'</a>';}):"")+
+    return (nk.length?kurz(nk,function(n){   /* rechts immer die Kosten des Jahres, damit sich die Jahre vergleichen lassen; das Ergebnis steht darunter (1.41.1) */
+      var e=A.nkErgebnis(n),ohne=A.nkOhneWerte(n);
+      return '<a class="hx-zeile" href="#/nebenkosten?id='+esc(n.id)+'"><span class="cb ah-cb">'+ic("beleg_haus",19)+'</span><span class="hx-zt"><b>'+esc(A.nkLabel(n))+'</b><small>'+
+        (e!=null&&Math.abs(e)>=.5?(e<0?t("Guthaben"):t("Nachzahlung"))+" "+eur0(Math.abs(e)):ohne?t("noch nicht ausgelesen"):t("Kosten"))+'</small></span><span class="hx-zv"><b class="num">'+(ohne?"":eur0(A.nkSumme(n)))+'</b></span>'+pfeil()+'</a>';}):"")+
       '<a class="lnk" href="#/nebenkosten">'+(nk.length?t("Vergleich und Auswertung"):t("Abrechnung hinzufügen"))+'</a>';
   }
   var m=medDaten(z);

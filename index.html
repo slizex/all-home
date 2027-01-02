@@ -351,7 +351,8 @@ button.trow{width:100%;text-align:left}
 .drow3 .di{width:34px;height:34px;border-radius:var(--r-sm);background:var(--surface-2);display:grid;place-items:center;font-size:var(--fs3);flex:none}
 .drow3 .db{flex:1;min-width:0}
 .drow3 .dn{font-weight:var(--fw-label);font-size:var(--fs3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.drow3 .dm{color:var(--muted);font-size:var(--fs1);font-weight:var(--fw-meta);margin-top:1px;display:flex;gap:8px;flex-wrap:wrap}/* fehlendes Dokument: gestrichelter Platzhalter wie beim Vertrags-Platz */
+.drow3 .dm{color:var(--muted);font-size:var(--fs1);font-weight:var(--fw-meta);margin-top:1px;display:flex;gap:8px;flex-wrap:wrap}
+.drow3 .dm>span:not(.pill){min-width:0;overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}/* lange Arten („Nebenkostenabrechnung“) liefen auf 320 px unter das Auge (1.41.1) *//* fehlendes Dokument: gestrichelter Platzhalter wie beim Vertrags-Platz */
 
 .drow3.fehlt{border:1.5px dashed var(--line-2);border-radius:var(--r-sm);margin:4px 0;padding:11px 10px}
 .drow3.fehlt .di{background:transparent;border:1.5px dashed var(--line-2);color:var(--muted-2)}
@@ -1068,6 +1069,7 @@ textarea#nka_frage{width:100%;resize:vertical}
 .dkt{min-width:0;flex:1}
 .dkt .mhead{margin:2px 0 4px}
 .dkm{color:var(--muted);font-size:var(--fs3);overflow-wrap:anywhere}
+.dkm .mlink{position:relative;margin:4px 0}.dkm .mlink::after{content:"";position:absolute;inset:-10px -4px}
 /* Symbolleiste: eine Reihe gleich breiter Knöpfe; passen lange Wörter (Russisch, 320 px) nicht, bricht sie mittig um */
 .dleiste{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 6px;margin:16px 0 10px}
 .dlk{flex:1 1 0;max-width:96px;display:grid;justify-items:center;align-content:start;gap:6px;min-height:var(--tap);padding:0;font-size:var(--fs1);font-weight:var(--fw-meta);color:var(--text);text-align:center}
@@ -1177,6 +1179,6 @@ textarea#nka_frage{width:100%;resize:vertical}
 <input type="file" id="nkDatei" accept="application/pdf,image/*" multiple hidden>
 <div id="modal" hidden><div class="scrim" data-a="modal-close"></div><div class="sheet" id="modalBox"></div></div>
 <script src="lib/supabase-2.117.2.js" integrity="sha256-WdOUh8NYmEO0EDItij1WLOAiq6HlzLFomO8/sqDaLs0="></script>
-<script src="app.js?v=219c9871bb" integrity="sha256-IZyYcbt5RqgVlBaxqe5tndkkbkEoJm1by+JGh36AxZM="></script>
+<script src="app.js?v=f9922274f3" integrity="sha256-+ZIidPNiNw9WlfU/nNEs3vHBtFokz5CWrAMpwqouUNc="></script>
 </body>
 </html>
